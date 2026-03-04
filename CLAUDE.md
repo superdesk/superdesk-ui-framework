@@ -1,85 +1,108 @@
 # CLAUDE.md
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+Guidance for Claude Code (claude.ai/code) when working in this repository.
 
-## Commands
+---
 
-```bash
-npm start              # Dev server at localhost:9100
-npm run storybook      # Storybook dev at localhost:6006
-npm run unit-test      # Run Mocha tests
-npm run lint           # Full lint suite (tsc + prettier + eslint + tslint + unit-test)
-npm run lint-fix       # Auto-fix TSLint issues
-npm run format-code    # Format with Prettier (--write)
-npm run build          # Full production build (tsc → webpack → storybook → copy)
-npm run watch          # Watch mode: webpack + tsc
-```
+## Project Overview
 
-There is no command to run a single test file directly. Tests are all run via `npm run unit-test`.
+A React component library (with legacy Angular 1.x support) for the Superdesk journalism platform.
 
-## Architecture
+---
 
-This is a React component library (with legacy Angular 1.x support) for the Superdesk journalism platform.
+## Quick Reference
 
-### Key directories
+### Dev Commands
 
-- `app-typescript/components/` — ~90 React/TypeScript components (primary deliverable). Each component can have a `.stories.tsx` alongside it.
-- `app-typescript/index.ts` — All React components **must** be exported here for type definitions to be generated.
-- `app/scripts/` — Angular 1.x modules and directives (legacy, do not add new components here).
-- `app/styles/` — SCSS stylesheets (design tokens, component styles).
-- `.storybook/` — Storybook 10 config (`main.ts`, `preview.ts`).
-- `tasks/` — Webpack configurations (dev/prod).
-- `dist/` — Build output (do not edit).
+| Command | Description |
+|---|---|
+| `npm start` | Dev server at `localhost:9100` |
+| `npm run storybook` | Storybook dev at `localhost:6006` |
+| `npm run unit-test` | Run all Mocha tests |
+| `npm run lint` | Full lint suite (tsc + prettier + eslint + tslint + unit-test) |
+| `npm run lint-fix` | Auto-fix TSLint issues |
+| `npm run format-code` | Format with Prettier (`--write`) |
+| `npm run build` | Full production build (tsc → webpack → storybook → copy) |
+| `npm run watch` | Watch mode: webpack + tsc |
 
-### Build outputs
+> There is no command to run a single test file. All tests run via `npm run unit-test`.
 
-- `dist/superdesk-ui.bundle.js` — UMD bundle (main entry point for consumers)
-- `dist/superdesk-ui.bundle.css` — Extracted CSS
-- `react/index.d.ts` — TypeScript declarations (generated from `app-typescript/index.ts`)
-- `dist/storybook/` — Static Storybook (copied from `storybook-static/` after build)
+---
 
-### Testing
+## Repository Structure
 
-Tests use Mocha + Enzyme (adapter for React 16) + jsdom. Test files are co-located with components and match `app-typescript/**/*.spec.*`. Configuration is in `.mocharc.json`.
+### Key Directories
 
-## React Component Conventions
+| Path | Purpose |
+|---|---|
+| `app-typescript/components/` | ~90 React/TypeScript components (primary deliverable) |
+| `app-typescript/index.ts` | All React components **must** be exported here |
+| `app/scripts/` | Angular 1.x modules and directives — **legacy, do not add new components here** |
+| `app/styles/` | SCSS stylesheets (design tokens, component styles) — see [`app/styles/CLAUDE.md`](app/styles/CLAUDE.md) |
+| `.storybook/` | Storybook 10 config (`main.ts`, `preview.ts`) |
+| `tasks/` | Webpack configurations (dev/prod) |
+| `dist/` | Build output — **do not edit** |
 
-- **TypeScript strict mode** is enforced (`noImplicitAny`, `noUnusedLocals`, etc.).
-- Export every new component from `app-typescript/index.ts`.
-- TSLint is used for `app-typescript/`; ESLint for `app/`.
+### Build Outputs
 
-## Storybook Stories
+| File | Description |
+|---|---|
+| `dist/superdesk-ui.bundle.js` | UMD bundle (main entry point for consumers) |
+| `dist/superdesk-ui.bundle.css` | Extracted CSS |
+| `react/index.d.ts` | TypeScript declarations (generated from `app-typescript/index.ts`) |
+| `dist/storybook/` | Static Storybook (copied from `storybook-static/` after build) |
+
+---
+
+## React Components
+
+- **TypeScript strict mode** is enforced (`noImplicitAny`, `noUnusedLocals`, etc.)
+- Export every new component from `app-typescript/index.ts`
+- TSLint is used for `app-typescript/`; ESLint for `app/`
+- Each component can have a `.stories.tsx` file placed alongside it
+
+---
+
+## Testing
+
+Tests use **Mocha + Enzyme** (React 16 adapter) + jsdom. Test files are co-located with components and match `app-typescript/**/*.spec.*`. Configuration is in `.mocharc.json`.
+
+---
+
+## Storybook
+
+### Story File Conventions
 
 Story files are named `ComponentName.stories.tsx` and placed alongside the component in `app-typescript/components/`.
 
-**Critical**: This project uses React 16, which requires explicit React import in every story file that uses JSX:
-
+**Critical:** This project uses React 16, which requires an explicit React import in every file that uses JSX:
 ```typescript
 import React from 'react';
 import type {Meta, StoryObj} from '@storybook/react';
 ```
 
-Story format (CSF 3.0):
-
+### Story Format (CSF 3.0)
 ```typescript
 const meta = {
     title: 'Components/YourComponent',
     component: YourComponent,
     tags: ['autodocs'],
-} satisfies Meta<typeof YourComponent>;
+} satisfies Meta;
 
 export default meta;
-type Story = StoryObj<typeof meta>;
+type Story = StoryObj;
 
 export const Playground: Story = {
-    args: { /* default props */ },
+    args: {
+        /* default props */
+    },
 };
 ```
 
 Every component should have a `Playground` story. See `app-typescript/components/Button.stories.tsx` as the reference implementation.
 
-Storybook uses the **Babel compiler** (not SWC) for CI compatibility — do not switch to SWC.
+> Storybook uses the **Babel compiler** (not SWC) for CI compatibility — do not switch to SWC.
 
-## Storybook Dev Integration
+### Storybook in Dev Mode
 
-In dev mode (`npm start`), Storybook is served from `storybook-static/` at `/storybook/index.html` via webpack-dev-server. Run `npm run build-storybook` first if the storybook link is broken in dev mode.
+In dev mode (`npm start`), Storybook is served from `storybook-static/` at `/storybook/index.html` via webpack-dev-server. Run `npm run build-storybook` first if the Storybook link appears broken.
