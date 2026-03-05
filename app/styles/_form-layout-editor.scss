@@ -186,6 +186,10 @@
         box-shadow: 0 4px 16px lch(0% 0 0 / 0.18);
         opacity: 0.9;
     }
+    &:focus-within {
+        outline: 1px solid var(--color-interactive-highlight);
+        outline-offset: -1px;
+    }
 
     &:hover .form-layout-editor__item-actions,
     &:focus-within .form-layout-editor__item-actions {
@@ -233,6 +237,28 @@
     overflow: hidden;
     font-size: var(--text-size-sm);
     min-height: var(--space-4);
+}
+
+// Content layout inside an item: field label + current width.
+.form-layout-editor__field {
+    display: flex;
+    align-items: center;
+    gap: var(--space-0-5);
+    min-width: 0;
+    width: 100%;
+}
+
+.form-layout-editor__field-label {
+    font-size: var(--text-size-sm);
+    font-weight: 600;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.form-layout-editor__field-width {
+    margin-inline-start: auto;
+    flex-shrink: 0;
 }
 
 .form-layout-editor__item-actions {
@@ -293,12 +319,12 @@
     &::after {
         content: '';
         position: absolute;
-        top: 4px;
-        bottom: 4px;
+        top: 0;
+        bottom: 0;
         left: 50%;
-        width: 3px;
-        margin-left: -1px;
-        border-radius: 2px;
+        width: var(--space--0-5);
+        margin-left: -2px;
+        border-radius: 1px;
         background-color: transparent;
         transition: background-color 0.12s;
     }

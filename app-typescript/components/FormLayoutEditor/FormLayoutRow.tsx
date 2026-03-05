@@ -33,7 +33,105 @@ interface IProps {
     phantomIsDraggingOver: boolean;
 }
 
-export class FormLayoutRow extends React.PureComponent<IProps> {
+interface IState {
+    /**
+     * Pixel-based left offsets for each internal resize handle (between item[i] and item[i+1]),
+     * measured relative to the .form-layout-editor__droppable-area left edge.
+     */
+    internalHandleLeftPx: Array<number>;
+    /**
+     * Pixel-based left offset for the right-edge handle (after the last item), or null when
+     * there are fewer than two items.
+     */
+    rightEdgeLeftPx: number | null;
+}
+
+export class FormLayoutRow extends React.PureComponent<IProps, IState> {
+    state: IState = {
+        internalHandleLeftPx: [],
+        rightEdgeLeftPx: null,
+    };
+
+    componentDidMount() {
+        window.addEventListener('resize', this.handleWindowResize);
+        this.updateHandlePositions();
+    }
+
+    componentWillUnmount() {
+        window.removeEventListener('resize', this.handleWindowResize);
+    }
+
+    componentDidUpdate(prevProps: IProps) {
+        if (
+            prevProps.isPhantom !== this.props.isPhantom ||
+            prevProps.row.items.length !== this.props.row.items.length ||
+            prevProps.row.items.some((item, index) => item.width !== this.props.row.items[index]?.width)
+        ) {
+            this.updateHandlePositions();
+        }
+    }
+
+    private handleWindowResize = () => {
+        this.updateHandlePositions();
+    };
+
+    /**
+     * Measure the visual centers of the gaps between items (and the right edge of the last item)
+     * so resize handles are evenly spaced, taking the flex gap into account.
+     */
+    private updateHandlePositions() {
+        const {isPhantom, rowRef, row} = this.props;
+
+        if (isPhantom) {
+            // No real items rendered for phantom rows.
+            if (this.state.internalHandleLeftPx.length || this.state.rightEdgeLeftPx !== null) {
+                this.setState({internalHandleLeftPx: [], rightEdgeLeftPx: null});
+            }
+            return;
+        }
+
+        const container = rowRef.current;
+        if (!container) {
+            return;
+        }
+
+        // Defer to the next frame so hello-pangea/dnd has applied layout changes.
+        window.requestAnimationFrame(() => {
+            const liveContainer = rowRef.current;
+            if (!liveContainer) {
+                return;
+            }
+
+            const itemSlots = liveContainer.querySelectorAll<HTMLDivElement>(
+                '.form-layout-editor__item-slot',
+            );
+
+            if (itemSlots.length === 0 || itemSlots.length !== row.items.length) {
+                // Either nothing rendered yet or DnD is in a transient state.
+                return;
+            }
+
+            const containerRect = liveContainer.getBoundingClientRect();
+            const internalHandleLeftPx: Array<number> = [];
+
+            for (let i = 0; i < itemSlots.length - 1; i++) {
+                const leftRect = itemSlots[i].getBoundingClientRect();
+                const rightRect = itemSlots[i + 1].getBoundingClientRect();
+                const gapCenter =
+                    (leftRect.right + rightRect.left) / 2 - containerRect.left;
+                internalHandleLeftPx.push(gapCenter);
+            }
+
+            let rightEdgeLeftPx: number | null = null;
+            if (itemSlots.length >= 2) {
+                const lastRect = itemSlots[itemSlots.length - 1].getBoundingClientRect();
+                rightEdgeLeftPx = lastRect.right - containerRect.left;
+            }
+
+            this.setState({internalHandleLeftPx, rightEdgeLeftPx});
+        });
+    }
+
     render() {
         const {
             row,
@@ -70,7 +168,10 @@ export class FormLayoutRow extends React.PureComponent<IProps> {
 
         // Right-edge handle position (after the last item, when >= 2 items).
         const hasRightEdgeHandle = row.items.length >= 2;
-        const rightEdgePct = row.items.reduce((sum, item) => sum + widthToFraction(item.width) * 100, 0);
+        const rightEdgePct = row.items.reduce(
+            (sum, item) => sum + widthToFraction(item.width) * 100,
+            0,
+        );
 
         // Render the add-item button, optionally wrapped in WithPopover.
         const renderAddButton = (rowId: string) => {
@@ -207,58 +308,85 @@ export class FormLayoutRow extends React.PureComponent<IProps> {
                          * appear far from the cursor.  Absolutely-positioned overlays
                          * avoid this completely.
                          */}
-                        {!isPhantom && canAddMore && (resizeHandlePositions.length > 0 || hasRightEdgeHandle) && (
-                            <div className="form-layout-editor__resize-overlays">
-                                {resizeHandlePositions.map((leftPct, i) => {
-                                    const leftItem = row.items[i];
-                                    const rightItem = row.items[i + 1];
-                                    return (
-                                        <div
-                                            key={leftItem.id}
-                                            className={classNames('form-layout-editor__resize-handle', {
-                                                'form-layout-editor__resize-handle--active': activeResizeLeftId === leftItem.id,
-                                            })}
-                                            style={{left: `${leftPct}%`}}
-                                            onMouseDown={(e) => {
-                                                e.preventDefault();
-                                                onResizeStart(
-                                                    row.id,
-                                                    leftItem.id,
-                                                    rightItem.id,
-                                                    e.clientX,
-                                                    leftItem.width,
-                                                    rightItem.width,
-                                                );
-                                            }}
-                                        />
-                                    );
-                                })}
-                                {hasRightEdgeHandle &&
-                                    (() => {
-                                        const lastItem = row.items[row.items.length - 1];
+                        {!isPhantom &&
+                            canAddMore &&
+                            (resizeHandlePositions.length > 0 || hasRightEdgeHandle) && (
+                                <div className="form-layout-editor__resize-overlays">
+                                    {resizeHandlePositions.map((leftPct, i) => {
+                                        const leftItem = row.items[i];
+                                        const rightItem = row.items[i + 1];
+                                        const measuredLeft =
+                                            this.state.internalHandleLeftPx[i] ??
+                                            null;
+                                        const style =
+                                            measuredLeft != null
+                                                ? {left: `${measuredLeft}px`}
+                                                : {left: `${leftPct}%`};
+
                                         return (
                                             <div
-                                                key={`${lastItem.id}-right-edge`}
-                                                className={classNames('form-layout-editor__resize-handle', {
-                                                    'form-layout-editor__resize-handle--active': activeResizeLeftId === lastItem.id,
-                                                })}
-                                                style={{left: `${rightEdgePct}%`}}
+                                                key={leftItem.id}
+                                                className={classNames(
+                                                    'form-layout-editor__resize-handle',
+                                                    {
+                                                        'form-layout-editor__resize-handle--active':
+                                                            activeResizeLeftId === leftItem.id,
+                                                    },
+                                                )}
+                                                style={style}
                                                 onMouseDown={(e) => {
                                                     e.preventDefault();
                                                     onResizeStart(
                                                         row.id,
-                                                        lastItem.id,
-                                                        null,
+                                                        leftItem.id,
+                                                        rightItem.id,
                                                         e.clientX,
-                                                        lastItem.width,
-                                                        null,
+                                                        leftItem.width,
+                                                        rightItem.width,
                                                     );
                                                 }}
                                             />
                                         );
-                                    })()}
-                            </div>
-                        )}
+                                    })}
+                                    {hasRightEdgeHandle &&
+                                        (() => {
+                                            const lastItem =
+                                                row.items[row.items.length - 1];
+                                            const measuredRight =
+                                                this.state.rightEdgeLeftPx;
+                                            const style =
+                                                measuredRight != null
+                                                    ? {left: `${measuredRight}px`}
+                                                    : {left: `${rightEdgePct}%`};
+
+                                            return (
+                                                <div
+                                                    key={`${lastItem.id}-right-edge`}
+                                                    className={classNames(
+                                                        'form-layout-editor__resize-handle',
+                                                        {
+                                                            'form-layout-editor__resize-handle--active':
+                                                                activeResizeLeftId ===
+                                                                lastItem.id,
+                                                        },
+                                                    )}
+                                                    style={style}
+                                                    onMouseDown={(e) => {
+                                                        e.preventDefault();
+                                                        onResizeStart(
+                                                            row.id,
+                                                            lastItem.id,
+                                                            null,
+                                                            e.clientX,
+                                                            lastItem.width,
+                                                            null,
+                                                        );
+                                                    }}
+                                                />
+                                            );
+                                        })()}
+                                </div>
+                            )}
                     </div>
 
                     {/* Add button slot — always rendered to keep row width consistent across item counts */}

@@ -66,14 +66,7 @@ const INITIAL_VALUE: ILayoutValue = [
 
 function renderItem(item: ILayoutItem): React.ReactNode {
     const fieldMeta = ALL_FIELDS.find((f) => f.id === item.id);
-    return (
-        <div style={{display: 'flex', alignItems: 'center', gap: 6, minWidth: 0}}>
-            <span style={{overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap'}}>
-                {fieldMeta?.label ?? item.id}
-            </span>
-            <span style={{marginLeft: 'auto', opacity: 0.35, fontSize: 11, flexShrink: 0}}>{item.width}</span>
-        </div>
-    );
+    return fieldMeta?.label ?? item.id;
 }
 
 // ─── Wrapper with popover picker ─────────────────────────────────────────────
