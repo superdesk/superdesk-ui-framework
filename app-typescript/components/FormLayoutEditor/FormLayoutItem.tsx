@@ -9,6 +9,7 @@ interface IProps {
     item: ILayoutItem;
     isDragging: boolean;
     isDraggingAny: boolean;
+    isActive: boolean;
     dragHandleProps: DraggableProvidedDragHandleProps | null | undefined;
     renderItem: (item: ILayoutItem) => React.ReactNode;
     onEditItem: (itemId: string) => void;
@@ -17,12 +18,13 @@ interface IProps {
 
 export class FormLayoutItem extends React.PureComponent<IProps> {
     render() {
-        const {item, isDragging, isDraggingAny, dragHandleProps, renderItem, onEditItem, onRemoveItem} = this.props;
+        const {item, isDragging, isDraggingAny, isActive, dragHandleProps, renderItem, onEditItem, onRemoveItem} = this.props;
 
         // Width is on the slot wrapper (form-layout-editor__item-slot--width-*), not on this element.
         const classes = classNames('form-layout-editor__item', {
             'form-layout-editor__item--is-dragging': isDragging,
             'form-layout-editor__item--any-dragging': isDraggingAny,
+            'form-layout-editor__item--is-active': isActive,
         });
 
         return (

@@ -1,5 +1,6 @@
 import * as React from 'react';
 import ReactDOM from 'react-dom';
+import classNames from 'classnames';
 import {DragDropContext, Droppable, Draggable, DropResult, DragUpdate, DragStart} from '@hello-pangea/dnd';
 import {FormLayoutRow} from './FormLayoutRow';
 
@@ -24,6 +25,8 @@ export interface IFormLayoutEditorProps {
     onEditItem: (itemId: string) => void;
     onRemoveItem: (itemId: string) => void;
     onAddItem: (rowId: string) => void;
+    /** When set, the editor is inert and the matching item is highlighted. */
+    activeItemId?: string | null;
     /** When provided, the (+) button opens a WithPopover containing this content. */
     renderAddItemContent?: (rowId: string, closePopover: () => void) => React.ReactNode;
 }
@@ -548,7 +551,7 @@ export class FormLayoutEditor extends React.PureComponent<IFormLayoutEditorProps
     }
 
     render() {
-        const {renderItem, onEditItem, onRemoveItem, onAddItem, renderAddItemContent} = this.props;
+        const {renderItem, onEditItem, onRemoveItem, onAddItem, activeItemId, renderAddItemContent} = this.props;
         const {
             rows,
             isDraggingAny,
@@ -559,7 +562,7 @@ export class FormLayoutEditor extends React.PureComponent<IFormLayoutEditorProps
         const allRows = [...rows, PHANTOM_ROW];
 
         return (
-            <div className="fle">
+            <div className={classNames('form-layout-editor', {'form-layout-editor--is-inert': activeItemId != null})}>
                 <DragDropContext onDragStart={this.onDragStart} onDragUpdate={this.onDragUpdate} onDragEnd={this.onDragEnd}>
                     <Droppable droppableId="fle-rows" type="ROW">
                         {(provided) => (
@@ -597,6 +600,7 @@ export class FormLayoutEditor extends React.PureComponent<IFormLayoutEditorProps
                                                             onAddItem={onAddItem}
                                                             onResizeStart={this.onResizeStart}
                                                             activeResizeLeftId={resizeDrag?.leftItemId ?? null}
+                                                            activeItemId={activeItemId ?? null}
                                                             renderAddItemContent={renderAddItemContent}
                                                             phantomIsDraggingOver={isPhantom ? phantomIsDraggingOver : false}
                                                         />

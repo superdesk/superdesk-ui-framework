@@ -326,7 +326,7 @@ button:-moz-focusring,
  */
 
 fieldset {
-  border: none;
+  border: none !important;
   margin: 0;
   padding: 0;
 }

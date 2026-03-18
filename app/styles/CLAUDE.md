@@ -7,6 +7,35 @@
 - **Always check `design-tokens/` first** before introducing any value for color, spacing, radius, shadow, or typography.
 - **Always use logical properties**.
 - **Do not add or modify files in `deprecate/`.** That folder is managed manually and contains legacy files awaiting removal.
+- **Do not write CSS/SCSS like this**:
+
+```
+.block {
+    &__element {
+        padding: var(--space-1);
+    }
+}
+.block__elemet {
+    &--modifier {
+        padding: var(--space-2);
+    }
+}
+```
+
+Use full classnames when nesting. Like this:
+
+```
+.block {
+    .block__element {
+        padding: var(--space-1);
+    }
+}
+.block__elemet {
+    &.block__elemet--modifier {
+        padding: var(--space-2);
+    }
+}
+```
 
 ---
 
@@ -37,7 +66,7 @@ Primitive Tokens  →  Semantic Tokens  →  Component Tokens
 
 ---
 
-## Naming Patterns
+## Token Naming Patterns
 
 
 | Token tier            | Pattern                                            | Example                                           |

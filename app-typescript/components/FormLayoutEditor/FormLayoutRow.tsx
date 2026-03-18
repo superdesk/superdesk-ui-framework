@@ -29,6 +29,7 @@ interface IProps {
         rightStartWidth: IItemWidth | null,
     ) => void;
     activeResizeLeftId: string | null;
+    activeItemId: string | null;
     renderAddItemContent?: (rowId: string, closePopover: () => void) => React.ReactNode;
     phantomIsDraggingOver: boolean;
 }
@@ -147,6 +148,7 @@ export class FormLayoutRow extends React.PureComponent<IProps, IState> {
             onAddItem,
             onResizeStart,
             activeResizeLeftId,
+            activeItemId,
             renderAddItemContent,
             phantomIsDraggingOver,
         } = this.props;
@@ -262,6 +264,7 @@ export class FormLayoutRow extends React.PureComponent<IProps, IState> {
                                                             item={item}
                                                             isDragging={snapshot2.isDragging}
                                                             isDraggingAny={isDraggingAny}
+                                                            isActive={item.id === activeItemId}
                                                             dragHandleProps={provided2.dragHandleProps}
                                                             renderItem={renderItem}
                                                             onEditItem={onEditItem}
