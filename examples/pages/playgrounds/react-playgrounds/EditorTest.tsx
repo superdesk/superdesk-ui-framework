@@ -373,23 +373,23 @@ export class EditorTest extends React.Component<IProps, IState> {
                     >
                         <div id="scroll" style={{overflow: 'scroll', height: 600}}>
                             <div id="section1">
-                                <Heading type="h1" className="sd-padding--5">
+                                <Heading type="h1" className="p-5">
                                     Section 1
                                 </Heading>
-                                <p className="sd-margin-b--3">
+                                <p className="mb-3">
                                     Maecenas sed diam eget risus varius blandit sit amet non magna. Lorem ipsum dolor
                                     sit amet, consectetur adipiscing elit. Maecenas faucibus mollis interdum. Cras justo
                                     odio, dapibus ac facilisis in, egestas eget quam. Aenean lacinia bibendum nulla sed
                                     consectetur. Lorem ipsum dolor sit amet, consectetur adipiscing elit.
                                 </p>
-                                <p className="sd-margin-b--3">
+                                <p className="mb-3">
                                     Aenean lacinia bibendum nulla sed consectetur. Etiam porta sem malesuada magna
                                     mollis euismod. Aenean eu leo quam. Pellentesque ornare sem lacinia quam venenatis
                                     vestibulum. Nullam quis risus eget urna mollis ornare vel eu leo. Curabitur blandit
                                     tempus porttitor. Aenean lacinia bibendum nulla sed consectetur. Morbi leo risus,
                                     porta ac consectetur ac, vestibulum at eros.
                                 </p>
-                                <p className="sd-margin-b--3">
+                                <p className="mb-3">
                                     Nullam quis risus eget urna mollis ornare vel eu leo. Maecenas sed diam eget risus
                                     varius blandit sit amet non magna. Aenean eu leo quam. Pellentesque ornare sem
                                     lacinia quam venenatis vestibulum. Nullam quis risus eget urna mollis ornare vel eu
@@ -410,7 +410,7 @@ export class EditorTest extends React.Component<IProps, IState> {
                                 </p>
                                 <Layout.Container
                                     gap="large"
-                                    className="sd-border--medium sd-font-size--medium sd-padding--2 sd-radius--large"
+                                    className="border-medium text-md p-2 radius-lg"
                                 >
                                     <span>Curabitur blandit tempus porttitor.</span>
                                     <Button text="Test button" type="primary" onClick={() => false} />
@@ -423,23 +423,23 @@ export class EditorTest extends React.Component<IProps, IState> {
                             </div>
 
                             <div id="section2">
-                                <Heading type="h1" className="sd-padding--5">
+                                <Heading type="h1" className="p-5">
                                     Section 2
                                 </Heading>
-                                <p className="sd-margin-b--3">
+                                <p className="mb-3">
                                     Maecenas sed diam eget risus varius blandit sit amet non magna. Lorem ipsum dolor
                                     sit amet, consectetur adipiscing elit. Maecenas faucibus mollis interdum. Cras justo
                                     odio, dapibus ac facilisis in, egestas eget quam. Aenean lacinia bibendum nulla sed
                                     consectetur. Lorem ipsum dolor sit amet, consectetur adipiscing elit.
                                 </p>
-                                <p className="sd-margin-b--3">
+                                <p className="mb-3">
                                     Aenean lacinia bibendum nulla sed consectetur. Etiam porta sem malesuada magna
                                     mollis euismod. Aenean eu leo quam. Pellentesque ornare sem lacinia quam venenatis
                                     vestibulum. Nullam quis risus eget urna mollis ornare vel eu leo. Curabitur blandit
                                     tempus porttitor. Aenean lacinia bibendum nulla sed consectetur. Morbi leo risus,
                                     porta ac consectetur ac, vestibulum at eros.
                                 </p>
-                                <p className="sd-margin-b--3">
+                                <p className="mb-3">
                                     Nullam quis risus eget urna mollis ornare vel eu leo. Maecenas sed diam eget risus
                                     varius blandit sit amet non magna. Aenean eu leo quam. Pellentesque ornare sem
                                     lacinia quam venenatis vestibulum. Nullam quis risus eget urna mollis ornare vel eu
@@ -460,7 +460,7 @@ export class EditorTest extends React.Component<IProps, IState> {
                                 </p>
                                 <Layout.Container
                                     gap="large"
-                                    className="sd-border--medium sd-font-size--medium sd-padding--2 sd-radius--large"
+                                    className="border-medium text-md p-2 radius-lg"
                                 >
                                     <span>Curabitur blandit tempus porttitor.</span>
                                     <Button text="Test button" type="primary" onClick={() => false} />
@@ -473,23 +473,23 @@ export class EditorTest extends React.Component<IProps, IState> {
                             </div>
 
                             <div id="section3">
-                                <Heading type="h1" className="sd-padding--5">
+                                <Heading type="h1" className="p-5">
                                     Section 3
                                 </Heading>
-                                <p className="sd-margin-b--3">
+                                <p className="mb-3">
                                     Maecenas sed diam eget risus varius blandit sit amet non magna. Lorem ipsum dolor
                                     sit amet, consectetur adipiscing elit. Maecenas faucibus mollis interdum. Cras justo
                                     odio, dapibus ac facilisis in, egestas eget quam. Aenean lacinia bibendum nulla sed
                                     consectetur. Lorem ipsum dolor sit amet, consectetur adipiscing elit.
                                 </p>
-                                <p className="sd-margin-b--3">
+                                <p className="mb-3">
                                     Aenean lacinia bibendum nulla sed consectetur. Etiam porta sem malesuada magna
                                     mollis euismod. Aenean eu leo quam. Pellentesque ornare sem lacinia quam venenatis
                                     vestibulum. Nullam quis risus eget urna mollis ornare vel eu leo. Curabitur blandit
                                     tempus porttitor. Aenean lacinia bibendum nulla sed consectetur. Morbi leo risus,
                                     porta ac consectetur ac, vestibulum at eros.
                                 </p>
-                                <p className="sd-margin-b--3">
+                                <p className="mb-3">
                                     Nullam quis risus eget urna mollis ornare vel eu leo. Maecenas sed diam eget risus
                                     varius blandit sit amet non magna. Aenean eu leo quam. Pellentesque ornare sem
                                     lacinia quam venenatis vestibulum. Nullam quis risus eget urna mollis ornare vel eu
@@ -510,7 +510,7 @@ export class EditorTest extends React.Component<IProps, IState> {
                                 </p>
                                 <Layout.Container
                                     gap="large"
-                                    className="sd-border--medium sd-font-size--medium sd-padding--2 sd-radius--large"
+                                    className="border-medium text-md p-2 radius-lg"
                                 >
                                     <span>Curabitur blandit tempus porttitor.</span>
                                     <Button text="Test button" type="primary" onClick={() => false} />
@@ -523,23 +523,23 @@ export class EditorTest extends React.Component<IProps, IState> {
                             </div>
 
                             <div id="section4">
-                                <Heading type="h1" className="sd-padding--5">
+                                <Heading type="h1" className="p-5">
                                     Section 4
                                 </Heading>
-                                <p className="sd-margin-b--3">
+                                <p className="mb-3">
                                     Maecenas sed diam eget risus varius blandit sit amet non magna. Lorem ipsum dolor
                                     sit amet, consectetur adipiscing elit. Maecenas faucibus mollis interdum. Cras justo
                                     odio, dapibus ac facilisis in, egestas eget quam. Aenean lacinia bibendum nulla sed
                                     consectetur. Lorem ipsum dolor sit amet, consectetur adipiscing elit.
                                 </p>
-                                <p className="sd-margin-b--3">
+                                <p className="mb-3">
                                     Aenean lacinia bibendum nulla sed consectetur. Etiam porta sem malesuada magna
                                     mollis euismod. Aenean eu leo quam. Pellentesque ornare sem lacinia quam venenatis
                                     vestibulum. Nullam quis risus eget urna mollis ornare vel eu leo. Curabitur blandit
                                     tempus porttitor. Aenean lacinia bibendum nulla sed consectetur. Morbi leo risus,
                                     porta ac consectetur ac, vestibulum at eros.
                                 </p>
-                                <p className="sd-margin-b--3">
+                                <p className="mb-3">
                                     Nullam quis risus eget urna mollis ornare vel eu leo. Maecenas sed diam eget risus
                                     varius blandit sit amet non magna. Aenean eu leo quam. Pellentesque ornare sem
                                     lacinia quam venenatis vestibulum. Nullam quis risus eget urna mollis ornare vel eu
@@ -560,7 +560,7 @@ export class EditorTest extends React.Component<IProps, IState> {
                                 </p>
                                 <Layout.Container
                                     gap="large"
-                                    className="sd-border--medium sd-font-size--medium sd-padding--2 sd-radius--large"
+                                    className="border-medium text-md p-2 radius-lg"
                                 >
                                     <span>Curabitur blandit tempus porttitor.</span>
                                     <Button text="Test button" type="primary" onClick={() => false} />

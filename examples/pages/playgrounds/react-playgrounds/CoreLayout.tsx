@@ -703,7 +703,7 @@ export class CoreLayout extends React.Component<IProps, IState> {
                                                                     size="small"
                                                                 />
                                                                 <time
-                                                                    className="sd-margin-s--auto"
+                                                                    className="ms-auto"
                                                                     title="June 01, 2022 11:08 AM"
                                                                 >
                                                                     11:08, 01.06.2022
@@ -721,7 +721,7 @@ export class CoreLayout extends React.Component<IProps, IState> {
                                                                     </span>
                                                                     <span>Marker Daily</span>
                                                                 </span>
-                                                                <span className="sd-overflow-ellipsis sd-list-item--element-grow sd-list-item__headline">
+                                                                <span className="text-ellipsis sd-list-item--element-grow sd-list-item__headline">
                                                                     Marker // 01.06.2022
                                                                 </span>
                                                                 <Label
@@ -782,7 +782,7 @@ export class CoreLayout extends React.Component<IProps, IState> {
                                                                     size="small"
                                                                 />
                                                                 <time
-                                                                    className="sd-margin-s--auto"
+                                                                    className="ms-auto"
                                                                     title="June 01, 2022 11:08 AM"
                                                                 >
                                                                     11:08, 01.06.2022
@@ -800,7 +800,7 @@ export class CoreLayout extends React.Component<IProps, IState> {
                                                                     </span>
                                                                     <span>Tabu Daily</span>
                                                                 </span>
-                                                                <span className="sd-overflow-ellipsis sd-list-item--element-grow sd-list-item__headline">
+                                                                <span className="text-ellipsis sd-list-item--element-grow sd-list-item__headline">
                                                                     Marker // 01.06.2022
                                                                 </span>
                                                                 <Label style="translucent" text="Draft" />
@@ -843,7 +843,7 @@ export class CoreLayout extends React.Component<IProps, IState> {
                                                 <Text weight="medium">John Doe</Text>
                                             </Layout.Container>
                                         </Layout.Container>
-                                        <Layout.Container className="sd-margin-s--auto sd-flex--items-center">
+                                        <Layout.Container className="ms-auto items-center">
                                             {/* <Dropdown
                                                 align = 'right'
                                                 items={[
@@ -861,7 +861,7 @@ export class CoreLayout extends React.Component<IProps, IState> {
                                     </Layout.PanelContentBlock>
 
                                     <Layout.PanelContentBlock>
-                                        <Layout.Container direction="row" gap="large" className="sd-margin-b--3">
+                                        <Layout.Container direction="row" gap="large" className="mb-3">
                                             <Label size="large" text="Tabu" color="blue--800" />
                                             <Layout.Container direction="row" gap="small">
                                                 <Text color="light" size="small" style="italic">
@@ -873,7 +873,7 @@ export class CoreLayout extends React.Component<IProps, IState> {
                                             </Layout.Container>
                                         </Layout.Container>
 
-                                        <Layout.Container direction="column" className="sd-margin-y--2">
+                                        <Layout.Container direction="column" className="my-2">
                                             {/* <FormLabel text='Title' /> */}
                                             <Heading type="h2">Tabu // 01.06.2022</Heading>
                                         </Layout.Container>
@@ -890,13 +890,13 @@ export class CoreLayout extends React.Component<IProps, IState> {
                                                 text="00:56"
                                                 type="warning"
                                             />
-                                            <Text color="light" size="small" className="sd-margin--0">
+                                            <Text color="light" size="small" className="m-0">
                                                 OF
                                             </Text>
                                             <IconLabel style="translucent" innerLabel="Planned:" text="01:00" />
                                         </ButtonGroup>
                                         <TableList
-                                            className="sd-margin-y--4"
+                                            className="my-4"
                                             array={this.state.array}
                                             itemsDropdown={() => [
                                                 {

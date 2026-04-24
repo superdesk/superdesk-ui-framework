@@ -11,7 +11,7 @@ $simple-list-border-color: colors.$neutral-border-color;
     align-self: stretch;
 
     .simple-list__item {
-        padding: var(--space--1) 0;
+        padding: var(--space-1) 0;
         display: flex;
         flex-direction: row;
         align-items: center;
@@ -90,7 +90,7 @@ $simple-list-border-color: colors.$neutral-border-color;
 
 .simple-list--dotted {
     .simple-list__item {
-        padding: var(--space--1) 0;
+        padding: var(--space-1) 0;
         border-block-end: 1px dotted $simple-list-border-color;
 
         &:first-child {
@@ -122,13 +122,13 @@ $simple-list-border-color: colors.$neutral-border-color;
 
 .simple-list--comfortable {
     .simple-list__item {
-        padding: var(--space--1-5) 0;
+        padding: var(--space-1-5) 0;
     }
 }
 
 .simple-list--loose {
     .simple-list__item {
-        padding: var(--space--2) 0;
+        padding: var(--space-2) 0;
     }
 }
 

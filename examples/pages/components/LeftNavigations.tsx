@@ -150,7 +150,7 @@ export default class LeftNavigationsDoc extends React.Component<{}> {
                                     onSelect={() => false}
                                 />
                                 <div
-                                    className="docs-page__grid-page-example__main sd-padding--4"
+                                    className="docs-page__grid-page-example__main p-4"
                                     id="scrollContainer"
                                     style={{height: 600}}
                                 >
@@ -159,7 +159,7 @@ export default class LeftNavigationsDoc extends React.Component<{}> {
                                             <Heading type="h3">Section 1</Heading>
                                             <Container
                                                 direction="column"
-                                                className="sd-radius--medium sd-panel-bg--000 sd-shadow--z2 sd-padding--3 sd-margin-b--5"
+                                                className="radius-md sd-panel-bg--000 shadow--z2 p-3 mb-5"
                                             >
                                                 <p>
                                                     Lorem ipsum, dolor sit amet consectetur adipisicing elit.
@@ -170,7 +170,7 @@ export default class LeftNavigationsDoc extends React.Component<{}> {
                                             </Container>
                                             <Container
                                                 direction="column"
-                                                className="sd-radius--medium sd-panel-bg--000 sd-shadow--z2 sd-padding--3 sd-margin-b--5"
+                                                className="radius-md sd-panel-bg--000 shadow--z2 p-3 mb-5"
                                             >
                                                 <p>
                                                     Lorem ipsum, dolor sit amet consectetur adipisicing elit.
@@ -184,7 +184,7 @@ export default class LeftNavigationsDoc extends React.Component<{}> {
                                             <Heading type="h3">Section 2</Heading>
                                             <Container
                                                 direction="column"
-                                                className="sd-radius--medium sd-panel-bg--000 sd-shadow--z2 sd-padding--3 sd-margin-b--5"
+                                                className="radius-md sd-panel-bg--000 shadow--z2 p-3 mb-5"
                                             >
                                                 <p>
                                                     Lorem ipsum, dolor sit amet consectetur adipisicing elit.
@@ -195,7 +195,7 @@ export default class LeftNavigationsDoc extends React.Component<{}> {
                                             </Container>
                                             <Container
                                                 direction="column"
-                                                className="sd-radius--medium sd-panel-bg--000 sd-shadow--z2 sd-padding--3 sd-margin-b--5"
+                                                className="radius-md sd-panel-bg--000 shadow--z2 p-3 mb-5"
                                             >
                                                 <p>
                                                     Lorem ipsum, dolor sit amet consectetur adipisicing elit.
@@ -209,7 +209,7 @@ export default class LeftNavigationsDoc extends React.Component<{}> {
                                             <Heading type="h3">Section 3</Heading>
                                             <Container
                                                 direction="column"
-                                                className="sd-radius--medium sd-panel-bg--000 sd-shadow--z2 sd-padding--3 sd-margin-b--5"
+                                                className="radius-md sd-panel-bg--000 shadow--z2 p-3 mb-5"
                                             >
                                                 <p>
                                                     Lorem ipsum, dolor sit amet consectetur adipisicing elit.
@@ -220,7 +220,7 @@ export default class LeftNavigationsDoc extends React.Component<{}> {
                                             </Container>
                                             <Container
                                                 direction="column"
-                                                className="sd-radius--medium sd-panel-bg--000 sd-shadow--z2 sd-padding--3 sd-margin-b--5"
+                                                className="radius-md sd-panel-bg--000 shadow--z2 p-3 mb-5"
                                             >
                                                 <p>
                                                     Lorem ipsum, dolor sit amet consectetur adipisicing elit.
@@ -234,7 +234,7 @@ export default class LeftNavigationsDoc extends React.Component<{}> {
                                             <Heading type="h3">Section 4</Heading>
                                             <Container
                                                 direction="column"
-                                                className="sd-radius--medium sd-panel-bg--000 sd-shadow--z2 sd-padding--3 sd-margin-b--5"
+                                                className="radius-md sd-panel-bg--000 shadow--z2 p-3 mb-5"
                                             >
                                                 <p>
                                                     Lorem ipsum, dolor sit amet consectetur adipisicing elit.
@@ -245,7 +245,7 @@ export default class LeftNavigationsDoc extends React.Component<{}> {
                                             </Container>
                                             <Container
                                                 direction="column"
-                                                className="sd-radius--medium sd-panel-bg--000 sd-shadow--z2 sd-padding--3 sd-margin-b--5"
+                                                className="radius-md sd-panel-bg--000 shadow--z2 p-3 mb-5"
                                             >
                                                 <p>
                                                     Lorem ipsum, dolor sit amet consectetur adipisicing elit.
@@ -259,7 +259,7 @@ export default class LeftNavigationsDoc extends React.Component<{}> {
                                             <Heading type="h3">Section 5</Heading>
                                             <Container
                                                 direction="column"
-                                                className="sd-radius--medium sd-panel-bg--000 sd-shadow--z2 sd-padding--3 sd-margin-b--5"
+                                                className="radius-md sd-panel-bg--000 shadow--z2 p-3 mb-5"
                                             >
                                                 <p>
                                                     Lorem ipsum, dolor sit amet consectetur adipisicing elit.
@@ -270,7 +270,7 @@ export default class LeftNavigationsDoc extends React.Component<{}> {
                                             </Container>
                                             <Container
                                                 direction="column"
-                                                className="sd-radius--medium sd-panel-bg--000 sd-shadow--z2 sd-padding--3 sd-margin-b--5"
+                                                className="radius-md sd-panel-bg--000 shadow--z2 p-3 mb-5"
                                             >
                                                 <p>
                                                     Lorem ipsum, dolor sit amet consectetur adipisicing elit.
@@ -284,7 +284,7 @@ export default class LeftNavigationsDoc extends React.Component<{}> {
                                             <Heading type="h3">Section 6</Heading>
                                             <Container
                                                 direction="column"
-                                                className="sd-radius--medium sd-panel-bg--000 sd-shadow--z2 sd-padding--3 sd-margin-b--5"
+                                                className="radius-md sd-panel-bg--000 shadow--z2 p-3 mb-5"
                                             >
                                                 <p>
                                                     Lorem ipsum, dolor sit amet consectetur adipisicing elit.
@@ -295,7 +295,7 @@ export default class LeftNavigationsDoc extends React.Component<{}> {
                                             </Container>
                                             <Container
                                                 direction="column"
-                                                className="sd-radius--medium sd-panel-bg--000 sd-shadow--z2 sd-padding--3 sd-margin-b--5"
+                                                className="radius-md sd-panel-bg--000 shadow--z2 p-3 mb-5"
                                             >
                                                 <p>
                                                     Lorem ipsum, dolor sit amet consectetur adipisicing elit.
@@ -309,7 +309,7 @@ export default class LeftNavigationsDoc extends React.Component<{}> {
                                             <Heading type="h3">Section 7</Heading>
                                             <Container
                                                 direction="column"
-                                                className="sd-radius--medium sd-panel-bg--000 sd-shadow--z2 sd-padding--3 sd-margin-b--5"
+                                                className="radius-md sd-panel-bg--000 shadow--z2 p-3 mb-5"
                                             >
                                                 <p>
                                                     Lorem ipsum, dolor sit amet consectetur adipisicing elit.
@@ -320,7 +320,7 @@ export default class LeftNavigationsDoc extends React.Component<{}> {
                                             </Container>
                                             <Container
                                                 direction="column"
-                                                className="sd-radius--medium sd-panel-bg--000 sd-shadow--z2 sd-padding--3 sd-margin-b--5"
+                                                className="radius-md sd-panel-bg--000 shadow--z2 p-3 mb-5"
                                             >
                                                 <p>
                                                     Lorem ipsum, dolor sit amet consectetur adipisicing elit.

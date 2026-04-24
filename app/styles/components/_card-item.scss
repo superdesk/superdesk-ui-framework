@@ -139,7 +139,7 @@ $card-item-shadow-hover-light: 0 1px 6px rgba(0,0,0,.1), 0 2px 12px rgba(31, 17,
     
     // sd-card__heading should go inside sd-card__header
     .sd-card__heading {
-        padding-inline: var(--space--1-5);
+        padding-inline: var(--space-1-5);
         padding-block-start: $card-item-top-border-height;
         flex-grow: 1;
         font-size: 1.2rem;
@@ -176,7 +176,7 @@ $card-item-shadow-hover-light: 0 1px 6px rgba(0,0,0,.1), 0 2px 12px rgba(31, 17,
     }
 
     .sd-card__sub-header {
-        padding-inline: var(--space--1-5);
+        padding-inline: var(--space-1-5);
         background-color: hsl(201, 15%, 67%);
         display: flex;
         align-items: center;
@@ -234,7 +234,7 @@ $card-item-shadow-hover-light: 0 1px 6px rgba(0,0,0,.1), 0 2px 12px rgba(31, 17,
         }
     }
     .sd-card__content {
-        padding: var(--space--2);
+        padding: var(--space-2);
         flex-grow: 1;
 
         h4 {
@@ -423,7 +423,7 @@ $card-item-shadow-hover-light: 0 1px 6px rgba(0,0,0,.1), 0 2px 12px rgba(31, 17,
     }
 
     .sd-card__footer {
-        padding-inline: var(--space--1-5);
+        padding-inline: var(--space-1-5);
         display: flex;
         flex-direction: row;
         align-items: center;

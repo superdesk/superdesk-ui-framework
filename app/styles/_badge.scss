@@ -1,47 +1,19 @@
-@use "variables/colors";
-@use "variables/dimensions";
-
-/// Default colors for badges.
-$badge-background: var(--sd-colour-bg--08) !default;
-$badge-background-translucent: var(--sd-colour-bg-translucent--08);
-$badge-color: var(--color-text-ondark) !default;
-$badge-color-alt: var(--sd-colour-btn-txt-neutral) !default;
-
-/// Coloring classes. A map of classes to output in the CSS.
-$badge-palette: colors.$sd-basic-palette !default;
-
-/// Default padding inside badges.
-$badge-padding: 0.4em 0.5em 0.3em!default;
-
-$badge-minwidth: 1.8em !default;
-
-/// Default font size and line height for badges.
-$badge-font-size: 1rem !default;
-$badge-lineheight: 1.1em !default;
-
-[data-theme="dark-ui"] {
-    .badge--light {
-        background-color: var(--buoyant-grey-200-a40);
-    }
-}
-
 /// Generates the base styles for a badge.
 @mixin badge {
     display: inline-block;
-    min-width: $badge-minwidth;
-    padding: $badge-padding;
-    border-radius: dimensions.$border-radius__base--full;
-    font-size: $badge-font-size;
-    line-height: $badge-lineheight;
+    min-width: var(--badge-min-width);
+    padding: var(--badge-padding);
+    border-radius: var(--badge-radius);
+    font-size: var(--badge-font-size);
+    line-height: var(--badge-line-height);
     text-align: center;
     text-transform: uppercase;
-    font-weight: 400;
-    --sd-badge-bg: var(--sd-colour-bg--08);
-    background-color: var(--sd-badge-bg);
-    color: var(--color-text-ondark);
+    font-weight: var(--badge-font-weight);
+    background-color: var(--badge-color-bg);
+    color: var(--badge-color-text-solid);
 
     &--square {
-        border-radius: var(--b-radius--small);
+        border-radius: var(--badge-radius-square);
     }
 }
 
@@ -49,38 +21,40 @@ $badge-lineheight: 1.1em !default;
     @include badge;
 
     &.badge--primary {
-        --sd-badge-bg: var(--sd-colour-primary);
+        --badge-color-bg: var(--badge-color-bg-primary);
     }
 
     &.badge--success {
-        --sd-badge-bg: var(--sd-colour-success);
+        --badge-color-bg: var(--badge-color-bg-success);
     }
 
     &.badge--warning {
-        --sd-badge-bg: var(--sd-colour-warning);
+        --badge-color-bg: var(--badge-color-bg-warning);
     }
 
     &.badge--alert {
-        --sd-badge-bg: var(--sd-colour-alert);
+        --badge-color-bg: var(--badge-color-bg-alert);
     }
 
     &.badge--highlight {
-        --sd-badge-bg: var(--sd-colour-highlight);
+        --badge-color-bg: var(--badge-color-bg-highlight);
     }
 
     &.badge--sd-green {
-        --sd-badge-bg: var(--sd-colour-superdesk);
+        // TODO: --sd-colour-superdesk has no semantic token equivalent; left unmapped
+        --badge-color-bg: var(--sd-colour-superdesk);
     }
 
     &.badge--secondary {
-        --sd-btn-bg: var(--sd-colour-secondary);
+        // TODO: --sd-colour-secondary has no semantic token equivalent; left unmapped
+        --badge-color-bg: var(--sd-colour-secondary);
     }
 
     // light gray
     &.badge--light {
-        background-color: var(--sd-colour-bg-translucent--08);
-        color: var(--color-text);
-        font-weight: 500;
+        --badge-color-bg: var(--badge-color-bg-light);
+        color: var(--badge-color-text-light);
+        font-weight: var(--badge-font-weight-light);
     }
 }
 
@@ -90,17 +64,17 @@ $badge-lineheight: 1.1em !default;
     position: relative;
 
     .badge {
-      position: absolute;
-      inset-block-start: -.5rem;
-      inset-inline-end: -.8rem;
+        position: absolute;
+        inset-block-start: var(--badge-element-offset-block);
+        inset-inline-end: var(--badge-element-offset-inline);
     }
-    
+
     + .element-with-badge, + .btn {
-      margin-inline-start: 1.2rem;
-      vertical-align: top;
+        margin-inline-start: var(--badge-element-margin-inline);
+        vertical-align: top;
     }
 }
 .btn + .element-with-badge {
-    margin-inline-start: 1.2rem;
+    margin-inline-start: var(--badge-element-margin-inline);
     vertical-align: top;
 }

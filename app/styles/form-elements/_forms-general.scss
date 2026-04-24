@@ -436,21 +436,21 @@
 	}
 	&.form-layout--preserve-spaces {
 		--form-layout-row-gap: var(--gap-1-5);
-		--form-heading-margin: var(--space--2);
+		--form-heading-margin: var(--space-2);
 		.sd-input .sd-input__message-box {
-			min-height: var(--space--3);
+			min-height: var(--space-3);
 		}
 		&.form-layout--compact {
 			--form-layout-row-gap: var(--gap-0-5);
-			--form-heading-margin: var(--space--2);
+			--form-heading-margin: var(--space-2);
 		}
 		&.form-layout--standard {
 			--form-layout-row-gap: var(--gap-1-5);
-			--form-heading-margin: var(--space--2);
+			--form-heading-margin: var(--space-2);
 		}
 		&.form-layout--relaxed {
 			--form-layout-row-gap: var(--gap-2);
-			--form-heading-margin: var(--space--1);
+			--form-heading-margin: var(--space-1);
 		}
 	}
 	&.form-layout--mb-none {
@@ -489,7 +489,7 @@
 		font-weight: 500;
 		color: var(--color-text);
 		line-height: 1;
-		margin-block-end: var(--space--0-5);
+		margin-block-end: var(--space-0-5);
 	}
 }
 
@@ -517,7 +517,7 @@
 	}
 	.form-group-item__inner {
 		display: flex;
-		gap: var(--space--1);
+		gap: var(--space-1);
 		align-items: flex-start;
 		> *:not(.sd-input) {
 			margin-block-start: 1.6rem;

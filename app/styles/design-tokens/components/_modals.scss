@@ -1,0 +1,18 @@
+:root,
+[data-theme="dark-ui"],
+[data-theme="accessible-light-ui"],
+[data-theme="contrast-light-ui"] {
+    --modal-header-height: var(--base-increment) * 6;
+    --modal-footer-height: var(--base-increment) * 6;
+    --modal-border-radius: var(--radius-lg);
+
+    --modal-shadow: var(--shadow-z4);
+    --modal-color-bg: var(--color-surface-base);
+    --modal-content-color-bg: var(--color-surface-base);
+
+    // SIZES - width
+    --modal-width-sm: 40rem;
+    --modal-width-md: 64rem;
+    --modal-width-lg: 80rem;
+    --modal-width-xl: 80vw;
+}

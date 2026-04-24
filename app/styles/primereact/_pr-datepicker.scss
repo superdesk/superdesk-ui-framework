@@ -87,7 +87,7 @@
 
             &:focus-visible {
                 background-color: hsla(214, 13%, 55%, 0.2);
-                box-shadow: buttons.$icn-button-focus-box-shadow;
+                box-shadow: var(--button-shadow-focus);
                 outline: none;
 
                 [class^="icon-"], [class*=" icon-"] {

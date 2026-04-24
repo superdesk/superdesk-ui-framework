@@ -156,7 +156,7 @@ export default class ContentDividerDoc extends React.Component {
                             <span>Option three</span>
                         </div>
                         <p className="docs-page__paragraph ">// With text</p>
-                        <p className="docs-page__paragraph--small sd-margin-b--3">
+                        <p className="docs-page__paragraph--small mb-3">
                             Inside a flex container (flex-direction: row;).
                         </p>
                         <div className="docs-page__content-row d-flex">

@@ -33,7 +33,7 @@ class ContentListItem extends React.PureComponent<IPropsItem> {
     };
 
     render() {
-        let classes = classNames('sd-list-item sd-shadow--z1', {
+        let classes = classNames('sd-list-item shadow--z1', {
             'sd-list-item--activated': this.props.activated,
             'sd-list-item--selected': this.props.selected,
             fetched: this.props.archived,

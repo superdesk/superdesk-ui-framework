@@ -24,7 +24,7 @@ export class CoreLayoutTopMenu extends React.PureComponent<IProps> {
                     onClick={this.props.onClick}
                     active={this.props.active}
                 />
-                <Container className="sd-margin-e--auto">
+                <Container className="me-auto">
                     {this.props.heading && <p className="sd-top-menu__header">{this.props.heading}</p>}
                 </Container>
                 {this.props.children}

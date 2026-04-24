@@ -172,7 +172,7 @@ export default class BoxedListDoc extends React.Component {
                                     </ButtonGroup>
                                 }
                             >
-                                <Heading className="sd-margin-b--1" type="h5">
+                                <Heading className="mb-1" type="h5">
                                     Amet Mollis Porta
                                 </Heading>
                                 <BoxedListContentRow>
@@ -231,7 +231,7 @@ export default class BoxedListDoc extends React.Component {
                                 }
                             >
                                 <BoxedListContentRow>
-                                    <Heading className="sd-margin-e--auto" align="start" type="h4">
+                                    <Heading className="me-auto" align="start" type="h4">
                                         Dolor Bibenduma
                                     </Heading>
                                     <Text align="end" color="light">
@@ -353,7 +353,7 @@ export default class BoxedListDoc extends React.Component {
                                     </ButtonGroup>
                                 )}
                                 >
-                                <Heading className='sd-margin-b--1' type='h5'>Amet Mollis Porta</Heading>
+                                <Heading className='mb-1' type='h5'>Amet Mollis Porta</Heading>
                                 <BoxedListContentRow>
                                     Nullam id dolor id nibh ultricies vehicula...
                                 </BoxedListContentRow>
@@ -399,7 +399,7 @@ export default class BoxedListDoc extends React.Component {
                                 )}
                                 >
                                 <BoxedListContentRow>
-                                    <Heading className='sd-margin-e--auto' align='start' type='h4'>Dolor Bibenduma</Heading>
+                                    <Heading className='me-auto' align='start' type='h4'>Dolor Bibenduma</Heading>
                                     <Text align='end' color='light'>23.12.2021</Text>
                                 </BoxedListContentRow>
                                 <BoxedListContentRow>

@@ -133,7 +133,7 @@ export default class FormLayoutDoc extends React.Component<{}, IState> {
                 <Markup.ReactMarkup>
                     <Markup.ReactMarkupPreview>
                         <div className="docs-page__content-row">
-                            <Container className="mb-2 px-2 py-1-5 radius-lg sd-border--light" gap="large">
+                            <Container className="mb-2 px-2 py-1-5 radius-lg border-light" gap="large">
                                 <div className="py-0-5">
                                     <CheckGroup orientation="vertical">
                                         <Checkbox
@@ -191,7 +191,7 @@ export default class FormLayoutDoc extends React.Component<{}, IState> {
                                 </div>
                             </Container>
 
-                            <div className="sd-border--medium p-4 radius-lg surface-color-base">
+                            <div className="border-medium p-4 radius-lg surface-color-base">
                                 <FormLayout
                                     spaces={this.state.spaces}
                                     marginBottom={this.state.marginBottom}
@@ -450,7 +450,7 @@ export default class FormLayoutDoc extends React.Component<{}, IState> {
                 <Markup.ReactMarkup>
                     <Markup.ReactMarkupPreview>
                         <div className="docs-page__content-row">
-                            <div className="sd-border--medium p-4 radius-lg surface-color-base">
+                            <div className="border-medium p-4 radius-lg surface-color-base">
                                 <FormLayout>
                                     <FormGroupV2 grid>
                                         <FormGroupItem colSpan={1}>
@@ -545,7 +545,7 @@ export default class FormLayoutDoc extends React.Component<{}, IState> {
                 <Markup.ReactMarkup>
                     <Markup.ReactMarkupPreview>
                         <div className="docs-page__content-row">
-                            <div className="sd-border--medium p-4 radius-lg surface-color-base">
+                            <div className="border-medium p-4 radius-lg surface-color-base">
                                 <FormLayout>
                                     <FormGroupV2>
                                         <FormGroupItem>
@@ -608,14 +608,14 @@ export default class FormLayoutDoc extends React.Component<{}, IState> {
                 <Markup.ReactMarkup>
                     <Markup.ReactMarkupPreview>
                         <div className="docs-page__content-row">
-                            <Container className="mb-2 px-2 py-1-5 radius-lg sd-border--light" gap="large">
+                            <Container className="mb-2 px-2 py-1-5 radius-lg border-light" gap="large">
                                 <Checkbox
                                     checked={this.state.rowLabelEnabled}
                                     label={{text: 'Show row label'}}
                                     onChange={(value) => this.setState({rowLabelEnabled: value})}
                                 />
                             </Container>
-                            <div className="sd-border--medium p-4 radius-lg surface-color-base">
+                            <div className="border-medium p-4 radius-lg surface-color-base">
                                 <FormLayout preserveSpaces>
                                     <FormGroupV2 grid>
                                         <FormGroupItem colSpan={2}>
@@ -709,7 +709,7 @@ export default class FormLayoutDoc extends React.Component<{}, IState> {
                 <Markup.ReactMarkup>
                     <Markup.ReactMarkupPreview>
                         <div className="docs-page__content-row">
-                            <div className="sd-border--medium p-4 radius-lg surface-color-base">
+                            <div className="border-medium p-4 radius-lg surface-color-base">
                                 <FormLayout preserveSpaces legend="User Registration">
                                     <FormGroupV2 grid>
                                         <FormGroupItem colSpan={2}>

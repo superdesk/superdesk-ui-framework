@@ -147,7 +147,7 @@ tags-input,
                     display: flex;
                     flex-direction: row;
                     align-items: center;
-                    gap: var(--space--1);
+                    gap: var(--space-1);
 
                     span {
                         flex-grow: 1;
@@ -482,7 +482,7 @@ tags-input,
     .tags-input__helper-box {
         display: flex;
         align-items: center;
-        gap: var(--space--1);
+        gap: var(--space-1);
     }
 }
 
@@ -677,7 +677,7 @@ tags-input,
         display: flex;
         width: 100%;
         align-items: center;
-        gap: var(--space--1);
+        gap: var(--space-1);
     }
 
     .tags-input__remove-button {

@@ -121,7 +121,7 @@
     $background-hover: var(--sd-item__main-Bg--hover),
     $background-active: var(--sd-item__main-Bg--alternate)
 ) {
-    border-radius: dimensions.$border-radius__base--full;
+    border-radius: var(--radius-full);
     cursor: pointer;
     height: 5.6rem;
     line-height: 5.6rem;
@@ -130,7 +130,7 @@
     width: 5.6rem;
     box-shadow: 0 4px 24px rgba(0,0,0,.20), 0 10px 28px rgba(0,0,0,.35);
     color: colors.$sd-green;
-    transition: buttons.$button-transition;
+    transition: var(--button-transition);
     background-color: $background;
 
     &:hover {
@@ -207,13 +207,13 @@
 .sd-carousel__page-indicator {
     background-color: rgba(255,255,255,.2);
     border: 1px solid rgba(0,0,0,.4);
-    border-radius: dimensions.$border-radius__base--full;
+    border-radius: var(--radius-full);
     cursor: pointer;
     display: inline-block;
     height: 1.4rem;
     width: 1.4rem;
     margin: 0.6rem;
-    transition: buttons.$button-transition;
+    transition: var(--button-transition);
 }
 
 .sd-carousel__page-indicator--selected {

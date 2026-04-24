@@ -56,19 +56,19 @@
         min-width: 100%;
 
         &.sd-content-divider--margin-x-small {
-            --margin-block: var(--space--1);
+            --margin-block: var(--space-1);
         }
 
         &.sd-content-divider--margin-small {
-            --margin-block: var(--space--2);
+            --margin-block: var(--space-2);
         }
 
         &.sd-content-divider--margin-medium {
-            --margin-block: var(--space--3);
+            --margin-block: var(--space-3);
         }
 
         &.sd-content-divider--margin-large {
-            --margin-block: var(--space--4);
+            --margin-block: var(--space-4);
         }
 
         &.sd-content-divider--margin-none {
@@ -114,23 +114,23 @@
         }
 
         &.sd-content-divider--margin-x-small {
-            --margin-block: var(--space--1);
+            --margin-block: var(--space-1);
         }
 
         &.sd-content-divider--margin-small {
-            --margin-block: var(--space--2);
+            --margin-block: var(--space-2);
         }
 
         &.sd-content-divider--margin-medium {
-            --margin-block: var(--space--3);
+            --margin-block: var(--space-3);
         }
 
         &.sd-content-divider--margin-large {
-            --margin-block: var(--space--4);
+            --margin-block: var(--space-4);
         }
 
         &.sd-content-divider--margin-none {
-            --margin-block: var(--space--0-5);
+            --margin-block: var(--space-0-5);
         }
 
         margin-block: var(--margin-block);
@@ -145,7 +145,7 @@
         border-style: solid;
         flex-grow: 0;
         align-self: stretch;
-        min-height: var(--space--2);
+        min-height: var(--space-2);
 
         &.sd-content-divider--with-text {
             display: flex;
@@ -155,7 +155,7 @@
             border-inline-start: 0;
 
             .sd-content-divider__inner-text {
-                padding: var(--space--0-5) var(--space--2);
+                padding: var(--space-0-5) var(--space-2);
             }
 
             &::before, &::after {
@@ -187,19 +187,19 @@
         }
 
         &.sd-content-divider--margin-x-small {
-            --margin-inline: var(--space--1);
+            --margin-inline: var(--space-1);
         }
 
         &.sd-content-divider--margin-small {
-            --margin-inline: var(--space--2);
+            --margin-inline: var(--space-2);
         }
 
         &.sd-content-divider--margin-medium {
-            --margin-inline: var(--space--3);
+            --margin-inline: var(--space-3);
         }
 
         &.sd-content-divider--margin-large {
-            --margin-inline: var(--space--4);
+            --margin-inline: var(--space-4);
         }
 
         &.sd-content-divider--margin-none {
@@ -229,5 +229,5 @@
 
 .sd-content-divider__inner-text {
     display: inline-block;
-    padding: 0 var(--space--1);
+    padding: 0 var(--space-1);
 }

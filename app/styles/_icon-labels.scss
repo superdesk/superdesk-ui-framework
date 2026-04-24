@@ -51,7 +51,7 @@ $icon-size--small: 1.2rem;
 @mixin label-icon-translucent {
     font-size: 12px;
     height: $label-height--default;
-    border-radius: dimensions.$border-radius__base--full;
+    border-radius: var(--radius-full);
     padding-inline: 1.2rem;
     gap: 4px;
 
@@ -110,16 +110,16 @@ $icon-size--small: 1.2rem;
     }
 
     &.label-icon--large {
-        height: dimensions.$sd-base-increment * 4;
-        padding: 0 dimensions.$sd-base-increment * 2;
+        height: var(--space-4);
+        padding: 0 var(--space-2);
         font-size: 1.4rem;
         font-weight: 500;
         line-height: inherit;
     }
 
     &.label-icon--small{
-        height: dimensions.$sd-base-increment * 2;
-        padding: 0 dimensions.$sd-base-increment * 1;
+        height: var(--space-2);
+        padding: 0 var(--space-1);
         font-size: 1rem;
         font-weight: 600;
         line-height: inherit;

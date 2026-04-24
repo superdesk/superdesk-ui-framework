@@ -2,6 +2,9 @@
 @use 'sass:color';
 @use 'sass:map';
 
+// Deprecate
+@use 'deprecate/misc-helpers';
+
 //@import 'normalize';
 @use "sass:meta";
 @use 'design-tokens';
@@ -111,8 +114,13 @@
 @use 'editor/editor-themes';
 @use 'editor/editor-buttons';
 
+// Utilities
+@use 'utilities/utilities';
+
 // Publisher specific
 @use 'publisher-styles';
+
+
 
 // Prime React
 @import '../../node_modules/@superdesk/primereact/resources/primereact.min.css';

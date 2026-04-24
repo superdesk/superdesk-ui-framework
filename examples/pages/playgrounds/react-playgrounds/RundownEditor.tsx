@@ -378,7 +378,7 @@ export class RundownEditor extends React.Component<IProps, IState> {
                             </React.Fragment>
                         }
                     >
-                        <Container direction="column" className="sd-margin-y--2">
+                        <Container direction="column" className="my-2">
                             <Input
                                 label="Rundown title"
                                 value={'Marker // 01.06.2022'}
@@ -408,13 +408,13 @@ export class RundownEditor extends React.Component<IProps, IState> {
                                 size="large"
                                 type="warning"
                             />
-                            <Text color="light" size="medium" className="sd-margin--0">
+                            <Text color="light" size="medium" className="m-0">
                                 OF
                             </Text>
                             <IconLabel style="translucent" innerLabel="Planned:" text="00:45" size="large" />
                         </ButtonGroup>
                         <TableList
-                            className="sd-margin-y--4"
+                            className="my-4"
                             dragAndDrop
                             addItem
                             array={this.state.array}

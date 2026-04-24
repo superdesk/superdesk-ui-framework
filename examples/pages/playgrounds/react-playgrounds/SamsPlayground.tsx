@@ -378,7 +378,7 @@ export class SamsPlayground extends React.Component<IProps, IState> {
                                     </div>
                                     <div className="form__row">
                                         <label className="form-label form-label--light">Description</label>
-                                        <p className="sd-text sd-text--medium">
+                                        <p className="sd-text font-medium">
                                             Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi leo risus,
                                             porta ac consectetur, vestibulum eros.
                                         </p>

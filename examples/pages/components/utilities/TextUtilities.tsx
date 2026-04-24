@@ -1,5 +1,4 @@
 import * as React from 'react';
-import * as Markup from '../../../js/react';
 
 class TextUtilitiesDoc extends React.Component {
     render() {
@@ -322,65 +321,6 @@ class TextUtilitiesDoc extends React.Component {
                                 <tr>
                                     <td>text-justify</td>
                                     <td>{'text-align: justify;'}</td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-
-                <div className="docs-page__container-block--text-color">
-                    <h3 className="docs-page__h3">Text Color</h3>
-                    <div className="utilities-table__container">
-                        <table className="table utilities-table">
-                            <thead>
-                                <tr>
-                                    <th>Class</th>
-                                    <th>Properties</th>
-                                    <th></th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr>
-                                    <td>text-color-normal</td>
-                                    <td>{'color: var(--color-text) !important'}</td>
-                                    <td>
-                                        <span className="text-color-normal">Aa</span>
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td>text-color-muted</td>
-                                    <td>{'color: var(--color-text-muted) !important;'}</td>
-                                    <td>
-                                        <span className="text-color-muted">Aa</span>
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td>text-color-subdued</td>
-                                    <td>{'color: var(--color-text-subdued) !important;'}</td>
-                                    <td>
-                                        <span className="text-color-subdued">Aa</span>
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td>text-color-inverse</td>
-                                    <td>{'color: var(--color-text-inverse) !important;'}</td>
-                                    <td style={{backgroundColor: 'var(--color-text-subdued)'}}>
-                                        <span className="text-color-inverse">Aa</span>
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td>text-color-on-dark</td>
-                                    <td>{'color: var(--color-text-ondark) !important;'}</td>
-                                    <td style={{backgroundColor: 'var(--color-surface-dark)'}}>
-                                        <span className="text-color-on-dark">Aa</span>
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td>text-color-on-light</td>
-                                    <td>{'color: var(--color-text-onlight) !important;'}</td>
-                                    <td style={{backgroundColor: 'var(--buoyant-grey-050)'}}>
-                                        <span className="text-color-on-light">Aa</span>
-                                    </td>
                                 </tr>
                             </tbody>
                         </table>

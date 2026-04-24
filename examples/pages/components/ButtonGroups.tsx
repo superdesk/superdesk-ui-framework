@@ -42,7 +42,7 @@ export default class ButtonGroupsDoc extends React.Component {
                                 <Button text="two" style="hollow" onClick={() => false} />
                             </ButtonGroup>
                         </div>
-                        <div className="form__row form__row--flex docs-page__test-helper-2 sd-margin-t--2">
+                        <div className="form__row form__row--flex docs-page__test-helper-2 mt-2">
                             <ButtonGroup align="start">
                                 <IconButton icon="home" ariaValue="Home" onClick={() => false} />
                                 <IconButton icon="bell" ariaValue="Notifications" onClick={() => false} />
@@ -57,7 +57,7 @@ export default class ButtonGroupsDoc extends React.Component {
                                 <Button text="Save" type="primary" onClick={() => false} />
                             </ButtonGroup>
                         </div>
-                        <div className="form__row form__row--flex docs-page__test-helper-2 sd-margin-t--2">
+                        <div className="form__row form__row--flex docs-page__test-helper-2 mt-2">
                             <ButtonGroup align="end">
                                 <IconButton icon="trash" ariaValue="Delete" onClick={() => false} />
                                 <IconButton icon="pencil" ariaValue="Edit" onClick={() => false} />
@@ -197,7 +197,7 @@ export default class ButtonGroupsDoc extends React.Component {
                     />
                 </PropsList>
 
-                <h2 className="docs-page__h2 sd-margin-t--5">Button divider</h2>
+                <h2 className="docs-page__h2 mt-5">Button divider</h2>
                 <Markup.ReactMarkupCodePreview>
                     {`
                     <Divider size="large" border={true} />
@@ -237,7 +237,7 @@ export default class ButtonGroupsDoc extends React.Component {
                             </ButtonGroup>
                         </div>
 
-                        <div className="form__row form__row--flex docs-page__test-helper-2 sd-margin-t--2">
+                        <div className="form__row form__row--flex docs-page__test-helper-2 mt-2">
                             <ButtonGroup align="center">
                                 <IconButton icon="undo" ariaValue="Undo" onClick={() => false} />
                                 <IconButton icon="redo" ariaValue="Redo" onClick={() => false} />
@@ -255,7 +255,7 @@ export default class ButtonGroupsDoc extends React.Component {
                         </div>
 
                         <p className="docs-page__paragraph">// Medium</p>
-                        <div className="form__row form__row--flex docs-page__test-helper-2 sd-margin-t--2">
+                        <div className="form__row form__row--flex docs-page__test-helper-2 mt-2">
                             <ButtonGroup align="start">
                                 <IconButton icon="home" ariaValue="Home" onClick={() => false} />
                                 <IconButton icon="slideshow" ariaValue="Gallery" onClick={() => false} />

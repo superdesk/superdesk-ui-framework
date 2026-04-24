@@ -30,6 +30,8 @@
         "prepublishOnly": "npm run build",
         "unit-test": "mocha",
         "debug-unit-tests": "mocha --inspect-brk",
+        "generate-icon-names": "node scripts/generate-icon-names.js",
+        "prestorybook": "npm run generate-icon-names",
         "storybook": "storybook dev -p 6006",
         "build-storybook": "storybook build",
         "copy-storybook": "mkdir -p dist/storybook && cp -r storybook-static/* dist/storybook/"

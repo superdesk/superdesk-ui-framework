@@ -84,7 +84,7 @@ export class FormPlayground extends React.Component<IProps, IState> {
 
                         <hr />
 
-                        <Container gap="large" className="sd-border--medium text-md p-0 radius-lg mb-3">
+                        <Container gap="large" className="border-medium text-md p-0 radius-lg mb-3">
                             <ResizablePanels direction="horizontal" secondarySize={{default: 20}}>
                                 <div className="left-panel p-3">
                                     <h4 className="docs-page__h4 mt-0">Pattern 1</h4>
@@ -92,7 +92,7 @@ export class FormPlayground extends React.Component<IProps, IState> {
                                         Multiple Form Groups (Logical Separation) - <strong>Recommended Default</strong>
                                     </p>
 
-                                    <Container className="form-container sd-border--medium p-4 radius-lg surface-color-base mt-3">
+                                    <Container className="form-container border-medium p-4 radius-lg surface-color-base mt-3">
                                         <FormLayout preserveSpaces legend="Optional legend: Multiple Form Groups">
                                             <FormGroupV2 grid>
                                                 <FormGroupItem colSpan={1}>
@@ -295,7 +295,7 @@ export class FormPlayground extends React.Component<IProps, IState> {
                                         <strong>Only if the code logic requires it</strong>
                                     </p>
 
-                                    <Container className="form-container sd-border--medium p-4 radius-lg surface-color-base">
+                                    <Container className="form-container border-medium p-4 radius-lg surface-color-base">
                                         <FormLayout
                                             preserveSpaces
                                             legend="Optional legend: All items in one Form Group"

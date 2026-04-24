@@ -1,5 +1,4 @@
 import * as React from 'react';
-import * as Markup from '../../../js/react';
 
 class ShadowUtilitiesDoc extends React.Component {
     render() {
@@ -20,23 +19,23 @@ class ShadowUtilitiesDoc extends React.Component {
                             </thead>
                             <tbody>
                                 <tr>
-                                    <td>sd-shadow--z1</td>
-                                    <td>{'box-shadow: var(--sd-shadow--z1);'}</td>
+                                    <td>shadow--z1</td>
+                                    <td>{'box-shadow: var(--shadow-z1);'}</td>
                                 </tr>
                                 <tr>
-                                    <td>sd-shadow--z2</td>
-                                    <td>{'box-shadow: var(--sd-shadow--z2);'}</td>
+                                    <td>shadow--z2</td>
+                                    <td>{'box-shadow: var(--shadow-z2);'}</td>
                                 </tr>
                                 <tr>
-                                    <td>sd-shadow--z3</td>
-                                    <td>{'box-shadow: var(--sd-shadow--z3);'}</td>
+                                    <td>shadow--z3</td>
+                                    <td>{'box-shadow: var(--shadow-z3);'}</td>
                                 </tr>
                                 <tr>
-                                    <td>sd-shadow--z4</td>
-                                    <td>{'box-shadow: var(--sd-shadow--z4);'}</td>
+                                    <td>shadow--z4</td>
+                                    <td>{'box-shadow: var(--shadow-z4);'}</td>
                                 </tr>
                                 <tr>
-                                    <td>sd-shadow--none</td>
+                                    <td>shadow--none</td>
                                     <td>{'box-shadow: none;'}</td>
                                 </tr>
                             </tbody>
@@ -46,17 +45,17 @@ class ShadowUtilitiesDoc extends React.Component {
                         <h4 className="docs-page__h4">Usage</h4>
                         <div className="docs-page__code-window">
                             <div className="sd-grid-list">
-                                <div className="docs-page__example-box sd-shadow--z1">
-                                    <p>sd-shadow--z1</p>
+                                <div className="docs-page__example-box shadow--z1">
+                                    <p>shadow--z1</p>
                                 </div>
-                                <div className="docs-page__example-box sd-shadow--z2">
-                                    <p>sd-shadow--z2</p>
+                                <div className="docs-page__example-box shadow--z2">
+                                    <p>shadow--z2</p>
                                 </div>
-                                <div className="docs-page__example-box sd-shadow--z3">
-                                    <p>sd-shadow--z3</p>
+                                <div className="docs-page__example-box shadow--z3">
+                                    <p>shadow--z3</p>
                                 </div>
-                                <div className="docs-page__example-box sd-shadow--z4">
-                                    <p>sd-shadow--z4</p>
+                                <div className="docs-page__example-box shadow--z4">
+                                    <p>shadow--z4</p>
                                 </div>
                             </div>
                         </div>
@@ -81,24 +80,24 @@ class ShadowUtilitiesDoc extends React.Component {
                             </thead>
                             <tbody>
                                 <tr>
-                                    <td>sd-drop-shadow--z1</td>
-                                    <td>{'filter: var(--sd-drop-shadow--z1);'}</td>
+                                    <td>drop-shadow--z1</td>
+                                    <td>{'filter: var(--drop-shadow-z1);'}</td>
                                 </tr>
                                 <tr>
-                                    <td>sd-drop-shadow--z2</td>
-                                    <td>{'filter: var(--sd-drop-shadow--z2);'}</td>
+                                    <td>drop-shadow--z2</td>
+                                    <td>{'filter: var(--drop-shadow-z2);'}</td>
                                 </tr>
                                 <tr>
-                                    <td>sd-drop-shadow--z3</td>
-                                    <td>{'filter: var(--sd-drop-shadow--z3);'}</td>
+                                    <td>drop-shadow--z3</td>
+                                    <td>{'filter: var(--drop-shadow-z3);'}</td>
                                 </tr>
                                 <tr>
-                                    <td>sd-drop-shadow--z4</td>
-                                    <td>{'filter: var(--sd-drop-shadow--z4);'}</td>
+                                    <td>drop-shadow--z4</td>
+                                    <td>{'filter: var(--drop-shadow-z4);'}</td>
                                 </tr>
                                 <tr>
-                                    <td>sd-drop-shadow--none</td>
-                                    <td>{'filter: var(--sd-drop-shadow--none);'}</td>
+                                    <td>drop-shadow--none</td>
+                                    <td>{'filter: var(--drop-shadow--none);'}</td>
                                 </tr>
                             </tbody>
                         </table>
@@ -109,8 +108,8 @@ class ShadowUtilitiesDoc extends React.Component {
                     <h4 className="docs-page__h4">Basic usage</h4>
                     <div className="docs-page__code-window docs-page__example-box">
                         <div className="p-4">
-                            <p className="text-md font-light text-color-subdued mb-2">sd-drop-shadow--z3</p>
-                            <img className="sd-drop-shadow--z3" width={300} src="./SD-logo.svg" />
+                            <p className="text-md font-light text-color-subdued mb-2">drop-shadow--z3</p>
+                            <img className="drop-shadow--z3" width={300} src="./SD-logo.svg" />
                         </div>
                     </div>
                 </div>

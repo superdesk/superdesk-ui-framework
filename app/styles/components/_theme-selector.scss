@@ -110,7 +110,7 @@
 
         &:not(:checked) {
             &~label {
-                box-shadow: var(--sd-shadow--z1);
+                box-shadow: var(--shadow-z1);
                 border-color: var(--sd-colour-line--strong);
             }
 

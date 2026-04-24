@@ -1,5 +1,6 @@
 :root,
-[data-theme="dark-ui"] {
+[data-theme="dark-ui"],
+.dark-ui {
     --checkbox-radius: var(--radius-xs);
     --checkbox-color-border-default: var(--color-line-medium);
     --checkbox-color-border-hover: var(--color-line-strong);

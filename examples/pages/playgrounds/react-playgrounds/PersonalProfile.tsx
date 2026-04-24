@@ -192,15 +192,15 @@ export class PersonalProfile extends React.Component<IProps, IState> {
                                 </Layout.Panel>
                             </Layout.LeftPanel>
                             {/* FILTER PANEL*/}
-                            <Layout.MainPanel className="sd-padding--3" id="scrollContainer">
+                            <Layout.MainPanel className="p-3" id="scrollContainer">
                                 <SimpleList density="comfortable" width="large">
                                     <SimpleListItem stacked={true} id="profile">
                                         <Container
                                             id="profile"
                                             direction="column"
-                                            className="sd-radius--medium sd-panel-bg--gradient-1 sd-shadow--z2 sd-padding--3 sd-state--focus"
+                                            className="radius-md sd-panel-bg--gradient-1 shadow--z2 p-3 sd-state--focus"
                                         >
-                                            <Container className="sd-flex-justify-space-between sd-margin-b--2">
+                                            <Container className="justify-between mb-2">
                                                 <Label text="Active" type="success" style="translucent" />
                                                 <Switch
                                                     toolTipFlow="left"
@@ -211,27 +211,27 @@ export class PersonalProfile extends React.Component<IProps, IState> {
                                             </Container>
                                             <Container
                                                 direction="column"
-                                                className="sd-flex-align-items-center sd-margin-x--auto"
+                                                className="items-center mx-auto"
                                             >
                                                 <AvatarWrapper size="xx-large">
                                                     <AvatarContentImage imageUrl="/avatar.jpg" tooltipText="John Doe" />
                                                 </AvatarWrapper>
                                                 <Heading
-                                                    className="sd-margin-b--0-5 sd-margin-t--2"
+                                                    className="mb-0-5 mt-2"
                                                     align="center"
                                                     type="h2"
                                                 >
                                                     Jeffrey Lebowski
                                                 </Heading>
                                                 <Text
-                                                    className="sd-margin-b--1 sd-font-size--medium"
+                                                    className="mb-1 text-md"
                                                     align="center"
                                                     color="light"
                                                 >
                                                     the_dude
                                                 </Text>
                                                 <Text
-                                                    className="sd-margin-b--1-5 sd-font-size--x-small"
+                                                    className="mb-1-5 text-xs"
                                                     align="center"
                                                     color="lighter"
                                                 >
@@ -258,7 +258,7 @@ export class PersonalProfile extends React.Component<IProps, IState> {
                                                     />
                                                 </ButtonGroup>
                                             </Container>
-                                            <Container direction="column" className="sd-margin-t--4">
+                                            <Container direction="column" className="mt-4">
                                                 <Form.FormGroup marginBottom="3">
                                                     <Form.FormItem>
                                                         <Input
@@ -353,7 +353,7 @@ export class PersonalProfile extends React.Component<IProps, IState> {
                                     </SimpleListItem>
                                     <SimpleListItem stacked={true} id="password">
                                         <Heading type="h3">Password</Heading>
-                                        <Container className="sd-radius--medium sd-panel-bg--000 sd-shadow--z2 sd-padding--3 sd-state--focus">
+                                        <Container className="radius-md sd-panel-bg--000 shadow--z2 p-3 sd-state--focus">
                                             <ButtonGroup align="center">
                                                 <Button
                                                     style="hollow"
@@ -366,7 +366,7 @@ export class PersonalProfile extends React.Component<IProps, IState> {
                                     </SimpleListItem>
                                     <SimpleListItem stacked={true} id="defaultDesk">
                                         <Heading type="h3">Default desk</Heading>
-                                        <Container className="sd-radius--medium sd-panel-bg--000 sd-shadow--z2 sd-padding--3 sd-state--focus">
+                                        <Container className="radius-md sd-panel-bg--000 shadow--z2 p-3 sd-state--focus">
                                             <Form.FormGroup inlineLabel={true} marginBottom="0">
                                                 <Form.FormItem>
                                                     <Select
@@ -390,7 +390,7 @@ export class PersonalProfile extends React.Component<IProps, IState> {
                                     </SimpleListItem>
                                     <SimpleListItem stacked={true} id="language">
                                         <Heading type="h3">Language</Heading>
-                                        <Container className="sd-radius--medium sd-panel-bg--000 sd-shadow--z2 sd-padding--3 sd-state--focus">
+                                        <Container className="radius-md sd-panel-bg--000 shadow--z2 p-3 sd-state--focus">
                                             <Form.FormGroup inlineLabel={true} marginBottom="0">
                                                 <Form.FormItem>
                                                     <Select
@@ -411,10 +411,10 @@ export class PersonalProfile extends React.Component<IProps, IState> {
                                         </Container>
                                     </SimpleListItem>
                                     <SimpleListItem stacked={true} id="autorInfo">
-                                        <h3 className="sd-font-size--medium">Author info</h3>
+                                        <h3 className="text-md">Author info</h3>
                                         <Container
                                             direction="column"
-                                            className="sd-radius--medium sd-panel-bg--000 sd-shadow--z2 sd-padding--3 sd-state--focus"
+                                            className="radius-md sd-panel-bg--000 shadow--z2 p-3 sd-state--focus"
                                         >
                                             <Form.FormGroup marginBottom="3">
                                                 <Form.FormItem>
@@ -464,7 +464,7 @@ export class PersonalProfile extends React.Component<IProps, IState> {
                                                     />
                                                 </Form.FormItem>
                                             </Form.FormGroup>
-                                            <Heading className="sd-margin-t--3 sd-margin-b--2" type="h4">
+                                            <Heading className="mt-3 mb-2" type="h4">
                                                 Social media
                                             </Heading>
                                             <Form.FormGroup marginBottom="3">
@@ -542,11 +542,11 @@ export class PersonalProfile extends React.Component<IProps, IState> {
                                 </Layout.Panel>
                             </Layout.LeftPanel>
                             {/* FILTER PANEL*/}
-                            <Layout.MainPanel className="sd-padding--3">
+                            <Layout.MainPanel className="p-3">
                                 <SimpleList density="comfortable" width="large">
                                     <SimpleListItem stacked={true}>
                                         <Heading type="h3">Feature preview</Heading>
-                                        <Container className="sd-radius--medium sd-panel-bg--000 sd-shadow--z2 sd-padding--3 sd-state--focus">
+                                        <Container className="radius-md sd-panel-bg--000 shadow--z2 p-3 sd-state--focus">
                                             <Switch
                                                 label={{content: 'Enable Feature Preview'}}
                                                 value={this.state.value1}
@@ -558,7 +558,7 @@ export class PersonalProfile extends React.Component<IProps, IState> {
                                         <Heading type="h3">View formats</Heading>
                                         <Container
                                             direction="column"
-                                            className="sd-radius--medium sd-panel-bg--000 sd-shadow--z2 sd-padding--3 sd-state--focus"
+                                            className="radius-md sd-panel-bg--000 shadow--z2 p-3 sd-state--focus"
                                         >
                                             <Text color="light" className="">
                                                 Select the prefered default view format for specific areas of Superdesks
@@ -569,7 +569,7 @@ export class PersonalProfile extends React.Component<IProps, IState> {
                                             <SimpleList
                                                 density="compact"
                                                 border={true}
-                                                className="sd-margin-t--3 sd-margin-b--0 sd-padding-b--0"
+                                                className="mt-3 mb-0 pb-0"
                                             >
                                                 <SimpleListItem stacked={true}>
                                                     <Heading type="h4">Archive</Heading>
@@ -620,7 +620,7 @@ export class PersonalProfile extends React.Component<IProps, IState> {
                                     </SimpleListItem>
                                     <SimpleListItem stacked={true}>
                                         <Heading type="h3">Notifications</Heading>
-                                        <Container className="sd-radius--medium sd-panel-bg--000 sd-shadow--z2 sd-padding--3 sd-state--focus">
+                                        <Container className="radius-md sd-panel-bg--000 shadow--z2 p-3 sd-state--focus">
                                             <SwitchGroup>
                                                 <Switch
                                                     label={{content: 'Send notifications via email'}}
@@ -636,10 +636,10 @@ export class PersonalProfile extends React.Component<IProps, IState> {
                                         </Container>
                                     </SimpleListItem>
                                     <SimpleListItem stacked={true}>
-                                        <h3 className="sd-font-size--medium">Article defaults</h3>
+                                        <h3 className="text-md">Article defaults</h3>
                                         <Container
                                             direction="column"
-                                            className="sd-radius--medium sd-panel-bg--000 sd-shadow--z2 sd-padding--3 sd-state--focus"
+                                            className="radius-md sd-panel-bg--000 shadow--z2 p-3 sd-state--focus"
                                         >
                                             <Form.FormGroup>
                                                 <Form.FormItem>
@@ -674,7 +674,7 @@ export class PersonalProfile extends React.Component<IProps, IState> {
                                         <Heading type="h3">Categories</Heading>
                                         <Container
                                             direction="column"
-                                            className="sd-radius--medium sd-panel-bg--000 sd-shadow--z2 sd-padding--3 sd-state--focus"
+                                            className="radius-md sd-panel-bg--000 shadow--z2 p-3 sd-state--focus"
                                         >
                                             <Heading type="h4">Preferred Categories</Heading>
                                             <Text color="light" className="">
@@ -682,7 +682,7 @@ export class PersonalProfile extends React.Component<IProps, IState> {
                                                 display these in a menu for setting the content item's categories (along
                                                 with any of its existing categories).
                                             </Text>
-                                            <ButtonGroup className="sd-margin-y--2">
+                                            <ButtonGroup className="my-2">
                                                 <Button
                                                     text="All"
                                                     style="text-only"
@@ -732,10 +732,10 @@ export class PersonalProfile extends React.Component<IProps, IState> {
                                         <Heading type="h3">Desks</Heading>
                                         <Container
                                             direction="column"
-                                            className="sd-radius--medium sd-panel-bg--000 sd-shadow--z2 sd-padding--3 sd-state--focus"
+                                            className="radius-md sd-panel-bg--000 shadow--z2 p-3 sd-state--focus"
                                         >
                                             <Heading type="h4">Preferred Desks</Heading>
-                                            <Text color="light" className="sd-margin-b--2">
+                                            <Text color="light" className="mb-2">
                                                 By selecting the desks as your preferred desks, they appear first in the
                                                 order when sending or publishing items.
                                             </Text>
@@ -777,12 +777,12 @@ export class PersonalProfile extends React.Component<IProps, IState> {
                                         <Heading type="h3">Vocabulary values</Heading>
                                         <Container
                                             direction="column"
-                                            className="sd-radius--medium sd-padding--2 sd-border--medium sd-border-style--dashed"
+                                            className="radius-md p-2 border-medium border-dashed"
                                         >
                                             <Text
                                                 color="lighter"
                                                 size="medium"
-                                                className="sd-margin--auto"
+                                                className="m-auto"
                                                 align="center"
                                             >
                                                 There are no vocabularies configured.
@@ -793,10 +793,10 @@ export class PersonalProfile extends React.Component<IProps, IState> {
                                         <Heading type="h3">Appearance</Heading>
                                         <Container
                                             direction="column"
-                                            className="sd-radius--medium sd-panel-bg--000 sd-shadow--z2 sd-padding--3 sd-state--focus"
+                                            className="radius-md sd-panel-bg--000 shadow--z2 p-3 sd-state--focus"
                                         >
                                             <Heading type="h4">Themes</Heading>
-                                            <Text color="light" className="sd-margin-b--2">
+                                            <Text color="light" className="mb-2">
                                                 Change the appearance of Superdesk across the whole application.
                                             </Text>
                                             <ThemeSelector

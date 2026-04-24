@@ -39,8 +39,8 @@
         height: 100%;
         align-items: center;
         justify-content: center;
-        border-radius: dimensions.$border-radius__base--full;
-        color: colors.$white;
+        border-radius: var(--radius-full);
+        color: var(--color-text-ondark);
         text-transform: uppercase;
         letter-spacing: -0.03em;
         overflow: hidden;
@@ -203,7 +203,7 @@
 }
 
 .sd-avatar--indicator-admin {
-    border-radius: dimensions.$border-radius__base--full;
+    border-radius: var(--radius-full);
     position: absolute;
     inset-block-start: -4px;
     inset-inline-start: -4px;
@@ -221,7 +221,7 @@
         width: 8px;
         height: 8px;
         z-index: -1;
-        border-radius: dimensions.$border-radius__base--full;
+        border-radius: var(--radius-full);
     }
 }
 
@@ -341,7 +341,7 @@
 
         > .sd-avatar,
         > .d-contents .sd-avatar {
-            margin: 0 calc(-1 * var(--space--1)) 0 0;
+            margin: 0 calc(-1 * var(--space-1)) 0 0;
             .sd-avatar-content {
                 --avatar-shadow: var(--sd-item__main-Bg);
                 box-shadow: 0 0 0 2px var(--avatar-shadow);
@@ -353,7 +353,7 @@
 
         > .sd-avatar--large,
         > .d-contents .sd-avatar--large {
-            margin: 0 calc(-1 * var(--space--1-5)) 0 0;
+            margin: 0 calc(-1 * var(--space-1-5)) 0 0;
         }
 
         &.sd-avatar-group--stacked--gap-small {
@@ -393,9 +393,9 @@
 .avatar-popup {
     background-color: var(--color-dropdown-menu-Bg);
     border-radius: var(--b-radius--large);
-    padding-block: var(--space--2);
-    padding-inline-start: var(--space--1-5);
-    padding-inline-end: var(--space--3);
+    padding-block: var(--space-2);
+    padding-inline-start: var(--space-1-5);
+    padding-inline-end: var(--space-3);
     box-shadow: var(--sd-shadow__dropdown);
     display: flex;
     flex-direction: column;

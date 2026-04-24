@@ -1,6 +1,6 @@
 import * as React from 'react';
-import {Icon} from './Icon';
-import {Tooltip} from './Tooltip';
+import {Icon} from '../Icon';
+import {Tooltip} from '../Tooltip';
 import classNames from 'classnames';
 
 interface IProps {

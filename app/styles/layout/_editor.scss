@@ -399,6 +399,7 @@
     min-width: 0;
     max-width: 0;
     transition: all ease-in-out 0.2s;
+    overflow: auto;
 }
 
 .sd-editor__container {
@@ -423,6 +424,7 @@
     .sd-editor__container {
         opacity: 1;
         overflow-y: auto;
+        display: contents;
 
         &.sd-editor__container--large {
             min-width: 52vw;

@@ -1,0 +1,45 @@
+// TEXT COLOR
+// Neutral
+.text-color-normal {
+    color: var(--color-text) !important;
+}
+.text-color-muted {
+    color: var(--color-text-muted) !important;
+}
+.text-color-subdued {
+    color: var(--color-text-subdued) !important;
+}
+.text-color-inverse {
+    color: var(--color-text-inverse) !important;
+}
+.text-color-on-dark {
+    color: var(--color-text-ondark) !important;
+}
+.text-color-on-light {
+    color: var(--color-text-onlight) !important;
+}
+
+// Primary
+.text-color-primary {
+    color: var(--color-primary-text) !important;
+}
+// Success
+.text-color-success {
+    color: var(--color-success-text) !important;
+}
+// Warning
+.text-color-warning {
+    color: var(--color-warning-text) !important;
+}
+// Alert
+.text-color-alert {
+    color: var(--color-alert-text) !important;
+}
+// Highlight
+.text-color-highlight {
+    color: var(--color-highlight-text) !important;
+}
+// Info
+.text-color-info {
+    color: var(--color-info-text) !important;
+}

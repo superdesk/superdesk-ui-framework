@@ -19,7 +19,7 @@ export class Card extends React.PureComponent<IProps> {
             width: '100%',
             background: 'var(--sd-item__main-Bg)',
             borderRadius: 'var(--b-radius--medium)',
-            boxShadow: 'var(--sd-shadow--z2)',
+            boxShadow: 'var(--shadow-z2)',
         };
 
         if (this.props.paddingBase != null) {

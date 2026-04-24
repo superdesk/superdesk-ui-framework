@@ -588,7 +588,7 @@ export class Rundowns extends React.Component<IProps, IState> {
                                                                     size="small"
                                                                 />
                                                                 <time
-                                                                    className="sd-margin-s--auto"
+                                                                    className="ms-auto"
                                                                     title="June 01, 2022 11:08 AM"
                                                                 >
                                                                     11:08, 01.06.2022
@@ -606,7 +606,7 @@ export class Rundowns extends React.Component<IProps, IState> {
                                                                     </span>
                                                                     <span>Marker Daily</span>
                                                                 </span>
-                                                                <span className="sd-overflow-ellipsis sd-list-item--element-grow sd-list-item__headline">
+                                                                <span className="text-ellipsis sd-list-item--element-grow sd-list-item__headline">
                                                                     Marker // 01.06.2022
                                                                 </span>
                                                                 <Label
@@ -667,7 +667,7 @@ export class Rundowns extends React.Component<IProps, IState> {
                                                                     size="small"
                                                                 />
                                                                 <time
-                                                                    className="sd-margin-s--auto"
+                                                                    className="ms-auto"
                                                                     title="June 01, 2022 11:08 AM"
                                                                 >
                                                                     11:08, 01.06.2022
@@ -685,7 +685,7 @@ export class Rundowns extends React.Component<IProps, IState> {
                                                                     </span>
                                                                     <span>Tabu Daily</span>
                                                                 </span>
-                                                                <span className="sd-overflow-ellipsis sd-list-item--element-grow sd-list-item__headline">
+                                                                <span className="text-ellipsis sd-list-item--element-grow sd-list-item__headline">
                                                                     Marker // 01.06.2022
                                                                 </span>
                                                                 <Label style="translucent" text="Draft" />
@@ -727,7 +727,7 @@ export class Rundowns extends React.Component<IProps, IState> {
                                                 <Text weight="medium">John Doe</Text>
                                             </Container>
                                         </Container>
-                                        <Container className="sd-margin-s--auto sd-flex--items-center">
+                                        <Container className="ms-auto items-center">
                                             {/* <Dropdown
                                                 align = 'right'
                                                 items={[
@@ -745,7 +745,7 @@ export class Rundowns extends React.Component<IProps, IState> {
                                     </Layout.PanelContentBlock>
 
                                     <Layout.PanelContentBlock>
-                                        <Container direction="row" gap="large" className="sd-margin-b--3">
+                                        <Container direction="row" gap="large" className="mb-3">
                                             <Label size="large" text="Tabu" color="blue--800" />
                                             <Container direction="row" gap="small">
                                                 <Text color="light" size="small" style="italic">
@@ -757,7 +757,7 @@ export class Rundowns extends React.Component<IProps, IState> {
                                             </Container>
                                         </Container>
 
-                                        <Container direction="column" className="sd-margin-y--2">
+                                        <Container direction="column" className="my-2">
                                             {/* <FormLabel text='Title' /> */}
                                             <Heading type="h2">Tabu // 01.06.2022</Heading>
                                         </Container>
@@ -774,13 +774,13 @@ export class Rundowns extends React.Component<IProps, IState> {
                                                 text="00:56"
                                                 type="warning"
                                             />
-                                            <Text color="light" size="small" className="sd-margin--0">
+                                            <Text color="light" size="small" className="m-0">
                                                 OF
                                             </Text>
                                             <IconLabel style="translucent" innerLabel="Planned:" text="01:00" />
                                         </ButtonGroup>
                                         <TableList
-                                            className="sd-margin-y--4"
+                                            className="my-4"
                                             array={this.state.array}
                                             itemsDropdown={() => [
                                                 {
@@ -871,7 +871,7 @@ export class Rundowns extends React.Component<IProps, IState> {
                                         size="small"
                                         illustration="1"
                                     />
-                                    {/* <Container className='sd-margin-b--1'>
+                                    {/* <Container className='mb-1'>
                                         <ButtonGroup align='end'>
                                             <Tooltip text='Manage templates'>
                                                 <Button type="primary" size='small' icon="plus-large" text="Cretae new Template" shape="round" iconOnly={true} onClick={()=> false} />
@@ -1013,7 +1013,7 @@ export class Rundowns extends React.Component<IProps, IState> {
                                 </Layout.PanelHeader>
                                 <Layout.PanelContent>
                                     <Layout.PanelContentBlock>
-                                        <Container className="sd-margin-b--1-5">
+                                        <Container className="mb-1-5">
                                             <ButtonGroup align="end">
                                                 <Tooltip text="New template" flow="left">
                                                     <Button
@@ -1172,7 +1172,7 @@ export class Rundowns extends React.Component<IProps, IState> {
                                         />
                                     }
                                 >
-                                    <Container className="sd-flex-justify-space-between">
+                                    <Container className="justify-between">
                                         <Heading type="h4">Marker</Heading>
                                         <Text color="lighter">3 template</Text>
                                     </Container>
@@ -1190,7 +1190,7 @@ export class Rundowns extends React.Component<IProps, IState> {
                                         />
                                     }
                                 >
-                                    <Container className="sd-flex-justify-space-between">
+                                    <Container className="justify-between">
                                         <Heading type="h4">Tabu</Heading>
                                         <Text color="lighter">3 template</Text>
                                     </Container>
@@ -1208,7 +1208,7 @@ export class Rundowns extends React.Component<IProps, IState> {
                                         />
                                     }
                                 >
-                                    <Container className="sd-flex-justify-space-between">
+                                    <Container className="justify-between">
                                         <Heading type="h4">Život u ringu</Heading>
                                         <Text color="lighter">1 template</Text>
                                     </Container>
@@ -1226,7 +1226,7 @@ export class Rundowns extends React.Component<IProps, IState> {
                                         />
                                     }
                                 >
-                                    <Container className="sd-flex-justify-space-between">
+                                    <Container className="justify-between">
                                         <Heading type="h4">Intervju</Heading>
                                         <Text color="lighter">3 templates</Text>
                                     </Container>
@@ -1275,7 +1275,7 @@ export class Rundowns extends React.Component<IProps, IState> {
                                                 <Text weight="medium">John Doe</Text>
                                             </Container>
                                         </Container>
-                                        <Container className="sd-margin-s--auto sd-flex--items-center">
+                                        <Container className="ms-auto items-center">
                                             <Dropdown
                                                 align="right"
                                                 items={[
@@ -1314,7 +1314,7 @@ export class Rundowns extends React.Component<IProps, IState> {
                                         </Container>
                                     </Layout.PanelContentBlock>
                                     <Layout.PanelContentBlock>
-                                        <SwitchGroup className="sd-margin-b--3">
+                                        <SwitchGroup className="mb-3">
                                             <Switch
                                                 label={{content: 'Active'}}
                                                 value={this.state.value1}
@@ -1347,7 +1347,7 @@ export class Rundowns extends React.Component<IProps, IState> {
                                     </Layout.PanelContentBlock>
 
                                     <Layout.PanelContentBlock>
-                                        <Heading type="h3" className="sd-margin-b--2">
+                                        <Heading type="h3" className="mb-2">
                                             Show templates
                                         </Heading>
                                         <BoxedList>

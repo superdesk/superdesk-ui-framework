@@ -162,7 +162,7 @@ export class TimePickerPopover extends React.PureComponent<IProps, IState> {
         };
 
         return (
-            <div className="sd-shadow--z2 radius-md">
+            <div className="shadow--z2 radius-md">
                 <Spacer
                     v
                     gap="0"

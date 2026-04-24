@@ -78,6 +78,9 @@
     --color-item-bg-active: var(--color-interactive-surface-selected);
     --color-item-border-active: var(--color-interactive-translucent-strong);
     --color-item-overlay-actioning: hsl(from var(--color-surface-base) h s l / .70);
+
+
+    
 }
 
 [data-theme="dark-ui"] {
@@ -158,4 +161,11 @@
     --color-item-bg-active: var(--color-interactive-surface-selected);
     --color-item-border-active: var(--color-interactive-translucent-strong);
     --color-item-overlay-actioning: hsl(from var(--color-surface-base) h s l / .70);
+}
+
+:root,
+[data-theme="light-ui"],
+[data-theme="dark-ui"],
+.dark-ui {
+    --color-shadow-focus: var(--color-interactive-translucent-strong);
 }

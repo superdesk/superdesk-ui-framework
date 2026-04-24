@@ -6,16 +6,16 @@
     display: flex;
     flex-direction: column;
     align-self: stretch;
-    gap: var(--space--1);
-    margin-block-end: var(--space--2);
+    gap: var(--space-1);
+    margin-block-end: var(--space-2);
 }
 
 .boxed-list--compact {
-    gap: var(--space--1);
+    gap: var(--space-1);
 }
 
 .boxed-list--comfortable {
-    gap: var(--space--1-5);
+    gap: var(--space-1-5);
 }
 
 .boxed-list__item {
@@ -29,7 +29,7 @@
     flex-direction: row;
     border-radius: var(--item-radius);
     background-color: var(--item-bg-color);
-    box-shadow: var(--sd-shadow--z1);
+    box-shadow: var(--shadow-z1);
     transition: all 0.2s ease-in-out;
     flex-shrink: 0;
     &::before {
@@ -123,7 +123,7 @@
 .boxed-list__item--clickable {
     &:hover {
         cursor: pointer;
-        box-shadow: dimensions.$shadow__base--z2;
+        box-shadow: var(--shadow-z2);
     }
     &:active {
         box-shadow: 0 0 2px 1px hsla(0, 0%, 0%, 0.12);
@@ -142,17 +142,17 @@
 
 .boxed-list__item--comfortable {
     min-height: 3.2rem;
-    padding: var(--space--1-5);
+    padding: var(--space-1-5);
 }
 
 .boxed-list__item--compact {
     min-height: none;
-    padding: dimensions.$sd-base-increment dimensions.$sd-base-increment dimensions.$sd-base-increment dimensions.$sd-base-increment * 0.5;
+    padding: var(--space-1) var(--space-1) var(--space-1) var(--space-0-5);
 }
 
 .boxed-list__item--loose {
     min-height: 4.8rem;
-    padding: var(--space--2);
+    padding: var(--space-2);
 }
 
 .boxed-list__item-media {

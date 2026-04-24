@@ -151,7 +151,7 @@ $tag-label-palette: $tag-bg-colors !default;
             }
         }
         &.tag-label--square {
-            padding-inline-start: var(--space--1);
+            padding-inline-start: var(--space-1);
         }
         &.tag-label--draggable {
             border-radius: var(--b-radius--small);
@@ -165,7 +165,7 @@ $tag-label-palette: $tag-bg-colors !default;
 
 .tag-label--square {
     border-radius: var(--b-radius--small);
-    padding-inline-start: var(--space--1);
+    padding-inline-start: var(--space-1);
 }
 
 .tag-label--draggable {
@@ -184,7 +184,7 @@ $tag-label-palette: $tag-bg-colors !default;
     z-index: 2;
     display: flex;
     align-items: center;
-    padding-inline: var(--space--1);
+    padding-inline: var(--space-1);
     box-shadow: 0 1px 1px 0 hsla(0, 0%, 0%, 0.12);
     background-color: var(--sd-colour-bg-translucent--10);
 }

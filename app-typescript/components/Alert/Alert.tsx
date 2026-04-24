@@ -1,9 +1,9 @@
 import * as React from 'react';
 import classNames from 'classnames';
-import {Icon} from './Icon';
+import {Icon} from '../Icon';
 
 interface IProps {
-    type?: 'primary' | 'success' | 'warning' | 'alert' | 'highlight' | 'sd-green';
+    type?: 'primary' | 'success' | 'warning' | 'alert' | 'highlight';
     style?: 'filled' | 'hollow'; // defaults to 'filled'
     size?: 'normal' | 'small'; // defaults to 'normal'
     restoreIcon?: 'info' | 'help'; // defaults to 'info'
@@ -43,7 +43,7 @@ export class Alert extends React.PureComponent<IProps, IState> {
             'sd-alert--hidden': !this.state.open,
             'sd-alert--banner-style': this.props.banner,
         });
-        let classesInfoBtn = classNames('sd-alert__info-btn sd-shadow--z2', {
+        let classesInfoBtn = classNames('sd-alert__info-btn shadow--z2', {
             [`sd-alert__info-btn--${this.props.type}`]: this.props.type,
             'sd-alert__info-btn--hidden': this.state.open,
         });

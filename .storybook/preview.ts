@@ -4,8 +4,41 @@ import type {Preview} from '@storybook/react-webpack5';
 import '../app/styles/app.scss';
 import '../app/styles/_stories.scss';
 
+const THEMES = [
+    {value: 'light-ui', icon: 'sun', title: 'Light'},
+    {value: 'dark-ui', icon: 'moon', title: 'Dark'},
+];
+
+const withTheme = (StoryFn: () => unknown, context: {globals: {theme?: string}}) => {
+    const theme = context.globals.theme ?? THEMES[0].value;
+
+    document.documentElement.setAttribute('data-theme', theme);
+
+    return StoryFn();
+};
+
 const preview: Preview = {
+    globalTypes: {
+        theme: {
+            description: 'UI theme',
+            toolbar: {
+                title: 'Theme',
+                icon: 'paintbrush',
+                items: THEMES,
+                dynamicTitle: true,
+            },
+        },
+    },
+    initialGlobals: {
+        theme: THEMES[0].value,
+    },
+    decorators: [withTheme],
     parameters: {
+        options: {
+            storySort: {
+                order: ['Basic Components', 'Components', 'Demos'],
+            },
+        },
         // Control which props get action logs
         actions: {
             argTypesRegex: '^on[A-Z].*',
@@ -24,15 +57,7 @@ const preview: Preview = {
             },
         },
 
-        // Background options for testing themes
-        backgrounds: {
-            default: 'light',
-            values: [
-                {name: 'light', value: '#ffffff'},
-                {name: 'gray', value: '#f5f5f5'},
-                {name: 'dark', value: '#1e1e1e'},
-            ],
-        },
+        backgrounds: {disable: true},
 
         // Layout options
         layout: 'centered',

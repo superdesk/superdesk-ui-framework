@@ -205,7 +205,7 @@ export class SelectGrid extends React.PureComponent<IProps, IState> {
                                 <div
                                     key={this.htmlId + item.label}
                                     data-item-index={index}
-                                    className="flex-grid__item select-grid__item sd-padding-y--3"
+                                    className="flex-grid__item select-grid__item py-3"
                                     tabIndex={0}
                                     role="button"
                                     aria-label={item.name}

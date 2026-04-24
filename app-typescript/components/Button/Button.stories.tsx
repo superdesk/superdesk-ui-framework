@@ -1,6 +1,7 @@
 import React from 'react';
 import type {Meta, StoryObj} from '@storybook/react';
 import {Button} from './Button';
+import {ICON_NAMES} from '../iconNames';
 
 // No-op function for story examples
 const noop = () => undefined;
@@ -114,7 +115,8 @@ const meta = {
             },
         },
         icon: {
-            control: 'text',
+            control: 'select',
+            options: ICON_NAMES,
             description: 'Icon name from icon font',
         },
         tooltip: {

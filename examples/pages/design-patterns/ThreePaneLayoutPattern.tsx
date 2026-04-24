@@ -93,7 +93,7 @@ class ThreePaneLayoutPattern extends React.Component<IProps, IState> {
 
                 <Markup.ReactMarkup>
                     <Markup.ReactMarkupPreview>
-                        <div style={{height: 600}} className="sd-border--light">
+                        <div style={{height: 600}} className="border-light">
                             <Layout.PageLayout
                                 fullHeight={true}
                                 header={

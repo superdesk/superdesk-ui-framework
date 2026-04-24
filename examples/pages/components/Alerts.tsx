@@ -52,11 +52,6 @@ export default class AlertDoc extends React.Component {
                             vulputate, lacinia mauris vel, accumsan libero. Morbi dapibus non felis et convallis. Sed at
                             dolor vel nisl aliquam vehicula.
                         </Alert>
-                        <Alert style="hollow" size="normal" type="sd-green" restoreIcon="help">
-                            In mattis tellus odio, quis dictum sapien pellentesque in. Phasellus dignissim tempus ante
-                            at congue. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Duis maximus bibendum
-                            lacinia.
-                        </Alert>
 
                         <p className="docs-page__paragraph">// Filled</p>
 
@@ -88,11 +83,6 @@ export default class AlertDoc extends React.Component {
                             Donec ullamcorper nulla non metus auctor fringilla. Sed posuere consectetur est at lobortis.
                             Fusce dapibus, tellus ac cursus commodo, tortor mauris condimentum nibh, ut fermentum massa
                             justo sit amet risus.
-                        </Alert>
-                        <Alert style="filled" size="normal" type="sd-green" restoreIcon="info">
-                            Vestibulum id ligula porta felis euismod semper. Nullam id dolor id nibh ultricies vehicula
-                            ut id elit. Nulla vitae elit libero, a pharetra augue. Sed posuere consectetur est at
-                            lobortis. Aenean eu leo quam.
                         </Alert>
 
                         <p className="docs-page__paragraph">// Small</p>
@@ -130,9 +120,6 @@ export default class AlertDoc extends React.Component {
                         <Alert style='hollow' size='normal' type='highlight' restoreIcon='info'>
                             Sed tincidunt ipsum metus, consectetur vestibulum turpis luctus in. Vestibulum ut ex vulputate, lacinia mauris vel, accumsan libero. Morbi dapibus non felis et convallis. Sed at dolor vel nisl aliquam vehicula.
                         </Alert>
-                        <Alert style='hollow' size='normal' type='sd-green' restoreIcon='help'>
-                            In mattis tellus odio, quis dictum sapien pellentesque in. Phasellus dignissim tempus ante at congue. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Duis maximus bibendum lacinia.
-                        </Alert>
 
                         // Filled
 
@@ -153,9 +140,6 @@ export default class AlertDoc extends React.Component {
                         </Alert>
                         <Alert style='filled' size='normal' type='highlight' restoreIcon='info'>
                             Donec ullamcorper nulla non metus auctor fringilla. Sed posuere consectetur est at lobortis. Fusce dapibus, tellus ac cursus commodo, tortor mauris condimentum nibh, ut fermentum massa justo sit amet risus.
-                        </Alert>
-                        <Alert style='filled' size='normal' type='sd-green' restoreIcon='info'>
-                            Vestibulum id ligula porta felis euismod semper. Nullam id dolor id nibh ultricies vehicula ut id elit. Nulla vitae elit libero, a pharetra augue. Sed posuere consectetur est at lobortis. Aenean eu leo quam.
                         </Alert>
 
                         // Small
@@ -196,12 +180,12 @@ export default class AlertDoc extends React.Component {
                                 </PanelElements.PanelHeader>
                                 <PanelElements.PanelContent>
                                     <PanelElements.PanelContentBlock>
-                                        <p className="sd-margin-b--2">
+                                        <p className="mb-2">
                                             Curabitur blandit tempus porttitor. Lorem ipsum dolor sit amet, consectetur
                                             adipiscing elit. Donec sed odio dui. Aenean eu leo quam. Pellentesque ornare
                                             sem lacinia quam venenatis vestibulum.
                                         </p>
-                                        <p className="sd-margin-b--2">
+                                        <p className="mb-2">
                                             Donec ullamcorper nulla non metus auctor fringilla. Cras mattis consectetur
                                             purus sit amet fermentum. Donec id elit non mi porta gravida at eget metus.
                                             Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cras justo odio,
@@ -229,8 +213,8 @@ export default class AlertDoc extends React.Component {
                             </PanelHeader>
                             <PanelContent>
                                 <PanelContentBlock>
-                                    <p className='sd-margin-b--2'>Curabitur blandit tempus porttitor...</p>
-                                    <p className='sd-margin-b--2'>Donec ullamcorper nulla non metus auctor fringilla...</p>
+                                    <p className='mb-2'>Curabitur blandit tempus porttitor...</p>
+                                    <p className='mb-2'>Donec ullamcorper nulla non metus auctor fringilla...</p>
                                     <p>Aenean lacinia bibendum nulla sed consectetur. Cum sociis natoque penatibus...</p>
                                 </PanelContentBlock>
                             </PanelContent>
@@ -244,7 +228,7 @@ export default class AlertDoc extends React.Component {
                     <Prop
                         name="type"
                         isRequired={false}
-                        type="default | primary | success | warning | alert | highlight | sd-green"
+                        type="default | primary | success | warning | alert | highlight"
                         default="default"
                         description="Default + semantic colour variations (e.g. primary, success etc.)"
                     />

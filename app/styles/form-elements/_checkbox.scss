@@ -137,7 +137,7 @@
     }
 
     i + label {
-        margin-inline-start: var(--space--1);
+        margin-inline-start: var(--space-1);
         font-size: var(--text-size-small);
     }
 
@@ -362,7 +362,7 @@
 }
 
 .sd-check-button {
-    padding-inline: var(--space--1-5);
+    padding-inline: var(--space-1-5);
     line-height: 1;
     border: 1px solid var(--checkbox-button-color-border-default);
     border-radius: var(--checkbox-button-radius);
@@ -391,7 +391,7 @@
     }
 
     i + .sd-check-button__text-label {
-        margin-inline-start: var(--space--1);
+        margin-inline-start: var(--space-1);
     }
 
     &:hover {
@@ -509,7 +509,7 @@
 
     .sd-check-new + label,
     .sd-radio-new + label {
-        margin-inline-start: var(--space--1);
+        margin-inline-start: var(--space-1);
         font-size: var(--text-size-small);
     }
 
@@ -720,7 +720,7 @@
 // Superdeks untill they are refactored
 
 .toggle-button {
-    padding-inline: var(--space--1-5);
+    padding-inline: var(--space-1-5);
     @include mixins.text-overflow;
     line-height: 1;
     border: 1px solid var(--checkbox-button-color-border-default);

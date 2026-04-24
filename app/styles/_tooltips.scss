@@ -350,11 +350,11 @@
 	--tooltip-arrow_border: 6px;
 	margin: calc(var(--tooltip-arrow_border) / 2);
 	border-radius: var(--b-radius--medium);
-	padding: var(--space--1) var(--space--1-5);
+	padding: var(--space-1) var(--space-1-5);
 	font-size: var(--text-size-small);
 	position: relative;
 	background-color: var(--sd-colour-background__tooltip);
-	box-shadow: var(--sd-shadow--z3);
+	box-shadow: var(--shadow-z3);
 	color: var(--color-text-ondark);
 	opacity: 1;
 	transition: opacity 400ms ease-out, margin 200ms ease-out;

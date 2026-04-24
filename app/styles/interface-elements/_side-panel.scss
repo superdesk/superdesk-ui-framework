@@ -2,7 +2,7 @@
 @use "../variables/colors";
 @use "../variables/dimensions";
 
-$side-panel-Bg: var(--sd-colour-panel-bg--000);
+$side-panel-Bg: var(--color-surface-base);
 $side-panel-Bg-000: var(--sd-colour-panel-bg--000);
 $side-panel-Bg-100: var(--sd-colour-panel-bg--100);
 $side-panel-Bg-200: var(--sd-colour-panel-bg--200);
@@ -165,7 +165,7 @@ $side-panel-Bg-200: var(--sd-colour-panel-bg--200);
     }
 
     .side-panel__content-block {
-        padding: var(--space--2);
+        padding: var(--space-2);
 
         .side-panel__heading {
             padding: 0;
@@ -218,11 +218,11 @@ $side-panel-Bg-200: var(--sd-colour-panel-bg--200);
     }
 
     .side-panel__content-block--padding-1-5 {
-        padding: var(--space--1-5);
+        padding: var(--space-1-5);
     }
 
     .side-panel__content-block--padding-3 {
-        padding: var(--space--3);
+        padding: var(--space-3);
     }
 
     .side-panel__content-block--space-between {

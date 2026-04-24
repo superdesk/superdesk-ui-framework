@@ -113,7 +113,7 @@ const ToggleboxDocs = () => {
                                         </div>
                                         <div className="sd-list-item__row sd-list-item__row--overflow-visible me-1 mb-1-5">
                                             <Label text="draft" style="translucent" />
-                                            <span className="sd-margin-s--auto">
+                                            <span className="ms-auto">
                                                 <AvatarGroup size="x-small" items={avatars} />
                                             </span>
                                         </div>
@@ -168,7 +168,7 @@ const ToggleboxDocs = () => {
                                     </div>
                                     <div className="sd-list-item__row sd-list-item__row--overflow-visible me-1 mb-1-5">
                                         <Label text='draft' style='translucent'/>
-                                        <span className="sd-margin-s--auto">
+                                        <span className="ms-auto">
                                         <AvatarGroup
                                             size="x-small"
                                             items={avatars}

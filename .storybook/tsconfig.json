@@ -4,6 +4,7 @@
         "jsx": "react",
         "skipLibCheck": true,
         "types": ["node"],
+        "module": "esnext",
         "moduleResolution": "bundler"
     },
     "include": ["../app-typescript/**/*.stories.tsx", "../app-typescript/**/*.stories.ts", "./**/*.ts", "./**/*.tsx"],

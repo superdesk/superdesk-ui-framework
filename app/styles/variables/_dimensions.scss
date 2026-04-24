@@ -17,10 +17,6 @@ $border-radius__base--full:     var(--b-radius--full);
 $font-size__base: 1.3rem;
 $font-size__base--: 1.3rem;
 
-$font-size__button--default: 1.2rem;
-$font-size__button--small: 1rem;
-$font-size__button--large: 1.4rem;
-
 $font-size__heading--1: 1.4rem;
 
 $font-size__editor_base: 1.6rem;
@@ -43,25 +39,17 @@ $subnav-height: 4.8rem;
 // Heights
 $height-input--default: $sd-base-increment * 4;
 
-$height__button--default: $height-input--default;
-$height__button--small: $sd-base-increment * 3;
-$height__button--large: $sd-base-increment * 5;
-$height__button--x-large: $sd-base-increment * 7;
-
 
 $height__label--default: $sd-base-increment * 2;
 $height__label--large: $sd-base-increment * 3;
 
-$height__icon-button--default: $height-input--default;
-$height__icon-button--small: $sd-base-increment * 3;
+:root {
+    --modal-header-height: calc(var(--base-increment) * 6);
+    --modal-footer-height: calc(var(--base-increment) * 6);
+}
 
-$height__modal-header: $sd-base-increment * 6;
-$height__modal-footer: $sd-base-increment * 6;
 
 // Spaces
-$padding-x__button--default: 1.2rem !default;
-$padding-x__button--small: 0.8rem;
-$padding-x__button--large: 1.6rem;
 
 $padding-x__label--default: 0.8rem;
 $padding-y__label--large: 0.5rem;

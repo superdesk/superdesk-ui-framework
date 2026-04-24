@@ -719,7 +719,7 @@ $planningEditor-width: 53rem;
     grid-column: mainContent;
     grid-row: contentBlock;
     overflow-y: auto;
-    background-color: colors.$mainListBackGround;
+    background-color: var(--color-surface-muted);
 
     &.sd-main-content-grid__content--with-filters {
         display: grid;

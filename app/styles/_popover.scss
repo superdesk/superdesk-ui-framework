@@ -1,9 +1,9 @@
 .sd-popover {
     background: var(--color-surface-base);
     color: var(--color-text-default);
-    padding: var(--space--1) var(--space--1-5) var(--space--1-5);
+    padding: var(--space-1) var(--space-1-5) var(--space-1-5);
     border-radius: var(--b-radius--medium);
-    box-shadow: var(--sd-shadow--z4);
+    box-shadow: var(--shadow-z4);
     max-width: 320px !important;
 }
 
@@ -11,7 +11,7 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-block-end: var(--space--0-5);
+    margin-block-end: var(--space-0-5);
     min-height: 20px;
 }
 

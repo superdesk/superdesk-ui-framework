@@ -59,7 +59,7 @@ export default class AvatarDoc extends React.PureComponent {
                 <Markup.ReactMarkup>
                     <Markup.ReactMarkupPreview>
                         <p className="docs-page__paragraph">// Combo</p>
-                        <Container gap="medium" className="sd-margin-b--3">
+                        <Container gap="medium" className="mb-3">
                             <Avatar
                                 displayName="Jeffrey Lebowski"
                                 imageUrl="/avatar.jpg"
@@ -91,7 +91,7 @@ export default class AvatarDoc extends React.PureComponent {
                         </Container>
 
                         <p className="docs-page__paragraph">// Basic with size variations</p>
-                        <Container gap="medium" className="sd-margin-b--3">
+                        <Container gap="medium" className="mb-3">
                             <Avatar
                                 size="x-small"
                                 imageUrl="/avatar.jpg"
@@ -121,7 +121,7 @@ export default class AvatarDoc extends React.PureComponent {
                         </Container>
 
                         <p className="docs-page__paragraph">// With status indicator</p>
-                        <Container gap="medium" className="sd-margin-b--3">
+                        <Container gap="medium" className="mb-3">
                             <Avatar
                                 size="large"
                                 imageUrl="/avatar.jpg"
@@ -132,7 +132,7 @@ export default class AvatarDoc extends React.PureComponent {
                         </Container>
 
                         <p className="docs-page__paragraph">// With administrator indicator</p>
-                        <Container gap="medium" className="sd-margin-b--3">
+                        <Container gap="medium" className="mb-3">
                             <Avatar
                                 size="large"
                                 imageUrl="/avatar.jpg"
@@ -143,7 +143,7 @@ export default class AvatarDoc extends React.PureComponent {
                         </Container>
 
                         <p className="docs-page__paragraph">// With icon</p>
-                        <Container gap="medium" className="sd-margin-b--3">
+                        <Container gap="medium" className="mb-3">
                             <Avatar
                                 size="x-small"
                                 imageUrl={null}
@@ -204,7 +204,7 @@ export default class AvatarDoc extends React.PureComponent {
                             />
                         </Container>
                         <p className="docs-page__paragraph">// With icon and Coverage status indicator</p>
-                        <Container gap="medium" className="sd-margin-b--3">
+                        <Container gap="medium" className="mb-3">
                             <Avatar
                                 displayName="Unassigned"
                                 imageUrl={null}
@@ -409,7 +409,7 @@ export default class AvatarDoc extends React.PureComponent {
                     <Markup.ReactMarkupPreview>
                         <div className="docs-page__content-row">
                             <p className="docs-page__paragraph">// Tooltip Mode (default)</p>
-                            <Container gap="medium" className="sd-margin-b--3">
+                            <Container gap="medium" className="mb-3">
                                 <Avatar
                                     size="large"
                                     imageUrl="/avatar.jpg"
@@ -434,7 +434,7 @@ export default class AvatarDoc extends React.PureComponent {
                             </Container>
 
                             <p className="docs-page__paragraph">// None Mode (no name displayed)</p>
-                            <Container gap="medium" className="sd-margin-b--3">
+                            <Container gap="medium" className="mb-3">
                                 <Avatar
                                     size="large"
                                     imageUrl="/avatar.jpg"
@@ -452,7 +452,7 @@ export default class AvatarDoc extends React.PureComponent {
                             </Container>
 
                             <p className="docs-page__paragraph">// Inline Mode</p>
-                            <Container gap="medium" className="sd-margin-b--3" direction="column">
+                            <Container gap="medium" className="mb-3" direction="column">
                                 <Avatar
                                     size="x-small"
                                     imageUrl={null}
@@ -548,7 +548,7 @@ export default class AvatarDoc extends React.PureComponent {
                 </p>
                 <Markup.ReactMarkup>
                     <Markup.ReactMarkupPreview>
-                        <Container gap="large" className="sd-margin-b--3">
+                        <Container gap="large" className="mb-3">
                             <Avatar
                                 size="large"
                                 imageUrl="/avatar.jpg"
@@ -624,7 +624,7 @@ export default class AvatarDoc extends React.PureComponent {
                     <Markup.ReactMarkupPreview>
                         <div className="docs-page__content-row">
                             <p className="docs-page__paragraph">// Text Position: End (default)</p>
-                            <Container gap="medium" className="sd-margin-b--3" direction="column">
+                            <Container gap="medium" className="mb-3" direction="column">
                                 <Avatar
                                     size="small"
                                     imageUrl="/avatar.jpg"
@@ -649,7 +649,7 @@ export default class AvatarDoc extends React.PureComponent {
                             </Container>
 
                             <p className="docs-page__paragraph">// Text Position: Start</p>
-                            <Container gap="medium" className="sd-margin-b--3" direction="column">
+                            <Container gap="medium" className="mb-3" direction="column">
                                 <Avatar
                                     size="small"
                                     imageUrl="/avatar.jpg"

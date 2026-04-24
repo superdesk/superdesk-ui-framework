@@ -116,7 +116,8 @@
     --blissful-berry-500-a12: hsl(from var(--blissful-berry-500) h s l / .12);
     // NEUTRAL
     // Buoyant Grey
-    --buoyant-grey-500: lch(46% 11 260);
+    // --buoyant-grey-500: lch(46% 11 260);
+    --buoyant-grey-500: lch(46% 9 260);
     --buoyant-grey-000: lch(from var(--buoyant-grey-500) calc(l + 54) calc(c - 12) h);
     --buoyant-grey-050: lch(from var(--buoyant-grey-500) calc(l + 50.8) calc(c - 9) h);
     --buoyant-grey-100: lch(from var(--buoyant-grey-500) calc(l + 48.2) calc(c - 9) h);

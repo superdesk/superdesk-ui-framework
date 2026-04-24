@@ -286,25 +286,25 @@ export class Colors extends React.Component<IProps, IState> {
                         <div className="d-flex flex-row gap-2 mb-5">
                             <div
                                 style={{height: '80px', width: '80px'}}
-                                className="d-flex items-center justify-center surface-color-base sd-shadow--z1 radius-lg"
+                                className="d-flex items-center justify-center surface-color-base shadow--z1 radius-lg"
                             >
                                 z1
                             </div>
                             <div
                                 style={{height: '80px', width: '80px'}}
-                                className="d-flex items-center justify-center surface-color-base sd-shadow--z2 radius-lg"
+                                className="d-flex items-center justify-center surface-color-base shadow--z2 radius-lg"
                             >
                                 z2
                             </div>
                             <div
                                 style={{height: '80px', width: '80px'}}
-                                className="d-flex items-center justify-center surface-color-base sd-shadow--z3 radius-lg"
+                                className="d-flex items-center justify-center surface-color-base shadow--z3 radius-lg"
                             >
                                 z3
                             </div>
                             <div
                                 style={{height: '80px', width: '80px'}}
-                                className="d-flex items-center justify-center surface-color-base sd-shadow--z4 radius-lg"
+                                className="d-flex items-center justify-center surface-color-base shadow--z4 radius-lg"
                             >
                                 z4
                             </div>

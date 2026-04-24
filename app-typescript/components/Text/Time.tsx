@@ -14,17 +14,21 @@ interface IProps {
 
 export class Time extends React.PureComponent<IProps> {
     render() {
+        const weightClass: Record<string, string> = {light: 'font-light', normal: 'font-normal', medium: 'font-medium', strong: 'font-bold'};
+        const alignClass: Record<string, string> = {end: 'text-end', center: 'text-center', justify: 'text-justify'};
+        const sizeClass: Record<string, string> = {small: 'text-sm', medium: 'text-md', large: 'text-lg'};
+        const colorClass: Record<string, string> = {light: 'text-color-muted', lighter: 'text-color-subdued'};
+
         let classes = classNames(
             'sd-time',
             {
-                'sd-text--italic': this.props.style === 'italic',
-                'sd-text--normal': this.props.weight === undefined,
-                [`sd-text--${this.props.weight}`]: this.props.weight || this.props.weight !== undefined,
-                'sd-text-align--left': this.props.align === undefined,
-                [`sd-text-align--${this.props.align}`]: this.props.align && this.props.align !== 'start',
-                [`sd-font-size--${this.props.size}`]: this.props.size && this.props.size !== 'x-small',
-                '': this.props.color === undefined,
-                [`sd-text-color--${this.props.color}`]: this.props.color && this.props.color !== 'normal',
+                'italic': this.props.style === 'italic',
+                'font-normal': this.props.weight === undefined,
+                [weightClass[this.props.weight!] ?? '']: !!this.props.weight,
+                'text-start': this.props.align === undefined,
+                [alignClass[this.props.align!] ?? '']: this.props.align && this.props.align !== 'start',
+                [sizeClass[this.props.size!] ?? '']: this.props.size && this.props.size !== 'x-small',
+                [colorClass[this.props.color!] ?? '']: this.props.color && this.props.color !== 'normal',
             },
             this.props.className,
         );

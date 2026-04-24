@@ -1,9 +1,5 @@
 @use "variables/colors";
-@use "variables/dimensions";
 
-
-$font-size__label--default: 0.9rem;
-$font-size__label--large: 1.2rem;
 
 /// Base styles for a label.
 @mixin label {
@@ -13,122 +9,124 @@ $font-size__label--large: 1.2rem;
     justify-content: center;
     padding-block-start: 0;
     padding-block-end: 0;
-    padding-inline: dimensions.$padding-x__label--default;
+    padding-inline: var(--label-padding-inline);
     vertical-align: middle;
-    border-radius: var(--b-radius--full);
+    border-radius: var(--label-radius);
     text-transform: uppercase;
-    line-height: dimensions.$height__label--default;
-    height: dimensions.$height__label--default;
-    letter-spacing: 0.125em;
-    font-size: $font-size__label--default;
+    line-height: var(--label-height);
+    height: var(--label-height);
+    letter-spacing: var(--label-letter-spacing);
+    font-size: var(--label-font-size);
     white-space: nowrap;
     border: 1px solid transparent;
-    font-weight: 500;
+    font-weight: var(--label-font-weight);
     color: var(--sd-lbl-fg);
     background-color: var(--sd-lbl-bg);
 
     &--large {
-        padding-block-start: dimensions.$padding-y__label--large;
-        padding-block-end: dimensions.$padding-y__label--large;
-        padding-inline: dimensions.$padding-x__label--large;
-        font-size: $font-size__label--large;
-        height: dimensions.$height__label--large;
-        line-height: dimensions.$height__label--large;
+        padding-block-start: var(--label-padding-block-large);
+        padding-block-end: var(--label-padding-block-large);
+        padding-inline: var(--label-padding-inline-large);
+        font-size: var(--label-font-size-large);
+        height: var(--label-height-large);
+        line-height: var(--label-height-large);
     }
 }
 
 
 .label {
     @include label;
-    --sd-lbl-bg: var(--buoyant-grey-600);
-    --sd-lbl-fg: var(--color-text-ondark);
+    --sd-lbl-bg: var(--label-color-bg-default);
+    --sd-lbl-fg: var(--label-color-text-solid);
     &.label--success {
-        --sd-lbl-bg: var(--color-success-default);
+        --sd-lbl-bg: var(--label-color-bg-success);
     }
     &.label--warning {
-        --sd-lbl-bg: var(--color-warning-default);
+        --sd-lbl-bg: var(--label-color-bg-warning);
     }
     &.label--alert {
-        --sd-lbl-bg: var(--color-alert-default);
+        --sd-lbl-bg: var(--label-color-bg-alert);
     }
     &.label--highlight {
-        --sd-lbl-bg: var(--color-highlight-default);
+        --sd-lbl-bg: var(--label-color-bg-highlight);
     }
     &.label--primary {
-        --sd-lbl-bg: var(--color-primary-default);
+        --sd-lbl-bg: var(--label-color-bg-primary);
     }
     &.label--info {
-        --sd-lbl-bg: var(--color-info-default);
+        --sd-lbl-bg: var(--label-color-bg-info);
     }
 
     &.label--hollow {
-        --sd-lbl-border: var(--color-text-subdued);
+        --sd-lbl-border: var(--label-color-border-hollow);
         border: 1px solid var(--sd-lbl-border);
         background-color: transparent !important;
-        --sd-lbl-fg: var(--color-text-muted);
+        --sd-lbl-fg: var(--label-color-text-hollow);
 
         &.label--success {
-            --sd-lbl-fg: var(--color-success-text);
-            --sd-lbl-border: var(--color-success-default);
+            --sd-lbl-fg: var(--label-color-text-hollow-success);
+            --sd-lbl-border: var(--label-color-border-hollow-success);
         }
         &.label--warning {
-            --sd-lbl-fg: var(--color-warning-text);
-            --sd-lbl-border: var(--color-warning-default);
+            --sd-lbl-fg: var(--label-color-text-hollow-warning);
+            --sd-lbl-border: var(--label-color-border-hollow-warning);
         }
         &.label--alert {
-            --sd-lbl-fg: var(--color-alert-text);
-            --sd-lbl-border: var(--color-alert-default);
+            --sd-lbl-fg: var(--label-color-text-hollow-alert);
+            --sd-lbl-border: var(--label-color-border-hollow-alert);
         }
         &.label--highlight {
-            --sd-lbl-fg: var(--color-highlight-text);
-            --sd-lbl-border: var(--color-highlight-default);
+            --sd-lbl-fg: var(--label-color-text-hollow-highlight);
+            --sd-lbl-border: var(--label-color-border-hollow-highlight);
         }
         &.label--primary {
-            --sd-lbl-fg: var(--color-primary-text);
-            --sd-lbl-border: var(--color-primary-default);
+            --sd-lbl-fg: var(--label-color-text-hollow-primary);
+            --sd-lbl-border: var(--label-color-border-hollow-primary);
         }
         &.label--info {
-            --sd-lbl-fg: var(--color-info-text);
-            --sd-lbl-border: var(--color-info-default);
+            --sd-lbl-fg: var(--label-color-text-hollow-info);
+            --sd-lbl-border: var(--label-color-border-hollow-info);
         }
     }
 
     &.label--translucent {
-        --sd-lbl-bg: var(--buoyant-grey-400-a24);
-        --sd-lbl-fg: var(--color-text-muted);
+        --sd-lbl-bg: var(--buoyant-grey-400-a24); // TODO: no semantic token for this translucent neutral; --color-neutral-light-default uses a visually distinct primitive
+        --sd-lbl-fg: var(--label-color-text-translucent);
         &.label--success {
-            --sd-lbl-fg: var(--color-success-text);
-            --sd-lbl-bg: var(--color-success-translucent);
+            --sd-lbl-fg: var(--label-color-text-translucent-success);
+            --sd-lbl-bg: var(--label-color-bg-translucent-success);
         }
         &.label--warning {
-            --sd-lbl-fg: var(--color-warning-text);
-            --sd-lbl-bg: var(--color-warning-translucent);
+            --sd-lbl-fg: var(--label-color-text-translucent-warning);
+            --sd-lbl-bg: var(--label-color-bg-translucent-warning);
         }
         &.label--alert {
-            --sd-lbl-fg: var(--color-alert-text);
-            --sd-lbl-bg: var(--color-alert-translucent);
+            --sd-lbl-fg: var(--label-color-text-translucent-alert);
+            --sd-lbl-bg: var(--label-color-bg-translucent-alert);
         }
         &.label--highlight {
-            --sd-lbl-fg: var(--color-highlight-text);
-            --sd-lbl-bg: var(--color-highlight-translucent);
+            --sd-lbl-fg: var(--label-color-text-translucent-highlight);
+            --sd-lbl-bg: var(--label-color-bg-translucent-highlight);
         }
         &.label--primary {
-            --sd-lbl-fg: var(--color-primary-text);
-            --sd-lbl-bg: var(--color-primary-translucent);
+            --sd-lbl-fg: var(--label-color-text-translucent-primary);
+            --sd-lbl-bg: var(--label-color-bg-translucent-primary);
         }
         &.label--info {
-            --sd-lbl-fg: var(--color-info-text);
-            --sd-lbl-bg: var(--color-info-translucent);
+            --sd-lbl-fg: var(--label-color-text-translucent-info);
+            --sd-lbl-bg: var(--label-color-bg-translucent-info);
         }
     }
 }
 
 .label--annotation {
+    // TODO: no semantic token for annotation/comment colors — these are domain-specific legacy values
     background-color: colors.$annotation-color;
     color: colors.$grayMedium;
 }
 
 .label--comment {
+    // TODO: no semantic token for annotation/comment colors — these are domain-specific legacy values
     background-color: colors.$comment-color;
     color: colors.$grayMedium;
 }
@@ -145,8 +143,8 @@ a.label {
     cursor: pointer;
     padding-block-start: 0;
     padding-block-end: 0;
-    padding-inline-start: 0.8rem;
-    padding-inline-end: 1.8rem;
+    padding-inline-start: var(--label-padding-inline);
+    padding-inline-end: var(--label-link-padding-inline-end);
     outline-color: transparent;
     outline-offset: 1px;
     transition: outline 0.12s ease;
@@ -157,7 +155,7 @@ a.label {
         content: '\e6b0';
         position: absolute;
         inset-block-start: 0;
-        inset-inline-end: 0.3rem;
+        inset-inline-end: var(--label-link-icon-inset-end);
         width: 1.6rem;
         height: 1.6rem;
         font-size: 1.6rem;

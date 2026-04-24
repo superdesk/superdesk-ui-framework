@@ -64,18 +64,18 @@ export default class QuickNavBarDoc extends React.Component<{}> {
                                     ]}
                                 />
                                 <div
-                                    className="docs-page__grid-page-example__main sd-padding--4"
+                                    className="docs-page__grid-page-example__main p-4"
                                     id="scrollContainer"
                                     style={{height: 600}}
                                 >
                                     <SimpleList density="comfortable">
                                         <SimpleListItem stacked={true} id="section1">
-                                            <Heading type="h2" className="sd-padding--2">
+                                            <Heading type="h2" className="p-2">
                                                 Section 1
                                             </Heading>
                                             <Container
                                                 direction="column"
-                                                className="sd-radius--medium sd-panel-bg--000 sd-shadow--z2 sd-padding--2 sd-margin-b--3"
+                                                className="radius-md sd-panel-bg--000 shadow--z2 p-2 mb-3"
                                             >
                                                 <p>
                                                     Lorem ipsum, dolor sit amet consectetur adipisicing elit.
@@ -86,7 +86,7 @@ export default class QuickNavBarDoc extends React.Component<{}> {
                                             </Container>
                                             <Container
                                                 direction="column"
-                                                className="sd-radius--medium sd-panel-bg--000 sd-shadow--z2 sd-padding--2 sd-margin-b--3"
+                                                className="radius-md sd-panel-bg--000 shadow--z2 p-2 mb-3"
                                             >
                                                 <p>
                                                     Lorem ipsum, dolor sit amet consectetur adipisicing elit.
@@ -103,12 +103,12 @@ export default class QuickNavBarDoc extends React.Component<{}> {
                                             </Container>
                                         </SimpleListItem>
                                         <SimpleListItem stacked={true} id="section2">
-                                            <Heading type="h2" className="sd-padding--2">
+                                            <Heading type="h2" className="p-2">
                                                 Section 2
                                             </Heading>
                                             <Container
                                                 direction="column"
-                                                className="sd-radius--medium sd-panel-bg--000 sd-shadow--z2 sd-padding--2 sd-margin-b--3"
+                                                className="radius-md sd-panel-bg--000 shadow--z2 p-2 mb-3"
                                             >
                                                 <p>
                                                     Lorem ipsum, dolor sit amet consectetur adipisicing elit.
@@ -119,7 +119,7 @@ export default class QuickNavBarDoc extends React.Component<{}> {
                                             </Container>
                                             <Container
                                                 direction="column"
-                                                className="sd-radius--medium sd-panel-bg--000 sd-shadow--z2 sd-padding--2 sd-margin-b--3"
+                                                className="radius-md sd-panel-bg--000 shadow--z2 p-2 mb-3"
                                             >
                                                 <p>
                                                     Lorem ipsum, dolor sit amet consectetur adipisicing elit.
@@ -136,12 +136,12 @@ export default class QuickNavBarDoc extends React.Component<{}> {
                                             </Container>
                                         </SimpleListItem>
                                         <SimpleListItem stacked={true} id="section3">
-                                            <Heading type="h2" className="sd-padding--2">
+                                            <Heading type="h2" className="p-2">
                                                 Section 3
                                             </Heading>
                                             <Container
                                                 direction="column"
-                                                className="sd-radius--medium sd-panel-bg--000 sd-shadow--z2 sd-padding--2 sd-margin-b--3"
+                                                className="radius-md sd-panel-bg--000 shadow--z2 p-2 mb-3"
                                             >
                                                 <p>
                                                     Lorem ipsum, dolor sit amet consectetur adipisicing elit.
@@ -152,7 +152,7 @@ export default class QuickNavBarDoc extends React.Component<{}> {
                                             </Container>
                                             <Container
                                                 direction="column"
-                                                className="sd-radius--medium sd-panel-bg--000 sd-shadow--z2 sd-padding--2 sd-margin-b--3"
+                                                className="radius-md sd-panel-bg--000 shadow--z2 p-2 mb-3"
                                             >
                                                 <p>
                                                     Lorem ipsum, dolor sit amet consectetur adipisicing elit.
@@ -169,12 +169,12 @@ export default class QuickNavBarDoc extends React.Component<{}> {
                                             </Container>
                                         </SimpleListItem>
                                         <SimpleListItem stacked={true} id="section4">
-                                            <Heading type="h2" className="sd-padding--2">
+                                            <Heading type="h2" className="p-2">
                                                 Section 4
                                             </Heading>
                                             <Container
                                                 direction="column"
-                                                className="sd-radius--medium sd-panel-bg--000 sd-shadow--z2 sd-padding--2 sd-margin-b--3"
+                                                className="radius-md sd-panel-bg--000 shadow--z2 p-2 mb-3"
                                             >
                                                 <p>
                                                     Lorem ipsum, dolor sit amet consectetur adipisicing elit.
@@ -185,7 +185,7 @@ export default class QuickNavBarDoc extends React.Component<{}> {
                                             </Container>
                                             <Container
                                                 direction="column"
-                                                className="sd-radius--medium sd-panel-bg--000 sd-shadow--z2 sd-padding--2 sd-margin-b--3"
+                                                className="radius-md sd-panel-bg--000 shadow--z2 p-2 mb-3"
                                             >
                                                 <p>
                                                     Lorem ipsum, dolor sit amet consectetur adipisicing elit.

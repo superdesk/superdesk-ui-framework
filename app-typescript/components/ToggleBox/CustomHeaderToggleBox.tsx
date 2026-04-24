@@ -73,7 +73,7 @@ export class CustomHeaderToggleBox extends React.PureComponent<IPropsCustomHeade
     };
 
     render() {
-        const classes = classNames('sd-shadow--z1 new-collapse-box', {
+        const classes = classNames('shadow--z1 new-collapse-box', {
             'new-collapse-box--open': this.state.isOpen,
         });
         const {isOpen} = this.state;

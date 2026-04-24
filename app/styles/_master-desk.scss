@@ -10,7 +10,7 @@ $board-header-border-color: var(--color-kanban-border);
 }
 
 .sd-board__header {
-    padding-block-end: var(--space--0-5);
+    padding-block-end: var(--space-0-5);
     grid-row: 1/2;
     position: relative;
     min-height: 2rem;
@@ -43,7 +43,7 @@ $board-header-border-color: var(--color-kanban-border);
 }
 
 .sd-board__content-block {
-    box-shadow: var(--sd-shadow--z2);
+    box-shadow: var(--shadow-z2);
     border-radius: dimensions.$border-radius__base--x-small;
     background-color: var(--sd-item__main-Bg);
     display: flex;
@@ -55,7 +55,7 @@ $board-header-border-color: var(--color-kanban-border);
     cursor: pointer;
 
     &:hover {
-       box-shadow: var(--sd-shadow--z3);
+       box-shadow: var(--shadow-z3);
        outline: 1px solid var(--sd-colour-interactive--alpha-50);
     }
 }
@@ -66,8 +66,8 @@ $board-header-border-color: var(--color-kanban-border);
 }
 
 .sd-board__list-item {
-    padding-inline: var(--space--1-5);
-    padding-block: var(--space--1);
+    padding-inline: var(--space-1-5);
+    padding-block: var(--space-1);
     border-block-end: 1px solid var(--sd-colour-line--light);
     display: flex;
     flex-direction: row;
@@ -104,11 +104,11 @@ $board-header-border-color: var(--color-kanban-border);
 }
 
 .sd-board__list-item-badge {
-    margin-inline-end: var(--space--0-5);
+    margin-inline-end: var(--space-0-5);
 }
 
 .sd-board__item-count--large {
-    margin-inline-end: var(--space--1);
+    margin-inline-end: var(--space-1);
     color: var(--color-text-muted);
     font-size: 3.6rem;
     font-weight: 300;
@@ -254,7 +254,7 @@ input.sd-inset-search__input {
 }
 
 .sd-board__subheader {
-    padding-block-end: var(--space--0-5);
+    padding-block-end: var(--space-0-5);
     position: relative;
     min-height: 2rem;
     display: flex;
@@ -282,7 +282,7 @@ input.sd-inset-search__input {
 }
 
 .sd-list-item-group + .sd-board__subheader {
-    margin-block-start: var(--space--2);
+    margin-block-start: var(--space-2);
 }
 
 .sd-kanban-list {

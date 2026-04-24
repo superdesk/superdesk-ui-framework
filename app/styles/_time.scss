@@ -10,7 +10,7 @@
     position: relative;
     &:has(.time-picker__icon-wrapper) {
         .sd-input__input:not(.p-calendar) {
-            padding-inline-end: var(--space--4);
+            padding-inline-end: var(--space-4);
         }
     }
     .time-picker__icon-wrapper {
@@ -18,8 +18,8 @@
         height: 2.4rem;
         width: 2.4rem;
         position: absolute;
-        inset-block-start: var(--space--0-5);
-        inset-inline-end: var(--space--0-5);
+        inset-block-start: var(--space-0-5);
+        inset-inline-end: var(--space-0-5);
         display: flex;
         align-items: center;
         justify-content: center;

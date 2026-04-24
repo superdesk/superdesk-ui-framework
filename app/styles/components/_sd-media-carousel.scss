@@ -90,7 +90,7 @@
     width: 3.6rem;
     box-shadow: 0 0 6px rgba(0,0,0,.25), 0 0 1px 1px rgba(0,0,0,.12);
     color: colors.$sd-text;
-    transition: buttons.$button-transition;
+    transition: var(--button-transition);
     background-color: $background;
     z-index: 3;
 
@@ -223,7 +223,7 @@
     height: 1.4rem;
     width: 1.4rem;
     margin: 0.6rem;
-    transition: buttons.$button-transition;
+    transition: var(--button-transition);
 }
 
 .sd-media-carousel__page-indicator--selected {

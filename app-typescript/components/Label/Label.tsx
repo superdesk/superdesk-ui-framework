@@ -1,6 +1,6 @@
 import * as React from 'react';
 import classNames from 'classnames';
-import {getTextColor} from '../helpers';
+import {getTextColor} from '../../helpers';
 
 interface IProps {
     text: string;

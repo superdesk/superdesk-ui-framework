@@ -1,8 +1,8 @@
 import * as React from 'react';
 import classNames from 'classnames';
-import {Icon} from './Icon';
-import {Spinner} from './Spinner';
-import {Tooltip} from './Tooltip';
+import {Icon} from '../Icon';
+import {Spinner} from '../Spinner';
+import {Tooltip} from '../Tooltip';
 
 interface IPropsButton {
     text: string;
@@ -51,8 +51,8 @@ export class Button extends React.PureComponent<IPropsButton> {
             'btn--icon-only': this.props.iconOnly,
             'btn--ui-dark': this.props.theme === 'dark',
             'btn--icon-only-circle': this.props.shape === 'round' && this.props.iconOnly,
-            'sd-flex-justify-start': this.props.textAlign === 'start',
-            'sd-flex-justify-end': this.props.textAlign === 'end',
+            'justify-start': this.props.textAlign === 'start',
+            'justify-end': this.props.textAlign === 'end',
         });
 
         return (

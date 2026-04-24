@@ -4,13 +4,11 @@ declare module '*.svg' {
 }
 
 declare module '*/_big-icon-font.scss' {
-    const content: {icon: string};
-    export default content;
+    export const icon: string;
 }
 
 declare module '*/_icon-font.scss' {
-    const content: {icon: string};
-    export default content;
+    export const icon: string;
 }
 
 declare module '*.scss' {

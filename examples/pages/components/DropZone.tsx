@@ -69,7 +69,7 @@ export default class DropZoneDoc extends React.Component<IProps> {
 
                         // Usage examples
 
-                        <Container gap="large" className='sd-border--medium sd-font-size--medium sd-padding--2 sd-radius--large'>
+                        <Container gap="large" className='border-medium text-md p-2 radius-lg'>
                             <span>Curabitur blandit tempus porttitor.</span>
                             <Button text="Test button" type="primary" onClick={()=> false} />
                             <Button text="Test button" type="highlight" onClick={()=> false} />
@@ -79,7 +79,7 @@ export default class DropZoneDoc extends React.Component<IProps> {
                             </ButtonGroup>
                         </Container>
 
-                        <Container gap="large" direction='column' className='sd-radius--medium sd-panel-bg--000 sd-shadow--z2 sd-padding--3 sd-state--focus'>
+                        <Container gap="large" direction='column' className='radius-md sd-panel-bg--000 shadow--z2 p-3 sd-state--focus'>
                             <Heading type='h3'>Curabitur blandit tempus porttitor.</Heading>
                             <Text color='light'>
                                 Praesent commodo cursus magna, vel scelerisque nisl consectetur et...
@@ -90,7 +90,7 @@ export default class DropZoneDoc extends React.Component<IProps> {
                             </ButtonGroup>
                         </Container>
 
-                        <Container gap="large" theme='dark-ui' direction='column' className='sd-radius--medium sd-panel-bg--000 sd-shadow--z2 sd-padding--3 sd-state--focus'>
+                        <Container gap="large" theme='dark-ui' direction='column' className='radius-md sd-panel-bg--000 shadow--z2 p-3 sd-state--focus'>
                         <Heading type='h3'>Curabitur blandit tempus porttitor.</Heading>
                         <Text color='light'>
                             Praesent commodo cursus magna, vel scelerisque nisl consectetur et...

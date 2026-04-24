@@ -39,7 +39,7 @@ export default class LoadMoreIndicatorDoc extends React.Component<{}, IState> {
                 <Markup.ReactMarkup>
                     <Markup.ReactMarkupPreview>
                         <p className="docs-page__paragraph">// Default with progress counter</p>
-                        <ul className="sd-list-item-group sd-shadow--z1">
+                        <ul className="sd-list-item-group shadow--z1">
                             <li className="sd-list-item">
                                 <div className="sd-list-item__column">Item 1</div>
                             </li>
@@ -71,7 +71,7 @@ export default class LoadMoreIndicatorDoc extends React.Component<{}, IState> {
                 <Markup.ReactMarkup>
                     <Markup.ReactMarkupPreview>
                         <p className="docs-page__paragraph">// Without progress counter & loader size (small)</p>
-                        <ul className="sd-list-item-group sd-shadow--z1">
+                        <ul className="sd-list-item-group shadow--z1">
                             <li className="sd-list-item">
                                 <div className="sd-list-item__column">Item 1</div>
                             </li>
@@ -103,7 +103,7 @@ export default class LoadMoreIndicatorDoc extends React.Component<{}, IState> {
                 <Markup.ReactMarkup>
                     <Markup.ReactMarkupPreview>
                         <p className="docs-page__paragraph">// Custom text & loader size (large)</p>
-                        <ul className="sd-list-item-group sd-shadow--z1">
+                        <ul className="sd-list-item-group shadow--z1">
                             <li className="sd-list-item">
                                 <div className="sd-list-item__column">Item 1</div>
                             </li>
