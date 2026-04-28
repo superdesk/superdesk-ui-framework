@@ -16,3 +16,4 @@ package-lock.json
 *storybook.log
 storybook-static
 .claude/worktrees/
+app/img/icons/sprite.svg

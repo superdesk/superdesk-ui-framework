@@ -4,10 +4,11 @@ Guidance for Claude Code (claude.ai/code) when working in this repository.
 
 ## Core Rules
 
-1. NEVER use inline styles — all styling lives in SCSS files in app/styles/
+1. NEVER use inline styles — all styling lives in SCSS files in app/styles/. This applies everywhere without exception, including `.stories.tsx` files and any other demo or example code.
 2. NEVER hardcode values — always use a CSS variable from the token system
 3. Token hierarchy: primitive → semantic → component; use semantic tokens (--color-*, --space-*, --text-size-*, --radius-*) in components; never use primitives directly
 4. Always use logical properties (padding-inline, margin-block-end, etc. instead of left/right/top/bottom)
+5. For layout and typography in JSX, reach for utility classes from `app/styles/utilities/` first (flex, gap, text size, text color, spacing, etc.) before considering any other approach.
 
 ---
 

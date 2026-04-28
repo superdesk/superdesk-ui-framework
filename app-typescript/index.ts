@@ -51,6 +51,8 @@ export {SlidingToolbar} from './components/SlidingToolbar';
 export {StrechBar} from './components/StrechBar';
 export {PropsList, Prop} from './components/PropsList';
 export {Icon} from './components/Icon';
+export {IconV2} from './components/IconV2';
+export type {IIconV2Props} from './components/IconV2';
 export {Divider} from './components/Divider';
 export {ContentDivider} from './components/ContentDivider';
 export {HeadingText} from './components/HeadingText';
