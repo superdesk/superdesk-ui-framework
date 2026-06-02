@@ -74,20 +74,22 @@ export const Playground: Story = {
         align: 'start',
     } as Story['args'],
     render: ({children: _children, ...args}) => (
-        <ButtonGroup {...args}>
-            <Button text="One" style="hollow" onClick={noop} />
-            <Button text="Two" style="hollow" onClick={noop} />
-        </ButtonGroup>
+        <div className="d-flex p-1 border-strong border-dashed radius-md" style={{width: '600px'}}>
+            <ButtonGroup {...args}>
+                <Button text="One" style="hollow" onClick={noop} />
+                <Button text="Two" style="hollow" onClick={noop} />
+            </ButtonGroup>
+        </div>
     ),
 };
 
 // 2. Horizontal alignment
 export const HorizontalAlignment = {
     render: () => (
-        <div style={{display: 'flex', flexDirection: 'column', gap: '16px', width: '600px'}}>
+        <div className="d-flex flex-col gap-2" style={{width: '600px'}}>
             <div>
-                <div style={{marginBottom: '8px', fontSize: '12px', color: 'var(--color-text-lighter)'}}>Start (default)</div>
-                <div style={{display: 'flex'}}>
+                <div className="mb-1 text-xs text-color-muted">Start (default)</div>
+                <div className="d-flex p-1 border-strong border-dashed radius-md">
                     <ButtonGroup align="start">
                         <Button text="One" style="hollow" onClick={noop} />
                         <Button text="Two" style="hollow" onClick={noop} />
@@ -95,8 +97,8 @@ export const HorizontalAlignment = {
                 </div>
             </div>
             <div>
-                <div style={{marginBottom: '8px', fontSize: '12px', color: 'var(--color-text-lighter)'}}>End</div>
-                <div style={{display: 'flex'}}>
+                <div className="mb-1 text-xs text-color-muted">End</div>
+                <div className="d-flex p-1 border-strong border-dashed radius-md">
                     <ButtonGroup align="end">
                         <Button text="Cancel" style="hollow" onClick={noop} />
                         <Button text="Save" type="primary" onClick={noop} />
@@ -104,8 +106,8 @@ export const HorizontalAlignment = {
                 </div>
             </div>
             <div>
-                <div style={{marginBottom: '8px', fontSize: '12px', color: 'var(--color-text-lighter)'}}>Center</div>
-                <div style={{display: 'flex'}}>
+                <div className="mb-1 text-xs text-color-muted">Center</div>
+                <div className="d-flex p-1 border-strong border-dashed radius-md">
                     <ButtonGroup align="center">
                         <Button text="One" style="hollow" onClick={noop} />
                         <Button text="Two" style="hollow" onClick={noop} />
@@ -113,8 +115,8 @@ export const HorizontalAlignment = {
                 </div>
             </div>
             <div>
-                <div style={{marginBottom: '8px', fontSize: '12px', color: 'var(--color-text-lighter)'}}>Start + Center + End</div>
-                <div style={{display: 'flex'}}>
+                <div className="mb-1 text-xs text-color-muted">Start + Center + End</div>
+                <div className="d-flex p-1 border-strong border-dashed radius-md">
                     <ButtonGroup align="start">
                         <Button text="One" style="hollow" onClick={noop} />
                         <Button text="Two" style="hollow" onClick={noop} />
@@ -144,15 +146,15 @@ export const HorizontalAlignment = {
 // 3. With IconButtons
 export const WithIconButtons = {
     render: () => (
-        <div style={{display: 'flex', flexDirection: 'column', gap: '12px', width: '300px'}}>
-            <div style={{display: 'flex'}}>
+        <div className="d-flex flex-col gap-1-5" style={{width: '300px'}}>
+            <div className="d-flex p-1 border-strong border-dashed radius-md">
                 <ButtonGroup align="start">
                     <IconButton icon="home" ariaValue="Home" onClick={noop} />
                     <IconButton icon="bell" ariaValue="Notifications" onClick={noop} />
                     <IconButton icon="heart" ariaValue="Favourites" onClick={noop} />
                 </ButtonGroup>
             </div>
-            <div style={{display: 'flex'}}>
+            <div className="d-flex p-1 border-strong border-dashed radius-md">
                 <ButtonGroup align="end">
                     <IconButton icon="trash" ariaValue="Delete" onClick={noop} />
                     <IconButton icon="pencil" ariaValue="Edit" onClick={noop} />
@@ -174,7 +176,7 @@ export const WithIconButtons = {
 // 4. Vertical orientation
 export const Vertical = {
     render: () => (
-        <div style={{width: '200px'}}>
+        <div className="p-1 border-strong border-dashed radius-md" style={{width: '200px'}}>
             <ButtonGroup orientation="vertical">
                 <Button text="One" style="hollow" onClick={noop} />
                 <Button text="Two" style="hollow" onClick={noop} />
@@ -196,8 +198,8 @@ export const Vertical = {
 // 5. Divider — basic usage
 export const WithDivider = {
     render: () => (
-        <div style={{display: 'flex', flexDirection: 'column', gap: '12px'}}>
-            <div style={{display: 'flex'}}>
+        <div className="d-flex flex-col gap-1-5">
+            <div className="d-flex p-1 border-strong border-dashed radius-md">
                 <ButtonGroup align="start">
                     <Button text="One" style="hollow" onClick={noop} />
                     <Button text="Two" style="hollow" onClick={noop} />
@@ -206,7 +208,7 @@ export const WithDivider = {
                     <Button text="Four" style="hollow" onClick={noop} />
                 </ButtonGroup>
             </div>
-            <div style={{display: 'flex'}}>
+            <div className="d-flex p-1 border-strong border-dashed radius-md">
                 <ButtonGroup align="end">
                     <Button text="One" style="hollow" onClick={noop} />
                     <Button text="Two" style="hollow" onClick={noop} />
@@ -215,7 +217,7 @@ export const WithDivider = {
                     <Button text="Save" type="primary" onClick={noop} />
                 </ButtonGroup>
             </div>
-            <div style={{display: 'flex'}}>
+            <div className="d-flex p-1 border-strong border-dashed radius-md">
                 <ButtonGroup align="center">
                     <IconButton icon="undo" ariaValue="Undo" onClick={noop} />
                     <IconButton icon="redo" ariaValue="Redo" onClick={noop} />
@@ -246,7 +248,7 @@ export const WithDivider = {
 // 6. Divider — vertical orientation
 export const DividerVertical = {
     render: () => (
-        <div style={{width: '200px'}}>
+        <div className="p-1 border-strong border-dashed radius-md" style={{width: '200px'}}>
             <ButtonGroup orientation="vertical">
                 <Button text="One" onClick={noop} />
                 <Button text="Two" onClick={noop} />

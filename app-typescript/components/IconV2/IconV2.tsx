@@ -39,12 +39,14 @@ export function IconV2({name, size = 'small', className, ariaLabel}: IIconV2Prop
         ? {'aria-label': ariaLabel}
         : {'aria-hidden': true as const};
 
+    const classes = ['sd-icon-v2', className].filter(Boolean).join(' ');
+
     return (
         <svg
             width={px}
             height={px}
             focusable="false"
-            className={className}
+            className={classes}
             {...ariaProps}
         >
             <use href={`#icon-${name}`} />

@@ -36,7 +36,31 @@ const preview: Preview = {
     parameters: {
         options: {
             storySort: {
-                order: ['Basic Components', 'Components', 'Demos'],
+                order: [
+                    'Basic Components',
+                    [
+                        'Alert',
+                        'Badge',
+                        'Button',
+                        'ButtonGroup',
+                        'IconV2',
+                        [
+                            'Docs',
+                            'Playground',
+                            'Sizes',
+                            'Color Inheritance',
+                            'Icon Browser',
+                            'Icon Workflow',
+                            'Sandbox',
+                        ],
+                        'IconButton',
+                        'IconLabel',
+                        'Label',
+                        'StateLabel',
+                    ],
+                    'Components',
+                    'Demos',
+                ],
             },
         },
         // Control which props get action logs

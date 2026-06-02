@@ -33,7 +33,7 @@ const symbols = svgFiles.map((file) => {
 
     // Forward presentation attributes from the outer <svg> to the <symbol> so
     // inner paths that rely on inheritance (e.g. stroke, fill, stroke-width) still work.
-    const INHERITED_ATTRS = ['fill', 'stroke', 'stroke-width', 'stroke-linecap', 'stroke-linejoin'];
+    const INHERITED_ATTRS = ['fill', 'stroke', 'stroke-linecap', 'stroke-linejoin'];
     const inherited = INHERITED_ATTRS.map((attr) => {
         const m = outerSvgAttrs.match(new RegExp(`${attr}="([^"]+)"`));
         return m ? ` ${attr}="${m[1]}"` : '';

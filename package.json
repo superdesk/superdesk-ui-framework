@@ -23,6 +23,7 @@
         "watch": "webpack --watch --config tasks/webpack.prod.js & tsc --watch",
         "build": "npm run build:icons && tsc -p tsconfig.json --noEmit && webpack --config tasks/webpack.prod.js && tsc && npm run build-storybook && npm run copy-storybook",
         "build:icons": "node scripts/build-icons.js",
+        "clean:icons-sandbox": "node scripts/clean-sandbox-icons.js",
         "build-ui": "webpack && tsc && npm run lint",
         "playground-lint": "tsc -p examples/pages/playgrounds/react-playgrounds --noEmit",
         "format-code": "npx prettier . --write",

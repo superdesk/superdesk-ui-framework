@@ -3,6 +3,7 @@
 
 .sd-avatar {
     display: block;
+    container-type: inline-size;
     position: relative; // required for absolutely positioned indicators
 
     &.sd-avatar--indicator-status--offline {
@@ -228,7 +229,7 @@
 .sd-avatar--x-small {
     height: 20px;
     width: 20px;
-    font-size: 1rem;
+    //font-size: 1rem;
 
     .sd-avatar--indicator-admin {
         inset-block-start: -4px;
@@ -239,7 +240,7 @@
 .sd-avatar--small {
     height: 24px;
     width: 24px;
-    font-size: 1rem;
+    //font-size: 1rem;
 
     .sd-avatar--indicator-admin {
         inset-block-start: -4px;
@@ -250,13 +251,13 @@
 .sd-avatar--medium {
     height: 30px;
     width: 30px;
-    font-size: 1.4rem;
+    //font-size: 1.4rem;
 }
 
 .sd-avatar--large {
     height: 48px;
     width: 48px;
-    font-size: 1.8rem;
+    //font-size: 1.8rem;
 
     .sd-avatar--indicator-status--offline,
     .sd-avatar--indicator-status--online {
@@ -277,7 +278,7 @@
 .sd-avatar--x-large {
     height: 96px;
     width: 96px;
-    font-size: 3.2rem;
+    //font-size: 3.2rem;
 
     .sd-avatar--indicator-status--offline,
     .sd-avatar--indicator-status--online {
@@ -305,7 +306,7 @@
 .sd-avatar--xx-large {
     height: 120px;
     width: 120px;
-    font-size: 4rem;
+    //font-size: 4rem;
 
     .sd-avatar--indicator-status--offline,
     .sd-avatar--indicator-status--online {
@@ -520,4 +521,16 @@
             }
         }
     }
+}
+
+// Font size based on container size
+.sd-avatar-content--text span[data-len="1"],
+.sd-avatar-content--text span[data-len="2"] {
+    font-size: clamp(0.8rem, 42cqi, 6.4rem);
+}
+.sd-avatar-content--text span[data-len="3"] {
+    font-size: clamp(0.7rem, 33cqi, 4.8rem);
+}
+.sd-avatar-content--number {
+    font-size: clamp(1rem, 33cqi, 2.4rem);
 }

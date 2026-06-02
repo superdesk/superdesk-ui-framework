@@ -7,9 +7,10 @@ interface IPropsTextAvatar extends IPropsBase {
 
 export class AvatarContentText extends React.PureComponent<IPropsTextAvatar> {
     render() {
+        const initials = this.props.text.slice(0, 3);
         return (
             <span className="sd-avatar-content sd-avatar-content--text" title={this.props.tooltipText}>
-                <span>{this.props.text.slice(0, 3)}</span>
+                <span data-len={initials.length}>{initials}</span>
             </span>
         );
     }
