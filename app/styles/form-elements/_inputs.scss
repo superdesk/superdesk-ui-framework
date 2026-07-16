@@ -11,7 +11,7 @@
 @mixin Line-input-base {
     @include mixins.appearance-reset();
     width: 100%;
-    color: var(--color-text);
+    color: var(--color-text-default);
     border: 0;
     border-block-end: 1px solid var(--color-input-border);
     font-size: 1.4rem;
@@ -239,7 +239,7 @@
             z-index: 2;
 
             option {
-                color: var(--color-text);
+                color: var(--color-text-default);
                 font-size: 1.4rem;
                 line-height: 2rem;
                 background-color: var(--color-dropdown-menu-Bg);
@@ -903,7 +903,7 @@ input[type="color" i].sd-input__color-input::-webkit-color-swatch {
             font-weight: normal;
             font-variant: normal;
             text-transform: none;
-            color: var(--color-text);
+            color: var(--color-text-default);
             -webkit-font-smoothing: antialiased;
             margin-inline-end: var(--space-1);
             pointer-events: none;
@@ -1153,7 +1153,7 @@ input[type="color" i].sd-input__color-input::-webkit-color-swatch {
         line-height: 2.4rem;
 
         option {
-            color: var(--color-text);
+            color: var(--color-text-default);
             font-size: 1.4rem !important;
             line-height: 2rem;
             background-color: var(--color-dropdown-menu-Bg);
@@ -1174,7 +1174,7 @@ input[type="color" i].sd-input__color-input::-webkit-color-swatch {
         line-height: 3.2rem;
 
         option {
-            color: var(--color-text);
+            color: var(--color-text-default);
             font-size: 1.4rem !important;
             line-height: 2rem;
             background-color: var(--color-dropdown-menu-Bg);
@@ -1344,7 +1344,7 @@ input[type="color" i].sd-input__color-input::-webkit-color-swatch {
         background-color: transparent;
         display: inline-block;
         text-align: end;
-        color: var(--color-text);
+        color: var(--color-text-default);
         width: 2.5ch;
         height: 3.2rem;
         font-size: 1.4rem;

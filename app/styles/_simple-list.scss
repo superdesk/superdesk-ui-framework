@@ -16,7 +16,7 @@ $simple-list-border-color: colors.$neutral-border-color;
         flex-direction: row;
         align-items: center;
         gap: var(--gap-1);
-        color: var(--color-text);
+        color: var(--color-text-default);
 
         [class^="icon-"], [class*=" icon-"] {
             flex-grow: 0;

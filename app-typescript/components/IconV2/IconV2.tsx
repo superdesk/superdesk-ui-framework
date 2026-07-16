@@ -4,9 +4,9 @@ import {spriteContent} from './sprite';
 const iconSizes = {
     'x-small': 12,
     'small': 16,
-    'large': 24,
-    'x-large': 32,
-    'xx-large': 48,
+    'medium': 24,
+    'large': 32,
+    'x-large': 48,
 } as const;
 
 export interface IIconV2Props {
@@ -16,17 +16,20 @@ export interface IIconV2Props {
     ariaLabel?: string;
 }
 
-let spriteInjected = false;
+const SPRITE_ID = 'sd-icon-v2-sprite';
 
 function injectSprite(): void {
-    if (spriteInjected || typeof document === 'undefined' || spriteContent === '') {
+    if (typeof document === 'undefined' || spriteContent === '') {
         return;
     }
-    spriteInjected = true;
+    if (document.getElementById(SPRITE_ID) != null) {
+        return;
+    }
     const container = document.createElement('div');
     container.innerHTML = spriteContent;
-    const svgEl = container.firstChild;
+    const svgEl = container.firstChild as HTMLElement | null;
     if (svgEl) {
+        svgEl.id = SPRITE_ID;
         document.body.insertBefore(svgEl, document.body.firstChild);
     }
 }

@@ -75,7 +75,7 @@ export class ThemeSelector extends React.Component<IProps> {
                                         <rect height="3" rx="1.5" width="11" x="130" y="58" />
                                         <rect height="3" rx="1.5" width="18" x="110" y="58" />
                                     </g>
-                                    <g fill="var(--color-text)">
+                                    <g fill="var(--color-text-default)">
                                         <rect height="4" rx="2" width="11" x="29" y="31" />
                                         <rect height="4" rx="2" width="14" x="70" y="31" />
                                         <rect height="4" rx="2" width="23" x="43" y="31" />

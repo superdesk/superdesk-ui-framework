@@ -2,7 +2,7 @@
     box-sizing: border-box;
     margin: 0;
     padding: 0;
-    color: var(--color-text);
+    color: var(--color-text-default);
     list-style: none;
     border-block-end: 0;
     border-inline-start: 0;
@@ -13,7 +13,7 @@
     &.sd-content-divider--with-text {
         --text-size: var(--text-size-medium);
         display: flex;
-        color: var(--color-text);
+        color: var(--color-text-default);
         font-weight: 500;
         font-size: var(--text-size);
         white-space: nowrap;

@@ -21,7 +21,7 @@ const meta = {
         name: {control: 'select', options: iconNames, description: 'Icon name (matches filename without .svg extension)'},
         size: {
             control: 'select',
-            options: ['x-small', 'small', 'large', 'x-large', 'xx-large'],
+            options: ['x-small', 'small', 'medium', 'large', 'x-large'],
             description: 'Icon size',
             table: {defaultValue: {summary: 'small'}},
         },
@@ -39,7 +39,7 @@ type Story = StoryObj<typeof meta>;
 export const Playground: Story = {
     args: {
         name: iconNames[0] ?? 'arrow-right',
-        size: 'large',
+        size: 'medium',
     },
 };
 
@@ -48,7 +48,7 @@ export const Sizes = {
         const name = iconNames[0] ?? 'arrow-right';
         return (
             <div className="d-flex gap-3 items-center flex-wrap">
-                {(['x-small', 'small', 'large', 'x-large', 'xx-large'] as const).map((size) => (
+                {(['x-small', 'small', 'medium', 'large', 'x-large'] as const).map((size) => (
                     <div key={size} className="d-flex flex-col items-center gap-1">
                         <IconV2 name={name} size={size} ariaLabel={`${name} ${size}`} />
                         <span className="text-xs">{size}</span>
@@ -61,7 +61,7 @@ export const Sizes = {
         controls: {disable: true},
         docs: {
             description: {
-                story: 'All five size variants: x-small (12px), small (16px), large (24px), x-large (32px), xx-large (48px).',
+                story: 'All five size variants: x-small (12px), small (16px), medium (24px), large (32px), x-large (48px).',
             },
         },
     },
@@ -71,7 +71,7 @@ export const ColorInheritance = {
     render: () => {
         const name = iconNames[0] ?? 'arrow-right';
         const colorClasses: Array<{label: string; className: string}> = [
-            {label: 'text-color-normal', className: 'text-color-normal'},
+            {label: 'text-color-default', className: 'text-color-default'},
             {label: 'text-color-muted', className: 'text-color-muted'},
             {label: 'text-color-primary', className: 'text-color-primary'},
             {label: 'text-color-success', className: 'text-color-success'},
@@ -83,7 +83,7 @@ export const ColorInheritance = {
             <div className="d-flex gap-3 items-center flex-wrap">
                 {colorClasses.map(({label, className}) => (
                     <div key={label} className={`d-flex flex-col items-center gap-1 ${className}`}>
-                        <IconV2 name={name} size="x-large" ariaLabel={`${name} ${label}`} />
+                        <IconV2 name={name} size="large" ariaLabel={`${name} ${label}`} />
                         <span className="text-xs">{label}</span>
                     </div>
                 ))}
@@ -108,13 +108,13 @@ export const IconWorkflow = {
 
             <section className="d-flex flex-col gap-2">
                 <h3 className="text-base font-semibold">Sandbox</h3>
-                <p className="text-sm text-color-normal">
+                <p className="text-sm text-color-default">
                     The sandbox is a staging area for inspecting new SVG files <strong>before</strong> they
                     are cleaned up and moved into the production icon set. Drop raw <code>.svg</code> files —
                     straight from a design tool or icon library — into <code>app/img/icons-sandbox/</code>.
                     They appear immediately in the <strong>IconV2 / Sandbox</strong> story without any manual imports.
                 </p>
-                <p className="text-sm text-color-normal">
+                <p className="text-sm text-color-default">
                     The sandbox story renders each icon at all five sizes and exposes a <strong>color control</strong> so
                     you can verify that strokes and fills correctly inherit <code>currentColor</code>. If any shape
                     stays a hardcoded colour when you change the control, the icon needs cleaning.
@@ -148,11 +148,11 @@ export const IconWorkflow = {
 
                 <div className="d-flex flex-col gap-1">
                     <h4 className="text-sm font-semibold">Clean sandbox icons</h4>
-                    <p className="text-sm text-color-normal">
+                    <p className="text-sm text-color-default">
                         Runs an automated transform pipeline over every <code>.svg</code> in{' '}
                         <code>app/img/icons-sandbox/</code> in place:
                     </p>
-                    <ul className="text-sm text-color-normal ms-4 d-flex flex-col gap-0-5">
+                    <ul className="text-sm text-color-default ms-4 d-flex flex-col gap-0-5">
                         <li>Removes <code>&lt;style&gt;</code> blocks, inline <code>style=""</code> and <code>class=""</code> attributes</li>
                         <li>Normalises hardcoded stroke and fill colours to <code>currentColor</code></li>
                         <li>Normalises <code>stroke-width</code> to <code>1.5</code></li>
@@ -165,7 +165,7 @@ export const IconWorkflow = {
 
                 <div className="d-flex flex-col gap-1">
                     <h4 className="text-sm font-semibold">Build the sprite</h4>
-                    <p className="text-sm text-color-normal">
+                    <p className="text-sm text-color-default">
                         Reads every <code>.svg</code> in <code>app/img/icons/</code>, compiles them into a{' '}
                         <code>&lt;symbol&gt;</code>-based sprite, and writes two outputs: <code>app/img/icons/sprite.svg</code> and{' '}
                         <code>app-typescript/components/IconV2/sprite.ts</code>. Run whenever you add, remove,
@@ -177,12 +177,12 @@ export const IconWorkflow = {
 
             <section className="d-flex flex-col gap-2">
                 <h3 className="text-base font-semibold">How the SVG sprite works</h3>
-                <p className="text-sm text-color-normal">
+                <p className="text-sm text-color-default">
                     Each source SVG is converted into a <code>&lt;symbol&gt;</code> element keyed by filename
                     (e.g. <code>id="icon-arrow-right"</code>) and collected into a single hidden <code>&lt;svg&gt;</code>.
                     The sprite is inlined as a TypeScript string in <code>sprite.ts</code> and bundled with the component.
                 </p>
-                <p className="text-sm text-color-normal">
+                <p className="text-sm text-color-default">
                     On the first render of any <code>IconV2</code> instance the sprite is injected once into the top
                     of <code>&lt;body&gt;</code>. Each icon references its symbol via{' '}
                     <code>{'<use href="#icon-{name}" />'}</code>. A consuming application needs no extra setup —
@@ -192,7 +192,7 @@ export const IconWorkflow = {
 
             <section className="d-flex flex-col gap-2">
                 <h3 className="text-base font-semibold">Changing stroke width globally</h3>
-                <p className="text-sm text-color-normal">
+                <p className="text-sm text-color-default">
                     All icons inherit their stroke width from the CSS custom property{' '}
                     <code>--icon-stroke-width</code> (default: <code>1.5</code>). Override it on any ancestor
                     element to change all icons within that scope:

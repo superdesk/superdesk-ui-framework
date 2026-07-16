@@ -128,6 +128,11 @@
     --form-element-height-medium: var(--space-4);
     --form-element-height-default: var(--form-element-height-medium);
 
+    // MOTION
+    --duration-fast: 150ms;
+    --duration-medium: 200ms;
+    --easing-standard: cubic-bezier(0.4, 0, 0.2, 1);
+
     // TRANSITIONS
     --transition__menu-item: background-color ease 0.1s
 }

@@ -244,7 +244,7 @@ export class Colors extends React.Component<IProps, IState> {
 
                         <div className="surface-color-swatch_grid mb-1">
                             <div className="surface-color-swatch_item surface-color-muted">
-                                <span className="text-color-normal">Text normal</span>
+                                <span className="text-color-default">Text normal</span>
                             </div>
                             <div className="surface-color-swatch_item surface-color-muted">
                                 <span className="text-color-muted">Text muted</span>
@@ -1073,6 +1073,46 @@ export class Colors extends React.Component<IProps, IState> {
                                     className="color-swatch_item"
                                 ></div>
                             </div>
+                        </div>
+                        <hr />
+
+                        <Heading type="h4" color="light" className="mt-3">
+                            Old surface colors to new
+                        </Heading>
+
+                        <div className="d-flex flex-col">
+                            <div className="surface-color-swatch_grid surface-color-swatch_grid--large">
+                                <div
+                                    style={{backgroundColor: 'var(--sd-colour-panel-bg--000)'}}
+                                    className="surface-color-swatch_item"
+                                >--sd-colour-panel-bg--000</div>
+                                <div className="surface-color-swatch_item surface-color-base">--color-surface-base</div>
+                            </div>
+                            <div className="surface-color-swatch_grid surface-color-swatch_grid--large">
+                                <div
+                                    style={{backgroundColor: 'var(--sd-colour-panel-bg--100)'}}
+                                    className="surface-color-swatch_item"
+                                >--sd-colour-panel-bg--100</div>
+                                <div className="surface-color-swatch_item surface-color-muted">--color-surface-muted</div>
+                            </div>
+                            <div className="surface-color-swatch_grid surface-color-swatch_grid--large">
+                                <div
+                                    style={{backgroundColor: 'var(--sd-colour-panel-bg--200)'}}
+                                    className="surface-color-swatch_item"
+                                >--sd-colour-panel-bg--200</div>
+                                <div className="surface-color-swatch_item surface-color-subdued">--color-surface-subdued</div>
+                            </div>
+
+                            <div className="surface-color-swatch_grid surface-color-swatch_grid--large">
+                                <div
+                                    style={{backgroundColor: 'var(--sd-colour-panel-bg--300)'}}
+                                    className="surface-color-swatch_item"
+                                >--sd-colour-panel-bg--300</div>
+                                <div className="surface-color-swatch_item surface-color-dimmed">--color-surface-dimmed</div>
+                            </div>
+
+                            
+
                         </div>
                         <hr />
                     </Components.MainPanel>

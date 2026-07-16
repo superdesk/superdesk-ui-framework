@@ -212,7 +212,7 @@ $focus-box-shadow:              0 0 0 3px colors.$sd-colour--focus-shadow;
         padding-inline-end: 5px;
         padding-inline-start: 5px;
         transition: all 0.2s ease;
-        color: var(--color-text);
+        color: var(--color-text-default);
         background-color: var(--sd-colour-bg__searchbar);
 
         &:hover {
@@ -643,11 +643,11 @@ $focus-box-shadow:              0 0 0 3px colors.$sd-colour--focus-shadow;
         height: var(--form-element-height-default);
         padding: 0.7rem 1.5rem;
         border-radius: dimensions.$border-radius__base--small;
-        color: var(--color-text);
+        color: var(--color-text-default);
         transition: all 0.3s cubic-bezier(0.55, 0, 0.55, 0.2);
 
         .dropdown__caret {
-            border-top-color: var(--color-text);
+            border-top-color: var(--color-text-default);
             margin-inline-start: 1rem;
         }
     }

@@ -1,0 +1,70 @@
+// Shared "segmented" pattern tokens.
+//
+// This set is intentionally owned by neither RadioButtonGroup nor TabList — it is
+// the source of truth for the pill / segmented-control look. Neither component
+// consumes these directly: each reads them through its own component-tier alias
+// file (_radio-button-group.scss / _tablist.scss), which is bound onto the
+// component's root class in components/_sd-segmented-control.scss. That
+// indirection is what lets one component be retuned without affecting the other.
+
+:root,
+[data-theme="light-ui"] {
+    // Size scale.
+    // The container and its items share a single height, taken from the
+    // form-element scale, so a segmented control lines up with adjacent inputs.
+    --segmented-height-sm: var(--form-element-height-sm); // 24px
+    --segmented-height-md: var(--form-element-height-md); // 32px
+    --segmented-height-lg: var(--form-element-height-lg); // 40px
+
+    --segmented-item-font-size-sm: var(--text-size-xs);
+    --segmented-item-font-size-md: var(--text-size-sm);
+    --segmented-item-font-size-lg: var(--text-size-md);
+
+    --segmented-item-icon-size-sm: 1.4rem;
+    --segmented-item-icon-size-md: 1.6rem;
+    --segmented-item-icon-size-lg: 2rem;
+
+    --segmented-item-padding-inline-sm: var(--space-1);
+    --segmented-item-padding-inline-md: var(--space-1-5);
+    --segmented-item-padding-inline-lg: var(--space-2);
+
+    // The container carries no padding. The pill surround is painted outside the
+    // layout box instead, so the control's footprint equals its item height.
+    // The outer visual radius resolves to --segmented-radius + this value, which
+    // keeps the pill and the active item concentric.
+    --segmented-bleed: var(--space-0-5); // 4px
+
+    // Container
+    --segmented-color-bg: var(--color-surface-subdued);
+    --segmented-radius: var(--radius-md);
+    --segmented-gap: var(--space-0-5);
+
+    // Item
+    --segmented-item-radius: var(--radius-md);
+    --segmented-item-color-text: var(--color-text-muted);
+    --segmented-item-color-text-active: var(--color-text-default);
+
+    // Active item / indicator surface
+    --segmented-item-color-bg-active: var(--color-surface-base);
+    --segmented-item-shadow-active: var(--shadow-z1);
+
+    // Motion
+    --segmented-transition-duration: var(--duration-medium);
+    --segmented-transition-easing: var(--easing-standard);
+
+    // Resolved defaults for the values the stylesheet consumes. Component root
+    // classes rebind these from their own alias tier; these are the fallbacks.
+    --segmented-height: var(--segmented-height-md);
+    --segmented-item-font-size: var(--segmented-item-font-size-md);
+    --segmented-item-icon-size: var(--segmented-item-icon-size-md);
+    --segmented-item-padding-inline: var(--segmented-item-padding-inline-md);
+}
+
+[data-theme="dark-ui"],
+.dark-ui {
+    --segmented-color-bg: var(--color-surface-deep);
+    --segmented-item-color-text: var(--color-text-muted);
+    --segmented-item-color-text-active: var(--color-text-default);
+    --segmented-item-color-bg-active: var(--color-surface-dimmed);
+    --segmented-item-shadow-active: var(--shadow-z1);
+}

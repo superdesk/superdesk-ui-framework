@@ -5,7 +5,7 @@
     grid-template-columns: 1fr;
     grid-template-rows: auto 1fr auto;
     position: fixed;
-    color: var(--color-text);
+    color: var(--color-text-default);
     inset-block-start: dimensions.$nav-height;
     inset-block-end: 3.2rem;
     inset-inline-end: -336px;
@@ -36,7 +36,7 @@
 
 .sd-notification-panel__title {
     font-size: 16px;
-    color: var(--color-text);
+    color: var(--color-text-default);
     font-weight: 300;
     margin-inline-end: auto;
     padding-inline-end: dimensions.$sd-base-increment;

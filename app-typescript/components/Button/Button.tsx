@@ -1,8 +1,24 @@
 import * as React from 'react';
 import classNames from 'classnames';
 import {Icon} from '../Icon';
+import {IconV2} from '../IconV2';
 import {Spinner} from '../Spinner';
 import {Tooltip} from '../Tooltip';
+
+type TButtonSize = 'small' | 'medium' | 'large';
+
+/**
+ * 'normal' is a deprecated alias of 'medium', kept so existing consumers keep compiling.
+ */
+type TButtonSizeProp = TButtonSize | 'normal';
+
+function normalizeSize(size: TButtonSizeProp | undefined): TButtonSize {
+    if (size == null || size === 'normal') {
+        return 'medium';
+    }
+
+    return size;
+}
 
 interface IPropsButton {
     text: string;
@@ -26,10 +42,9 @@ interface IPropsButton {
         | 'alert'
         | 'highlight'
         | 'sd-green';
-    size?: 'small' | 'normal' | 'large'; // defaults to 'normal'
+    size?: TButtonSizeProp; // defaults to 'medium'; 24px / 32px / 40px
     textAlign?: 'start' | 'center' | 'end'; // defaults to 'center'
     children?: never;
-    icon?: string;
     disabled?: boolean;
     iconOnly?: boolean;
     noMargin?: boolean;
@@ -37,12 +52,50 @@ interface IPropsButton {
     'data-test-id'?: string;
 }
 
-export class Button extends React.PureComponent<IPropsButton> {
+/**
+ * The icon is optional, but the two versions are mutually exclusive:
+ * 'icon' is the legacy icon font, 'iconV2' the sprite.
+ */
+type TButtonIconProps =
+    | {icon?: string; iconV2?: never}
+    | {iconV2?: string; icon?: never};
+
+type IProps = IPropsButton & TButtonIconProps;
+
+/**
+ * Only applies to 'iconV2'. The legacy icon font is pinned to 16px at every button size
+ * by the .icon-* classes themselves, so it does not follow this scale.
+ */
+const iconV2SizeMap: {[key in TButtonSize]: 'small' | 'medium'} = {
+    'small': 'small',
+    'medium': 'small',
+    'large': 'medium',
+};
+
+export class Button extends React.PureComponent<IProps> {
+    private renderIcon(size: TButtonSize) {
+        if (this.props.isLoading) {
+            return null;
+        }
+
+        if (this.props.iconV2) {
+            return <IconV2 name={this.props.iconV2} size={iconV2SizeMap[size]} />;
+        }
+
+        if (this.props.icon) {
+            return <Icon ariaHidden name={this.props.icon} />;
+        }
+
+        return null;
+    }
+
     render() {
+        const size = normalizeSize(this.props.size);
+
         let classes = classNames('btn', {
             'btn--expanded': this.props.expand,
             'btn--hollow': this.props.type === 'tertiary' || this.props.style === 'hollow',
-            [`btn--${this.props.size}`]: this.props.size !== 'normal' && this.props.size !== undefined,
+            [`btn--${size}`]: size !== 'medium',
             [`btn--${this.props.type}`]: this.props.type !== 'secondary' && this.props.type !== undefined,
             [`btn--${this.props.type}`]: this.props.type !== 'default' && this.props.type !== undefined,
             [`btn--${this.props.style}`]: this.props.style !== 'filled' && this.props.style !== undefined,
@@ -71,7 +124,7 @@ export class Button extends React.PureComponent<IPropsButton> {
                         style={this.props.noMargin ? {margin: 0} : undefined}
                     >
                         {this.props.isLoading ? <Spinner size="mini" /> : null}
-                        {this.props.icon && !this.props.isLoading ? <Icon ariaHidden name={this.props.icon} /> : null}
+                        {this.renderIcon(size)}
                         {this.props.iconOnly ? null : this.props.text}
                     </button>
                 )}

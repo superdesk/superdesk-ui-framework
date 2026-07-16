@@ -167,13 +167,13 @@
     [class*="icon-"],
     [class^="big-icon--"],
     [class*=" big-icon--"] {
-        color: var(--color-text);
+        color: var(--color-text-default);
         opacity: 0.5;
     }
 
     [class^="icon-"],
     [class*="icon-"] {
-        color: var(--color-text);
+        color: var(--color-text-default);
         opacity: 0.5;
         width: 3.2rem;
         height: 3.2rem;

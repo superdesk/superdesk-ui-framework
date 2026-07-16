@@ -35,7 +35,7 @@ $board-header-border-color: var(--color-kanban-border);
     letter-spacing: .08em;
     font-weight: 500;
     flex-grow: 1;
-    color: var(--color-text);
+    color: var(--color-text-default);
 }
 
 .sd-board__content {
@@ -277,7 +277,7 @@ input.sd-inset-search__input {
     letter-spacing: .08em;
     font-weight: 500;
     flex-grow: 1;
-    color: var(--color-text);
+    color: var(--color-text-default);
     opacity: 0.75;
 }
 

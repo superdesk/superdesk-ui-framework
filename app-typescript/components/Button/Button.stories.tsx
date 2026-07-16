@@ -2,9 +2,12 @@ import React from 'react';
 import type {Meta, StoryObj} from '@storybook/react';
 import {Button} from './Button';
 import {ICON_NAMES} from '../iconNames';
+import {spriteContent} from '../IconV2/sprite';
 
 // No-op function for story examples
 const noop = () => undefined;
+
+const iconV2Names = Array.from(spriteContent.matchAll(/id="icon-([^"]+)"/g)).map((m) => m[1]);
 
 const meta = {
     title: 'Basic Components/Button',
@@ -14,7 +17,7 @@ const meta = {
         docs: {
             description: {
                 component:
-                    'A versatile button component supporting multiple variants, sizes, and states. **Primary, Secondary, and Tertiary** types are recommended for Superdesk applications.',
+                    'A versatile button component supporting multiple variants, sizes, and states. **Primary, Secondary, and Tertiary** types are recommended for Superdesk applications. An icon is optional — pass either `icon` (legacy icon font) or `iconV2` (SVG sprite), never both.',
             },
         },
     },
@@ -49,10 +52,10 @@ const meta = {
         },
         size: {
             control: 'select',
-            options: ['small', 'normal', 'large'],
-            description: 'Button size',
+            options: ['small', 'medium', 'large'],
+            description: 'Button size — small 24px, medium 32px, large 40px. (`normal` is a deprecated alias of `medium`.)',
             table: {
-                defaultValue: {summary: 'normal'},
+                defaultValue: {summary: 'medium'},
             },
         },
         style: {
@@ -117,7 +120,13 @@ const meta = {
         icon: {
             control: 'select',
             options: ICON_NAMES,
-            description: 'Icon name from icon font',
+            description: 'Legacy icon-font name. Mutually exclusive with `iconV2`.',
+        },
+        iconV2: {
+            control: 'select',
+            options: iconV2Names,
+            description:
+                'IconV2 sprite icon name. Mutually exclusive with `icon`. Renders at 16px in small/medium buttons and 24px in large ones.',
         },
         tooltip: {
             control: 'text',
@@ -178,12 +187,12 @@ export const Sizes = {
         <div style={{display: 'flex', flexDirection: 'column', gap: '12px'}}>
             <div style={{display: 'flex', gap: '12px', alignItems: 'center', flexWrap: 'wrap'}}>
                 <Button text="Small" type="primary" size="small" onClick={noop} />
-                <Button text="Normal" type="primary" onClick={noop} />
+                <Button text="Medium" type="primary" size="medium" onClick={noop} />
                 <Button text="Large" type="primary" size="large" onClick={noop} />
             </div>
             <div style={{display: 'flex', flexDirection: 'column', gap: '12px'}}>
                 <Button text="Large expanded button" expand={true} size="large" type="primary" onClick={noop} />
-                <Button text="Normal expanded button" expand={true} type="primary" onClick={noop} />
+                <Button text="Medium expanded button" expand={true} size="medium" type="primary" onClick={noop} />
                 <Button text="Small expanded button" expand={true} size="small" type="primary" onClick={noop} />
             </div>
         </div>
@@ -250,15 +259,43 @@ export const WithIcons = {
     },
 } satisfies RenderStory;
 
-// 6. Icon Only
+// 6. IconV2 (SVG sprite)
+export const WithIconV2 = {
+    name: 'With IconV2',
+    render: () => (
+        <div className="d-flex flex-col gap-2">
+            <div className="d-flex flex-row items-center gap-1-5 flex-wrap">
+                <Button text="Primary" type="primary" iconV2="plus" onClick={noop} />
+                <Button text="Secondary" type="secondary" iconV2="bell" onClick={noop} />
+                <Button text="Tertiary" type="tertiary" iconV2="info" onClick={noop} />
+            </div>
+            <div className="d-flex flex-row items-center gap-1-5 flex-wrap">
+                <Button text="Large" type="primary" iconV2="user-arrow-left" size="large" onClick={noop} />
+                <Button text="Medium" type="primary" iconV2="user-arrow-left" size="medium" onClick={noop} />
+                <Button text="Small" type="primary" iconV2="user-arrow-left" size="small" onClick={noop} />
+            </div>
+        </div>
+    ),
+    parameters: {
+        controls: {disable: true},
+        docs: {
+            description: {
+                story:
+                    'The same buttons rendered with `iconV2` instead of `icon`. The sprite icon is 16px in small and medium buttons and 24px in large ones — note the legacy `icon` font stays 16px at every size, so a large button looks different between the two.',
+            },
+        },
+    },
+} satisfies RenderStory;
+
+// 7. Icon Only
 export const IconOnly = {
     render: () => (
         <div style={{display: 'flex', flexDirection: 'column', gap: '16px'}}>
             <div>
-                <div style={{marginBottom: '8px', fontSize: '14px', fontWeight: 600}}>
+                <div className="mb-1 text-sm font-medium text-color-muted">
                     Square (large, default, small)
                 </div>
-                <div style={{display: 'flex', gap: '12px', flexWrap: 'wrap', alignItems: 'center'}}>
+                <div className="d-flex flex-wrap gap-1-5 items-center">
                     <Button type="primary" icon="plus-sign" text="plus-sign" size="large" iconOnly onClick={noop} />
                     <Button
                         type="secondary"
@@ -278,10 +315,10 @@ export const IconOnly = {
                 </div>
             </div>
             <div>
-                <div style={{marginBottom: '8px', fontSize: '14px', fontWeight: 600}}>
+                <div className="mb-1 text-sm font-medium text-color-muted">
                     Round (large, default, small)
                 </div>
-                <div style={{display: 'flex', gap: '12px', flexWrap: 'wrap', alignItems: 'center'}}>
+                <div className="d-flex flex-wrap gap-1-5 items-center">
                     <Button
                         type="primary"
                         icon="plus-large"
@@ -339,6 +376,48 @@ export const IconOnly = {
                         iconOnly
                         onClick={noop}
                     />
+                </div>
+            </div>
+            <div>
+            <div className="mb-1 text-sm font-medium text-color-muted">
+                    With IconV2 (mixed shapes and sizes)
+                </div>
+                <div className="d-flex flex-wrap gap-1-5 items-center">
+                    <Button type="primary" iconV2="plus" text="plus" size="large" iconOnly onClick={noop} />
+                    <Button
+                        type="secondary"
+                        iconV2="bell"
+                        text="bell"
+                        size="large"
+                        shape="round"
+                        iconOnly
+                        onClick={noop}
+                    />
+                    <Button type="tertiary" iconV2="trash-2" text="trash-2" size="large" iconOnly onClick={noop} />
+
+                    <Button type="primary" iconV2="plus" text="plus" size="medium" iconOnly onClick={noop} />
+                    <Button
+                        type="secondary"
+                        iconV2="bell"
+                        text="bell"
+                        size="medium"
+                        shape="round"
+                        iconOnly
+                        onClick={noop}
+                    />
+                    <Button type="tertiary" iconV2="trash-2" text="trash-2" size="medium" iconOnly onClick={noop} />
+
+                    <Button type="primary" iconV2="plus" text="plus" size="small" iconOnly onClick={noop} />
+                    <Button
+                        type="secondary"
+                        iconV2="bell"
+                        text="bell"
+                        size="small"
+                        shape="round"
+                        iconOnly
+                        onClick={noop}
+                    />
+                    <Button type="tertiary" iconV2="trash-2" text="trash-2" size="small" iconOnly onClick={noop} />
                 </div>
             </div>
         </div>

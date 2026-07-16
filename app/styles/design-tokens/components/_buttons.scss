@@ -26,7 +26,7 @@
     --button-padding-x-large: 1.6rem;
 
     --button-height-small: calc(var(--base-increment) * 3);
-    --button-height-default: calc(var(--base-increment) * 4);
+    --button-height-medium: calc(var(--base-increment) * 4);
     --button-height-large: calc(var(--base-increment) * 5);
     --button-height-x-large: calc(var(--base-increment) * 7);
 
@@ -40,8 +40,8 @@
     --icn-button-focus-shadow: 0 0 0 2px var(--color-shadow-focus);
 
     --icon-button-height-small: calc(var(--base-increment) * 3);
-    --icon-button-height-default: calc(var(--base-increment) * 4);
+    --icon-button-height-medium: calc(var(--base-increment) * 4);
     --icon-button-height-large: calc(var(--base-increment) * 5);
-    --icon-button-height-x-large: calc(var(--base-increment) * 7);
+    --icon-button-height-x-large: calc(var(--base-increment) * 6);
 
 }

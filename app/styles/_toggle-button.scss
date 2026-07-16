@@ -10,7 +10,7 @@
     justify-content: center;
     gap: 8px;
     height: $sd-base-increment * 4;
-    color: var(--color-text);
+    color: var(--color-text-default);
     cursor: pointer;
     text-decoration: none;
     font-size: 1.2rem;
@@ -26,7 +26,7 @@
     &:hover {
         border-color: var(--checkbox-button-color-border-hover);
         box-shadow: 0 1px 4px 0 hsla(0, 0%, 0%, 0.16);
-        color: var(--color-text);
+        color: var(--color-text-default);
     }
 
     &.sd-toggle--active {

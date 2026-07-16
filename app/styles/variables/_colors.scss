@@ -53,7 +53,7 @@ $sd-colour-brand__base--supedesk: hsla(152, 71%, 40%, 1);
 $sd-colour-brand__base--primary: hsla(165, 59%, 49%, 1);
 $sd-colour-brand__base--secondary: hsla(185, 33%, 57%, 1);
 
-$sd-colour-text__base: var(--color-text);
+$sd-colour-text__base: var(--color-text-default);
 $sd-colour-text__base--light: var(--color-text-muted);
 $sd-colour-text__slugline: var(--sd-slugline-color);
 
@@ -126,7 +126,7 @@ $navy: hsla(240, 100%, 25%, 1);
 // Text specific colors
 //Subnav colours
 
-$sd-text: var(--color-text);
+$sd-text: var(--color-text-default);
 $sd-text-light: var(--color-text-muted);
 $sd-text-lighter: var(--color-text-subdued);
 $sd-slugline: var(--sd-slugline-color);

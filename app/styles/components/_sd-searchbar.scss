@@ -128,7 +128,7 @@ input[type="search"].sd-searchbar__input {
     flex-shrink: 1;
     font-size: 1.4rem;
     padding: 0;
-    color: var(--color-text);
+    color: var(--color-text-default);
     align-self: auto;
     background-color: transparent;
     border: 0;
@@ -248,7 +248,7 @@ input[type="search"].sd-searchbar__input {
     color: currentColor;
 
     i {
-        color: var(--color-text);
+        color: var(--color-text-default);
     }
 
     &:hover {

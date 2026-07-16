@@ -1,0 +1,188 @@
+// SEGMENTED CONTROL
+//
+// Shared styling for the `variant="segmented"` option of RadioButtonGroup and
+// TabList. The shared pattern tokens live in design-tokens/components/
+// _segmented.scss; neither component consumes them directly — each reads them
+// through its own tier (_radio-button-group.scss / _tablist.scss), bound onto the
+// component root class in the "Component token bindings" section below.
+//
+// Sizing model: the container and its items share one height (--segmented-height,
+// from the form-element scale). The container has no padding — the pill surround
+// is painted outside the layout box via a box-shadow spread, so the control's
+// footprint equals its item height and lines up with adjacent form elements.
+
+.sd-segmented-control {
+    display: inline-flex;
+    flex-direction: column;
+}
+
+.sd-segmented-control__list {
+    position: relative;
+    display: inline-flex;
+    align-items: stretch;
+    gap: var(--segmented-gap);
+    border-radius: var(--segmented-radius);
+    background-color: var(--segmented-color-bg);
+    // The pill surround, painted outside the layout box. Keeps the control's
+    // height equal to its item height. Note: an ancestor with `overflow: hidden`
+    // will clip this.
+    box-shadow: 0 0 0 var(--segmented-bleed) var(--segmented-color-bg);
+    inline-size: fit-content;
+}
+
+// The sliding active surface. Position and size are injected at runtime as CSS
+// custom properties by useSegmentedIndicator (physical geometry from
+// getBoundingClientRect, so a physical translate is correct in LTR and RTL).
+.sd-segmented-control__indicator {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-start: 0;
+    inline-size: var(--segmented-active-width, 0);
+    block-size: var(--segmented-active-height, 0);
+    border-radius: var(--segmented-item-radius);
+    background-color: var(--segmented-item-color-bg-active);
+    box-shadow: var(--segmented-item-shadow-active);
+    opacity: var(--segmented-active-opacity, 0);
+    transform: translate(var(--segmented-active-left, 0), var(--segmented-active-top, 0));
+    transition:
+        transform var(--segmented-transition-duration) var(--segmented-transition-easing),
+        inline-size var(--segmented-transition-duration) var(--segmented-transition-easing),
+        block-size var(--segmented-transition-duration) var(--segmented-transition-easing);
+    pointer-events: none;
+    z-index: 0;
+}
+
+// Visually-hidden native radio input (radio variant only).
+.sd-segmented-control__input {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+.sd-segmented-control__item-wrap {
+    display: inline-flex;
+}
+
+.sd-segmented-control__item {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-0-5);
+    block-size: var(--segmented-height);
+    padding-block: 0;
+    padding-inline: var(--segmented-item-padding-inline);
+    border: 0;
+    border-radius: var(--segmented-item-radius);
+    background: transparent;
+    color: var(--segmented-item-color-text);
+    font-size: var(--segmented-item-font-size);
+    line-height: 1;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: color var(--segmented-transition-duration) var(--segmented-transition-easing);
+
+    &:hover {
+        color: var(--segmented-item-color-text-active);
+    }
+
+    &.sd-segmented-control__item[data-segmented-active="true"] {
+        color: var(--segmented-item-color-text-active);
+        cursor: default;
+    }
+}
+
+.sd-segmented-control__item:disabled,
+.sd-segmented-control__input:disabled + .sd-segmented-control__item {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.sd-segmented-control__item:focus-visible,
+.sd-segmented-control__input:focus-visible + .sd-segmented-control__item {
+    outline: none;
+    box-shadow: 0 0 0 2px var(--color-shadow-focus);
+}
+
+.sd-segmented-control__item-icon {
+    inline-size: var(--segmented-item-icon-size);
+    block-size: var(--segmented-item-icon-size);
+    flex-shrink: 0;
+}
+
+// Component token bindings.
+// The rules above consume `--segmented-*`. Each component root rebinds those from
+// its own component-tier tokens, so RadioButtonGroup and TabList read the shared
+// pattern set *through* their own tier and can be retuned independently via
+// design-tokens/components/_radio-button-group.scss and _tablist.scss.
+
+.sd-segmented-control--radio-button-group {
+    // RadioButtonGroup has no size option; its tier is pinned to the medium step.
+    --segmented-height: var(--radio-button-group-segmented-height);
+    --segmented-item-font-size: var(--radio-button-group-segmented-item-font-size);
+    --segmented-item-icon-size: var(--radio-button-group-segmented-item-icon-size);
+    --segmented-item-padding-inline: var(--radio-button-group-segmented-item-padding-inline);
+    --segmented-bleed: var(--radio-button-group-segmented-bleed);
+    --segmented-color-bg: var(--radio-button-group-segmented-color-bg);
+    --segmented-radius: var(--radio-button-group-segmented-radius);
+    --segmented-gap: var(--radio-button-group-segmented-gap);
+    --segmented-item-radius: var(--radio-button-group-segmented-item-radius);
+    --segmented-item-color-text: var(--radio-button-group-segmented-item-color-text);
+    --segmented-item-color-text-active: var(--radio-button-group-segmented-item-color-text-active);
+    --segmented-item-color-bg-active: var(--radio-button-group-segmented-item-color-bg-active);
+    --segmented-item-shadow-active: var(--radio-button-group-segmented-item-shadow-active);
+    --segmented-transition-duration: var(--radio-button-group-segmented-transition-duration);
+    --segmented-transition-easing: var(--radio-button-group-segmented-transition-easing);
+}
+
+.sd-segmented-control--tablist {
+    // Defaults to the medium step; the size compounds below override the
+    // size-dependent values.
+    --segmented-height: var(--tablist-segmented-height-md);
+    --segmented-item-font-size: var(--tablist-segmented-item-font-size-md);
+    --segmented-item-icon-size: var(--tablist-segmented-item-icon-size-md);
+    --segmented-item-padding-inline: var(--tablist-segmented-item-padding-inline-md);
+    --segmented-bleed: var(--tablist-segmented-bleed);
+    --segmented-color-bg: var(--tablist-segmented-color-bg);
+    --segmented-radius: var(--tablist-segmented-radius);
+    --segmented-gap: var(--tablist-segmented-gap);
+    --segmented-item-radius: var(--tablist-segmented-item-radius);
+    --segmented-item-color-text: var(--tablist-segmented-item-color-text);
+    --segmented-item-color-text-active: var(--tablist-segmented-item-color-text-active);
+    --segmented-item-color-bg-active: var(--tablist-segmented-item-color-bg-active);
+    --segmented-item-shadow-active: var(--tablist-segmented-item-shadow-active);
+    --segmented-transition-duration: var(--tablist-segmented-transition-duration);
+    --segmented-transition-easing: var(--tablist-segmented-transition-easing);
+}
+
+// TabList size variants: small -> 24px, normal -> medium (32px), large -> 40px.
+// Compounded with .sd-segmented-control--tablist so they always win over its defaults,
+// regardless of source order.
+.sd-segmented-control--tablist.sd-segmented-control--small {
+    --segmented-height: var(--tablist-segmented-height-sm);
+    --segmented-item-font-size: var(--tablist-segmented-item-font-size-sm);
+    --segmented-item-icon-size: var(--tablist-segmented-item-icon-size-sm);
+    --segmented-item-padding-inline: var(--tablist-segmented-item-padding-inline-sm);
+}
+
+.sd-segmented-control--tablist.sd-segmented-control--large {
+    --segmented-height: var(--tablist-segmented-height-lg);
+    --segmented-item-font-size: var(--tablist-segmented-item-font-size-lg);
+    --segmented-item-icon-size: var(--tablist-segmented-item-icon-size-lg);
+    --segmented-item-padding-inline: var(--tablist-segmented-item-padding-inline-lg);
+}
+
+// Respect the user's reduced-motion preference.
+@media (prefers-reduced-motion: reduce) {
+    .sd-segmented-control__indicator,
+    .sd-segmented-control__item {
+        transition: none;
+    }
+}

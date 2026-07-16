@@ -22,7 +22,7 @@
 
 .nav-tabs-vertical__tab--active {
     .nav-tabs-vertical__link {
-        color: var(--color-text);                  
+        color: var(--color-text-default);                  
     }
 }
 
@@ -40,7 +40,7 @@
     transform-origin: 0 0;    
 
     &:hover {
-        color: var(--color-text);
+        color: var(--color-text-default);
     }
 
     &:after {

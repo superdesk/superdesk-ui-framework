@@ -104,7 +104,7 @@ tags-input,
                 vertical-align: middle;
                 border-radius: dimensions.$border-radius__base--full;
                 background-color: var(--sd-colour__tag-label-remove-Bg);
-                color: var(--color-text);
+                color: var(--color-text-default);
                 cursor: pointer;
                 transition: background-color .2s ease-out, color .1s ease-out, opacity .1s ease-out;
                 margin-inline-end: -1rem;
@@ -564,7 +564,7 @@ tags-input,
         padding: 4px;
         border: none;
         background-color: transparent;
-        color: var(--color-text);
+        color: var(--color-text-default);
 
         &::placeholder {
             color: var(--color-text-subdued);
@@ -643,7 +643,7 @@ tags-input,
         vertical-align: middle;
         border-inline-start: 0.4rem solid transparent;
         border-inline-end: 0.4rem solid transparent;
-        border-block-start: 0.4rem solid var(--color-text);
+        border-block-start: 0.4rem solid var(--color-text-default);
         pointer-events: none;
         opacity: 0.4;
         content: "";

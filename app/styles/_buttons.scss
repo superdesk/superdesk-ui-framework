@@ -10,7 +10,7 @@
     padding-block-start: 0;
     padding-block-end: 0;
     padding-inline: var(--button-padding-x-default);
-    height: var(--button-height-default);
+    height: var(--button-height-medium);
     font-size: var(--button-font-size-default);
     -webkit-appearance: none;
     border: none;
@@ -42,8 +42,12 @@
         outline-offset: 1px;
     }
 
-    [class^="icon-"], [class*=" icon-"] {
+    [class^="icon-"], [class*=" icon-"], .sd-icon-v2 {
         color: currentColor;
+    }
+
+    .sd-icon-v2 {
+        flex-shrink: 0; // keep the svg square when the button is narrower than the icon box
     }
 }
 
@@ -52,7 +56,7 @@
     background-color: transparent !important;
     box-shadow: inset 0 0 0 0 var(--btn-shadow);
 
-    [class^="icon-"], [class*=" icon-"] {
+    [class^="icon-"], [class*=" icon-"], .sd-icon-v2 {
         color: var(--btn-color);
     }
 
@@ -78,7 +82,7 @@
     background-color: transparent;
     box-shadow: inset 0 0 0 0 var(--btn-shadow);
 
-    [class^="icon-"], [class*=" icon-"] {
+    [class^="icon-"], [class*=" icon-"], .sd-icon-v2 {
         color: currentColor;
     }
 
@@ -104,7 +108,7 @@
     color: var(--sd-colour-btn-txt-neutral);
     @include new-button-base;
 
-    [class^="icon-"], [class*=" icon-"] {
+    [class^="icon-"], [class*=" icon-"], .sd-icon-v2 {
         margin-inline-start: -0.3rem;
     }
 
@@ -220,7 +224,7 @@
 
     &.btn--icon-only {
         padding-inline: var(--space-1);
-        [class^="icon-"], [class*=" icon-"] {
+        [class^="icon-"], [class*=" icon-"], .sd-icon-v2 {
             margin: 0;
         }
         &.btn--small {
@@ -234,7 +238,7 @@
         &.btn--icon-only-circle {
             border-radius: var(--radius-full);
             padding: 0;
-            width: var(--button-height-default);
+            width: var(--button-height-medium);
 
             &.btn--small {
                 width: var(--button-height-small);
@@ -285,7 +289,7 @@
 .btn--primary, .btn--success, .btn--warning, .btn--alert, .btn--highlight, .btn--sd-green {
     color: var(--color-text-ondark);
 
-    [class^="icon-"], [class*=" icon-"] {
+    [class^="icon-"], [class*=" icon-"], .sd-icon-v2 {
         color: var(--color-text-ondark);
     }
 
@@ -338,9 +342,9 @@
     align-items: center;
     justify-content: center;
     font-size: 1.6rem;
-    transition: background-color .2s ease-out, color .1s ease-out, opacity .1s ease-out;
-    height: var(--icon-button-height-default);
-    width: var(--icon-button-height-default);
+    transition: all .2s ease;
+    height: var(--icon-button-height-medium);
+    width: var(--icon-button-height-medium);
     border-radius: var(--radius-full);
     background-color: transparent;
     opacity: 0.75;
@@ -350,34 +354,38 @@
     cursor: pointer;
     flex-shrink: 0;
 
-    [class^="icon-"], [class*=" icon-"] {
+    [class^="icon-"], [class*=" icon-"], .sd-icon-v2 {
         color: var(--color-icon-default) !important;
         vertical-align: baseline !important;
         pointer-events: none;
     }
 
+    .sd-icon-v2 {
+        flex-shrink: 0; // keep the svg square when the button is narrower than the icon box
+    }
+
     &:hover {
         opacity: 1;
         text-decoration: none;
-        background-color: hsla(214, 13%, 55%, 0.2);
+        background-color: var(--color-surface-faded-translucent);
     }
 
     &:focus-visible {
         opacity: 1;
-        background-color: hsla(214, 13%, 55%, 0.2);
-        box-shadow: var(--icn-button-shadow-focus);
-        outline: none;
+        background-color: var(--color-surface-faded-translucent);
+        outline: 1px solid var(--color-interactive-highlight);
 
-        [class^="icon-"], [class*=" icon-"] {
+        [class^="icon-"], [class*=" icon-"], .sd-icon-v2 {
             opacity: 1;
         }
     }
 
     &:active {
         opacity: 1;
-        background-color: hsla(214, 13%, 55%, 0.3);
+        background-color: var(--color-surface-faded-translucent);
+        box-shadow: inset 0 0 0 3px var(--color-surface-deep);
 
-        [class^="icon-"], [class*=" icon-"] {
+        [class^="icon-"], [class*=" icon-"], .sd-icon-v2 {
             color: var(--sd-colour-interactive);
             opacity: 1;
         }
@@ -393,7 +401,7 @@
             cursor: not-allowed;
             opacity: var(--icn-button-opacity-disabled);
 
-            [class^="icon-"], [class*=" icon-"] {
+            [class^="icon-"], [class*=" icon-"], .sd-icon-v2 {
                 opacity: 1;
                 color: inherit !important;
             }
@@ -415,6 +423,19 @@
     width: var(--icon-button-height-small);
 }
 
+.icn-btn--large {
+    height: var(--icon-button-height-large);
+    width: var(--icon-button-height-large);
+
+    [class^="icon-"], [class*=" icon-"] {
+        vertical-align: baseline !important;
+        font-size: 2.4rem;
+        height: 2.4rem;
+        width: 2.4rem;
+        line-height: 2.4rem;
+    }
+}
+
 .icn-btn--x-large {
     height: var(--icon-button-height-x-large);
     width: var(--icon-button-height-x-large);
@@ -430,10 +451,10 @@
 }
 
 .icn-btn--outline {
-    border: 1px solid currentColor;
+    border: 1px solid var(--color-line-strong);
 
     &:active:not(.icn-btn--disabled) {
-        border-color: var(--sd-colour-interactive);
+        border-color: currentColor;
     }
 }
 
@@ -441,7 +462,7 @@
     color: hsla(214, 13%, 95%, 0.8) !important;
     border: 1px solid currentColor;
 
-    [class^="icon-"], [class*=" icon-"] {
+    [class^="icon-"], [class*=" icon-"], .sd-icon-v2 {
         color: hsla(214, 13%, 95%, 0.8) !important;
     }
 
@@ -449,7 +470,7 @@
         color: hsla(214, 13%, 95%, 1) !important;
         border-color: hsla(214, 13%, 95%, 1);
         background-color: hsla(0, 0%, 0%, 0.4);
-        [class^="icon-"], [class*=" icon-"] {
+        [class^="icon-"], [class*=" icon-"], .sd-icon-v2 {
             color: hsla(214, 13%, 95%, 1) !important;
         }
     }
@@ -486,7 +507,7 @@
 }
 
 .button-nav__btn {
-    color: var(--color-text);
+    color: var(--color-text-default);
     display: inline-block;
     vertical-align: middle;
     margin: 0;

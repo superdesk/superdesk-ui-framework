@@ -46,7 +46,7 @@ $tag-label-palette: $tag-bg-colors !default;
     font-weight: 400;
     transition: background-color .2s ease-out, opacity .1s ease-out;
     height: var(--tag-label-height);
-    color: var(--color-text);
+    color: var(--color-text-default);
 }
 
 .tag-label {
@@ -79,7 +79,7 @@ $tag-label-palette: $tag-bg-colors !default;
         vertical-align: middle;
         border-radius: var(--b-radius--full);
         background-color: var(--sd-colour__tag-label-remove-Bg);
-        color: var(--color-text);
+        color: var(--color-text-default);
         cursor: pointer;
         transition: background-color .2s ease-out, color .1s ease-out, opacity .1s ease-out;
         margin-inline-start: 0.8rem;

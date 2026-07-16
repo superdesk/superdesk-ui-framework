@@ -406,7 +406,7 @@ hr {
 }
 .docs-page__nav-title {
     text-transform: uppercase;
-    color: var(--color-text);
+    color: var(--color-text-default);
     font-size: 12px;
     font-weight: 500;
     letter-spacing: 0.04em;
@@ -479,7 +479,7 @@ hr {
     background-color: var(--sd-colour-background__base--00);
 }
 .docs-page__fla-button i[class^='icon-'] {
-    color: var(--color-text);
+    color: var(--color-text-default);
     transition: all 0.2s ease;
     opacity: 0.8;
 }
@@ -566,12 +566,12 @@ hr {
     border-inline-start: 1px solid var(--color-border-line--medium);
 }
 .docs-page__nav-item a:hover {
-    color: var(--color-text);
+    color: var(--color-text-default);
     border-color: var(--color-border-line--strong);
     /* background-color: var(--docs-page-color-bg-00); */
 }
 .docs-page__nav-item a:active {
-    color: var(--color-text);
+    color: var(--color-text-default);
 }
 
 .docs-page__nav-item a.docs-page__nav-item--active {
@@ -709,7 +709,7 @@ pre.prettyprint {
     font-weight: 400;
     line-height: inherit;
     vertical-align: baseline;
-    color: var(--color-text);
+    color: var(--color-text-default);
 }
 .docs-page__caption-text {
     .docs-page__unordered-list {
@@ -1129,7 +1129,7 @@ doc-gif-img:hover img {
 .docs-page__container table.utilities-table tbody td:first-child {
     min-width: 280px;
     width: auto;
-    color: var(--color-text);
+    color: var(--color-text-default);
 }
 .docs-page__container table.utilities-table tbody td:nth-child(3) {
     min-width: 200px;
@@ -1140,7 +1140,7 @@ doc-gif-img:hover img {
 }
 
 .docs-page__container table.utilities-table tbody tr.utilities-table__divider-row td {
-    color: var(--color-text);
+    color: var(--color-text-default);
     font-family: 'Roboto', sans-serif;
     font-size: 13px;
     letter-spacing: 0.025em;
@@ -1281,9 +1281,17 @@ doc-react-playground {
     display: grid;
     gap: 0;
     grid-template-columns: repeat(auto-fill, minmax(128px, 128px));
+    &.surface-color-swatch_grid--large {
+        grid-template-columns: repeat(auto-fill, minmax(256px, 256px));
+    }
 }
 .surface-color-swatch_item {
     --swatch-size: 128px;
+}
+.surface-color-swatch_grid--large {
+    .surface-color-swatch_item {
+        width: calc(var(--swatch-size) * 2);
+    }
 }
 .neutral-000 {
     background-color: var(--buoyant-grey-000);

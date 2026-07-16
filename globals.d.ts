@@ -1,3 +1,8 @@
+// @types/react@16 has no jsx-runtime typings; declare the modules so
+// tooling that resolves the automatic JSX runtime still typechecks.
+declare module 'react/jsx-runtime';
+declare module 'react/jsx-dev-runtime';
+
 declare module '*.svg' {
     const content: string;
     export default content;

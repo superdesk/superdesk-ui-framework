@@ -18,10 +18,10 @@ class TextColorUtilitiesDoc extends React.Component {
                             </thead>
                             <tbody>
                                 <tr>
-                                    <td>text-color-normal</td>
-                                    <td>{'color: var(--color-text) !important'}</td>
+                                    <td>text-color-default</td>
+                                    <td>{'color: var(--color-text-default) !important'}</td>
                                     <td>
-                                        <span className="text-color-normal">Aa</span>
+                                        <span className="text-color-default">Aa</span>
                                     </td>
                                 </tr>
                                 <tr>

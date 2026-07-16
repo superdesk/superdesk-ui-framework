@@ -84,11 +84,11 @@ $sd-leftNavBtn-borderActive: 4px solid var(--sd-colour-interactive--active);
     padding-inline: 3rem 0;
     border-inline-end: $sd-leftNavBtn-border;
     transition: $sd-leftNavBtn-transition;
-    color: var(--color-text);
+    color: var(--color-text-default);
 
     &:hover {
         background-color: $sd-leftNavBtn-bgHoverColor;
-        color: var(--color-text);
+        color: var(--color-text-default);
         text-decoration: none;
         cursor: pointer;
     }

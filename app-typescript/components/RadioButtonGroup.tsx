@@ -2,10 +2,21 @@ import * as React from 'react';
 import classNames from 'classnames';
 import nextId from 'react-id-generator';
 import {FormLabel} from './Form/FormLabel';
+import {SegmentedRadioGroup} from './Segmented/SegmentedRadioGroup';
+
+interface IOption {
+    label: string;
+    value: string;
+    icon?: string; // legacy icon font (to be deprecated); kept for existing consumers
+    iconV2?: string; // sprite icon (IconV2), used by the segmented variant
+    labelHidden?: boolean;
+    disabled?: boolean;
+}
 
 interface IProps {
     value: string;
     onChange(nextValue: string): void;
+    variant?: 'default' | 'segmented'; // defaults to 'default'
     disabled?: boolean;
     group?: {
         orientation?: 'horizontal' | 'vertical'; // defaults to 'horizontal'
@@ -15,17 +26,13 @@ interface IProps {
         groupLabel?: string;
         groupLabelledBy?: string;
     };
-    options: Array<{
-        label: string;
-        value: string;
-        icon?: string;
-        labelHidden?: boolean;
-        disabled?: boolean;
-    }>;
+    options: Array<IOption>;
     required?: boolean;
     tabindex?: number;
     'data-test-id'?: string;
 }
+
+export type {IOption as IRadioButtonGroupOption};
 
 export class RadioButtonGroup extends React.Component<IProps> {
     htmlId = nextId();
@@ -42,6 +49,23 @@ export class RadioButtonGroup extends React.Component<IProps> {
     }
 
     render() {
+        if (this.props.variant === 'segmented') {
+            return (
+                <SegmentedRadioGroup
+                    htmlId={this.htmlId}
+                    value={this.props.value}
+                    options={this.props.options}
+                    disabled={this.props.disabled}
+                    required={this.props.required}
+                    tabindex={this.props.tabindex}
+                    groupLabel={this.props.group?.groupLabel}
+                    groupLabelledBy={this.props.group?.groupLabelledBy}
+                    data-test-id={this.props['data-test-id']}
+                    onChange={this.props.onChange}
+                />
+            );
+        }
+
         let classes = classNames('sd-check-button__group', {
             [`sd-check-button__group--${this.props.group?.align}`]: this.props.group?.align,
             [`sd-check-button__group--start`]: !this.props.group?.grid && this.props.group?.align === undefined,

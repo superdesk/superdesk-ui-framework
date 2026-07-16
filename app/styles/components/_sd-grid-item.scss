@@ -819,7 +819,7 @@ $sd-grid-item-shadow-activated: 0 0 0 2px var(--sd-colour-interactive--alpha-50)
 }
 
 .sd-grid-item-header__heading {
-    color: var(--color-text);
+    color: var(--color-text-default);
     font-size: 15px;
     font-weight: 500;
     flex-grow: 1;

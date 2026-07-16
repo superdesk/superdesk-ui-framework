@@ -57,7 +57,7 @@
     height: dimensions.$sd-base-increment * 5;
     border-radius: 0 0 var(--b-radius--medium) var(--b-radius--medium);
     overflow: hidden;
-    color: var(--color-text);
+    color: var(--color-text-default);
     padding: 0 dimensions.$sd-base-increment * 1.5;
     box-shadow: 0 -3px 6px -2px hsla(0, 0%, 0%, 0.12);
 }
@@ -97,7 +97,7 @@
 
 .sd-theme-selector__label-text {
     font-size: 1.4rem;
-    color: var(--color-text);
+    color: var(--color-text-default);
 }
 
 .sd-theme-selector__item {
@@ -176,7 +176,7 @@
     }
 
     figure[data-theme="dark-ui"] {
-        --color-text: hsla(0, 0%, 96%, 1);
+        --color-text-default: hsla(0, 0%, 96%, 1);
         --color-text-light: hsla(214, 13%, 96%, 0.75);
         --color-text-lighter: hsla(214, 13%, 96%, 0.55);
         --color-icon-default: hsla(214, 13%, 96%, 0.65);
@@ -192,7 +192,7 @@
     }
 
     figure[data-theme="light-ui"] {
-        --color-text: hsla(0, 0%, 20%, 1);
+        --color-text-default: hsla(0, 0%, 20%, 1);
         --color-text-light: hsla(214, 13%, 20%, 0.75);
         --color-text-lighter: hsla(214, 13%, 20%, 0.55);
         --color-icon-default: hsla(214, 13%, 30%, 1);

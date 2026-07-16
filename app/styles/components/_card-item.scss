@@ -264,7 +264,7 @@ $card-item-shadow-hover-light: 0 1px 6px rgba(0,0,0,.1), 0 2px 12px rgba(31, 17,
             .value-label {
                 float: inline-end;
                 font-size: 13px;
-                color: var(--color-text);
+                color: var(--color-text-default);
                 font-weight: 400;
                 text-transform: none;
                 letter-spacing: 0em;
@@ -382,11 +382,11 @@ $card-item-shadow-hover-light: 0 1px 6px rgba(0,0,0,.1), 0 2px 12px rgba(31, 17,
         .sd-card__content-list-block-link {
             display: block;
             padding: .8rem 1.6rem;
-            color: var(--color-text);
+            color: var(--color-text-default);
             text-decoration: none;
 
             &:hover {
-                color: var(--color-text);
+                color: var(--color-text-default);
             }
         }
 

@@ -147,7 +147,7 @@
     }
 
     &:hover {
-        color: var(--color-text);
+        color: var(--color-text-default);
         border-color: var(--checkbox-button-color-border-hover);
         box-shadow: 0 1px 4px 0 hsla(0, 0%, 0%, 0.2);
     }
@@ -376,6 +376,8 @@
 
     .sd-check-button__text-label {
         display: flex;
+        align-items: center;
+        gap: var(--space-1);
         margin:0;
         text-align: center;
         cursor: pointer;
@@ -648,6 +650,7 @@
             display: flex;
             align-items: center;
             justify-content: center;
+            gap: var(--space-1);
             height: var(--checkbox-button-height);
             color: inherit;
             cursor: pointer;
@@ -657,10 +660,6 @@
             .sd-check-button__text-label-inner {
                 user-select: none;
                 display: inline-block;
-            }
-
-            i + .sd-check-button__text-label-inner {
-                margin-inline-start: var(--space-1);
             }
         }
     }
@@ -731,7 +730,7 @@
     justify-content: center;
     gap: 8px;
     height: dimensions.$sd-base-increment * 4;
-    color: var(--color-text);
+    color: var(--color-text-default);
     cursor: pointer;
     text-decoration: none;
     font-size: 1.2rem;
@@ -747,7 +746,7 @@
     &:hover {
         border-color: var(--checkbox-button-color-border-hover);
         box-shadow: 0 1px 4px 0 hsla(0, 0%, 0%, 0.16);
-        color: var(--color-text);
+        color: var(--color-text-default);
         text-decoration: none !important;
     }
 

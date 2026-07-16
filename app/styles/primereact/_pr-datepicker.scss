@@ -52,7 +52,7 @@
 
             &.sd-datepicker__navigator-year {
                 font-weight: 400;
-                color: var(--color-text-light);
+                color: var(--color-text-muted);
             }
         }
     }
@@ -215,7 +215,7 @@
     @include pr-general.pr-input-item-base;
 
     .p-inputtext {
-        color: var(--color-text);
+        color: var(--color-text-default);
         height: dimensions.$height-input--default;
         background-color: transparent;
         border: none;
@@ -254,7 +254,7 @@
 
         [class^="icon-"],
         [class*=" icon-"] {
-            color: var(--color-text);
+            color: var(--color-text-default);
             margin-block-start: -2px;
             opacity: 0.75;
         }

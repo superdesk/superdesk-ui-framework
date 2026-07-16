@@ -45,7 +45,7 @@ export const IconBrowser = {
                 <div className="sd-stories-icon-browser__grid">
                     {filtered.map((name) => (
                         <div key={name} className="sd-stories-icon-browser__card">
-                            <IconV2 name={name} size="large" ariaLabel={name} />
+                            <IconV2 name={name} size="medium" ariaLabel={name} />
                             <span className="sd-stories-icon-browser__name">{name}</span>
                             <div className="sd-stories-icon-browser__actions">
                             <span className="text-2xs text-color-muted text-uppercase text-center font-semibold">Copy:</span>
