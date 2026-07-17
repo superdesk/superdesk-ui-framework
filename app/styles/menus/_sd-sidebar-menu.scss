@@ -398,7 +398,7 @@ i.sd-sidetab-menu__helper-icon {
 
 .sd-quickbar-menu {
 	width: dimensions.$sd-sidebarMenu-width;
-	background-color: var(--sd-colour-panel-bg--050);
+	background-color: var(--color-surface-muted);
 	z-index: 1;
 	overflow-y: auto;
 	position: relative;
@@ -445,7 +445,7 @@ i.sd-sidetab-menu__helper-icon {
 	}
 
 	&:hover {
-		background-color: var(--sd-colour-panel-bg--200);
+		background-color: var(--color-surface-subdued);
 		cursor: pointer;
 
 		i {

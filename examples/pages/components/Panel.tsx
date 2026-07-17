@@ -62,7 +62,7 @@ export default class PanelDoc extends React.Component<IProps, IState> {
                             className="d-flex"
                             style={{
                                 border: '1px solid var(--sd-colour-line--medium)',
-                                backgroundColor: 'var(--sd-colour-panel-bg--100)',
+                                backgroundColor: 'var(--color-surface-muted)',
                                 maxHeight: '400px',
                             }}
                         >
@@ -167,7 +167,7 @@ export default class PanelDoc extends React.Component<IProps, IState> {
                             className="d-flex"
                             style={{
                                 border: '1px solid var(--sd-colour-line--medium)',
-                                backgroundColor: 'var(--sd-colour-panel-bg--100)',
+                                backgroundColor: 'var(--color-surface-muted)',
                                 maxHeight: '400px',
                             }}
                         >
@@ -278,7 +278,7 @@ export default class PanelDoc extends React.Component<IProps, IState> {
                             className="d-flex"
                             style={{
                                 border: '1px solid var(--sd-colour-line--medium)',
-                                backgroundColor: 'var(--sd-colour-panel-bg--100)',
+                                backgroundColor: 'var(--color-surface-muted)',
                                 maxHeight: '400px',
                             }}
                         >
@@ -409,7 +409,7 @@ export default class PanelDoc extends React.Component<IProps, IState> {
                             className="d-flex"
                             style={{
                                 border: '1px solid var(--sd-colour-line--medium)',
-                                backgroundColor: 'var(--sd-colour-panel-bg--100)',
+                                backgroundColor: 'var(--color-surface-muted)',
                                 maxHeight: '400px',
                             }}
                         >
