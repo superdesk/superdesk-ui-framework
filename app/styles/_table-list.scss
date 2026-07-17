@@ -158,7 +158,7 @@ $table-list-palette: colors.$sd-basic-palette;
 
 .table-list__item-border {
     width: 6px;
-    background-color: var(--sd-colour-panel-bg--100);
+    background-color: var(--color-surface-muted);
     z-index: 2;
     position: absolute;
     inset-block: 3px;
@@ -180,7 +180,7 @@ $table-list-palette: colors.$sd-basic-palette;
 
 .table-list__item-border {
     width: 6px;
-    background-color: var(--sd-colour-panel-bg--100);
+    background-color: var(--color-surface-muted);
     z-index: 2;
     position: absolute;
     inset-block: 3px;
@@ -303,7 +303,7 @@ $table-list-palette: colors.$sd-basic-palette;
     z-index: 2;
     padding: 2px;
     border-radius: var(--b-radius--full);
-    background-color: var(--sd-colour-panel-bg--000);
+    background-color: var(--color-surface-base);
     transform: scale(0.5);
 }
 

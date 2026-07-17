@@ -146,7 +146,7 @@
 
 // NEW COLLAPSE BOX
 .new-collapse-box {
-    --collapse-box-clor-bg: var(--sd-colour-panel-bg--100);
+    --collapse-box-clor-bg: var(--color-surface-muted);
     display: grid;
     grid-template-columns: 1fr;
     grid-template-rows: auto 0fr auto;
@@ -178,7 +178,7 @@
     align-items: stretch;
     overflow: hidden;
     padding-block: 0;
-    background-color: var(--sd-colour-panel-bg--100);
+    background-color: var(--color-surface-muted);
     transition: grid-template-rows 0.2s ease;
 }
 .new-collapse-box {

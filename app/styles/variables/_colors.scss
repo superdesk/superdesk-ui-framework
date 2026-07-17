@@ -35,9 +35,9 @@
 $sd-colour-interactive: var(--sd-colour-interactive);
 $sd-colour--focus-shadow: var(--sd-colour-interactive--alpha-40);
 
-$mainListBackGround: var(--sd-colour-panel-bg--100);
-$subnav-background: var(--sd-colour-panel-bg--100);
-$subnav-background-darker: var(--sd-colour-panel-bg--200);
+$mainListBackGround: var(--color-surface-muted);
+$subnav-background: var(--color-surface-muted);
+$subnav-background-darker: var(--color-surface-subdued);
 
 $subnav-background-blue-grey: var(--color-subnav-bg--blueGrey-00);
 $subnav-background-blue-grey-darker: var(--color-subnav-bg--blueGrey-10);

@@ -379,11 +379,11 @@
 }
 
 .p-dialog-content-bg--dark {
-    --dialog-content-bg: var(--sd-colour-panel-bg--200) !important;
+    --dialog-content-bg: var(--color-surface-subdued) !important;
 }
 
 .p-dialog-content-bg--medium {
-    --dialog-content-bg: var(--sd-colour-panel-bg--100) !important;
+    --dialog-content-bg: var(--color-surface-muted) !important;
 }
 
 .modal__sticky-header {

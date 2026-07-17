@@ -70,7 +70,7 @@
     grid-template-columns: 1fr;
     grid-template-rows: 1fr;
     width: 0;
-    background-color: var(--sd-colour-panel-bg--000);
+    background-color: var(--color-surface-base);
     z-index: 10;
 
     .sidetabs-content-overlay__inner {
@@ -141,7 +141,7 @@
     height: dimensions.$nav-height;
     position: relative;
     padding: 4px 20px;
-    background-color: var(--sd-colour-panel-bg--000);
+    background-color: var(--color-surface-base);
     z-index: 3;
     transition: all 0.5s;
     display: flex;
@@ -161,7 +161,7 @@
     height: dimensions.$nav-height;
     position: relative;
     padding: 4px 20px;
-    //background-color: var(--sd-colour-panel-bg--000);
+    //background-color: var(--color-surface-base);
     background-color: var(--sd-colour-interactive);
     z-index: 3;
     transition: all 0.5s;
@@ -182,7 +182,7 @@
     height: dimensions.$nav-height;
     position: relative;
     padding: 4px 20px;
-    background-color: var(--sd-colour-panel-bg--000);
+    background-color: var(--color-surface-base);
     z-index: 3;
     transition: all 0.5s;
     display: flex;
@@ -221,7 +221,7 @@
     grid-row: authoringHeader;
     display: flex;
     flex-direction: column;
-    background-color: var(--sd-colour-panel-bg--100);
+    background-color: var(--color-surface-muted);
     position: relative;
     margin: 0;
     padding: dimensions.$sd-base-increment * 3 dimensions.$sd-base-increment * 1.5;
@@ -287,11 +287,11 @@
     margin-inline-start: -18.5px;
     margin-block-start: -18.5px;
     inset-block-end: -25px;
-    background-color: var(--sd-colour-panel-bg--100);
+    background-color: var(--color-surface-muted);
     z-index: 3;
     line-height: 0;
     border-radius: 0 0 22px 22px;
-    box-shadow: 0 -2px 0 0 var(--sd-colour-panel-bg--100), 0 1px 3px 0 rgba(0, 0, 0, 0.3);
+    box-shadow: 0 -2px 0 0 var(--color-surface-muted), 0 1px 3px 0 rgba(0, 0, 0, 0.3);
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -319,7 +319,7 @@
     grid-column: mainContent;
     grid-row: authoringBody;
 
-    background-color: var(--sd-colour-panel-bg--000);
+    background-color: var(--color-surface-base);
 }
 
 .sd-editor-content__authoring-body-padding {
@@ -330,7 +330,7 @@
     grid-column: bookmarkBar;
     grid-row: authoringBody;
     width: dimensions.$sd-sidebarMenu-width;
-    background-color: var(--sd-colour-panel-bg--000);
+    background-color: var(--color-surface-base);
     display: grid;
     grid-template-rows: 1fr;
     grid-template-columns: 1fr;

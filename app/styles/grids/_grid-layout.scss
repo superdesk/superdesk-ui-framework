@@ -12,7 +12,7 @@
     grid-gap: 0;
     height: 100vh;
     position: relative;
-    background-color: var(--sd-colour-panel-bg--100);
+    background-color: var(--color-surface-muted);
 
     .sd-main-menu {
         grid-column: 1/2;
@@ -42,7 +42,7 @@
         grid-column: 2/3;
         grid-row: 2/3;
         z-index: 1;
-        background-color: var(--sd-colour-panel-bg--100);
+        background-color: var(--color-surface-muted);
         overflow: auto;
     }
 
@@ -239,10 +239,10 @@
     }
 
     &.sd-column-box__slide-in-column--light {
-        background-color: var(--sd-colour-panel-bg--000);
+        background-color: var(--color-surface-base);
 
         .sd-column-box__slide-in-column-inner {
-            background-color: var(--sd-colour-panel-bg--000);
+            background-color: var(--color-surface-base);
         }
     }
 }
@@ -562,12 +562,12 @@ $planningEditor-width: 53rem;
 }
 
 .sd-filters-panel {
-    background-color: var(--sd-colour-panel-bg--100);
+    background-color: var(--color-surface-muted);
     border-inline-end: 0px solid hsla(0, 0%, 0%, 0);
 }
 
 .sd-preview-panel {
-    background-color: var(--sd-colour-panel-bg--100);
+    background-color: var(--color-surface-muted);
     border-inline-start: 0px solid hsla(0, 0%, 0%, 0);
 }
 
@@ -1036,7 +1036,7 @@ $planningEditor-width: 53rem;
         grid-row: contentContainer;
         z-index: 1;
         overflow: auto;
-        background-color: var(--sd-colour-panel-bg--100);
+        background-color: var(--color-surface-muted);
     }
 
     .sd-notifications-slot {
@@ -1101,7 +1101,7 @@ $planningEditor-width: 53rem;
     inset-block-start: 0;
     inset-block-end: 0;
     width: 0;
-    background: var(--sd-colour-panel-bg--100);
+    background: var(--color-surface-muted);
     color: var(--color-text-default);
     overflow: hidden;
     transition: all 0.1s ease-out;
