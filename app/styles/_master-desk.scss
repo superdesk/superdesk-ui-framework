@@ -120,12 +120,12 @@ $board-header-border-color: var(--color-kanban-border);
     line-height: 1.4;
     text-transform: uppercase;
     font-weight: 400;
-    color: var(--sd-colour-bg--10);
+    color: var(--color-text-subdued);
     max-width: 10rem;
 
     strong {
         font-weight: 500;
-        color: var(--sd-colour-bg--07);
+        color: var(--color-text-muted);
         font-size: 1.3rem;
     }
 }
