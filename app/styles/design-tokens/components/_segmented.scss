@@ -1,11 +1,11 @@
 // Shared "segmented" pattern tokens.
 //
-// This set is intentionally owned by neither RadioButtonGroup nor TabList — it is
-// the source of truth for the pill / segmented-control look. Neither component
-// consumes these directly: each reads them through its own component-tier alias
-// file (_radio-button-group.scss / _tablist.scss), which is bound onto the
-// component's root class in components/_sd-segmented-control.scss. That
-// indirection is what lets one component be retuned without affecting the other.
+// This set is the single source of truth for the pill / segmented-control look,
+// owned by neither RadioButtonGroup nor TabList. Both components' segmented
+// variants consume these directly (via components/_sd-segmented-control.scss) and
+// render identically apart from size. If one component ever needs to diverge,
+// add a scoped override on its `--radio-button-group` / `--tablist` modifier
+// class rather than reintroducing a per-component token tier.
 
 :root,
 [data-theme="light-ui"] {
@@ -52,8 +52,9 @@
     --segmented-transition-duration: var(--duration-medium);
     --segmented-transition-easing: var(--easing-standard);
 
-    // Resolved defaults for the values the stylesheet consumes. Component root
-    // classes rebind these from their own alias tier; these are the fallbacks.
+    // Resolved defaults for the size-dependent values the stylesheet consumes.
+    // The medium step; the size modifier classes in _sd-segmented-control.scss
+    // override these for small/large.
     --segmented-height: var(--segmented-height-md);
     --segmented-item-font-size: var(--segmented-item-font-size-md);
     --segmented-item-icon-size: var(--segmented-item-icon-size-md);

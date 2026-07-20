@@ -1,10 +1,9 @@
 // SEGMENTED CONTROL
 //
 // Shared styling for the `variant="segmented"` option of RadioButtonGroup and
-// TabList. The shared pattern tokens live in design-tokens/components/
-// _segmented.scss; neither component consumes them directly — each reads them
-// through its own tier (_radio-button-group.scss / _tablist.scss), bound onto the
-// component root class in the "Component token bindings" section below.
+// TabList. Both consume the shared `--segmented-*` pattern tokens from
+// design-tokens/components/_segmented.scss directly; the two components render
+// identically apart from size (see the size variants below).
 //
 // Sizing model: the container and its items share one height (--segmented-height,
 // from the form-element scale). The container has no padding — the pill surround
@@ -117,66 +116,27 @@
     flex-shrink: 0;
 }
 
-// Component token bindings.
-// The rules above consume `--segmented-*`. Each component root rebinds those from
-// its own component-tier tokens, so RadioButtonGroup and TabList read the shared
-// pattern set *through* their own tier and can be retuned independently via
-// design-tokens/components/_radio-button-group.scss and _tablist.scss.
-
-.sd-segmented-control--radio-button-group {
-    // RadioButtonGroup has no size option; its tier is pinned to the medium step.
-    --segmented-height: var(--radio-button-group-segmented-height);
-    --segmented-item-font-size: var(--radio-button-group-segmented-item-font-size);
-    --segmented-item-icon-size: var(--radio-button-group-segmented-item-icon-size);
-    --segmented-item-padding-inline: var(--radio-button-group-segmented-item-padding-inline);
-    --segmented-bleed: var(--radio-button-group-segmented-bleed);
-    --segmented-color-bg: var(--radio-button-group-segmented-color-bg);
-    --segmented-radius: var(--radio-button-group-segmented-radius);
-    --segmented-gap: var(--radio-button-group-segmented-gap);
-    --segmented-item-radius: var(--radio-button-group-segmented-item-radius);
-    --segmented-item-color-text: var(--radio-button-group-segmented-item-color-text);
-    --segmented-item-color-text-active: var(--radio-button-group-segmented-item-color-text-active);
-    --segmented-item-color-bg-active: var(--radio-button-group-segmented-item-color-bg-active);
-    --segmented-item-shadow-active: var(--radio-button-group-segmented-item-shadow-active);
-    --segmented-transition-duration: var(--radio-button-group-segmented-transition-duration);
-    --segmented-transition-easing: var(--radio-button-group-segmented-transition-easing);
+// Size variants.
+// The structural rules above consume the size-dependent `--segmented-*` tokens,
+// which resolve to the medium step by default (set in _segmented.scss). These
+// modifiers override that step on their own element, winning over the inherited
+// default without any specificity juggling.
+//
+// RadioButtonGroup emits no size class, so its segmented variant stays at the
+// medium (32px) default. TabList maps its `size` prop onto these:
+// small -> 24px, normal -> medium (32px), large -> 40px.
+.sd-segmented-control--small {
+    --segmented-height: var(--segmented-height-sm);
+    --segmented-item-font-size: var(--segmented-item-font-size-sm);
+    --segmented-item-icon-size: var(--segmented-item-icon-size-sm);
+    --segmented-item-padding-inline: var(--segmented-item-padding-inline-sm);
 }
 
-.sd-segmented-control--tablist {
-    // Defaults to the medium step; the size compounds below override the
-    // size-dependent values.
-    --segmented-height: var(--tablist-segmented-height-md);
-    --segmented-item-font-size: var(--tablist-segmented-item-font-size-md);
-    --segmented-item-icon-size: var(--tablist-segmented-item-icon-size-md);
-    --segmented-item-padding-inline: var(--tablist-segmented-item-padding-inline-md);
-    --segmented-bleed: var(--tablist-segmented-bleed);
-    --segmented-color-bg: var(--tablist-segmented-color-bg);
-    --segmented-radius: var(--tablist-segmented-radius);
-    --segmented-gap: var(--tablist-segmented-gap);
-    --segmented-item-radius: var(--tablist-segmented-item-radius);
-    --segmented-item-color-text: var(--tablist-segmented-item-color-text);
-    --segmented-item-color-text-active: var(--tablist-segmented-item-color-text-active);
-    --segmented-item-color-bg-active: var(--tablist-segmented-item-color-bg-active);
-    --segmented-item-shadow-active: var(--tablist-segmented-item-shadow-active);
-    --segmented-transition-duration: var(--tablist-segmented-transition-duration);
-    --segmented-transition-easing: var(--tablist-segmented-transition-easing);
-}
-
-// TabList size variants: small -> 24px, normal -> medium (32px), large -> 40px.
-// Compounded with .sd-segmented-control--tablist so they always win over its defaults,
-// regardless of source order.
-.sd-segmented-control--tablist.sd-segmented-control--small {
-    --segmented-height: var(--tablist-segmented-height-sm);
-    --segmented-item-font-size: var(--tablist-segmented-item-font-size-sm);
-    --segmented-item-icon-size: var(--tablist-segmented-item-icon-size-sm);
-    --segmented-item-padding-inline: var(--tablist-segmented-item-padding-inline-sm);
-}
-
-.sd-segmented-control--tablist.sd-segmented-control--large {
-    --segmented-height: var(--tablist-segmented-height-lg);
-    --segmented-item-font-size: var(--tablist-segmented-item-font-size-lg);
-    --segmented-item-icon-size: var(--tablist-segmented-item-icon-size-lg);
-    --segmented-item-padding-inline: var(--tablist-segmented-item-padding-inline-lg);
+.sd-segmented-control--large {
+    --segmented-height: var(--segmented-height-lg);
+    --segmented-item-font-size: var(--segmented-item-font-size-lg);
+    --segmented-item-icon-size: var(--segmented-item-icon-size-lg);
+    --segmented-item-padding-inline: var(--segmented-item-padding-inline-lg);
 }
 
 // Respect the user's reduced-motion preference.
