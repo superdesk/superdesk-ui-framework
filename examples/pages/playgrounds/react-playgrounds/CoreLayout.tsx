@@ -74,7 +74,7 @@ export class CoreLayout extends React.Component<IProps, IState> {
     constructor(props: IProps) {
         super(props);
         this.state = {
-            theme: 'light',
+            theme: 'light-ui',
             mainMenuOpen: false,
             notificationsOpen: false,
             botNavArray: [
@@ -238,6 +238,7 @@ export class CoreLayout extends React.Component<IProps, IState> {
     render() {
         return (
             <Layout.CoreLayout
+                theme={this.state.theme}
                 heading="Core Layout"
                 menuOpen={this.state.mainMenuOpen}
                 onClick={this.handleMainMenu}

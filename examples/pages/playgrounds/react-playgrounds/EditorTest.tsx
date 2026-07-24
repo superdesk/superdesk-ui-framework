@@ -102,7 +102,7 @@ export class EditorTest extends React.Component<IProps, IState> {
     constructor(props: IProps) {
         super(props);
         this.state = {
-            theme: 'light',
+            theme: 'light-ui',
             itemType: 'itemtype01',
             dropDownState: '',
             itemSelected1: false,
@@ -137,6 +137,7 @@ export class EditorTest extends React.Component<IProps, IState> {
     render() {
         return (
             <Layout.AuthoringFrame
+                theme={this.state.theme}
                 header={
                     <SubNav>
                         <ButtonGroup align="end">

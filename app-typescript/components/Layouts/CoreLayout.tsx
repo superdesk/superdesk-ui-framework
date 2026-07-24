@@ -24,12 +24,13 @@ interface IProps {
     buttonAnimation?: 'spin' | 'squeeze' | 'none';
     editorFullWidth?: boolean;
     openPanel?: boolean;
+    theme?: string;
 }
 
 export class CoreLayout extends React.PureComponent<IProps> {
     render() {
         return (
-            <CoreLayoutContainer>
+            <CoreLayoutContainer theme={this.props.theme}>
                 {this.props.slideInMenu && (
                     <CoreLayoutSlideInMenu menuId={this.props.menuId} menuOpen={this.props.menuOpen}>
                         {this.props.slideInMenu}
