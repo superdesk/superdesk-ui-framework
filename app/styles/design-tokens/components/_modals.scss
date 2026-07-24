@@ -2,8 +2,8 @@
 [data-theme="dark-ui"],
 [data-theme="accessible-light-ui"],
 [data-theme="contrast-light-ui"] {
-    --modal-header-height: var(--base-increment) * 6;
-    --modal-footer-height: var(--base-increment) * 6;
+    --modal-header-height: calc(var(--base-increment) * 6);
+    --modal-footer-height: calc(var(--base-increment) * 6);
     --modal-border-radius: var(--radius-lg);
 
     --modal-shadow: var(--shadow-z4);

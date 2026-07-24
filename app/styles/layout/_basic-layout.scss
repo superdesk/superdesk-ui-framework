@@ -1,5 +1,4 @@
 @use "../variables/colors";
-@use "../variables/dimensions";
 
 // LAYOUT : Basic Layouts : layout/basic-layout.scss
 
@@ -108,7 +107,7 @@
 .sd-overlay-panel {
     z-index: 2;
     position: absolute;
-    inset-block-start: dimensions.$subnav-height;
+    inset-block-start: var(--subnav-height);
     inset-inline-end: 0;
     inset-block-end: 3rem;
     width: 0;

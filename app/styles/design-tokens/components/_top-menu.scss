@@ -1,0 +1,20 @@
+// Top-menu component tokens.
+//
+// The top menu is a single, always-dark chrome bar that renders identically in
+// light and dark themes, so these tokens skip the semantic layer and link
+// straight to primitives. There is only one top menu across the app.
+
+:root {
+    // Bar
+    --top-menu-color-bg:                     var(--buoyant-grey-900);
+    --top-menu-color-text:                   var(--color-text-ondark);
+
+    // Collapse / action button
+    --top-menu-button-color-bg-default:      var(--buoyant-grey-950);
+    --top-menu-button-color-bg-hover:        var(--buoyant-grey-850);
+    --top-menu-button-color-bg-active:       transparent;
+    --top-menu-button-color-bg-active-hover: transparent;
+
+    // Header label
+    --top-menu-header-color-text:            var(--buoyant-grey-300);
+}

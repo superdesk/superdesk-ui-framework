@@ -45,11 +45,28 @@ Use full classnames when nesting. Like this:
 /styles/
 ├── design-tokens/
 │   ├── primitives/        ← raw scales (colors, spacing, etc.) — index: _primitives.scss
+│   │   └── _dimensions.scss   ← space, gap, radius, width, text-size, line-height
 │   ├── semantic/          ← contextual roles (bg, text, border, etc.) — index: _semantics.scss
+│   │   ├── _semantic-layout.scss  ← app-shell chrome (nav, subnav, sidebar, main menu)
+│   │   └── _semantic-sizing.scss  ← cross-component sizes (form element heights)
 │   └── components/        ← component-scoped tokens — index: _components.scss
 ├── deprecate/             ← legacy files, do not modify
 └── ...
 ```
+
+### Where global dimension tokens go
+
+Sizes used by more than one component (and by Superdesk / Planning) belong in the
+**semantic** tier, not the component tier — they must be settable on `:root`.
+
+- **App-shell chrome** → `semantic/_semantic-layout.scss`. These are singletons, so
+  they carry no category prefix: `--nav-height`, `--subnav-height`,
+  `--sidebar-menu-width`, `--main-menu-width`. Theme-invariant — never redeclare
+  them under `[data-theme]`.
+- **Cross-component size sets** → `semantic/_semantic-sizing.scss`. Sets with
+  variants keep their prefix: `--form-element-height-md`.
+- Bind them to `--base-increment`, not to `--space-*` — nav height is not spacing,
+  and the false coupling means retuning spacing silently retunes the chrome.
 
 ---
 
@@ -85,4 +102,62 @@ Primitive Tokens  →  Semantic Tokens  →  Component Tokens
 2. **Colors are consistent across sizes** — color tokens vary by variant, not by component size.
 3. **Omit segments that add no value** — skip a segment if only one option exists.
 4. **Include `color-` only when the property is ambiguous** — `bg`, `text`, and `border` need it; `padding`, `radius`, and `shadow` don't.
+
+---
+
+## Migrating SCSS variables to tokens
+
+The end state is that the SCSS variable is **deleted** and every call site reads the
+token directly. As an intermediate step you can bridge it — point the variable at the
+token so call sites keep compiling, as `variables/_dimensions.scss` still does for
+border radius:
+
+```scss
+$border-radius__base--small: var(--b-radius--small);
+```
+
+Bridge only to stage a large migration; do not leave the alias behind. Deleting the
+variable is also the safer path, because it turns every missed call site into a loud
+`Undefined variable` error instead of the silent failures below.
+
+**Before flipping or deleting a variable, grep for Sass-time arithmetic on it.** Once it
+holds a `var()` expression it is a string to Sass, and every arithmetic form fails
+*without failing the build*:
+
+| Source                    | Result                                            |
+| ------------------------- | ------------------------------------------------- |
+| `math.div($v, 2)`         | deprecation warning only; emits `var(--v)/2`      |
+| `$v - 1`                  | no warning at all; emits `var(--v)-1`             |
+| `$v * 2`                  | breaks the compiler                               |
+| `-($v)`                   | no warning at all; emits `-var(--v)`              |
+
+**Search for all four forms, including inside `#{}` interpolation** — `#{$v}`, `-($v)`
+and `#{$v * 2}` all evade a naive `$v [-+*/]` grep. Use:
+
+```bash
+grep -rnE '\$v\s*[-+*/]|[-+*/]\s*\$v|-\(\s*\$v|math\.[a-z]+\([^)]*\$v|#\{[^}]*\$v' app/styles
+```
+
+All but the compiler-breaking form emit invalid CSS that the browser silently drops.
+Rewrite each site as `calc()`:
+
+| Source        | Rewrite                          |
+| ------------- | -------------------------------- |
+| `math.div($v, 2)` | `calc(var(--v) / 2)`         |
+| `$v - 1`      | `calc(var(--v) - 1px)`           |
+| `$v * 2`      | `calc(var(--v) * 2)`             |
+| `-($v)`       | `calc(var(--v) * -1)`            |
+
+Two rules for the rewrite: `calc()` needs whitespace around `-` and `+`, and every
+operand in an addition or subtraction must carry a unit — Sass coerced unitless numbers
+against the variable's unit, CSS will not.
+
+Verify the compiled output afterwards. Note the sign can appear on *either* side of
+`var()`, so check both:
+
+```bash
+grep -nE '[-+]var\(|var\(--[a-z0-9-]+\)\s*[*/]|var\([^)]*\)\s*[-+]\s*[0-9]' dist/superdesk-ui.bundle.css
+```
+
+Any hit outside a `calc()` is a silently broken declaration.
 

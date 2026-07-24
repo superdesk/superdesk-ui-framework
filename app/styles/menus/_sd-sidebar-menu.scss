@@ -1,4 +1,3 @@
-@use "sass:math";
 @use "../variables/colors";
 @use "../variables/dimensions";
 
@@ -9,8 +8,8 @@ $sd-sideTabMenu-background: var(--sd-colour-sidebar-menu--20);
 .sd-sidebar-menu {
 	position: absolute;
 	inset-block-end: 0;
-	width: dimensions.$sd-sidebarMenu-width;
-	inset-block-start: dimensions.$nav-height;
+	width: var(--sidebar-menu-width);
+	inset-block-start: var(--nav-height);
 	background-color: $sd-sidebarMenu-background;
 	z-index: dimensions.$zindexFixedNavbar - 1;
 	transition: all .3s ease;
@@ -21,7 +20,7 @@ $sd-sideTabMenu-background: var(--sd-colour-sidebar-menu--20);
 	box-shadow: 2px 0 5px 0 rgba(0, 0, 0, .25);
 
 	&.main-menu__open {
-		inset-inline-start: dimensions.$sd-main-menu-width;
+		inset-inline-start: var(--main-menu-width);
 		//inset-inline-end: 0; This doesn't seam to have any function; To be tested;
 	}
 }
@@ -32,7 +31,7 @@ $sd-sideTabMenu-background: var(--sd-colour-sidebar-menu--20);
 }
 
 .sd-sidebar-menu__spacer {
-	width: math.div(dimensions.$sd-sidebarMenu-width, 2);
+	width: calc(var(--sidebar-menu-width) / 2);
 	margin: 1.8rem auto;
 	border-block-start: 1px dotted var(--sd-colour-line--medium);
 	border-block-end: 0;
@@ -135,7 +134,7 @@ $sd-sideTabMenu-background: var(--sd-colour-sidebar-menu--20);
 	position: absolute;
 	inset-block-end: 0;
 	inset-block-start: 0;
-	width: dimensions.$sd-sidebarMenu-width;
+	width: var(--sidebar-menu-width);
 	background-color: $sd-sideTabMenu-background;
 	z-index: 16;
 	transition: all .3s ease;
@@ -165,7 +164,7 @@ $sd-sideTabMenu-background: var(--sd-colour-sidebar-menu--20);
 	justify-content: center;
 	position: relative;
 	width: 100%;
-	height: dimensions.$sd-sidebarMenu-width;
+	height: var(--sidebar-menu-width);
 	text-align: center;
 	padding: 0;
 	margin: 0;
@@ -397,7 +396,7 @@ i.sd-sidetab-menu__helper-icon {
 }
 
 .sd-quickbar-menu {
-	width: dimensions.$sd-sidebarMenu-width;
+	width: var(--sidebar-menu-width);
 	background-color: var(--color-surface-muted);
 	z-index: 1;
 	overflow-y: auto;
@@ -430,8 +429,8 @@ i.sd-sidetab-menu__helper-icon {
 	align-items: center;
 	justify-content: center;
 	position: relative;
-	width: dimensions.$sd-sidebarMenu-width;
-	height: dimensions.$sd-sidebarMenu-width;
+	width: var(--sidebar-menu-width);
+	height: var(--sidebar-menu-width);
 	text-align: center;
 	padding: 0;
 	margin: 0;

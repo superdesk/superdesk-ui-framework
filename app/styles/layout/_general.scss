@@ -1,9 +1,7 @@
-@use "../variables/dimensions";
-
 // LAYOUT : General : layout/general.scss
 
 .button-stack {
-	height: dimensions.$subnav-height !important;
+	height: var(--subnav-height) !important;
 	position: relative;
 	margin: 0 20px 0 0;
 	float: inline-start;

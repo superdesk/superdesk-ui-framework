@@ -13,7 +13,7 @@
     transition: all 0.2s ease-out;
     height: 100%; // adapts to the height of the parent element, usually .subnav.
     min-height: dimensions.$height-input--default;
-    max-height: dimensions.$subnav-height;
+    max-height: var(--subnav-height);
 }
 
 .sd-searchbar--focused {
@@ -147,7 +147,7 @@ input[type="search"].sd-searchbar__input {
     flex-grow: 0;
     flex-shrink: 1;
     align-self: auto;
-    width: dimensions.$subnav-height;
+    width: var(--subnav-height);
     position: relative;
     opacity: 0.4;
     margin: 0;

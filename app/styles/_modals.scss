@@ -11,7 +11,6 @@ $zindexPopover: 2010;
 $zindexTooltip: 2040;
 $zindexModalBackdrop: 1045;
 $zindexModal: 1050;
-$nav-height: 48px;
 
 .modal-open {
     overflow: hidden;
@@ -32,9 +31,9 @@ $modal-border-radius: dimensions.$border-radius__base--large;
 $modal-line-color: var(--sd-colour-line--x-light);
 $modal-bg-color: var(--color-modal-Bg);
 
-$modal-header-height : $nav-height;
-$modal-footer-height : 48px;
-$modal-subnav-height : $nav-height;
+$modal-header-height : var(--modal-header-height);
+$modal-footer-height : var(--modal-footer-height);
+$modal-subnav-height : var(--modal-header-height);
 
 $modal-padding : dimensions.$sd-base-increment * 2;
 $modal-box-shadow: var(--sd-shadow__modal);
@@ -421,7 +420,7 @@ $modal-sizes: (
     inset-block-end: 0;
     inset-inline-start: 0;
     z-index: $zindexModalBackdrop;
-    background-color: var(--sd-colour-bg--03);
+    background-color: var(--color-surface-dark);
 
     // Fade for backdrop
     &.fade { opacity: 0; }

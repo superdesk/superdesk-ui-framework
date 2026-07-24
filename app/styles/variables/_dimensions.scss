@@ -1,6 +1,5 @@
 $zindexDropdown: 2000;
 $zindexFixedNavbar: 1030;
-$sd-main-menu-width: 30rem;
 
 $sd-base-increment: 0.8rem;
 
@@ -30,11 +29,9 @@ $font-size__editor_H6: 0.6875em;
 // SHAPES & SIZES
 // ----------------------------------------------------
 
-// left and right side-tab navigation width
-
-$sd-sidebarMenu-width: 4.8rem;
-$nav-height: 4.8rem;
-$subnav-height: 4.8rem;
+// App-shell dimensions are CSS custom properties, defined in
+// design-tokens/semantic/_semantic-layout.scss — use --nav-height,
+// --subnav-height, --sidebar-menu-width and --main-menu-width directly.
 
 // Heights
 $height-input--default: $sd-base-increment * 4;
@@ -43,11 +40,8 @@ $height-input--default: $sd-base-increment * 4;
 $height__label--default: $sd-base-increment * 2;
 $height__label--large: $sd-base-increment * 3;
 
-:root {
-    --modal-header-height: calc(var(--base-increment) * 6);
-    --modal-footer-height: calc(var(--base-increment) * 6);
-}
-
+// --modal-header-height / --modal-footer-height are component tokens and now
+// live solely in design-tokens/components/_modals.scss.
 
 // Spaces
 

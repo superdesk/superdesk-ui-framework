@@ -8,9 +8,9 @@
         padding: 0 15px;
         display: block;
         color:colors.$sd-text;
-        height: dimensions.$subnav-height;
+        height: var(--subnav-height);
         text-align: center;
-        line-height: dimensions.$subnav-height;
+        line-height: var(--subnav-height);
         font-size: 15px;
         position: relative;
         z-index: 2;

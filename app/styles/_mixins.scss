@@ -117,7 +117,7 @@
     background-color: var(--sd-colour-bg__sliding-toolbar);
     box-shadow: var(--sd-shadow__sliding-toolbar);
     gap: dimensions.$sd-base-increment;
-    height: dimensions.$nav-height;
+    height: var(--nav-height);
 
     &--right {
         text-align: end;

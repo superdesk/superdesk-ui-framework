@@ -18,7 +18,7 @@ $nav-tab-active-link-border-color: colors.$sd-colour-interactive;  // active sta
 
 // Mixins
 @mixin nav-tabs-base {
-    height: dimensions.$nav-height;
+    height: var(--nav-height);
     display: flex;
     flex-shrink: 0;
     padding-inline: 1rem 0;
@@ -34,7 +34,7 @@ $nav-tab-active-link-border-color: colors.$sd-colour-interactive;  // active sta
     margin: 0;
     padding: 0;
     padding-inline: $nav-tabs-padding;
-    height: dimensions.$nav-height;
+    height: var(--nav-height);
     line-height: 30px;
     font-size: $nav-tabs-font-size;
     color: $link-color;
@@ -68,7 +68,7 @@ $nav-tab-active-link-border-color: colors.$sd-colour-interactive;  // active sta
     margin: 0;
     padding: 0;
     padding-inline: $nav-tabs-padding;
-    height: dimensions.$nav-height;
+    height: var(--nav-height);
     align-items: center;
     justify-content: center;
     font-size: $nav-tabs-font-size;

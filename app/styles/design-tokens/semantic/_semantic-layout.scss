@@ -1,0 +1,16 @@
+// SEMANTIC TOKENS — LAYOUT
+// App-shell chrome dimensions. These are a public contract: Superdesk and
+// Planning consume them and may override them on :root.
+//
+// Naming: these are singletons (there is exactly one nav), so they carry no
+// category prefix. Sets with variants keep one — see _semantic-sizing.scss.
+//
+// Theme-invariant by design — do not redeclare these under [data-theme].
+
+:root {
+    // APP SHELL
+    --nav-height: calc(var(--base-increment) * 6); // 48px
+    --subnav-height: calc(var(--base-increment) * 6); // 48px
+    --sidebar-menu-width: calc(var(--base-increment) * 6); // 48px
+    --main-menu-width: calc(var(--base-increment) * 37.5); // 300px
+}

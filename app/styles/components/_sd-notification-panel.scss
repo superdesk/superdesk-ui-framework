@@ -6,7 +6,7 @@
     grid-template-rows: auto 1fr auto;
     position: fixed;
     color: var(--color-text-default);
-    inset-block-start: dimensions.$nav-height;
+    inset-block-start: var(--nav-height);
     inset-block-end: 3.2rem;
     inset-inline-end: -336px;
     width: 32rem;
@@ -26,7 +26,7 @@
 .sd-notification-panel__header {
     grid-row: 1 / 2;
     grid-column: 1 / 2;
-    height: dimensions.$nav-height;
+    height: var(--nav-height);
     border-block-end: 1px solid var(--sd-colour-line--light);
     padding-inline: dimensions.$sd-base-increment * 2 dimensions.$sd-base-increment;
     display: flex;

@@ -62,7 +62,7 @@
     align-items: center;
     display: grid;
     grid-template-rows: auto;
-    grid-template-columns: dimensions.$sd-sidebarMenu-width 1fr auto auto;
+    grid-template-columns: var(--sidebar-menu-width) 1fr auto auto;
     color: hsla(0, 0%, 100%, 0.75);
 }
 
@@ -71,14 +71,14 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    width: dimensions.$sd-sidebarMenu-width;
+    width: var(--sidebar-menu-width);
     text-align: center;
     padding: 0;
-    background-color: var(--sd-colour-top-menu__btn);
+    background-color: var(--top-menu-button-color-bg);
     transition: all 0.2s ease;
 
     &:hover {
-        background-color: hsl(0, 0%, 0%);
+        background-color: var(--top-menu-button-color-bg-hover);
         cursor: pointer;
     }
 
@@ -384,7 +384,7 @@
 }
 
 .sd-page-content__content-block--double-sidebar {
-    width: calc(100vw - #{dimensions.$sd-sidebarMenu-width * 2});
+    width: calc(100vw - (var(--sidebar-menu-width) * 2));
 }
 
 .sd-page-content__content-block--right::before {
@@ -423,19 +423,19 @@
 
     // Content block width modifiers
     .sd-page-content__content-block--100 {
-        width: calc(100vw - #{dimensions.$sd-sidebarMenu-width});
+        width: calc(100vw - var(--sidebar-menu-width));
     }
 
     .sd-page-content__content-block--70 {
-        width: calc(70vw - #{dimensions.$sd-sidebarMenu-width});
+        width: calc(70vw - var(--sidebar-menu-width));
     }
 
     .sd-page-content__content-block--50 {
-        width: calc(50vw - #{dimensions.$sd-sidebarMenu-width});
+        width: calc(50vw - var(--sidebar-menu-width));
     }
 
     .sd-page-content__content-block--30 {
-        width: calc(30vw - #{dimensions.$sd-sidebarMenu-width});
+        width: calc(30vw - var(--sidebar-menu-width));
     }
 }
 
@@ -453,7 +453,7 @@ $planningEditor-width: 53rem;
     }
 
     .sd-page-content__content-block--main {
-        width: calc(100vw - #{dimensions.$sd-sidebarMenu-width});
+        width: calc(100vw - var(--sidebar-menu-width));
     }
 
     .sd-page-content__content-block--30-slide {
@@ -470,7 +470,7 @@ $planningEditor-width: 53rem;
 
 .sd-page-content--slide-in--open {
     .sd-page-content__content-block--main {
-        width: calc(100vw - #{dimensions.$sd-sidebarMenu-width + $planningEditor-width});
+        width: calc(100vw - var(--sidebar-menu-width) - #{$planningEditor-width});
     }
 
     .sd-page-content__content-block--30-slide {
@@ -488,7 +488,7 @@ $planningEditor-width: 53rem;
 .sd-page-content--split {
     &.edit-closed {
         #leftContent.sd-page-content__content-block {
-            width: calc(100vw - #{dimensions.$sd-sidebarMenu-width});
+            width: calc(100vw - var(--sidebar-menu-width));
         }
 
         #editPane.sd-page-content__content-block {
@@ -528,7 +528,7 @@ $planningEditor-width: 53rem;
 
     &.sd-page-content__content-block.shift-to-left {
         #editPane.sd-page-content__content-block {
-            width: calc(100vw - #{dimensions.$sd-sidebarMenu-width});
+            width: calc(100vw - var(--sidebar-menu-width));
         }
 
         #leftContent.sd-page-content__content-block {
@@ -942,7 +942,7 @@ $planningEditor-width: 53rem;
         .sd-main-menu__navigation {
             display: grid;
             grid-template-columns: 1fr;
-            grid-template-rows: [mainMenuHeader] dimensions.$nav-height [mainMenuContent] 1fr [mainMenuFooter] auto;
+            grid-template-rows: [mainMenuHeader] var(--nav-height) [mainMenuContent] 1fr [mainMenuFooter] auto;
             width: 0;
             overflow: hidden;
             transition: opacity ease-in-out 0.2s, width ease-in-out 0.1s;

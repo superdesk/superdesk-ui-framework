@@ -1,11 +1,10 @@
 @use "../variables/colors";
 @use "../variables/dimensions";
 
-$sd-topMenu-background: var(--sd-colour-top-menu);
 
 .sd-top-menu {
-    background: $sd-topMenu-background;
-    height: dimensions.$nav-height;
+    background: var(--top-menu-color-bg);
+    height: var(--nav-height);
     position: absolute;
     inset-inline-end: 0;
     inset-inline-start: 0;
@@ -16,34 +15,33 @@ $sd-topMenu-background: var(--sd-colour-top-menu);
     display: flex;
     flex-direction: row;
     align-items: center;
-    color: colors.$white;
+    color: var(--top-menu-color-text);
 }
 
 .sd-top-menu__collapse-nav {
-    height: dimensions.$nav-height;
+    height: var(--nav-height);
     display: flex;
     align-items: center;
     justify-content: center;
-    width: dimensions.$sd-sidebarMenu-width;
+    width: var(--sidebar-menu-width);
     text-align: center;
     padding: 0;
-    background-color: var(--sd-colour-top-menu__btn);
-    box-shadow: 2px 0 5px 0 hsla(0, 0%, 0%, 0.35);
+    background-color: var(--top-menu-button-color-bg-default);
     position: relative;
     transition: all 0.3s ease;
 
     &:hover {
-        background-color: hsl(0, 0%, 0%);
+        background-color: var(--top-menu-button-color-bg-hover);
         cursor: pointer;
     }
 
     &.is-active {
-        margin-inline-start: -(dimensions.$sd-sidebarMenu-width);
-        background-color: hsla(0, 0%, 0%, 0.02);
+        margin-inline-start: calc(var(--sidebar-menu-width) * -1);
+        background-color: var(--top-menu-button-color-bg-active);
         box-shadow: none;
 
         &:hover {
-            background-color: hsla(0, 0%, 0%, 0.24);
+            background-color: var(--top-menu-button-color-bg-active-hover);
         }
     }
 }
@@ -55,17 +53,17 @@ $sd-topMenu-background: var(--sd-colour-top-menu);
 
 .sd-top-menu__header {
     display: inline-block;
-    height: dimensions.$nav-height;
-    line-height: dimensions.$nav-height;
+    height: var(--nav-height);
+    line-height: var(--nav-height);
     font-size: 1.5rem;
     text-align: center;
     padding: 0 2rem;
-    color: hsl(214, 13%, 75%);
+    color: var(--top-menu-header-color-text);
     margin: 0;
 }
 
 .sd-top-menu__current-user {
-    width: dimensions.$nav-height;
+    width: var(--nav-height);
     position: relative;
     padding: 0 10px;
     width: 48px;
