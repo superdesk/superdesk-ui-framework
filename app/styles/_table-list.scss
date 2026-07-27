@@ -38,7 +38,7 @@ $table-list-palette: colors.$sd-basic-palette;
     min-height: 4.2rem;
     border-radius: var(--b-radius--medium);
     background-color: var(--sd-item__main-Bg);
-    border: 1px solid var(--sd-colour-line--light);
+    border: 1px solid var(--color-line-light);
     transition: all 0.2s ease-in-out;
     inset-inline-start: 0;
 
@@ -80,7 +80,7 @@ $table-list-palette: colors.$sd-basic-palette;
 .table-list__item--clickable {
     &:hover {
         cursor: pointer;
-        border: 1px solid var(--sd-colour-line--strong);
+        border: 1px solid var(--color-line-strong);
         box-shadow: 0 1px 4px 0 hsla(0, 0%, 0%, 0.1);
     }
 
@@ -145,7 +145,7 @@ $table-list-palette: colors.$sd-basic-palette;
     min-height: 4.2rem;
     border-radius: var(--b-radius--medium);
     background-color: transparent;
-    border: 1px dashed var(--sd-colour-line--medium);
+    border: 1px dashed var(--color-line-medium);
     transition: all 0.2s ease-in-out;
     inset-inline-start: 0;
 }
@@ -320,7 +320,7 @@ $table-list-palette: colors.$sd-basic-palette;
 .table-list__item--draggable {
     &.table-list__item--drag-handles-always {
         border-left-width: 16px;
-        border-left-color: var(--sd-colour-line--medium);
+        border-left-color: var(--color-line-medium);
 
         &::after {
             content: "";
@@ -337,7 +337,7 @@ $table-list-palette: colors.$sd-basic-palette;
         }
 
         &:hover {
-            border-left-color: var(--sd-colour-line--strong);
+            border-left-color: var(--color-line-strong);
 
             &::after {
                 cursor: grab;
@@ -365,7 +365,7 @@ $table-list-palette: colors.$sd-basic-palette;
         }
 
         &:hover {
-            border-left-color: var(--sd-colour-line--strong);
+            border-left-color: var(--color-line-strong);
 
             &::after {
                 cursor: grab;

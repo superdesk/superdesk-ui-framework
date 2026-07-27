@@ -33,7 +33,7 @@ $sd-sideTabMenu-background: var(--sd-colour-sidebar-menu--20);
 .sd-sidebar-menu__spacer {
 	width: calc(var(--sidebar-menu-width) / 2);
 	margin: 1.8rem auto;
-	border-block-start: 1px dotted var(--sd-colour-line--medium);
+	border-block-start: 1px dotted var(--color-line-medium);
 	border-block-end: 0;
 }
 
@@ -168,7 +168,7 @@ $sd-sideTabMenu-background: var(--sd-colour-sidebar-menu--20);
 	text-align: center;
 	padding: 0;
 	margin: 0;
-	box-shadow: 0 1px 0 var(--sd-colour-line--x-light);
+	box-shadow: 0 1px 0 var(--color-line-x-light);
 	border-width: 0 0 1px 0;
 	background: none;
 

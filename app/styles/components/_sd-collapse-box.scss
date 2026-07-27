@@ -154,7 +154,7 @@
     position: relative;
     overflow: hidden;
     transition: all 0.2s ease;
-    outline: 1px solid var(--sd-colour-line--x-light);
+    outline: 1px solid var(--color-line-x-light);
 
     .toggle-box__content--animation {
         animation: fadeIn 0.3s ease-in 0s 1;
@@ -231,7 +231,7 @@
     border-block-end: 0;
     border-inline-start: 0;
     border-inline-end: 0;
-    border-block-start-color: var(--sd-colour-line--light);
+    border-block-start-color: var(--color-line-light);
     border-style: solid;
     &::before,
     &::after {
@@ -254,7 +254,7 @@
         transition: all 0.2s ease;
     }
     &:hover {
-        border-block-start-color: var(--sd-colour-line--medium);
+        border-block-start-color: var(--color-line-medium);
         .new-collapse-box__divider-label {
             background-color: var(--collapse-box-button-color-bg-hover);
             color: var(--collapse-box-button-color-fg-hover);

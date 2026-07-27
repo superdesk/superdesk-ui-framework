@@ -18,7 +18,7 @@
 	margin: 0 0 0 5px;
 
 	.navbtn {
-		border-inline-start: 1px solid var(--sd-colour-line--x-light) !important;
+		border-inline-start: 1px solid var(--color-line-x-light) !important;
 		border-inline-end: 0 !important;
 	}
 
@@ -67,7 +67,7 @@ a.text-link {
 		margin: 0.4rem 0.4rem 0.4rem 0;
 		font-size: 1.4rem;
 		padding: 0 .6rem 0 0;
-		border-inline-end: 1px dotted var(--sd-colour-line--medium);
+		border-inline-end: 1px dotted var(--color-line-medium);
 
 		&:last-child {
 			padding-inline-end: 0;
@@ -80,7 +80,7 @@ a.text-link {
 		padding: 0 .8rem 0 0;
 		margin: 0.6rem 0.8rem 0.6rem 0;
 		font-size: 1.4rem;
-		border-inline-end: 1px dotted var(--sd-colour-line--medium);
+		border-inline-end: 1px dotted var(--color-line-medium);
 
 		&:last-child {
 			padding-inline-end: 0;

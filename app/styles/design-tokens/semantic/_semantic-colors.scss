@@ -73,7 +73,7 @@
     --color-interactive-surface-selected: var(--brand-primary-100);
     --color-interactive-shadow-focus: var(--brand-primary-a32);
     // General clickabl content items (list item, grid item)
-    --color-item-bg-normal: var(--color-surface-base);
+    --color-item-bg-default: var(--color-surface-base);
     --color-item-bg-hover: var(--color-surface-muted);
     --color-item-bg-active: var(--color-interactive-surface-selected);
     --color-item-border-active: var(--color-interactive-translucent-strong);
@@ -156,7 +156,7 @@
     --color-interactive-surface-selected: var(--brand-primary-950);
     --color-interactive-shadow-focus: var(--brand-primary-a32);
     // General clickabl content items (list item, grid item)
-    --color-item-bg-normal: var(--color-surface-base);
+    --color-item-bg-default: var(--color-surface-base);
     --color-item-bg-hover: var(--color-surface-muted);
     --color-item-bg-active: var(--color-interactive-surface-selected);
     --color-item-border-active: var(--color-interactive-translucent-strong);

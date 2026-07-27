@@ -57,7 +57,7 @@ $iconSize-small: 2.4rem;
 .sd-dropzone__target-border {
     position: absolute;
     inset: 2px;
-    border: 2px dashed var(--sd-colour-line--medium);
+    border: 2px dashed var(--color-line-medium);
     border-radius: var(--b-radius--medium);
     transition: all 0.3s ease;
     z-index: 0;

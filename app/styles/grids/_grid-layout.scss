@@ -182,11 +182,11 @@
 }
 
 .sd-column-box__main-column--left {
-    border-inline-end: 1px solid var(--sd-colour-line--light);
+    border-inline-end: 1px solid var(--color-line-light);
 }
 
 .sd-column-box__main-column--border-right {
-    border-inline-end: 2px solid var(--sd-colour-line--medium);
+    border-inline-end: 2px solid var(--color-line-medium);
 }
 
 .sd-column-box__main-column--flex {
@@ -196,7 +196,7 @@
 
 .sd-column-box__main-column-top-bar {
     padding: 0.8rem 2.4rem;
-    border-block-end: 1px solid var(--sd-colour-line--x-light);
+    border-block-end: 1px solid var(--color-line-x-light);
     display: flex;
     flex-direction: row;
     gap: dimensions.$sd-base-increment;
@@ -213,7 +213,7 @@
     transition: all .2s ease-out;
     display: flex;
     flex-direction: column;
-    border-inline-start: 1px solid var(--sd-colour-line--light);
+    border-inline-start: 1px solid var(--color-line-light);
     overflow-x: hidden;
     position: relative;
     flex-shrink: 0;
@@ -278,7 +278,7 @@
     display: flex;
     flex-direction: row;
     align-items: center;
-    box-shadow: 0 1px 0 var(--sd-colour-line--light);
+    box-shadow: 0 1px 0 var(--color-line-light);
 }
 
 .sd-slide-in-panel__heading {
@@ -640,7 +640,7 @@ $planningEditor-width: 53rem;
     flex-direction: column;
     overflow: auto;
     overflow-x: hidden;
-    border-right-color: var(--sd-colour-line--light);
+    border-right-color: var(--color-line-light);
     border-right-style: solid;
     border-right-width: 0;
     transition: all .2s ease-out .1s;

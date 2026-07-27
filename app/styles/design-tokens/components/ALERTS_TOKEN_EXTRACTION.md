@@ -80,7 +80,7 @@
 
 | Token | Maps to | Replaces |
 |---|---|---|
-| `--alert-color-border-hollow-neutral` | `--color-line-strong` | `--sd-colour-line--strong` |
+| `--alert-color-border-hollow-neutral` | `--color-line-strong` | `--color-line-strong` |
 | `--alert-color-border-hollow-info` | `--color-info-default` | `--sd-colour-info` |
 | `--alert-color-border-hollow-success` | `--color-success-default` | `--sd-colour-success` |
 | `--alert-color-border-hollow-warning` | `--color-warning-default` | `--sd-colour-warning` |

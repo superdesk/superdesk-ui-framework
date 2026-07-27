@@ -88,7 +88,7 @@
     width: 100%;
     z-index: 1;
     border-radius: var(--b-radius--medium);
-    border: 1px solid var(--sd-colour-line--medium);
+    border: 1px solid var(--color-line-medium);
     transition: all 0.3s ease;
     font-size: 1px;
     color: transparent;
@@ -111,7 +111,7 @@
         &:not(:checked) {
             &~label {
                 box-shadow: var(--shadow-z1);
-                border-color: var(--sd-colour-line--strong);
+                border-color: var(--color-line-strong);
             }
 
         }
@@ -156,7 +156,7 @@
             z-index: 2;
             cursor: not-allowed;
             box-shadow: none !important;
-            border-color: var(--sd-colour-line--light) !important;
+            border-color: var(--color-line-light) !important;
         }
 
         &~.sd-theme-selector__label-text {
@@ -187,7 +187,7 @@
         --sd-colour-sidebar-menu--00: hsla(214, 13%, 25%, 1);
         --color-icon-default: hsla(214, 13%, 96%, 0.65);
         --sd-colour--shadow-line: hsla(214, 13%, 74%, 0.2);
-        --sd-colour-line--medium: hsla(214, 13%, 70%, 0.2);
+        --color-line-medium: hsla(214, 13%, 70%, 0.2);
 
     }
 
@@ -202,7 +202,7 @@
         --sd-colour-btn-bg-neutral: hsla(214, 13%, 50%, 0.4);
         --sd-colour-sidebar-menu--00: hsla(214, 13%, 85%, 1);
         --sd-colour--shadow-line: hsla(214, 13%, 70%, 0);
-        --sd-colour-line--medium: hsla(214, 13%, 20%, 0.2);
+        --color-line-medium: hsla(214, 13%, 20%, 0.2);
 
 
     }
@@ -216,6 +216,6 @@
         --color-surface-muted: hsla(214, 13%, 96%, 1);
         --sd-colour-sidebar-menu--00: hsla(214, 13%, 90%, 1);
         --sd-colour--shadow-line: hsla(214, 13%, 60%, 0);
-        --sd-colour-line--medium: hsla(214, 13%, 20%, 0.4);
+        --color-line-medium: hsla(214, 13%, 20%, 0.4);
     }
 }

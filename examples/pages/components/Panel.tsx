@@ -61,7 +61,7 @@ export default class PanelDoc extends React.Component<IProps, IState> {
                         <div
                             className="d-flex"
                             style={{
-                                border: '1px solid var(--sd-colour-line--medium)',
+                                border: '1px solid var(--color-line-medium)',
                                 backgroundColor: 'var(--color-surface-muted)',
                                 maxHeight: '400px',
                             }}
@@ -166,7 +166,7 @@ export default class PanelDoc extends React.Component<IProps, IState> {
                         <div
                             className="d-flex"
                             style={{
-                                border: '1px solid var(--sd-colour-line--medium)',
+                                border: '1px solid var(--color-line-medium)',
                                 backgroundColor: 'var(--color-surface-muted)',
                                 maxHeight: '400px',
                             }}
@@ -277,7 +277,7 @@ export default class PanelDoc extends React.Component<IProps, IState> {
                         <div
                             className="d-flex"
                             style={{
-                                border: '1px solid var(--sd-colour-line--medium)',
+                                border: '1px solid var(--color-line-medium)',
                                 backgroundColor: 'var(--color-surface-muted)',
                                 maxHeight: '400px',
                             }}
@@ -408,7 +408,7 @@ export default class PanelDoc extends React.Component<IProps, IState> {
                         <div
                             className="d-flex"
                             style={{
-                                border: '1px solid var(--sd-colour-line--medium)',
+                                border: '1px solid var(--color-line-medium)',
                                 backgroundColor: 'var(--color-surface-muted)',
                                 maxHeight: '400px',
                             }}

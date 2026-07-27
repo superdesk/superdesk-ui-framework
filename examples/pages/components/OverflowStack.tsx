@@ -616,7 +616,7 @@ export default class OverflowStackDoc extends React.Component<IProps, IState> {
                                         key={index}
                                         style={{
                                             padding: '8px',
-                                            borderBottom: '1px solid var(--sd-colour-line--light)',
+                                            borderBottom: '1px solid var(--color-line-light)',
                                         }}
                                     >
                                         <span style={{marginRight: '8px'}}>#{index + 1}</span>
@@ -641,7 +641,7 @@ export default class OverflowStackDoc extends React.Component<IProps, IState> {
                                         key={index}
                                         style={{
                                             padding: '8px',
-                                            borderBottom: '1px solid var(--sd-colour-line--light)',
+                                            borderBottom: '1px solid var(--color-line-light)',
                                         }}
                                     >
                                         <span style={{marginRight: '8px'}}>#{index + 1}</span>

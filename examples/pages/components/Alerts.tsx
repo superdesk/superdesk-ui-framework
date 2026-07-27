@@ -167,7 +167,7 @@ export default class AlertDoc extends React.Component {
                         <div
                             className="d-flex"
                             style={{
-                                border: '1px solid var(--sd-colour-line--medium)',
+                                border: '1px solid var(--color-line-medium)',
                                 backgroundColor: 'var(--color-surface-muted)',
                                 maxHeight: '360px',
                             }}
