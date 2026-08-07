@@ -133,7 +133,7 @@
         pointer-events: none;
         [class^="icon-"], [class*=" icon-"] {
             color: inherit;
-            text-shadow: -1px 1px 0 var(--sd-item__main-Bg), 1px 1px 0 var(--sd-item__main-Bg), 1px -1px 0 var(--sd-item__main-Bg), -1px -1px 0 var(--sd-item__main-Bg);
+            text-shadow: -1px 1px 0 var(--color-item-bg-default), 1px 1px 0 var(--color-item-bg-default), 1px -1px 0 var(--color-item-bg-default), -1px -1px 0 var(--color-item-bg-default);
         }
 
     }
@@ -148,7 +148,7 @@
         border-radius: var(--b-radius--full);
         inset-block-end: -3px;
         inset-inline-end: 3px;
-        box-shadow: 0 0 0 1px var(--sd-item__main-Bg);
+        box-shadow: 0 0 0 1px var(--color-item-bg-default);
         pointer-events: none;
     }
 
@@ -186,7 +186,7 @@
             inset-inline-end: -4px;
             [class^="icon-"], [class*=" icon-"] {
                 --icon-base-size: 32px;
-                text-shadow: -2px 2px 0 var(--sd-item__main-Bg), 2px 2px 0 var(--sd-item__main-Bg), 2px -2px 0 var(--sd-item__main-Bg), -2px -2px 0 var(--sd-item__main-Bg);
+                text-shadow: -2px 2px 0 var(--color-item-bg-default), 2px 2px 0 var(--color-item-bg-default), 2px -2px 0 var(--color-item-bg-default), -2px -2px 0 var(--color-item-bg-default);
             }
         }
     }
@@ -197,7 +197,7 @@
             inset-inline-end: -2px;
             [class^="icon-"], [class*=" icon-"] {
                 --icon-base-size: 32px;
-                text-shadow: -2px 2px 0 var(--sd-item__main-Bg), 2px 2px 0 var(--sd-item__main-Bg), 2px -2px 0 var(--sd-item__main-Bg), -2px -2px 0 var(--sd-item__main-Bg);
+                text-shadow: -2px 2px 0 var(--color-item-bg-default), 2px 2px 0 var(--color-item-bg-default), 2px -2px 0 var(--color-item-bg-default), -2px -2px 0 var(--color-item-bg-default);
             }
         }
     }
@@ -344,7 +344,7 @@
         > .d-contents .sd-avatar {
             margin: 0 calc(-1 * var(--space-1)) 0 0;
             .sd-avatar-content {
-                --avatar-shadow: var(--sd-item__main-Bg);
+                --avatar-shadow: var(--color-item-bg-default);
                 box-shadow: 0 0 0 2px var(--avatar-shadow);
             }
             &:hover {

@@ -23,7 +23,7 @@ interface IPropsPanel {
         | 'full'
         | 'auto'
         | {custom: React.CSSProperties['width']};
-    background?: 'transparent' | 'light' | 'grey'; // defaults to light (white)
+    background?: 'transparent' | 'base' | 'muted' | 'subdued'; // defaults to base
     open?: boolean;
     ['data-test-id']?: string;
 }
@@ -34,8 +34,7 @@ export default class Panel extends React.PureComponent<IPropsPanel> {
             'side-panel',
             {
                 [`side-panel--${this.props.side}`]: this.props.side,
-                [`side-panel--${this.props.background}`]:
-                    this.props.background !== 'light' && this.props.background !== undefined,
+                [`side-panel--${this.props.background}`]: this.props.background !== undefined,
             },
             this.props.className,
         );

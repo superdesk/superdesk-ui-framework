@@ -17,7 +17,7 @@ export class Card extends React.PureComponent<IProps> {
     render() {
         const style: React.CSSProperties = {
             width: '100%',
-            background: 'var(--sd-item__main-Bg)',
+            background: 'var(--color-item-bg-default)',
             borderRadius: 'var(--b-radius--medium)',
             boxShadow: 'var(--shadow-z2)',
         };

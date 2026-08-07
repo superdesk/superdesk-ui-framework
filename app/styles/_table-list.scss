@@ -37,7 +37,7 @@ $table-list-palette: colors.$sd-basic-palette;
     padding: dimensions.$sd-base-increment;
     min-height: 4.2rem;
     border-radius: var(--b-radius--medium);
-    background-color: var(--sd-item__main-Bg);
+    background-color: var(--color-item-bg-default);
     border: 1px solid var(--color-line-light);
     transition: all 0.2s ease-in-out;
     inset-inline-start: 0;

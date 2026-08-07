@@ -424,7 +424,7 @@ export class Rundowns extends React.Component<IProps, IState> {
                         {/* TOOLBAR HEADER */}
 
                         <Layout.LeftPanel open={this.state.openFilter}>
-                            <Layout.Panel side="left" background="grey">
+                            <Layout.Panel side="left" background="subdued">
                                 <Layout.PanelHeader
                                     title="Advanced filters"
                                     onClose={() => this.setState({openFilter: false})}
@@ -844,7 +844,7 @@ export class Rundowns extends React.Component<IProps, IState> {
                 >
                     <Layout.LayoutContainer>
                         <Layout.LeftPanel open={true}>
-                            <Layout.Panel side="left" background="grey">
+                            <Layout.Panel side="left" background="subdued">
                                 <Layout.PanelHeader>
                                     <Container className="sd-padding-x--2">
                                         <Select
@@ -992,7 +992,7 @@ export class Rundowns extends React.Component<IProps, IState> {
                 >
                     <Layout.LayoutContainer>
                         <Layout.LeftPanel open={true}>
-                            <Layout.Panel side="left" background="grey">
+                            <Layout.Panel side="left" background="subdued">
                                 <Layout.PanelHeader>
                                     <Container className="sd-padding-x--2">
                                         <Select
@@ -1234,7 +1234,7 @@ export class Rundowns extends React.Component<IProps, IState> {
                             </BoxedList>
                         </Layout.MainPanel>
                         <Layout.RightPanel open={this.state.openShowEditor}>
-                            <Layout.Panel side="right" background="grey">
+                            <Layout.Panel side="right" background="subdued">
                                 <Layout.PanelHeader
                                     title="Show details"
                                     onClose={() => this.setState({openShowEditor: false})}

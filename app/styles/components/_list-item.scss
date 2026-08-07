@@ -4,11 +4,6 @@
 
 // LIST ITEMS : components/list-items.scss
 
-//background color
-$sd-ListItem-background: var(--sd-item__main-Bg);
-$sd-ListItem-background-hover: var(--sd-item__main-Bg--hover);
-$sd-ListItem-background-selected: var(--sd-item__main-Bg--selected);
-$sd-ListItem-background-activated: var(--sd-item__main-Bg--activated);
 //column border color
 $sd-ListItem-column-border: var(--color-line-x-light);
 
@@ -17,13 +12,13 @@ $sd-ListItem-column-border: var(--color-line-x-light);
     position: relative;
     min-height: dimensions.$sd-base-increment * 5;
     flex-direction: row;
-    background-color: $sd-ListItem-background;
+    background-color: var(--color-item-bg-default);
     transition: background-color 0.2s linear;
     flex-shrink: 0;
     color: var(--color-text-default);
 
     &:hover {
-        background-color: $sd-ListItem-background-hover;
+        background-color: var(--color-item-bg-hover);
         cursor: pointer;
     }
 
@@ -86,16 +81,16 @@ $sd-ListItem-column-border: var(--color-line-x-light);
 }
 
 .sd-list-item--active, .sd-list-item.active {
-    background-color: $sd-ListItem-background-activated;
+    background-color: var(--color-item-bg-activated);
 }
 
 .sd-list-item--selected, .sd-list-item--selected:hover, .sd-list-item.selected, .sd-list-item.selected:hover  {
-    background-color: $sd-ListItem-background-selected;
+    background-color: var(--color-item-bg-selected);
     outline: 1px solid var(--sd-colour-interactive--alpha-50);
 }
 
 .sd-list-item--activated, .sd-list-item--activated:hover {
-    background-color: $sd-ListItem-background-activated;
+    background-color: var(--color-item-bg-activated);
 }
 
 .sd-list-item--no-bg {

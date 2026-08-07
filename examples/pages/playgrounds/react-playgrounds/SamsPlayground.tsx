@@ -178,7 +178,7 @@ export class SamsPlayground extends React.Component<IProps, IState> {
                     {/* TOOLBAR HEADER */}
 
                     <Components.LeftPanel open={this.state.openFilter}>
-                        <Components.Panel side="left" background="grey">
+                        <Components.Panel side="left" background="subdued">
                             <Components.PanelHeader handleFilterParent={this.handleFilter} title="Advanced filters" />
                             <Components.PanelContent>
                                 <Components.PanelContentBlock>

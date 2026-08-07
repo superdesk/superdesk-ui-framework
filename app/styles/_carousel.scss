@@ -117,9 +117,9 @@
 }
 
 @mixin modalNavButton-style(
-    $background: var(--sd-item__main-Bg),
-    $background-hover: var(--sd-item__main-Bg--hover),
-    $background-active: var(--sd-item__main-Bg--alternate)
+    $background: var(--color-item-bg-default),
+    $background-hover: var(--color-item-bg-hover),
+    $background-active: var(--color-item-bg-hover)
 ) {
     border-radius: var(--radius-full);
     cursor: pointer;

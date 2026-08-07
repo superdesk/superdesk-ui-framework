@@ -26,7 +26,7 @@
     display: flex;
     flex-direction: column;
     border-radius: var(--b-radius--medium);
-    background-color: var(--sd-item__main-Bg);
+    background-color: var(--color-item-bg-default);
     position: relative;
     overflow: visible;
     transition: all 0.3s ease;
@@ -184,7 +184,7 @@
         --color-surface-muted: hsla(214, 13%, 16%, 1);
         --sd-colour-interactive: hsla(160, 50%, 50%, 1);
         --sd-colour-btn-bg-neutral: hsla(214, 13%, 50%, 0.4);
-        --sd-colour-sidebar-menu--00: hsla(214, 13%, 25%, 1);
+        --sidebar-menu-color-bg-1: hsla(214, 13%, 25%, 1);
         --color-icon-default: hsla(214, 13%, 96%, 0.65);
         --sd-colour--shadow-line: hsla(214, 13%, 74%, 0.2);
         --color-line-medium: hsla(214, 13%, 70%, 0.2);
@@ -200,7 +200,7 @@
         --color-surface-muted: hsla(214, 13%, 96%, 1);
         --sd-colour-interactive: hsla(198, 50%, 50%, 1);
         --sd-colour-btn-bg-neutral: hsla(214, 13%, 50%, 0.4);
-        --sd-colour-sidebar-menu--00: hsla(214, 13%, 85%, 1);
+        --sidebar-menu-color-bg-1: hsla(214, 13%, 85%, 1);
         --sd-colour--shadow-line: hsla(214, 13%, 70%, 0);
         --color-line-medium: hsla(214, 13%, 20%, 0.2);
 
@@ -214,7 +214,7 @@
         --color-icon-default: hsla(214, 13%, 20%, 1);
 
         --color-surface-muted: hsla(214, 13%, 96%, 1);
-        --sd-colour-sidebar-menu--00: hsla(214, 13%, 90%, 1);
+        --sidebar-menu-color-bg-1: hsla(214, 13%, 90%, 1);
         --sd-colour--shadow-line: hsla(214, 13%, 60%, 0);
         --color-line-medium: hsla(214, 13%, 20%, 0.4);
     }

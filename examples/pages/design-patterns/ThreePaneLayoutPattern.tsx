@@ -121,7 +121,7 @@ class ThreePaneLayoutPattern extends React.Component<IProps, IState> {
                                 leftPanel={
                                     <Layout.Panel
                                         side="left"
-                                        background="grey"
+                                        background="subdued"
                                         open={this.state.leftPanelOpen}
                                         size="x-small"
                                     >

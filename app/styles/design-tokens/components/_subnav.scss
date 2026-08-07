@@ -1,0 +1,32 @@
+// Subnav component tokens.
+// Source: app/styles/components/_subnav.scss
+//
+// The background set for the subnav bar. `muted` is what the bar paints with no
+// `color` prop; `subdued` is the next step down the surface ladder, reached with
+// `color="darker"`. Both are named for the semantic step they alias, not for the
+// direction they move: the ladder recedes from the page surface under either
+// theme, but in dark theme `subdued` is the *lighter* of the two.
+//
+// `emphasis` and `emphasis-strong` back the bar's two standout variants (the
+// `blueGrey` / `blueGreyDarker` colours, which also flip the subtree to
+// `dark-ui`). Unlike `default` and `darker` these do not follow the theme —
+// they stay dark and carry light text under both. Neither has a surface token
+// behind it yet, so they still point at the deprecated blue-grey values they
+// always resolved to.
+//
+// The identical block is repeated under every theme selector on purpose. A
+// `var()` inside a custom property is substituted on the element that declares
+// it, so a `:root`-only alias would resolve against `<html>` once and inherit
+// that fixed colour into every subtree. Theme scoping in this app is applied on
+// descendants (`<div data-theme="dark-ui">`, not just the root), so the alias
+// has to be re-declared at each scope for the surface tokens to re-resolve.
+
+:root,
+[data-theme="dark-ui"],
+.dark-ui {
+    --subnav-color-bg-muted: var(--color-surface-muted);
+    --subnav-color-bg-subdued: var(--color-surface-subdued);
+
+    --subnav-color-bg-emphasis: var(--color-subnav-bg--blueGrey-00);
+    --subnav-color-bg-emphasis-strong: var(--color-subnav-bg--blueGrey-10);
+}

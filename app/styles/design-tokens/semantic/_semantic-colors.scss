@@ -71,13 +71,19 @@
     --color-interactive-translucent: var(--brand-primary-a16);
     --color-interactive-translucent-strong: var(--brand-primary-a32);
     --color-interactive-surface-selected: var(--brand-primary-100);
+    --color-interactive-surface-activated: var(--brand-primary-050);
     --color-interactive-shadow-focus: var(--brand-primary-a32);
-    // General clickabl content items (list item, grid item)
+    // General clickable content items (list item, grid item)
     --color-item-bg-default: var(--color-surface-base);
     --color-item-bg-hover: var(--color-surface-muted);
-    --color-item-bg-active: var(--color-interactive-surface-selected);
-    --color-item-border-active: var(--color-interactive-translucent-strong);
+    --color-item-bg-selected: var(--color-interactive-surface-selected);
+    --color-item-bg-activated: var(--color-interactive-surface-activated);
+    --color-item-border-selected: var(--color-interactive-translucent-strong);
     --color-item-overlay-actioning: hsl(from var(--color-surface-base) h s l / .70);
+    // Deprecated aliases — delete once every call site reads the names above
+    --color-item-bg-normal: var(--color-item-bg-default);
+    --color-item-bg-active: var(--color-item-bg-selected);
+    --color-item-border-active: var(--color-item-border-selected);
 
 
     
@@ -154,13 +160,19 @@
     --color-interactive-translucent: var(--brand-primary-a16);
     --color-interactive-translucent-strong: var(--brand-primary-a32);
     --color-interactive-surface-selected: var(--brand-primary-950);
+    --color-interactive-surface-activated: var(--brand-primary-975);
     --color-interactive-shadow-focus: var(--brand-primary-a32);
-    // General clickabl content items (list item, grid item)
+    // General clickable content items (list item, grid item)
     --color-item-bg-default: var(--color-surface-base);
     --color-item-bg-hover: var(--color-surface-muted);
-    --color-item-bg-active: var(--color-interactive-surface-selected);
-    --color-item-border-active: var(--color-interactive-translucent-strong);
+    --color-item-bg-selected: var(--color-interactive-surface-selected);
+    --color-item-bg-activated: var(--color-interactive-surface-activated);
+    --color-item-border-selected: var(--color-interactive-translucent-strong);
     --color-item-overlay-actioning: hsl(from var(--color-surface-base) h s l / .70);
+    // Deprecated aliases — delete once every call site reads the names above
+    --color-item-bg-normal: var(--color-item-bg-default);
+    --color-item-bg-active: var(--color-item-bg-selected);
+    --color-item-border-active: var(--color-item-border-selected);
 }
 
 :root,

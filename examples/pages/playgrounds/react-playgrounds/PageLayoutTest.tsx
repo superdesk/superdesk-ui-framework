@@ -105,7 +105,7 @@ export class PageLayoutTest extends React.Component<IProps, IState> {
                 }
                 leftPanelOpen={this.state.leftPanelOpen}
                 leftPanel={
-                    <Layout.Panel side="left" background="light" open={this.state.leftPanelOpen} size="x-large">
+                    <Layout.Panel side="left" background="base" open={this.state.leftPanelOpen} size="x-large">
                         <Layout.PanelHeader
                             title="This is the title for the Panel"
                             onClose={() => this.setState({leftPanelOpen: false})}
@@ -131,7 +131,7 @@ export class PageLayoutTest extends React.Component<IProps, IState> {
                 }
                 rightPanelOpen={this.state.rightPanelOpen}
                 rightPanel={
-                    <Layout.Panel side="right" background="grey" open={this.state.rightPanelOpen} size="small">
+                    <Layout.Panel side="right" background="subdued" open={this.state.rightPanelOpen} size="small">
                         <Layout.PanelHeader
                             color="blueGreyDarker"
                             title="Right Panel Title"

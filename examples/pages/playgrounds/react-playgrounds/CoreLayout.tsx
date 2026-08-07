@@ -574,7 +574,7 @@ export class CoreLayout extends React.Component<IProps, IState> {
                         {/* TOOLBAR HEADER */}
 
                         <Layout.LeftPanel open={this.state.openFilter}>
-                            <Layout.Panel side="left" background="grey">
+                            <Layout.Panel side="left" background="subdued">
                                 <Layout.PanelHeader
                                     title="Advanced filters"
                                     onClose={() => this.setState({openFilter: false})}

@@ -1,0 +1,30 @@
+// Skeleton (loading placeholder) tokens.
+// Source: app/styles/primereact/_pr-skeleton.scss
+//
+// The placeholder body sits one step off the surface it covers: a shade darker
+// than the card in light, a shade lighter in dark. `subdued` reads that way in
+// both themes, so the body token needs no per-theme value.
+//
+// The shimmer does not follow a single semantic role, because it always has to
+// be *lighter* than the body and the surface ramp reverses between the themes.
+// In light it is the base surface (the ramp's lightest step); in dark it is the
+// deep surface (which is where the light steps live once the ramp inverts). It
+// carries alpha so the sweep reads as a highlight over the body rather than a
+// second opaque block; the stylesheet derives the transparent gradient ends
+// from this same colour so the sweep fades out in-hue.
+//
+// The block is repeated per theme selector on purpose — a `var()` inside a
+// custom property resolves on the element that declares it, and theme scoping
+// here is applied on descendants, not only on the root.
+
+:root,
+[data-theme="light-ui"] {
+    --skeleton-color-bg: var(--color-surface-subdued);
+    --skeleton-color-shimmer: hsl(from var(--color-surface-base) h s l / .70);
+}
+
+[data-theme="dark-ui"],
+.dark-ui {
+    --skeleton-color-bg: var(--color-surface-subdued);
+    --skeleton-color-shimmer: hsl(from var(--color-surface-deep) h s l / .40);
+}

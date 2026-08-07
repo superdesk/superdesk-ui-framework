@@ -1,0 +1,31 @@
+// Panel component tokens.
+// Source: app/styles/interface-elements/_side-panel.scss
+//
+// The background ramp for the side panel: three steps down the semantic surface
+// ladder. `base` is what `.side-panel` paints on its own; `muted` and `subdued`
+// are selected by the panel-background modifier classes at the foot of the
+// source file and by the header's `darker` colour.
+//
+// `emphasis` is the standout surface behind the panel's dark header and
+// top-tools variants. Unlike the three above it does not follow the theme — it
+// stays dark and carries light text under both. It has no surface token behind
+// it yet, so it still points at the deprecated blue-grey value it always
+// resolved to, but the panel no longer borrows the subnav's variable to get
+// there.
+//
+// The identical block is repeated under every theme selector on purpose. A
+// `var()` inside a custom property is substituted on the element that declares
+// it, so a `:root`-only alias would resolve against `<html>` once and inherit
+// that fixed colour into every subtree. Theme scoping in this app is applied on
+// descendants (`<div data-theme="dark-ui">`, not just the root), so the alias
+// has to be re-declared at each scope for the surface tokens to re-resolve.
+
+:root,
+[data-theme="dark-ui"],
+.dark-ui {
+    --panel-color-bg-base: var(--color-surface-base);
+    --panel-color-bg-muted: var(--color-surface-muted);
+    --panel-color-bg-subdued: var(--color-surface-subdued);
+
+    --panel-color-bg-emphasis: var(--color-subnav-bg--blueGrey-10);
+}

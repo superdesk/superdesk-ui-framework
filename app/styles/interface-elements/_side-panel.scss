@@ -2,11 +2,6 @@
 @use "../variables/colors";
 @use "../variables/dimensions";
 
-$side-panel-Bg: var(--color-surface-base);
-$side-panel-Bg-000: var(--color-surface-base);
-$side-panel-Bg-100: var(--color-surface-muted);
-$side-panel-Bg-200: var(--color-surface-subdued);
-
 .side-panel {
     margin: 0;
     display: grid;
@@ -15,7 +10,7 @@ $side-panel-Bg-200: var(--color-surface-subdued);
     grid-gap: 0;
     height: 100%;
     position: relative;
-    background-color: $side-panel-Bg;
+    background-color: var(--panel-color-bg-base);
 
     .side-panel__header {
         grid-column: 1/2;
@@ -40,16 +35,16 @@ $side-panel-Bg-200: var(--color-surface-subdued);
 
     .side-panel__header--dark-blue-grey,
     .side-panel__header--blueGreyDarker {
-        background-color: colors.$subnav-background-dark-blue-grey;
+        background-color: var(--panel-color-bg-emphasis);
         color: colors.$white;
     }
 
     .side-panel__header--light {
-        background-color: var(--color-surface-base);
+        background-color: var(--panel-color-bg-base);
     }
 
     .side-panel__header--darker {
-        background-color: var(--color-surface-muted);
+        background-color: var(--panel-color-bg-muted);
     }
 
     .side-panel__header-inner {
@@ -426,7 +421,7 @@ $side-panel-Bg-200: var(--color-surface-subdued);
     }
 
     .side-panel__top-tools--dark-blue-grey {
-        background: colors.$subnav-background-dark-blue-grey;
+        background: var(--panel-color-bg-emphasis);
         color: colors.$white;
     }
 
@@ -509,19 +504,19 @@ $side-panel-Bg-200: var(--color-surface-subdued);
     }
 }
 
-.side-panel--bg-000,
+.side-panel--base,
 .side-panel--light {
-    background-color: $side-panel-Bg-000;
+    background-color: var(--panel-color-bg-base);
 }
 
-.side-panel--bg-100,
+.side-panel--muted,
 .side-panel--light-grey {
-    background-color: $side-panel-Bg-100;
+    background-color: var(--panel-color-bg-muted);
 }
 
-.side-panel--bg-200,
+.side-panel--subdued,
 .side-panel--grey {
-    background-color: $side-panel-Bg-200;
+    background-color: var(--panel-color-bg-subdued);
 }
 
 .side-panel__header--has-close {

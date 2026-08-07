@@ -77,7 +77,7 @@ export default class PanelDoc extends React.Component<IProps, IState> {
                             )}
                             <PanelElements.Panel
                                 side="left"
-                                background="light"
+                                background="base"
                                 open={this.state.openPanel1}
                                 size="x-small"
                             >
@@ -182,7 +182,7 @@ export default class PanelDoc extends React.Component<IProps, IState> {
                             )}
                             <PanelElements.Panel
                                 side="right"
-                                background="light"
+                                background="base"
                                 open={this.state.openPanel2}
                                 size="small"
                                 theme="dark"
@@ -293,7 +293,7 @@ export default class PanelDoc extends React.Component<IProps, IState> {
                             )}
                             <PanelElements.Panel
                                 side="left"
-                                background="light"
+                                background="base"
                                 open={this.state.openPanel3}
                                 size="small"
                             >
@@ -424,7 +424,7 @@ export default class PanelDoc extends React.Component<IProps, IState> {
                             )}
                             <PanelElements.Panel
                                 side="left"
-                                background="light"
+                                background="base"
                                 open={this.state.openPanel4}
                                 size="x-small"
                                 theme="dark"

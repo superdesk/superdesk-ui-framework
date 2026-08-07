@@ -25,7 +25,7 @@ $card-item-shadow-hover-light: 0 1px 6px rgba(0,0,0,.1), 0 2px 12px rgba(31, 17,
     position: relative;
     border-radius: $card-item-default-radius;
     box-shadow: $card-item-shadow;
-    background-color: var(--sd-item__main-Bg);
+    background-color: var(--color-item-bg-default);
     color: colors.$sd-text;
     min-height: 12rem;
     display: flex;
@@ -80,7 +80,7 @@ $card-item-shadow-hover-light: 0 1px 6px rgba(0,0,0,.1), 0 2px 12px rgba(31, 17,
 
     .sd-card__header--light,
     .sd-card__header--white  {
-        background-color: var(--sd-item__main-Bg);
+        background-color: var(--color-item-bg-default);
         color: colors.$sd-text;
         box-shadow: 0 1px 0 var(--color-line-light);
 
@@ -224,7 +224,7 @@ $card-item-shadow-hover-light: 0 1px 6px rgba(0,0,0,.1), 0 2px 12px rgba(31, 17,
         background-color: var(--sd-item__thumb-Bg);
 
         & + .sd-card__heading {
-            background-color: var(--sd-item__main-Bg);
+            background-color: var(--color-item-bg-default);
             font-weight: 500;
             text-align: center;
             color: colors.$sd-text;
@@ -428,7 +428,7 @@ $card-item-shadow-hover-light: 0 1px 6px rgba(0,0,0,.1), 0 2px 12px rgba(31, 17,
         flex-direction: row;
         align-items: center;
         min-height: dimensions.$sd-base-increment * 6;
-        background-color: var(--sd-item__main-Bg);
+        background-color: var(--color-item-bg-default);
         border-radius: 0 0 $card-item-default-radius $card-item-default-radius;
         box-shadow: 0 -1px 0 0 var(--color-line-light);
         gap: dimensions.$sd-base-increment;

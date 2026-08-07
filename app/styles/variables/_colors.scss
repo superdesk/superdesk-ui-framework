@@ -36,12 +36,15 @@ $sd-colour-interactive: var(--sd-colour-interactive);
 $sd-colour--focus-shadow: var(--sd-colour-interactive--alpha-40);
 
 $mainListBackGround: var(--color-surface-muted);
-$subnav-background: var(--color-surface-muted);
-$subnav-background-darker: var(--color-surface-subdued);
+// Deprecated bridges — nothing in this repo reads them any more. Style the
+// subnav with the component tokens in design-tokens/components/_subnav.scss and
+// delete these once no consumer is left.
+$subnav-background: var(--subnav-color-bg-muted);
+$subnav-background-darker: var(--subnav-color-bg-subdued);
 
-$subnav-background-blue-grey: var(--color-subnav-bg--blueGrey-00);
-$subnav-background-blue-grey-darker: var(--color-subnav-bg--blueGrey-10);
-$subnav-background-dark-blue-grey: var(--color-subnav-bg--blueGrey-10);
+$subnav-background-blue-grey: var(--subnav-color-bg-emphasis);
+$subnav-background-blue-grey-darker: var(--subnav-color-bg-emphasis-strong);
+$subnav-background-dark-blue-grey: var(--subnav-color-bg-emphasis-strong);
 $subnav-background-darkUi: var(--color-subnav-bg--00);
 
 // NEWLY DEFINED COLOURS
@@ -137,8 +140,6 @@ $neutral-border-color: color.scale($grayNeutral, $alpha: -50%);
 
 // Misc
 $avatarBG: hsla(168, 31%, 55%, 1);
-$sd-background: hsla(0, 0%, 97%, 1);
-$sd-background-darkUI: hsla(0, 0%, 23%, 1);
 $sd-filters-bg: hsla(0, 0%, 93%, 1);
 $sd-filters-darkUI-bg: hsla(0, 0%, 20%, 1);
 

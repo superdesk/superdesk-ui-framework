@@ -1,16 +1,12 @@
 @use "../variables/colors";
 @use "../variables/dimensions";
 
-$sd-sidebarMenu-background: var(--sd-colour-sidebar-menu--00);
-$sd-sidebarMenu-secondLevel-background: var(--sd-colour-sidebar-menu--10);
-$sd-sideTabMenu-background: var(--sd-colour-sidebar-menu--20);
-
 .sd-sidebar-menu {
 	position: absolute;
 	inset-block-end: 0;
 	width: var(--sidebar-menu-width);
 	inset-block-start: var(--nav-height);
-	background-color: $sd-sidebarMenu-background;
+	background-color: var(--sidebar-menu-color-bg-1);
 	z-index: dimensions.$zindexFixedNavbar - 1;
 	transition: all .3s ease;
 }
@@ -26,7 +22,7 @@ $sd-sideTabMenu-background: var(--sd-colour-sidebar-menu--20);
 }
 
 .sd-sidebar-menu--second-level {
-	background-color: $sd-sidebarMenu-secondLevel-background;
+	background-color: var(--sidebar-menu-color-bg-2);
 	z-index: dimensions.$zindexFixedNavbar - 2;
 }
 
@@ -40,7 +36,7 @@ $sd-sideTabMenu-background: var(--sd-colour-sidebar-menu--20);
 .sd-sidebar-menu__btn {
 	display: block;
 	margin: 0.6rem auto;
-	border-radius: dimensions.$border-radius__base--full;
+	border-radius: var(--radius-full);
 	height: 3.6rem;
 	width: 3.6rem;
 	opacity: .7;
@@ -51,7 +47,7 @@ $sd-sideTabMenu-background: var(--sd-colour-sidebar-menu--20);
 
 	&:hover {
 		opacity: 1;
-		background-color: var(--sd-colour-sidebar-menu--10);
+		background-color: var(--sidebar-menu-color-bg-2);
 	}
 
 	&:active {
@@ -135,7 +131,7 @@ $sd-sideTabMenu-background: var(--sd-colour-sidebar-menu--20);
 	inset-block-end: 0;
 	inset-block-start: 0;
 	width: var(--sidebar-menu-width);
-	background-color: $sd-sideTabMenu-background;
+	background-color: var(--sidebar-menu-color-bg-3);
 	z-index: 16;
 	transition: all .3s ease;
 	overflow-y: auto;

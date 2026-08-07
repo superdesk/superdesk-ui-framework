@@ -401,7 +401,7 @@ $sd-icon-font: (
         inset-block-end: -0.6rem;
         height: 1em;
         width: 1em;
-        background-color: var(--sd-item__main-Bg) !important;
+        background-color: var(--color-item-bg-default) !important;
         border-radius: var(--radius-full);
         padding: 1px;
         z-index: 1;
@@ -451,19 +451,19 @@ $sd-icon-font: (
 
 .subnav {
     .icn-mix__sub-icn {
-        background-color: colors.$subnav-background !important;
+        background-color: var(--subnav-color-bg-muted) !important;
     }
 }
 
 .subnav--darker {
     .icn-mix__sub-icn {
-        background-color: colors.$subnav-background-darker !important;
+        background-color: var(--subnav-color-bg-subdued) !important;
     }
 }
 
 .subnav--dark-blue-grey {
     .icn-mix__sub-icn {
-        background-color: colors.$subnav-background-dark-blue-grey !important;
+        background-color: var(--subnav-color-bg-emphasis-strong) !important;
         color: color.scale(colors.$purple, $lightness: 50%);
     }
 
@@ -481,7 +481,7 @@ $sd-icon-font: (
 
 .side-panel__top-tools--dark-blue-grey {
     .icn-mix__sub-icn {
-        background-color: colors.$subnav-background-dark-blue-grey;
+        background-color: var(--panel-color-bg-emphasis);
         color: color.scale(colors.$purple, $lightness: 50%);
     }
 

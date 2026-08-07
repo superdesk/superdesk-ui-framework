@@ -11,7 +11,7 @@
     position: relative;
     display: flex;
     height: var(--subnav-height);
-    background: colors.$subnav-background;
+    background: var(--subnav-color-bg-muted);
     border-block-end: 0px;
     box-shadow: var(--sd-shadow__subnav);
     z-index: 3;
@@ -32,11 +32,11 @@
 }
 
 .subnav--darker {
-    background: colors.$subnav-background-darker !important;
+    background: var(--subnav-color-bg-subdued) !important;
 }
 
 .subnav--dark-blue-grey, .subnav--blueGreyDarker {
-    background: colors.$subnav-background-dark-blue-grey !important;
+    background: var(--subnav-color-bg-emphasis-strong) !important;
     color: colors.$white;
 
     .navbtn:hover {
@@ -45,7 +45,7 @@
 }
 
 .subnav--mid-blue-grey, .subnav--blueGrey {
-    background: colors.$subnav-background-blue-grey !important;
+    background: var(--subnav-color-bg-emphasis) !important;
     color: colors.$white;
 }
 

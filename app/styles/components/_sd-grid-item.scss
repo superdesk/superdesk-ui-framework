@@ -18,7 +18,7 @@ $sd-grid-item-shadow-activated: 0 0 0 2px var(--sd-colour-interactive--alpha-50)
     position: relative;
     border-radius: $sd-grid-item-border-radius;
     box-shadow: $sd-grid-item-shadow;
-    background-color: var(--sd-item__main-Bg);
+    background-color: var(--color-item-bg-default);
     color: colors.$sd-text;
     display: flex;
     flex-direction: column;

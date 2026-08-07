@@ -151,7 +151,7 @@ class FormLayoutEditorWrapper extends React.PureComponent<IWrapperProps, IWrappe
                                     padding: '5px 10px',
                                     borderRadius: 3,
                                     border: '1px solid var(--color-line-medium)',
-                                    background: 'var(--sd-item__main-Bg)',
+                                    background: 'var(--color-item-bg-default)',
                                     cursor: 'pointer',
                                     fontSize: 13,
                                 }}

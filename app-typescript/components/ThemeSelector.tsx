@@ -80,7 +80,7 @@ export class ThemeSelector extends React.Component<IProps> {
                                         <rect height="4" rx="2" width="14" x="70" y="31" />
                                         <rect height="4" rx="2" width="23" x="43" y="31" />
                                     </g>
-                                    <path d="m0 22h22v72h-22z" fill="var(--sd-colour-sidebar-menu--00)" />
+                                    <path d="m0 22h22v72h-22z" fill="var(--sidebar-menu-color-bg-1)" />
                                     <circle cx="11" cy="52" fill="var(--sd-colour-interactive)" r="6" />
                                     <g fill="var(--color-icon-default)" opacity=".75">
                                         <circle cx="11" cy="34" r="6" />

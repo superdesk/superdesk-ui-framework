@@ -577,7 +577,7 @@ export class EditorTest extends React.Component<IProps, IState> {
                 }
                 sidePanelPinned={this.state.rightPanelOpen}
                 sidePanel={
-                    <Layout.Panel side="right" background="grey" open={this.state.rightPanelOpen} size="x-small">
+                    <Layout.Panel side="right" background="subdued" open={this.state.rightPanelOpen} size="x-small">
                         <Layout.PanelHeader
                             title="Pinned content"
                             onClose={() => this.setState({rightPanelOpen: false})}
@@ -660,7 +660,7 @@ export class EditorTest extends React.Component<IProps, IState> {
                 }
                 sideOverlayOpen={this.state.sideOverlayOpen}
                 sideOverlay={
-                    <Layout.Panel background="light" open={this.state.sideOverlayOpen} size="x-small">
+                    <Layout.Panel background="base" open={this.state.sideOverlayOpen} size="x-small">
                         <Layout.PanelHeader
                             title="Metadata (overlay pannel)"
                             onClose={() => this.setState({sideOverlayOpen: false})}

@@ -1,7 +1,5 @@
 @use "../variables/colors";
 
-$background-main: colors.$sd-background;
-
 .sd-kanban-list {
     display: flex;
     flex-direction: row;
