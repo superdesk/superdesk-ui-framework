@@ -233,7 +233,7 @@ $body-font-size: (
 	padding: 0 0.8rem;
 	height: 1.8rem;
 	vertical-align: middle;
-	border-radius: dimensions.$border-radius__base--x-small;
+	border-radius: var(--radius-xs);
 	text-transform: uppercase;
 	line-height: 1;
 	letter-spacing: 0.05em;
@@ -256,7 +256,7 @@ $body-font-size: (
 	height: $color-swatch-size;
 	width: $color-swatch-size;
 	padding: 0.2rem;
-	border-radius: dimensions.$border-radius__base--full;
+	border-radius: var(--radius-full);
 	border: 2px solid $color-swatch-border-color;
 }
 
@@ -266,7 +266,7 @@ $body-font-size: (
 	align-items: center;
 	height: $color-swatch-inner-size;
 	width: $color-swatch-inner-size;
-	border-radius: dimensions.$border-radius__base--full;
+	border-radius: var(--radius-full);
 	background-color: var(--sd-editor-colour__main-bg);
 	color: var(--sd-editor-colour__txt);
 	text-align: center;

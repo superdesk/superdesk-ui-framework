@@ -11,7 +11,7 @@
     border-style: solid;
 
     &.sd-content-divider--with-text {
-        --text-size: var(--text-size-medium);
+        --text-size: var(--text-size-md);
         display: flex;
         color: var(--color-text-default);
         font-weight: 500;
@@ -34,15 +34,15 @@
         }
         
         &.sd-content-divider--text-small {
-            --text-size: var(--text-size-small);
+            --text-size: var(--text-size-sm);
         }
 
         &.sd-content-divider--text-medium {
-            --text-size: var(--text-size-medium);
+            --text-size: var(--text-size-md);
         }
 
         &.sd-content-divider--text-large {
-            --text-size: var(--text-size-large);
+            --text-size: var(--text-size-lg);
             font-weight: 700;
             font-family: var(--font-secondary);
         }

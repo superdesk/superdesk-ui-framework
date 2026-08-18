@@ -117,7 +117,7 @@ export default class GridListDoc extends React.Component {
                         isRequired={false}
                         type="0 | 1 | 2 | 3"
                         default="3"
-                        description="Defines the margin around the Grid list. The values are based on multipliers of the the $sd-base-increment (equal to 8px). Setting the value to 3 results in a margin of 24px."
+                        description="Defines the margin around the Grid list. The values are based on multipliers of the the base-increment (equal to 8px). Setting the value to 3 results in a margin of 24px."
                     />
                 </PropsList>
             </section>

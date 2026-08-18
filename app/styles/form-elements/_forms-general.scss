@@ -1,5 +1,4 @@
 @use "../mixins";
-@use "../variables/dimensions";
 @use "../variables/typography";
 
 .form__row {
@@ -114,7 +113,7 @@
 	display: block;
 	margin-block-end: 1rem;
 	padding: 2rem;
-	border-radius: dimensions.$border-radius__base--x-small;
+	border-radius: var(--radius-xs);
 	box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.1), 0 1px 4px 0 rgba(0, 0, 0, 0.2);
 }
 
@@ -133,19 +132,19 @@
 	flex-direction: row;
 	width: 100%;
 	align-items: flex-start;
-	gap: dimensions.$sd-base-increment * 2;
+	gap: var(--gap-2);
 
 	.form__item {
-		margin-block-end: dimensions.$sd-base-increment * 2;
+		margin-block-end: var(--space-2);
 	}
 }
 
 .form__group--condensed {
-	gap: dimensions.$sd-base-increment;
+	gap: var(--gap-1);
 }
 
 .form__group--relaxed {
-	gap: dimensions.$sd-base-increment * 3;
+	gap: var(--gap-3);
 }
 
 .form__group--mb-0 {
@@ -156,25 +155,25 @@
 
 .form__group--mb-1 {
 	.form__item {
-		margin-block-end: dimensions.$sd-base-increment;
+		margin-block-end: var(--space-1);
 	}
 }
 
 .form__group--mb-2 {
 	.form__item {
-		margin-block-end: dimensions.$sd-base-increment * 2;
+		margin-block-end: var(--space-2);
 	}
 }
 
 .form__group--mb-3 {
 	.form__item {
-		margin-block-end: dimensions.$sd-base-increment * 3;
+		margin-block-end: var(--space-3);
 	}
 }
 
 .form__group--mb-4 {
 	.form__item {
-		margin-block-end: dimensions.$sd-base-increment * 4;
+		margin-block-end: var(--space-4);
 	}
 }
 
@@ -193,22 +192,22 @@
 	}
 
 	&.form__group--mb-1 {
-		margin-block-end: dimensions.$sd-base-increment;
+		margin-block-end: var(--space-1);
 
 	}
 
 	&.form__group--mb-2 {
-		margin-block-end: dimensions.$sd-base-increment * 2;
+		margin-block-end: var(--space-2);
 
 	}
 
 	&.form__group--mb-3 {
-		margin-block-end: dimensions.$sd-base-increment * 3;
+		margin-block-end: var(--space-3);
 
 	}
 
 	&.form__group--mb-4 {
-		margin-block-end: dimensions.$sd-base-increment * 4;
+		margin-block-end: var(--space-4);
 	}
 }
 
@@ -235,7 +234,7 @@
 
 .form__text-block {
 	min-height: var(--form-element-height-default);
-	margin-block-start: dimensions.$form-label-height;
+	margin-block-start: var(--form-label-height);
 	color: inherit;
 	font-size: 1.3rem;
 	display: inline-flex;
@@ -246,7 +245,7 @@
 
 	.btn,
 	.icn-btn {
-		margin-block-start: dimensions.$form-label-height;
+		margin-block-start: var(--form-label-height);
 	}
 }
 
@@ -310,7 +309,7 @@
 	flex-direction: row;
 	width: 100%;
 	align-items: flex-start;
-	gap: dimensions.$sd-base-increment * 2;
+	gap: var(--gap-2);
 
 	.sd-input {
 		flex: 1 1 0;
@@ -322,22 +321,22 @@
 	.btn,
 	.icn-btn {
 		flex: 0 0 auto;
-		margin-block-start: dimensions.$form-label-height;
+		margin-block-start: var(--form-label-height);
 	}
 
 	.sd-text {
 		min-height: var(--form-element-height-default);
-		margin-block-start: dimensions.$form-label-height;
+		margin-block-start: var(--form-label-height);
 		line-height: var(--form-element-height-default);
 	}
 }
 
 .form__group-new--condensed {
-	gap: dimensions.$sd-base-increment;
+	gap: var(--gap-1);
 }
 
 .form__group-new--relaxed {
-	gap: dimensions.$sd-base-increment * 3;
+	gap: var(--gap-3);
 }
 
 .form__group-new--mb-0 {
@@ -345,19 +344,19 @@
 }
 
 .form__group-new--mb-1 {
-	margin-block-end: dimensions.$sd-base-increment;
+	margin-block-end: var(--space-1);
 }
 
 .form__group-new--mb-2 {
-	margin-block-end: dimensions.$sd-base-increment * 2;
+	margin-block-end: var(--space-2);
 }
 
 .form__group-new--mb-3 {
-	margin-block-end: dimensions.$sd-base-increment * 3;
+	margin-block-end: var(--space-3);
 }
 
 .form__group-new--mb-4 {
-	margin-block-end: dimensions.$sd-base-increment * 4;
+	margin-block-end: var(--space-4);
 }
 
 .form__group-new--inline-labels {
@@ -385,14 +384,14 @@
 
 	.form__group-new__label {
 		flex: 0 0 auto;
-		min-height: dimensions.$form-label-height + 0.4rem;
+		min-height: calc(var(--form-label-height) + 0.4rem);
 		display: inline-block;
 		font-size: 1.6rem;
 		margin: 0;
-		margin-block-end: dimensions.$sd-base-increment * 1.5;
+		margin-block-end: var(--space-1-5);
 		line-height: 1;
-		color: var(--color-label-text);
-		font-weight: 500;
+		color: var(--form-label-color-text-default);
+		font-weight: var(--form-label-font-weight);
 		letter-spacing: 0.02em;
 	}
 }

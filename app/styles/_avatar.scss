@@ -145,7 +145,7 @@
         position: absolute;
         background-color: var(--sd-colour-coverage-state--default);
         z-index: 2;
-        border-radius: var(--b-radius--full);
+        border-radius: var(--radius-full);
         inset-block-end: -3px;
         inset-inline-end: 3px;
         box-shadow: 0 0 0 1px var(--color-item-bg-default);
@@ -392,8 +392,8 @@
 }
 
 .avatar-popup {
-    background-color: var(--color-dropdown-menu-Bg);
-    border-radius: var(--b-radius--large);
+    background-color: var(--color-surface-floating-default);
+    border-radius: var(--radius-lg);
     padding-block: var(--space-2);
     padding-inline-start: var(--space-1-5);
     padding-inline-end: var(--space-3);
@@ -411,7 +411,7 @@
     gap: var(--gap-1);
     vertical-align: middle;
     background-color: var(--color-surface-faded);
-    border-radius: var(--b-radius--full);
+    border-radius: var(--radius-full);
 
     .sd-avatar--inline__text {
         color: var(--color-text-default);
@@ -425,42 +425,42 @@
     &:has(.sd-avatar--x-small) {
         gap: var(--gap-0-5);
         .sd-avatar--inline__text {
-            --name-font-size: var(--text-size-xx-small);
+            --name-font-size: var(--text-size-2xs);
             padding-inline-end: 1em;
         }
     }
     &:has(.sd-avatar--small) {
         gap: var(--gap-0-5);
         .sd-avatar--inline__text {
-            --name-font-size: var(--text-size-x-small);
+            --name-font-size: var(--text-size-xs);
             padding-inline-end: 1em;
         }
     }
     &:has(.sd-avatar--medium) {
         gap: var(--gap-1);
         .sd-avatar--inline__text {
-            --name-font-size: var(--text-size-small);
+            --name-font-size: var(--text-size-sm);
             padding-inline-end: 1em;
         }
     }
     &:has(.sd-avatar--large) {
         gap: var(--gap-1);
         .sd-avatar--inline__text {
-            --name-font-size: var(--text-size-small);
+            --name-font-size: var(--text-size-sm);
             padding-inline-end: 1.5em;
         }
     }
     &:has(.sd-avatar--x-large) {
         gap: var(--gap-2);
         .sd-avatar--inline__text {
-            --name-font-size: var(--text-size-medium);
+            --name-font-size: var(--text-size-md);
             padding-inline-end: 2.25em;
         }
     }
     &:has(.sd-avatar--xx-large) {
         gap: var(--gap-3);
         .sd-avatar--inline__text {
-            --name-font-size: var(--text-size-large);
+            --name-font-size: var(--text-size-lg);
             padding-inline-end: 2.25em;
         }
     }

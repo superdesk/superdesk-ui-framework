@@ -83,7 +83,7 @@ export const CopyableTextBox: React.FC<ICopyableTextBoxProps> = (props) => {
                     className="sd-input__input"
                     style={{
                         border: '1px solid var(--color-input-border)',
-                        borderRadius: 'var(--b-radius--medium)',
+                        borderRadius: 'var(--radius-md)',
                     }}
                     value={props.value}
                     disabled

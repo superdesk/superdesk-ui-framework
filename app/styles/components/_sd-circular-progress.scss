@@ -78,7 +78,7 @@ $circular-progress-stroke-xl: 6;
     inset-block-end: 0;
     inset-inline-start: 0;
     color: colors.$green;
-    border-radius: dimensions.$border-radius__base--full;
+    border-radius: var(--radius-full);
     box-shadow: inset 0 0 0 0 currentColor;
     transition: box-shadow 0.3s ease-in-out;
     z-index: 2;

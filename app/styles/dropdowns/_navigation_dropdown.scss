@@ -27,7 +27,7 @@
 
     &.open {
         & > .dropdown__toggle {
-            background-color: var(--color-dropdown-menu-Bg);
+            background-color: var(--color-surface-floating-default);
             color: colors.$sd-colour-interactive;
             z-index: 3;
 
@@ -47,13 +47,13 @@
     }
 
     .dropdown__menu {
-        border-radius: 0px;
+        border-radius: 0 0  var(--menu-radius) var(--menu-radius);
         border:0;
         z-index: 2;
         margin-block-start: -1px;
-        min-width: 200px;
-        box-shadow: dimensions.$shadow__dropdown--default;
-        padding: 10px 0;
+        min-width: var(--menu-min-width);
+        box-shadow: var(--menu-shadow);
+        padding: var(--menu-padding-block) 0;
 
         &:before {
             display: none;

@@ -17,25 +17,25 @@
 
 // FONT SIZE
 .text-2xs {
-    font-size: var(--text-size-xx-small); // 10px;
+    font-size: var(--text-size-2xs); // 10px;
 }
 .text-xs {
-    font-size: var(--text-size-x-small); // 12px;
+    font-size: var(--text-size-xs); // 12px;
 }
 .text-sm {
-    font-size: var(--text-size-small); // 14px;
+    font-size: var(--text-size-sm); // 14px;
 }
 .text-md {
-    font-size: var(--text-size-medium); // 16px;
+    font-size: var(--text-size-md); // 16px;
 }
 .text-lg {
-    font-size: var(--text-size-large); // 20px;
+    font-size: var(--text-size-lg); // 20px;
 }
 .text-xl {
-    font-size: var(--text-size-x-large); // 24px;
+    font-size: var(--text-size-xl); // 24px;
 }
 .text-2xl {
-    font-size: var(--text-size-xx-large); // 32px;
+    font-size: var(--text-size-2xl); // 32px;
 }
 
 // FONT WEIGHTS

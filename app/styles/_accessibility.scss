@@ -23,13 +23,13 @@
 	--color-accessible-text: hsla(0, 0%, 7%, 1);
 	--sd-slugline-color: hsla(241, 100%, 50%, 1);
 
-	--color-input-bg: hsla(0, 0%, 0%, 0.05);
-	--color-input-bg--hover: hsla(0, 0%, 0%, 0.08);
-	--color-input-bg--focus: hsla(198, 49%, 58%, 0.14);
-	--color-label-text: hsla(0, 0%, 25%, 1);
+	--input-color-bg-default: hsla(0, 0%, 0%, 0.05);
+	--input-color-bg-hover: hsla(0, 0%, 0%, 0.08);
+	--input-color-bg-focus: hsla(198, 49%, 58%, 0.14);
+	--form-label-color-text-default: hsla(0, 0%, 25%, 1);
 
-	--color-input-border: hsla(0, 0%, 0%, 0.35);
-	--color-input-border-hover: hsla(0, 0%, 0%, 0.8);
+	--input-color-border-default: hsla(0, 0%, 0%, 0.35);
+	--input-color-border-hover: hsla(0, 0%, 0%, 0.8);
 
 	--color-form-bg: hsla(0, 0%, 100%, 0);
 	--color-text: hsla(0, 0%, 0%, 1);
@@ -255,7 +255,7 @@
 
 	.toggle-box__label {
 		font-size: 1.4rem;
-		color: var(--color-label-text);
+		color: var(--form-label-color-text-default);
 		font-weight: 500;
 	}
 

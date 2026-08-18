@@ -1,6 +1,5 @@
 @use "../mixins";
 @use "../variables/colors";
-@use "../variables/dimensions";
 
 // Default sd-card  styling
 
@@ -12,8 +11,8 @@ $card-item-header-bg-light: var(--sd-card-header-bg-color--light);
 $card-item-header-bg-secondary: var(--sd-card-header-bg-color--secondary);
 $card-item-header-bg-gradient-1: var(--sd-card-header-bg-color--gradient-1);
 $card-item-top-border-height: 0.4rem;
-$card-item-rounded-radius: var(--b-radius--large);
-$card-item-default-radius: var(--b-radius--medium);
+$card-item-rounded-radius: var(--radius-lg);
+$card-item-default-radius: var(--radius-md);
 
 //shadows
 $card-item-shadow: 0 1px 4px rgba(0,0,0,.1), 0 1px 5px rgba(0,0,0,.16);
@@ -57,7 +56,7 @@ $card-item-shadow-hover-light: 0 1px 6px rgba(0,0,0,.1), 0 2px 12px rgba(31, 17,
         align-items: center;        
         background-color: $card-item-header-bg-normal;
         padding: 0;
-        min-height: dimensions.$sd-base-increment * 5 + $card-item-top-border-height;
+        min-height: calc(var(--base-increment) * 5 + #{$card-item-top-border-height});
         color: colors.$white;
         border-radius: $card-item-default-radius $card-item-default-radius 0 0;
 
@@ -160,7 +159,7 @@ $card-item-shadow-hover-light: 0 1px 6px rgba(0,0,0,.1), 0 2px 12px rgba(31, 17,
             align-items: center;
             height: 3.2rem;
             border: 2px solid transparent;
-            border-radius: var(--b-radius--medium);
+            border-radius: var(--radius-md);
             padding: 0 0.8rem;
             transition: all 0.2s ease;
             text-transform: initial !important;
@@ -169,7 +168,7 @@ $card-item-shadow-hover-light: 0 1px 6px rgba(0,0,0,.1), 0 2px 12px rgba(31, 17,
             letter-spacing: 0;
             line-height: 1;
             &:hover {
-                border-color: var(--color-input-border);
+                border-color: var(--input-color-border-default);
                 cursor: text;
             }
         }
@@ -186,7 +185,7 @@ $card-item-shadow-hover-light: 0 1px 6px rgba(0,0,0,.1), 0 2px 12px rgba(31, 17,
         line-height: 100%;
         letter-spacing: 0.08em;
         text-transform: uppercase;
-        min-height: dimensions.$sd-base-increment * 3;
+        min-height: calc(var(--base-increment) * 3);
     }
 
     .sd-card__sub-header--success {
@@ -292,7 +291,7 @@ $card-item-shadow-hover-light: 0 1px 6px rgba(0,0,0,.1), 0 2px 12px rgba(31, 17,
         color: inherit;
         font-size: 1.6rem;
         letter-spacing: initial;
-        padding-block-end: dimensions.$sd-base-increment;
+        padding-block-end: var(--space-1);
     }
 
     .sd-card__placeholder {
@@ -427,11 +426,11 @@ $card-item-shadow-hover-light: 0 1px 6px rgba(0,0,0,.1), 0 2px 12px rgba(31, 17,
         display: flex;
         flex-direction: row;
         align-items: center;
-        min-height: dimensions.$sd-base-increment * 6;
+        min-height: calc(var(--base-increment) * 6);
         background-color: var(--color-item-bg-default);
         border-radius: 0 0 $card-item-default-radius $card-item-default-radius;
         box-shadow: 0 -1px 0 0 var(--color-line-light);
-        gap: dimensions.$sd-base-increment;
+        gap: var(--gap-1);
     }
 
     .sd-card__footer--right-align {

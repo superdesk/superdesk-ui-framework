@@ -16,7 +16,7 @@
     align-items: center;
     justify-content: center;
     background-color: var(--color-item-bg-default);
-    border-radius: dimensions.$border-radius__base--full;
+    border-radius: var(--radius-full);
     margin: 0 auto;
     box-shadow: 0 0 6px 1px hsla(0, 0%, 0%, 0.08);
 

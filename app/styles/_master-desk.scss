@@ -1,6 +1,4 @@
-@use "sass:math";
 @use "variables/colors";
-@use "variables/dimensions";
 
 $board-header-border-color: var(--color-kanban-border);
 
@@ -44,7 +42,7 @@ $board-header-border-color: var(--color-kanban-border);
 
 .sd-board__content-block {
     box-shadow: var(--shadow-z2);
-    border-radius: dimensions.$border-radius__base--x-small;
+    border-radius: var(--radius-xs);
     background-color: var(--color-item-bg-default);
     display: flex;
     flex-direction: column;
@@ -144,7 +142,7 @@ $board-header-border-color: var(--color-kanban-border);
     flex-shrink: 0;
     flex-grow: 0;
     margin-inline-start: auto;
-    margin-inline-end: - math.div(dimensions.$sd-base-increment, 2);
+    margin-inline-end: calc(var(--space-0-5) * -1);
 }
 
 .sd-board__doughnut-chart-number {

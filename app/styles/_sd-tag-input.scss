@@ -1,8 +1,6 @@
 @use "sass:color";
-@use "sass:math";
 @use "tag-labels";
 @use "variables/colors";
-@use "variables/dimensions";
 
 sd-tag-input {
     display: block;
@@ -29,20 +27,20 @@ sd-tag-input {
 .tags-input__label {
     position: absolute;
     display: inline-block;
-    font-size: 1.1rem;
+    font-size: var(--form-label-font-size);
     margin: 0;
     inset-block-start:0;
     line-height: 100%;
-    color: var(--color-text-muted);
+    color: var(--form-label-color-text-default);
     text-transform: uppercase;
-    font-weight: 500;
-    letter-spacing: 0.08em;
+    font-weight: var(--form-label-font-weight);
+    letter-spacing: var(--form-label-letter-spacing);
 }
 
 tags-input,
 .tags-input {
     display: block;
-    background-color: var(--color-input-bg);
+    background-color: var(--input-color-bg-default);
 
     .tags-input__host {
         position: relative;
@@ -58,7 +56,7 @@ tags-input,
     .tags-input__tags {
         display: flex;
         align-items: flex-start;
-        padding: 0.4rem 0.4rem 0.3rem 0.4rem;
+        padding: 0.3rem;
         overflow: hidden;
         word-wrap: break-word;
         background-color: transparent;
@@ -73,8 +71,8 @@ tags-input,
             justify-content: flex-start;
             align-items: center;
             flex-wrap: wrap;
-            padding-inline-start: math.div(dimensions.$sd-base-increment, 2);
-            gap: math.div(dimensions.$sd-base-increment, 2);
+            padding-inline-start: var(--space-0-5);
+            gap: var(--space-0-5);
         }
 
         .tags-input__tag-item {
@@ -102,7 +100,7 @@ tags-input,
                 text-decoration: none;
                 text-align: center;
                 vertical-align: middle;
-                border-radius: dimensions.$border-radius__base--full;
+                border-radius: var(--radius-full);
                 background-color: var(--sd-colour__tag-label-remove-Bg);
                 color: var(--color-text-default);
                 cursor: pointer;
@@ -132,7 +130,7 @@ tags-input,
                     background-color: var(--sd-colour__tag-label-remove-Bg--hover);
 
                     [class^="icon-"], [class*=" icon-"] {
-                        color: colors.$sd-colour-interactive;
+                        color: var(--color-interactive-default);
                         opacity: 1;
                     }
                 }
@@ -155,7 +153,7 @@ tags-input,
                 }
             }
             &.tags-input__tag-item--draggable {
-                border-radius: dimensions.$border-radius__base--small;
+                border-radius: var(--radius-sm);
                 padding-inline-start: 6px;
                 .drag-handle-wrapper {
                     margin-inline-end: 6px;
@@ -178,7 +176,7 @@ tags-input,
             background-color: transparent;
 
             &.invalid-tag {
-                color: colors.$red;
+                color: var(--color-alert-text);
             }
 
             &::-ms-clear {
@@ -206,7 +204,7 @@ tags-input,
     .tags-input__tags--boxed {
         background-color: rgba(0, 0, 0, 0.05);
         padding-inline-start: 0.4rem;
-        border-radius: dimensions.$border-radius__base--x-small;
+        border-radius: var(--radius-xs);
 
         &:hover {
             background-color: rgba(0, 0, 0, 0.1);
@@ -215,8 +213,9 @@ tags-input,
 
     &.ng-invalid {
         .tags-input__tags {
-            border-block-end: 1px solid colors.$red !important;
-            box-shadow: 0 1px 0 colors.$red !important;
+            border: var(--input-border-width) solid var(--input-color-border-invalid) !important;
+            border-radius: var(--input-radius) !important;
+            background-color: var(--input-color-bg-invalid) !important;
         }
     }
 
@@ -249,15 +248,15 @@ tags-input,
     }
 
     .tags-input__add-button {
-        height: dimensions.$sd-base-increment * 3;
-        width: dimensions.$sd-base-increment * 3;
-        background-color: colors.$sd-colour-interactive;
-        color: colors.$white;
+        height: var(--space-3);
+        width: var(--space-3);
+        background-color: var(--color-interactive-default);
+        color: var(--color-text-ondark);
         display: flex;
         align-items: center;
         text-align: center;
         transition: all 0.3s;
-        border-radius: dimensions.$border-radius__base--x-small;
+        border-radius: var(--radius-xs);
         opacity: 0.5;
         padding: 0;
         justify-content: center;
@@ -280,7 +279,6 @@ tags-input,
             background-color: rgba(123, 123, 123, 0.4);
             cursor: default;
             cursor: not-allowed;
-            color: color.scale(colors.$white, $alpha: -20%);
         }
     }
 
@@ -302,17 +300,19 @@ tags-input,
 
 .autocomplete {
     position: absolute;
-    padding: 0.5rem 0;
+    padding-block: var(--menu-padding-block);
+    padding-inline: 0;
     z-index: 999;
     width: 100%;
-    background-color: var(--color-dropdown-menu-Bg);
-    box-shadow: dimensions.$shadow__dropdown--default;
+    background-color: var(--menu-color-bg);
+    box-shadow: var(--menu-shadow);
+    border-radius: var(--menu-radius);
 
     .suggestion-list {
         margin: 0;
         padding: 0;
         list-style-type: none;
-        max-height: 28rem;
+        max-height: var(--menu-max-height);
         overflow-y: auto;
         position: relative;
     }
@@ -327,8 +327,9 @@ tags-input,
         position: relative;
         min-height: 3.2rem;
         >div {
-            padding: 0.5rem 1rem;
-            min-height: dimensions.$sd-base-increment * 4;
+            padding-block: var(--menu-item-padding-block);
+            padding-inline: var(--menu-item-padding-inline);
+            min-height: var(--menu-item-min-height);
             position: relative;
         }
     }
@@ -338,22 +339,22 @@ tags-input,
         white-space: nowrap;
         overflow: hidden;
         text-overflow: ellipsis;
-        color: colors.$sd-text;
-        transition: all ease 0.2s;
-        min-height: dimensions.$sd-base-increment * 4;
+        color: var(--menu-item-color-text-default);
+        transition: var(--menu-item-transition);
+        min-height: var(--menu-item-min-height);
 
         &.selected {
-            background-color: var(--sd-colour-interactive--alpha-30);
+            background-color: var(--menu-item-color-bg-selected);
+            color: var(--menu-item-color-text-selected);
 
             &:active {
-                background-color: var(--sd-colour-interactive--alpha-70);
-                color: colors.$white;
+                background-color: var(--menu-item-color-bg-selected-hover);
             }
         }
 
         &[disabled], &[disabled]:hover, &[disabled]:active {
-            background-color: transparent;
-            opacity: 0.45;
+            background-color: var(--menu-item-color-bg-disabled);
+            color: var(--menu-item-color-text-disabled);
             cursor: default;
             pointer-events: none;
         }
@@ -377,17 +378,22 @@ tags-input,
         align-items: center;
         cursor: pointer;
         width: 100%;
-        padding: 0.5rem 1rem;
+        padding-block: var(--menu-item-padding-block);
+        padding-inline: var(--menu-item-padding-inline);
 
         &:focus {
-            background-color: colors.$sd-colour-background__menu-item;
-            box-shadow: var(--sd-shadow__menu-item--focus-inner);
+            background-color: var(--menu-item-color-bg-focus);
+            box-shadow: var(--menu-item-shadow-focus);
             text-decoration: none;
             outline: none;
         }
 
         &:hover:not([disabled]) {
-            background-color: var(--sd-colour-interactive--alpha-10) !important;
+            background-color: var(--menu-item-color-bg-hover) !important;
+        }
+
+        &:active:not([disabled]) {
+            background-color: var(--menu-item-color-bg-active) !important;
         }
     }
 
@@ -416,14 +422,15 @@ tags-input,
     }
 
     .suggestion-item--nothing-found {
-        padding: 0.5rem 1rem;
+        padding-block: var(--menu-item-padding-block);
+        padding-inline: var(--menu-item-padding-inline);
         cursor: not-allowed;
         white-space: nowrap;
         overflow: hidden;
         text-overflow: ellipsis;
-        color: colors.$sd-text-light;
-        transition: all ease 0.2s;
-        min-height: dimensions.$sd-base-increment * 4;
+        color: var(--menu-item-color-text-disabled);
+        transition: var(--menu-item-transition);
+        min-height: var(--menu-item-min-height);
         display: flex;
         align-items: center;
         justify-content: center;
@@ -448,7 +455,7 @@ tags-input,
             background-color: transparent;
 
             &.invalid-tag {
-                color: colors.$red;
+                color: var(--color-alert-text);
             }
 
             &::-ms-clear {
@@ -472,7 +479,7 @@ tags-input,
     .tags-input__tags--boxed {
         background-color: rgba(0, 0, 0, 0.05);
         padding-inline-start: 0.4rem;
-        border-radius: dimensions.$border-radius__base--x-small;
+        border-radius: var(--radius-xs);
 
         &:hover {
             background-color: rgba(0, 0, 0, 0.1);
@@ -493,26 +500,26 @@ tags-input,
     padding-block-end: 0.5rem;
     z-index: 999;
     width: 100%;
-    border-radius: dimensions.$border-radius__base--small;
-    background-color: var(--color-dropdown-menu-Bg);
-    box-shadow: dimensions.$shadow__dropdown--default;
+    border-radius: var(--radius-sm);
+    background-color: var(--menu-color-bg);
+    box-shadow: var(--menu-shadow);
 
     .autocomplete__header {
         display: flex;
         align-items: center;
         justify-content: center;
-        gap: 4px;
+        gap: var(--space-0-5);
         border-block-end: 1px solid var(--color-line-light);
-        padding: 4px;
+        padding: var(--gap-0-5);
     }
 
     .autocomplete__category-header {
         display: flex;
         align-items: center;
         justify-content: center;
-        gap: 4px;
+        gap: var(--gap-0-5);
         border-block-end: 1px solid var(--color-line-x-light);
-        padding: 4px;
+        padding: var(--gap-0-5);
     }
 
     .autocomplete__icon {
@@ -576,13 +583,13 @@ tags-input,
     .autocomplete__button--multi-select {
         background-color: transparent;
         border: 1px solid var(--sd-colour-interactive--alpha-50);
-        border-radius: var(--b-radius--small);
+        border-radius: var(--radius-sm);
         color: var(--sd-colour-interactive);
         cursor: pointer;
         transition: all ease 0.2s;
         font-size: 1.3rem;
         font-weight: 400;
-        margin-inline-end: dimensions.$sd-base-increment;
+        margin-inline-end: var(--space-1);
         height: 2.8rem;
 
         &:hover {
@@ -670,8 +677,8 @@ tags-input,
     align-items: center;
     width: 100%;
     justify-content: stretch;
-    padding-inline-start: dimensions.$sd-base-increment;
-    padding-inline-end: dimensions.$sd-base-increment * 3;
+    padding-inline-start: var(--space-1);
+    padding-inline-end: var(--space-3);
 
     .tags-input__helper-box {
         display: flex;

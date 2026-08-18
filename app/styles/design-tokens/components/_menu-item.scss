@@ -1,0 +1,46 @@
+// Menu item component tokens.
+//
+// The row inside a floating surface — dropdown, select, context menu,
+// autocomplete, tag input.
+//
+// `default` and `disabled` are transparent: the row paints no background and
+// lets the surface behind it show through. `hover`, `focus` and `active` are
+// translucent tints over that surface; `active` is the pressed state.
+// `selected` marks the current choice — it is opaque, so it carries its own
+// hover step.
+//
+// Icons inherit the row's text colour; there are no separate icon tokens.
+//
+// The surface the row sits on is tokenised in _menu.scss.
+
+:root,
+[data-theme="dark-ui"],
+.dark-ui {
+    // Metrics
+    --menu-item-min-height:              calc(var(--base-increment) * 4);
+    --menu-item-padding-block:           0.6rem;
+    --menu-item-padding-inline:          var(--space-2);
+    --menu-item-gap:                     var(--space-1);
+    --menu-item-margin-block-end:        0.2rem;
+    --menu-item-font-size:               1.3rem;
+    --menu-item-line-height:             1.2;
+
+    --menu-item-transition:              background-color ease 0.1s;
+
+    // Background
+    --menu-item-color-bg-default:        transparent;
+    --menu-item-color-bg-hover:          var(--color-interactive-translucent);
+    --menu-item-color-bg-focus:          var(--color-interactive-translucent);
+    --menu-item-color-bg-active:         var(--color-interactive-translucent-strong);
+    --menu-item-color-bg-disabled:       transparent;
+    --menu-item-color-bg-selected:       var(--color-interactive-default);
+    --menu-item-color-bg-selected-hover: var(--color-interactive-highlight);
+
+    // Text
+    --menu-item-color-text-default:      var(--color-text-default);
+    --menu-item-color-text-disabled:     var(--color-text-subdued);
+    --menu-item-color-text-selected:     var(--color-text-ondark);
+
+    // Focus ring
+    --menu-item-shadow-focus:            inset 0 0 0 1px var(--color-interactive-highlight);
+}

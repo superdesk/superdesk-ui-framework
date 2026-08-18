@@ -1,5 +1,4 @@
 @use "variables/colors";
-@use "variables/dimensions";
 
 // Toggle box aka collapsible panel
 
@@ -47,7 +46,7 @@
         .toggle-box__header,
         a.toggle-box__header  {
             .toggle-box__label {
-                font-size: var(--text-size-medium);
+                font-size: var(--text-size-md);
                 color: var(--color-text-default);
                 text-transform: none;
                 font-weight: 500;
@@ -67,13 +66,13 @@
         margin-block-end: 0;
     }
     &.toggle-box--margin-small {
-        margin-block-end: dimensions.$sd-base-increment * 2;
+        margin-block-end: var(--space-2);
     }
     &.toggle-box--margin-normal {
-        margin-block-end: dimensions.$sd-base-increment * 3;
+        margin-block-end: var(--space-3);
     }
     &.toggle-box--margin-large {
-        margin-block-end: dimensions.$sd-base-increment * 4;
+        margin-block-end: var(--space-4);
     }
 }
 
@@ -84,7 +83,7 @@
     align-items: center;
     justify-content: center;
     text-align: center;
-    border-radius: var(--b-radius--full);
+    border-radius: var(--radius-full);
 }
 
 .toggle-box__header,
@@ -103,7 +102,7 @@ a.toggle-box__header {
     }
 
     .toggle-box__label {
-        font-size: var(--text-size-x-small);
+        font-size: var(--text-size-xs);
         padding: 0 var(--space-2) 0 var(--space-1);
         color: var(--color-text-muted);
         text-transform: uppercase;
@@ -131,7 +130,7 @@ a.toggle-box__header {
 
     &:focus-visible {
         .toggle-box__chevron {
-            box-shadow: 0 0 0 3px colors.$sd-colour--focus-shadow;
+            box-shadow: 0 0 0 3px var(--color-shadow-focus);
         }
         .toggle-box__label {
             color: var(--sd-colour-interactive);

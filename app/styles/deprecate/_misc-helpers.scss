@@ -523,19 +523,19 @@
 // TYPOGRAPHY -------------------------------------------------------------------------------------
 // FONT SIZE
 .sd-font-size--x-small {
-    font-size: var(--text-size-x-small); // 12px;
+    font-size: var(--text-size-xs); // 12px;
 }
 .sd-font-size--small {
-    font-size: var(--text-size-small); // 14px;
+    font-size: var(--text-size-sm); // 14px;
 }
 .sd-font-size--medium {
-    font-size: var(--text-size-medium); // 16px;
+    font-size: var(--text-size-md); // 16px;
 }
 .sd-font-size--large {
-    font-size: var(--text-size-large); // 20px;
+    font-size: var(--text-size-lg); // 20px;
 }
 .sd-font-size--x-large {
-    font-size: var(--text-size-x-large); // 24px;
+    font-size: var(--text-size-xl); // 24px;
 }
 // TEXT COLOR
 .sd-text-color--normal {
@@ -962,21 +962,8 @@
 }
 
 // SHADOW HELPER CLASSES --------------------------------------------------------------------------
-.sd-shadow--z1 {
-    box-shadow: var(--shadow-z1);
-}
-.sd-shadow--z2 {
-    box-shadow: var(--shadow-z2);  
-}
-.sd-shadow--z3 {
-    box-shadow: var(--shadow-z3);
-}
-.sd-shadow--z4 {
-    box-shadow: var(--shadow-z4);
-}
-.sd-shadow--none {
-    box-shadow: none;
-}
+
+
 // Uses the drop-shadow filter property
 .sd-drop-shadow--z1 {
     filter: var(--drop-shadow-z1);

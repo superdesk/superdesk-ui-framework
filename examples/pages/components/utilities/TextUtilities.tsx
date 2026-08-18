@@ -11,7 +11,7 @@ class TextUtilitiesDoc extends React.Component {
                     <p className="docs-page__paragraph">
                         The root (HTML) font size is conveniently set to 10px, which makes 1rem equal to 10px by
                         default. This approach simplifies the calculation of font sizes rem units. Font size helpers
-                        classes are calculated based on the <code>--text-size--base</code> variable, with a value of
+                        classes are calculated based on the <code>--text-size-base</code> variable, with a value of
                         1rem.
                     </p>
                     <div className="utilities-table__container">
@@ -26,49 +26,49 @@ class TextUtilitiesDoc extends React.Component {
                                 <tr>
                                     <td>text-2xs</td>
                                     <td>
-                                        {'font-size: var(--text-size-xx-small);'}{' '}
+                                        {'font-size: var(--text-size-2xs);'}{' '}
                                         <span className="doc-text--highlight">/* 10px */</span>
                                     </td>
                                 </tr>
                                 <tr>
                                     <td>text-xs</td>
                                     <td>
-                                        {'font-size: var(--text-size-x-small);'}{' '}
+                                        {'font-size: var(--text-size-xs);'}{' '}
                                         <span className="doc-text--highlight">/* 12px */</span>
                                     </td>
                                 </tr>
                                 <tr>
                                     <td>text-sm</td>
                                     <td>
-                                        {'font-size: var(--text-size-small);'}{' '}
+                                        {'font-size: var(--text-size-sm);'}{' '}
                                         <span className="doc-text--highlight">/* 14px */</span>
                                     </td>
                                 </tr>
                                 <tr>
                                     <td>text-md</td>
                                     <td>
-                                        {'font-size: var(--text-size-medium);'}{' '}
+                                        {'font-size: var(--text-size-md);'}{' '}
                                         <span className="doc-text--highlight">/* 16px */</span>
                                     </td>
                                 </tr>
                                 <tr>
                                     <td>text-lg</td>
                                     <td>
-                                        {'font-size: var(--text-size-large;'}{' '}
+                                        {'font-size: var(--text-size-lg;'}{' '}
                                         <span className="doc-text--highlight">/* 20px */</span>
                                     </td>
                                 </tr>
                                 <tr>
                                     <td>text-xl</td>
                                     <td>
-                                        {'font-size: var(--text-size-x-large);'}{' '}
+                                        {'font-size: var(--text-size-xl);'}{' '}
                                         <span className="doc-text--highlight">/* 24px */</span>
                                     </td>
                                 </tr>
                                 <tr>
                                     <td>text-2xl</td>
                                     <td>
-                                        {'font-size: var(--text-size-xx-large);'}{' '}
+                                        {'font-size: var(--text-size-2xl);'}{' '}
                                         <span className="doc-text--highlight">/* 32px */</span>
                                     </td>
                                 </tr>

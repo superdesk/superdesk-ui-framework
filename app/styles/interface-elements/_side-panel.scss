@@ -1,6 +1,5 @@
 @use "../mixins";
 @use "../variables/colors";
-@use "../variables/dimensions";
 
 .side-panel {
     margin: 0;
@@ -67,14 +66,14 @@
             justify-content: flex-end;
 
             &>.btn {
-                margin-inline-start: dimensions.$sd-base-increment;
+                margin-inline-start: var(--space-1);
             }
         }
     }
 
     .side-panel__heading {
-        padding-inline-start: dimensions.$sd-base-increment * 2;
-        padding-inline-end: dimensions.$sd-base-increment * 2;
+        padding-inline-start: var(--space-2);
+        padding-inline-end: var(--space-2);
         margin: 0;
         font-size: 1.5rem;
         color: inherit;
@@ -99,8 +98,8 @@
 
     .side-panel__tools {
         position: absolute;
-        inset-inline-end: dimensions.$sd-base-increment;
-        inset-block-start: dimensions.$sd-base-increment;
+        inset-inline-end: var(--space-1);
+        inset-block-start: var(--space-1);
         z-index: 2;
         color: inherit;
 
@@ -173,7 +172,7 @@
 
     .side-panel__content-block--boxed {
         padding: 1.6rem;
-        border-radius: dimensions.$border-radius__base--medium;
+        border-radius: var(--radius-md);
         margin-block-end: 1rem;
     }
 
@@ -296,7 +295,7 @@
         background-color: #fff;
         z-index: 3;
         line-height: 0;
-        border-radius: dimensions.$border-radius__base--full;
+        border-radius: var(--radius-full);
         box-shadow: 0px 0px 3px 0px rgba(0, 0, 0, 0.4);
         transition: transform 0.5s;
 
@@ -441,11 +440,11 @@
 
     .side-panel__footer--button-box,
     .side-panel__footer--button-box-large {
-        padding: dimensions.$sd-base-increment * 1.5 dimensions.$sd-base-increment * 2;
+        padding: var(--space-1-5) var(--space-2);
         position: relative;
         box-shadow: 0 -1px 0 hsla(0, 0%, 0%, 0.08);
         display: flex;
-        gap: dimensions.$sd-base-increment;
+        gap: var(--gap-1);
         align-items: center;
 
         &::before {
@@ -469,8 +468,8 @@
     }
 
     .side-panel__footer--button-box-large {
-        padding: dimensions.$sd-base-increment * 2 dimensions.$sd-base-increment * 3;
-        gap: dimensions.$sd-base-increment * 1.5;
+        padding: var(--space-2) var(--space-3);
+        gap: var(--gap-1-5);
     }
 
     &.side-panel--shadow-left::after,
@@ -525,7 +524,7 @@
     }
 
     .side-panel__heading {
-        padding-inline-end: dimensions.$sd-base-increment * 5;
+        padding-inline-end: var(--space-5);
     }
 }
 

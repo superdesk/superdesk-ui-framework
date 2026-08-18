@@ -1,10 +1,9 @@
 @use "../variables/colors";
-@use "../variables/dimensions";
 
 .sd-theme-selector__list {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
-    gap: dimensions.$sd-base-increment * 2;
+    gap: var(--gap-2);
     flex-grow: 1;
     align-self: stretch;
 }
@@ -19,13 +18,13 @@
 
 .sd-theme-selector__list--large {
     grid-template-columns: repeat(auto-fill, minmax(24rem, 1fr));
-    gap: dimensions.$sd-base-increment * 3;
+    gap: var(--gap-3);
 }
 
 .sd-theme-selector__item {
     display: flex;
     flex-direction: column;
-    border-radius: var(--b-radius--medium);
+    border-radius: var(--radius-md);
     background-color: var(--color-item-bg-default);
     position: relative;
     overflow: visible;
@@ -40,7 +39,7 @@
 .sd-theme-selector__item-thumb {
     display: flex;
     aspect-ratio: 1.66;
-    border-radius: var(--b-radius--medium) var(--b-radius--medium) 0 0;
+    border-radius: var(--radius-md) var(--radius-md) 0 0;
     overflow: hidden;
 
     svg {
@@ -53,12 +52,12 @@
     display: flex;
     flex-direction: row;
     align-items: center;
-    gap: dimensions.$sd-base-increment;
-    height: dimensions.$sd-base-increment * 5;
-    border-radius: 0 0 var(--b-radius--medium) var(--b-radius--medium);
+    gap: var(--gap-1);
+    height: calc(var(--base-increment) * 5);
+    border-radius: 0 0 var(--radius-md) var(--radius-md);
     overflow: hidden;
     color: var(--color-text-default);
-    padding: 0 dimensions.$sd-base-increment * 1.5;
+    padding: 0 var(--space-1-5);
     box-shadow: 0 -3px 6px -2px hsla(0, 0%, 0%, 0.12);
 }
 
@@ -87,7 +86,7 @@
     height: 100%;
     width: 100%;
     z-index: 1;
-    border-radius: var(--b-radius--medium);
+    border-radius: var(--radius-md);
     border: 1px solid var(--color-line-medium);
     transition: all 0.3s ease;
     font-size: 1px;
@@ -208,7 +207,7 @@
     }
 
     figure[data-theme="contrast-light-ui"] {
-        --color-text: hsla(0, 0%, 0%, 1);
+        --color-text-default: hsla(0, 0%, 0%, 1);
         --color-text-light: hsla(214, 13%, 10%, 0.85);
         --color-text-lighter: hsla(214, 13%, 10%, 0.65);
         --color-icon-default: hsla(214, 13%, 20%, 1);

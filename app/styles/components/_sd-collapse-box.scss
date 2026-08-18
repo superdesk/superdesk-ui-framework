@@ -1,10 +1,9 @@
 @use "../variables/colors";
-@use "../variables/dimensions";
 
 .sd-collapse-box {
     display: flex;
     flex-direction: column;
-    border-radius: dimensions.$border-radius__base--small;
+    border-radius: var(--radius-sm);
     position: relative;
     margin-block-end: 1rem;
     border: 1px solid var(--sd-colour--shadow-line--m);
@@ -119,7 +118,7 @@
     inset-inline-end: 0;
     height: 4.6rem;
     overflow: hidden;
-    border-radius: dimensions.$border-radius__base--x-small dimensions.$border-radius__base--x-small 0 0;
+    border-radius: var(--radius-xs) var(--radius-xs) 0 0;
 }
 
 .sd-collapse-box__sliding-toolbar {
@@ -150,7 +149,7 @@
     display: grid;
     grid-template-columns: 1fr;
     grid-template-rows: auto 0fr auto;
-    border-radius: var(--b-radius--small);
+    border-radius: var(--radius-sm);
     position: relative;
     overflow: hidden;
     transition: all 0.2s ease;
@@ -203,14 +202,14 @@
         }
     }
     .sd-list-item {
-        border-radius: var(--b-radius--small) var(--b-radius--small) 0 0;
+        border-radius: var(--radius-sm) var(--radius-sm) 0 0;
 
         + .sd-list-item {
             border-block-start: none;
         }
 
         .sd-list-item__border {
-            border-radius: var(--b-radius--small) 0 0 0;
+            border-radius: var(--radius-sm) 0 0 0;
         }
     }
 }

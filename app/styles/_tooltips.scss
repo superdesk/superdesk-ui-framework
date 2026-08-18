@@ -31,7 +31,7 @@
 		overflow: hidden;
 		text-overflow: ellipsis;
 		padding: 0.8rem 1.2rem 0.9rem;
-		border-radius: var(--b-radius--small);
+		border-radius: var(--radius-sm);
 		box-shadow: 0 8px 18px -5px rgba(0, 0, 0, 0.45);
 		background: var(--sd-colour-background__tooltip);
 		color: hsl(0, 0%, 100%);
@@ -260,7 +260,8 @@
 
 .p-tooltip {
 	position: absolute;
-	z-index: 2000 !important;
+	// Appended to body, so it must clear the modal without the `.modal-open` lift
+	z-index: calc(var(--z-index-tooltip) + var(--z-index-modal)) !important;
 	min-width: 3em;
 	max-width: 21em;
 }
@@ -283,7 +284,7 @@
 	overflow: hidden;
 	text-overflow: ellipsis;
 	padding: 0.8rem 1.2rem 0.9rem;
-	border-radius: var(--b-radius--small);
+	border-radius: var(--radius-sm);
 	background: var(--sd-colour-background__tooltip);
 	box-shadow: 0 8px 18px -5px rgba(0, 0, 0, 0.45);
 	color: hsl(0, 0%, 100%);
@@ -349,9 +350,9 @@
 .tooltip {
 	--tooltip-arrow_border: 6px;
 	margin: calc(var(--tooltip-arrow_border) / 2);
-	border-radius: var(--b-radius--medium);
+	border-radius: var(--radius-md);
 	padding: var(--space-1) var(--space-1-5);
-	font-size: var(--text-size-small);
+	font-size: var(--text-size-sm);
 	position: relative;
 	background-color: var(--sd-colour-background__tooltip);
 	box-shadow: var(--shadow-z3);

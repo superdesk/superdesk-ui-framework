@@ -138,7 +138,7 @@
     width: 5.6rem;
     height: 5.6rem;
     border: 2px solid rgba(255, 255, 255, 0.5);
-    border-radius: dimensions.$border-radius__base--full;
+    border-radius: var(--radius-full);
     display: flex;
     flex-direction: column;
     align-items: center;

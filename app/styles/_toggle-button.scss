@@ -9,7 +9,7 @@
     align-items: center;
     justify-content: center;
     gap: 8px;
-    height: $sd-base-increment * 4;
+    height: calc(var(--base-increment) * 4);
     color: var(--color-text-default);
     cursor: pointer;
     text-decoration: none;

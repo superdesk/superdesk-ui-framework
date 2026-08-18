@@ -301,8 +301,8 @@
 // Applied by renderAddItemContent implementations to give the popup the correct
 // background, shadow and shape (matching overflow-stack__popover).
 .form-layout-editor__add-item-popup {
-    background-color: var(--color-dropdown-menu-Bg);
-    border-radius: var(--b-radius--large);
+    background-color: var(--color-surface-floating-default);
+    border-radius: var(--radius-lg);
     padding: var(--space-1-5);
     box-shadow: var(--sd-shadow__dropdown);
     display: flex;

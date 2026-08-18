@@ -118,7 +118,7 @@
     text-align: center;
     background-color: var(--sd-thumb-carousel__colour-img-bg);
     box-shadow: 0 0 1px hsla(0, 0%, 0%, 0.12), 0 1px 4px hsla(0, 0%, 0%, 0.20);
-    border-radius: dimensions.$border-radius__base--small;
+    border-radius: var(--radius-sm);
     overflow: hidden;
 
     img {
@@ -149,7 +149,7 @@
         width: 8px;
         height: 8px;
         transition: all 0.2s ease;
-        border-radius: dimensions.$border-radius__base--full;
+        border-radius: var(--radius-full);
         opacity: 1;
         background-color: var(--sd-thumb-carousel__colour-indicator);
         padding: 0;
@@ -233,7 +233,7 @@
     align-items: center;
     justify-content: center;
     background-color: colors.$white;
-    border-radius: dimensions.$border-radius__base--full;
+    border-radius: var(--radius-full);
     color: var(--sd-thumb-carousel__colour-indicator--highlight);
     position: absolute;
     inset-block-start: 12px;

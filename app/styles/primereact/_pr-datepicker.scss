@@ -42,7 +42,7 @@
             justify-content: center;
             align-items: center;
             width: 100%;
-            gap: dimensions.$sd-base-increment * 0.5;
+            gap: var(--gap-0-5);
             font-size: 1.3rem;
 
             &.sd-datepicker__navigator-month {
@@ -71,9 +71,9 @@
             flex: 0 0 auto;
             align-items: center;
             justify-content: center;
-            border-radius: var(--b-radius--full);
-            height: dimensions.$sd-base-increment * 4;
-            width: dimensions.$sd-base-increment * 4;
+            border-radius: var(--radius-full);
+            height: calc(var(--base-increment) * 4);
+            width: calc(var(--base-increment) * 4);
             transition: all 0.2s ease-out, color 0.1s ease-out;
 
             &:hover {
@@ -103,7 +103,7 @@
             justify-content: center;
             align-items: center;
             margin-block-end: 16px;
-            gap: dimensions.$sd-base-increment;
+            gap: var(--gap-1);
 
             button {
                 flex: 1 1;
@@ -171,7 +171,7 @@
     justify-content: center;
     width: 32px;
     height: 32px;
-    border-radius: dimensions.$border-radius__base--x-small;
+    border-radius: var(--radius-xs);
     font-weight: normal;
     margin-inline-start: 4px;
     margin-inline-end: 4px;
@@ -224,14 +224,14 @@
         width: 100%;
     }
     &.sd-input--disabled:hover {
-        opacity: 0.5;
+        opacity: var(--input-opacity-disabled);
         cursor: not-allowed;
         .p-calendar {
             .p-calendar-icon {
                 pointer-events: none;
             }
-            border-block-end: 1px dotted var(--color-input-border);
-            background-color: var(--color-input-bg);
+            border-color: var(--input-color-border-disabled);
+            background-color: var(--input-color-bg-disabled);
         }
     }
     &.sd-input__input {

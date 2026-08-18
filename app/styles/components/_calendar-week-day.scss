@@ -4,7 +4,7 @@
 .calendar-week-day__item {
     --item-bg-color: var(--color-item-bg-default);
     --item-border-color: transparent;
-    --item-radius: var(--b-radius--small);
+    --item-radius: var(--radius-sm);
     display: flex;
     flex-direction: column;
     position: relative;
@@ -68,7 +68,7 @@
 .calendar-week-day__item--clickable {
     &:hover {
         cursor: pointer;
-        box-shadow: dimensions.$shadow__base--z2;
+        box-shadow: var(--shadow-z2);
     }
     &:active {
         box-shadow: 0 0 2px 1px hsla(0, 0%, 0%, 0.12);

@@ -7,7 +7,7 @@
 	width: var(--sidebar-menu-width);
 	inset-block-start: var(--nav-height);
 	background-color: var(--sidebar-menu-color-bg-1);
-	z-index: dimensions.$zindexFixedNavbar - 1;
+	z-index: calc(var(--z-index-fixed-navbar) - 1);
 	transition: all .3s ease;
 }
 
@@ -23,7 +23,7 @@
 
 .sd-sidebar-menu--second-level {
 	background-color: var(--sidebar-menu-color-bg-2);
-	z-index: dimensions.$zindexFixedNavbar - 2;
+	z-index: calc(var(--z-index-fixed-navbar) - 2);
 }
 
 .sd-sidebar-menu__spacer {
@@ -146,8 +146,6 @@
 
 .sd-sidetab-menu--right {
 	inset-inline-end: 0;
-	box-shadow: inset 4px 0 5px -3px rgba(0, 0, 0, 0.25);
-
 }
 
 .sd-sidetab-menu--static {
@@ -289,7 +287,7 @@ i.sd-sidetab-menu__helper-icon {
 .sd-side-menu__btn {
 	display: block;
 	margin: 0.6rem auto;
-	border-radius: dimensions.$border-radius__base--full;
+	border-radius: var(--radius-full);
 	height: 3.6rem;
 	width: 3.6rem;
 	opacity: .7;

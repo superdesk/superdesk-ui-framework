@@ -1,7 +1,5 @@
-@use "sass:math";
 @use "../mixins";
 @use "../variables/colors";
-@use "../variables/dimensions";
 @use "../variables/typography";
 
 // CHECKBOX & RADIO BUTTONS
@@ -138,7 +136,7 @@
 
     i + label {
         margin-inline-start: var(--space-1);
-        font-size: var(--text-size-small);
+        font-size: var(--text-size-sm);
     }
 
     &::after {
@@ -512,7 +510,7 @@
     .sd-check-new + label,
     .sd-radio-new + label {
         margin-inline-start: var(--space-1);
-        font-size: var(--text-size-small);
+        font-size: var(--text-size-sm);
     }
 
     .sd-check-new + label:empty,
@@ -575,7 +573,7 @@
     input:focus {
         & ~ .sd-check-new,
         & ~ .sd-radio-new  {
-            box-shadow: 0 0 0 3px var(--checkbox-color-shadow-focus);
+            box-shadow: 0 0 0 3px var(--color-shadow-focus);
         }
     }
 
@@ -698,12 +696,12 @@
     }
     &:focus-within {
         .sd-check-button__text-label {
-            box-shadow: 0 0 0 3px var(--checkbox-button-color-shadow-focus);
+            box-shadow: 0 0 0 3px var(--color-shadow-focus);
         }
 
         .sd-check-button__input:checked {
             & ~ label {
-                box-shadow: inset 0 3px 0 0 lch(0% 0 0 / 0.2), 0 0 0 3px var(--checkbox-button-color-shadow-focus);
+                box-shadow: inset 0 3px 0 0 lch(0% 0 0 / 0.2), 0 0 0 3px var(--color-shadow-focus);
             }
         }
 
@@ -729,7 +727,7 @@
     align-items: center;
     justify-content: center;
     gap: 8px;
-    height: dimensions.$sd-base-increment * 4;
+    height: calc(var(--base-increment) * 4);
     color: var(--color-text-default);
     cursor: pointer;
     text-decoration: none;

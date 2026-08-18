@@ -1,4 +1,3 @@
-@use "../variables/dimensions";
 
 .sd-pagination {
     display: flex;
@@ -19,9 +18,9 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    height: dimensions.$sd-base-increment * 4;
-    min-width: dimensions.$sd-base-increment * 4;
-    border-radius: var(--b-radius--full);
+    height: calc(var(--base-increment) * 4);
+    min-width: calc(var(--base-increment) * 4);
+    border-radius: var(--radius-full);
     transition: all 0.2s ease;
     border: 1px solid transparent;
 

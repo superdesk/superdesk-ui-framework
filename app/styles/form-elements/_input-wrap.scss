@@ -1,6 +1,4 @@
-@use "sass:math";
 @use "../variables/colors";
-@use "../variables/dimensions";
 
 .input-wrap {
     padding-block-start: 0;
@@ -13,7 +11,7 @@
     align-self: stretch;
     flex-grow: 1;
     width: 100%;
-    row-gap: math.div(dimensions.$sd-base-increment, 2);
+    row-gap: var(--gap-0-5);
 
     .input-wrap__input-container,
     .sd-input__input {
@@ -91,10 +89,10 @@
 
 .input-wrap--required {
     .sd-input__label::after  {
-        color:colors.$red;
+        color: var(--form-label-color-marker);
         content: "*";
         vertical-align: top;
-        font-size: 1.2rem;
+        font-size: var(--form-label-font-size);
         padding-inline-start: 0.3rem;
     }
 
@@ -128,7 +126,7 @@
     &.sd-input--boxed-style {
         .sd-input__input,
         .sd-input__select {
-            border-radius: var(--b-radius--medium);
+            border-radius: var(--radius-md);
 
             &:focus {
                 box-shadow: inset 0 0 0 3px var(--sd-colour-interactive--alpha-20);

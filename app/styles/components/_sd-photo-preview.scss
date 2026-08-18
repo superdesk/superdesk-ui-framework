@@ -140,7 +140,7 @@ $photo-nav-transition: all 0.2s ease-out;
     padding: 0.8rem 2rem;
     margin: 1rem auto;
     line-height: 100%;
-    border-radius: dimensions.$border-radius__base--x-small;
+    border-radius: var(--radius-xs);
     font-weight: 300;
     min-width: 16rem;
 }
@@ -240,7 +240,7 @@ $photo-nav-transition: all 0.2s ease-out;
     width: 4.8rem;
     height: 4.8rem;
     border: 2px solid rgba(255, 255, 255, 0.6);
-    border-radius: dimensions.$border-radius__base--full;
+    border-radius: var(--radius-full);
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -332,7 +332,7 @@ $photo-nav-transition: all 0.2s ease-out;
     $background-hover: color.scale($background, $alpha: -10%),
     $background-active: colors.$sd-colour-interactive) 
 {
-    border-radius: dimensions.$border-radius__base--full;
+    border-radius: var(--radius-full);
     cursor: pointer;
     height: 5.6rem;
     line-height: 5.6rem;

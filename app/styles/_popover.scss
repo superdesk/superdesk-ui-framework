@@ -2,7 +2,7 @@
     background: var(--color-surface-base);
     color: var(--color-text-default);
     padding: var(--space-1) var(--space-1-5) var(--space-1-5);
-    border-radius: var(--b-radius--medium);
+    border-radius: var(--radius-md);
     box-shadow: var(--shadow-z4);
     max-width: 320px !important;
 }
@@ -16,7 +16,7 @@
 }
 
 .sd-popover__title {
-    font-size: var(--text-size-xx-small);
+    font-size: var(--text-size-2xs);
     line-height: 1;
     text-transform: uppercase;
     color: var(--color-text-muted);

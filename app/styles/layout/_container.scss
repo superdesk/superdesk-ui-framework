@@ -1,5 +1,3 @@
-@use "sass:math";
-@use "../variables/dimensions";
 
 .sd-container {
     display: flex;
@@ -29,17 +27,17 @@
 }
 
 .sd-container--gap-x-small {
-    gap: math.div(dimensions.$sd-base-increment, 2);
+    gap: var(--gap-0-5);
 }
 
 .sd-container--gap-small {
-    gap: dimensions.$sd-base-increment;
+    gap: var(--gap-1);
 }
 
 .sd-container--gap-medium {
-    gap: dimensions.$sd-base-increment * 1.5;
+    gap: var(--gap-1-5);
 }
 
 .sd-container--gap-large {
-    gap: dimensions.$sd-base-increment * 2;
+    gap: var(--gap-2);
 }

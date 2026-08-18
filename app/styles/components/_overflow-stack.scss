@@ -91,7 +91,7 @@
 }
 
 .overflow-stack__indicator-content {
-    font-size: var(--text-size--small);
+    font-size: var(--text-size-sm);
     color: var(--color-text-muted);
     line-height: 1;
     display: inline-flex;
@@ -102,13 +102,14 @@
 }
 
 .overflow-stack__popover {
-    background-color: var(--color-dropdown-menu-Bg);
-    border-radius: var(--b-radius--large);
-    padding: var(--space-1-5);
-    box-shadow: var(--sd-shadow__dropdown);
+    background-color: var(--menu-color-bg);
+    border-radius: var(--menu-radius);
+    padding: var(--menu-padding-block);
+    box-shadow: var(--menu-shadow);
     display: flex;
     flex-direction: column;
     min-width: max-content;
+    max-height: var(--menu-max-height);
     overflow-y: auto;
 }
 
@@ -116,5 +117,5 @@
     display: flex;
     align-items: center;
     padding-block: var(--space-0-5);
-    transition: all 0.2s ease;
+    transition: var(--menu-item-transition);
 }

@@ -7,66 +7,81 @@
 @mixin pr-menu-item-base {
     display: block;
     font-weight: normal;
-    line-height: 1.2;
-    min-height: 3rem;
+    line-height: var(--menu-item-line-height);
+    min-height: var(--menu-item-min-height);
     white-space: nowrap;
-    color: inherit;
-    background-color: transparent;
-    padding-block-start: 0.6rem;
-    padding-block-end: 0.6rem;
-    padding-inline-start: 1.6rem;
-    padding-inline-end: 1.6rem;
-    margin-block-end: 0.2rem;
-    font-size: 1.3rem;
+    color: var(--menu-item-color-text-default);
+    background-color: var(--menu-item-color-bg-default);
+    padding-block: var(--menu-item-padding-block);
+    padding-inline: var(--menu-item-padding-inline);
+    margin-block-end: var(--menu-item-margin-block-end);
+    font-size: var(--menu-item-font-size);
     text-decoration: none;
     text-align: start;
-    transition: dimensions.$sd-transition__menu-item;
+    transition: var(--menu-item-transition);
 
-    &:hover,
-    &:focus,
-    &.p-highlight {
-        background-color: colors.$sd-colour-background__menu-item--hover;
+    &:hover {
+        background-color: var(--menu-item-color-bg-hover);
+        text-decoration: none;
+        cursor: pointer;
+    }
+
+    &:focus {
+        background-color: var(--menu-item-color-bg-focus);
+        box-shadow: var(--menu-item-shadow-focus);
         text-decoration: none;
         cursor: pointer;
     }
 
     &:active {
-        background-color: colors.$sd-colour-background__menu-item--active;
+        background-color: var(--menu-item-color-bg-active);
+    }
+
+    &.p-highlight {
+        background-color: var(--menu-item-color-bg-selected);
+        color: var(--menu-item-color-text-selected);
+
+        &:hover {
+            background-color: var(--menu-item-color-bg-selected-hover);
+        }
     }
 }
 
+// The PrimeReact counterpart of Line-input-base in form-elements/_inputs.scss.
+// Both read the same --input-* tokens so every control shares one look.
 @mixin pr-input-item-base {
     display: inline-flex;
     align-items: center;
-    min-height: dimensions.$height-input--default;
-    border-block-end: 1px solid var(--color-input-border);
-    background-color: var(--color-input-bg);
-    font-size: 1.4rem;
-    transition: border linear 0.2s, box-shadow linear 0.2s;
-    transition: all 0.3s cubic-bezier(0.55, 0, 0.55, 0.2);
-    border-radius: dimensions.$border-radius__base--x-small dimensions.$border-radius__base--x-small 0 0;
+    min-height: var(--input-height-md);
+    color: var(--input-color-text-default);
+    font-size: var(--input-font-size-md);
+    background-color: var(--input-color-bg-default);
+    border: var(--input-border-width) solid var(--input-color-border-default);
+    border-radius: var(--input-radius);
+    transition: var(--input-transition);
 
     &:hover {
-        background-color: var(--color-input-bg--hover);
-        border-color: var(--color-input-border-hover);
+        background-color: var(--input-color-bg-hover);
+        border-color: var(--input-color-border-hover);
     }
 
     &:focus, &:focus-within, &.p-focus {
-        background-color: var(--sd-colour-interactive--alpha-20);
-        box-shadow: 0 1px 0 0 colors.$sd-colour-interactive;
-        border-color: colors.$sd-colour-interactive;
+        outline: none;
+        background-color: var(--input-color-bg-focus);
+        border-color: var(--input-color-border-focus);
+        box-shadow: var(--input-shadow-focus);
     }
 }
 
 @mixin pr-dropdown-panel-base {
-    background-color: var(--color-dropdown-menu-Bg);
-    color: var(--color-dropdown-menu-text);
-    box-shadow: dimensions.$shadow__dropdown--default;
-    border-radius: dimensions.$border-radius__base--small;
+    background-color: var(--menu-color-bg);
+    color: var(--menu-item-color-text-default);
+    box-shadow: var(--menu-shadow);
+    border-radius: var(--menu-radius);
 }
 
 .p-disabled {
-    opacity: 0.5;
+    opacity: var(--input-opacity-disabled);
 }
 
 

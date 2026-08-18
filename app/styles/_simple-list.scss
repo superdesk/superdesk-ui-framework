@@ -1,5 +1,4 @@
 @use "variables/colors";
-@use "variables/dimensions";
 
 // Simple lists
 
@@ -7,7 +6,7 @@
 $simple-list-border-color: colors.$neutral-border-color;
 
 .simple-list {
-    padding: 0 0 dimensions.$sd-base-increment * 3;
+    padding: 0 0 var(--space-3);
     align-self: stretch;
 
     .simple-list__item {

@@ -1,7 +1,6 @@
 @use "sass:math";
 @use "variables";
 @use "variables/colors";
-@use "variables/dimensions";
 
 // Re-export variables for global availability when this file is imported
 @forward "variables";
@@ -111,12 +110,12 @@
     inset-inline-start: 0;
     inset-inline-end: 0;
     z-index: 3;
-    padding: 0 dimensions.$sd-base-increment * 2;
+    padding: 0 var(--space-2);
     color: colors.$sd-colour-text__base;
     animation: dropOut2 .3s cubic-bezier(.695,.105,.285,1.275) 1;
     background-color: var(--sd-colour-bg__sliding-toolbar);
     box-shadow: var(--sd-shadow__sliding-toolbar);
-    gap: dimensions.$sd-base-increment;
+    gap: var(--gap-1);
     height: var(--nav-height);
 
     &--right {
@@ -128,7 +127,7 @@
         flex-grow: 1;
         display: flex;
         align-items: center;
-        gap: dimensions.$sd-base-increment;
+        gap: var(--gap-1);
 
         &--right {
             text-align: end;

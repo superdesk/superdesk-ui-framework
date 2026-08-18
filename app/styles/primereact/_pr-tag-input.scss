@@ -1,6 +1,4 @@
-@use "sass:math";
 @use "../tag-labels";
-@use "../variables/dimensions";
 
 .p-chips {
     font-size: 14px;
@@ -46,7 +44,7 @@
     justify-content: flex-start;
     align-items: center;
     flex-wrap: wrap;
-    gap: math.div(dimensions.$sd-base-increment, 2);
+    gap: var(--gap-0-5);
     width: 100%;
     transition: all 0.3s cubic-bezier(0.55, 0, 0.55, 0.2);
     border-radius: 2px 2px 0 0;

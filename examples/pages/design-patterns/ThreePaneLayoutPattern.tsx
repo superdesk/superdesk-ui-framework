@@ -1,18 +1,10 @@
 import * as React from 'react';
 import * as Markup from '../../js/react';
-import {Prop, PropsList} from '../../../app-typescript';
 import {
     ButtonGroup,
-    Button,
     NavButton,
     SubNav,
-    Dropdown,
-    Icon,
     IconButton,
-    Checkbox,
-    GridList,
-    Badge,
-    Divider,
     BoxedList,
     BoxedListItem,
     EmptyState,
@@ -28,13 +20,6 @@ interface IProps {
 }
 
 interface IState {
-    theme: 'dark' | 'light' | string;
-    itemType: string;
-    dropDownState: string;
-    itemSelected1: boolean;
-    itemSelected2: boolean;
-    itemSelected3: boolean;
-    value1: boolean;
     leftPanelOpen: boolean;
     rightPanelOpen: boolean;
 }
@@ -43,31 +28,15 @@ class ThreePaneLayoutPattern extends React.Component<IProps, IState> {
     constructor(props: IProps) {
         super(props);
         this.state = {
-            theme: 'light',
-            itemType: 'itemtype01',
-            dropDownState: '',
-            itemSelected1: false,
-            itemSelected2: false,
-            itemSelected3: false,
-            value1: false,
             leftPanelOpen: false,
             rightPanelOpen: false,
         };
-    }
-
-    changeStatus(item: any, status: string) {
-        if (item.status.includes(status)) {
-            item.status.splice(item.status.indexOf(status), 1);
-        } else {
-            item.status.push(status);
-        }
     }
 
     render() {
         return (
             <section className="docs-page__container">
                 <h2 className="docs-page__h2">Three Pane Layout</h2>
-
                 <Markup.ReactMarkupCodePreview>
                     {`
                     <PageLayout
@@ -363,13 +332,6 @@ class ThreePaneLayoutPattern extends React.Component<IProps, IState> {
                     `}
                     </Markup.ReactMarkupCode>
                 </Markup.ReactMarkup>
-
-                {/* <h3 className="docs-page__h3">Props</h3>
-                <PropsList>
-                    <Prop name='size' isRequired={false} type='x-small | small | medium | large' default='small' description='Specifies the size of the items in the grid. '/>
-                    <Prop name='gap' isRequired={false} type='small | medium | large | x-large' default='small' description='Defines the gap between the items inside the Grid list. '/>
-                    <Prop name='margin' isRequired={false} type='0 | 1 | 2 | 3' default='3' description='Defines the margin around the Grid list. The values are based on multipliers of the the $sd-base-increment (equal to 8px). Setting the value to 3 results in a margin of 24px.'/>
-                </PropsList> */}
             </section>
         );
     }

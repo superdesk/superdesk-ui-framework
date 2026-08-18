@@ -1,18 +1,20 @@
 @use "sass:color";
 @use "../mixins";
 @use "../variables/colors";
-@use "../variables/dimensions";
 @use "../variables/typography";
 
 // DROPDOWN MENUS : Basic : dropdowns/basic-dropdowns.scss
 
-$dropdownBackground:            var(--color-dropdown-menu-Bg);
-$dropdownLinkColor:             var(--color-dropdown-menu-text);
-$dropdownLinkColorHover:        colors.$sd-text;
-$dropdownLinkBackgroundHover:   colors.$sd-hover;
+// The rules below read the menu tokens directly. These variables are kept
+// because superdesk-client-core and superdesk-planning `@import` this file and
+// pick them up from its scope — they are consumed downstream, not here.
+// $dropdownBackground:            var(--menu-color-bg);
+// $dropdownLinkColor:             var(--menu-item-color-text-default);
+// $dropdownLinkColorHover:        var(--menu-item-color-text-default);
+// $dropdownLinkBackgroundHover:   colors.$sd-hover;
+// $dropdownMenuBorderRadius:      var(--menu-radius);
 
-$dropdownMenuBorderRadius:      dimensions.$border-radius__base--small;
-$focus-box-shadow:              0 0 0 3px colors.$sd-colour--focus-shadow;
+$focus-box-shadow:              0 0 0 3px var(--color-shadow-focus);
 
 // Use the .menu class on any <li> element within the topbar or ul.tabs and you'll get some superfancy dropdowns
 .dropdown {
@@ -24,7 +26,7 @@ $focus-box-shadow:              0 0 0 3px colors.$sd-colour--focus-shadow;
     vertical-align: top;
 
     a {
-        color: $dropdownLinkColor;
+        color: var(--color-text-default);
     }
 
     a:hover {
@@ -116,15 +118,16 @@ $focus-box-shadow:              0 0 0 3px colors.$sd-colour--focus-shadow;
     position: absolute;
     inset-block-start: 100%;
     inset-inline-start: 0;
-    z-index: dimensions.$zindexDropdown;
+    z-index: var(--z-index-dropdown);
     display: none; // none by default, but block on "open" of the menu
-    min-width: 200px;
-    padding: 1rem 0;
+    min-width: var(--menu-min-width);
+    padding-block: var(--menu-padding-block);
+    padding-inline: 0;
     margin: 0; // override default ul
     list-style: none;
-    background-color: $dropdownBackground;
-    box-shadow: dimensions.$shadow__dropdown--default;
-    border-radius: $dropdownMenuBorderRadius;
+    background-color: var(--menu-color-bg);
+    box-shadow: var(--menu-shadow);
+    border-radius: var(--menu-radius);
     text-align: start;
 
     .dropdown {
@@ -136,22 +139,23 @@ $focus-box-shadow:              0 0 0 3px colors.$sd-colour--focus-shadow;
         a:not(.btn), button:not(.btn):not(.dropdown__menu-close):not(.toggle-button) {
             display: block;
             font-weight: normal;
-            line-height: typography.$baseLineHeight;
+            line-height: var(--l-height-sm);
             white-space: nowrap;
             width: 100%;
-            min-width: 200px;
+            min-width: var(--menu-min-width);
             position: relative;
-            color: $dropdownLinkColor;
-            background-color: colors.$sd-colour-background__menu-item;
-            padding: .6rem 1.6rem;
-            margin-block-end: .2rem;
-            font-size: 1.3rem;
+            color: var(--menu-item-color-text-default);
+            background-color: var(--menu-item-color-bg-default);
+            padding-block: var(--menu-item-padding-block);
+            padding-inline: var(--menu-item-padding-inline);
+            margin-block-end: var(--menu-item-margin-block-end);
+            font-size: var(--menu-item-font-size);
             text-decoration: none;
             text-align: start;
-            transition: dimensions.$sd-transition__menu-item;
+            transition: var(--menu-item-transition);
 
             > i[class^="icon-"], i[class*=" icon-"], i[class^="filetype-icon-"] {
-                margin-inline-end: 1rem;
+                margin-inline-end: var(--menu-item-gap);
                 margin-block-start: -0.3rem;
                 min-width: 1.9rem;
                 vertical-align: middle;
@@ -159,7 +163,7 @@ $focus-box-shadow:              0 0 0 3px colors.$sd-colour--focus-shadow;
             }
 
             > i[class^="icon-"] {
-                margin-inline-end: 1rem;
+                margin-inline-end: var(--menu-item-gap);
                 margin-block-start: -0.3rem;
                 min-width: 1.9rem;
                 vertical-align: middle;
@@ -167,30 +171,34 @@ $focus-box-shadow:              0 0 0 3px colors.$sd-colour--focus-shadow;
             }
 
             &.disabled, &[disabled] {
-                opacity: .5;
+                color: var(--menu-item-color-text-disabled);
+
+                > i[class^="icon-"], i[class*=" icon-"], i[class^="filetype-icon-"] {
+                    color: var(--menu-item-color-text-disabled);
+                }
             }
         }
 
         a:not(.btn), button:not(.btn):not(.dropdown__menu-close):not(.toggle-button) {
             &:hover {
-                background-color: colors.$sd-colour-background__menu-item--hover;
+                background-color: var(--menu-item-color-bg-hover);
                 text-decoration: none;
                 cursor: pointer;
             }
 
             &:focus {
-                background-color: colors.$sd-colour-background__menu-item;
-                box-shadow: var(--sd-shadow__menu-item--focus-inner);
+                background-color: var(--menu-item-color-bg-focus);
+                box-shadow: var(--menu-item-shadow-focus);
                 text-decoration: none;
                 outline: none;
             }
 
             &:active {
-                background-color: colors.$sd-colour-background__menu-item--active;
+                background-color: var(--menu-item-color-bg-active);
             }
 
             &.disabled:hover, &[disabled]:hover {
-                background-color: none;
+                background-color: var(--menu-item-color-bg-disabled);
                 cursor: default;
             }
         }
@@ -205,16 +213,16 @@ $focus-box-shadow:              0 0 0 3px colors.$sd-colour--focus-shadow;
             padding: .5rem .7rem;
 
             &:hover {
-                background: $dropdownLinkBackgroundHover;
+                background: var(--menu-item-color-bg-hover);
                 cursor: pointer;
             }
         }
     }
 
     .dropdown-filter, .dropdown__filter {
-        height: dimensions.$sd-base-increment * 4;
+        height: var(--form-element-height-default);
         border: 1px solid var(--color-line-light);
-        border-radius: var(--b-radius--small);
+        border-radius: var(--radius-sm);
         padding-inline-end: 5px;
         padding-inline-start: 5px;
         transition: all 0.2s ease;
@@ -259,7 +267,7 @@ $focus-box-shadow:              0 0 0 3px colors.$sd-colour--focus-shadow;
         overflow-x: hidden;
         flex: 0 1;
         padding: 0.6rem 0;
-        max-height: 320px;
+        max-height: var(--menu-max-height);
     }
 
     .dropdown__menu-body:first-child {
@@ -283,9 +291,10 @@ $focus-box-shadow:              0 0 0 3px colors.$sd-colour--focus-shadow;
 // Dividers (basically an hr) within the dropdown
 .dropdown__menu-divider {
     height: 1px;
-    margin: 0.8rem 0;
+    margin-block: var(--menu-separator-margin-block);
+    margin-inline: 0;
     overflow: hidden;
-    background-color: var(--color-border-line--light);
+    background-color: var(--menu-separator-color);
 }
 
 // Button variation for menu items with active state (.dropdown__menu-item--active); 
@@ -293,17 +302,17 @@ $focus-box-shadow:              0 0 0 3px colors.$sd-colour--focus-shadow;
 .dropdown__menu {
     .dropdown__menu-item--active {
         button, button:hover {
-            background-color: var(--sd-colour-interactive--lighten-10) !important;
-            color: white !important;
+            background-color: var(--menu-item-color-bg-selected) !important;
+            color: var(--menu-item-color-text-selected) !important;
 
             [class^="icon-"], [class*=" icon-"],
             [class^="filetype-icon-"], [class*=" filetype-icon-"] {
-                color: white !important;
+                color: var(--menu-item-color-text-selected) !important;
             }
         }
 
         button:hover {
-            background-color: colors.$sd-colour-interactive !important;
+            background-color: var(--menu-item-color-bg-selected-hover) !important;
         }
     }
 
@@ -315,10 +324,11 @@ $focus-box-shadow:              0 0 0 3px colors.$sd-colour--focus-shadow;
         font-weight: 400;
         line-height: 1.8rem;
         position: relative;
-        color: #747474;
-        padding: .6rem 1.6rem;
-        margin-block-end: .2rem;
-        font-size: 1.3rem;
+        color: var(--menu-item-color-text-disabled);
+        padding-block: var(--menu-item-padding-block);
+        padding-inline: var(--menu-item-padding-inline);
+        margin-block-end: var(--menu-item-margin-block-end);
+        font-size: var(--menu-item-font-size);
         text-align: start;
     }
 
@@ -603,7 +613,7 @@ $focus-box-shadow:              0 0 0 3px colors.$sd-colour--focus-shadow;
     .dropdown__menu {
         min-width: 0;
         padding: 5px;
-        border-radius: $dropdownMenuBorderRadius;
+        border-radius: var(--menu-radius);
         border:0;
         z-index: 1;
         margin-block-start: -1px;
@@ -648,7 +658,7 @@ $focus-box-shadow:              0 0 0 3px colors.$sd-colour--focus-shadow;
         background: transparent;
         height: var(--form-element-height-default);
         padding: 0.7rem 1.5rem;
-        border-radius: dimensions.$border-radius__base--small;
+        border-radius: var(--radius-sm);
         color: var(--color-text-default);
         transition: all 0.3s cubic-bezier(0.55, 0, 0.55, 0.2);
 
@@ -672,19 +682,19 @@ $focus-box-shadow:              0 0 0 3px colors.$sd-colour--focus-shadow;
     }
 
     .dropdown__toggle--line {
-        border-radius: dimensions.$border-radius__base--x-small dimensions.$border-radius__base--x-small 0 0;
-        background-color: var(--color-input-bg);
-        border-block-end: 1px solid var(--color-input-border);
+        border-radius: var(--input-radius);
+        background-color: var(--input-color-bg-default);
+        border: var(--input-border-width) solid var(--input-color-border-default);
 
         &:hover {
-            border-color: var(--color-input-border-hover);
-            background-color: var(--color-input-bg--hover);
+            border-color: var(--input-color-border-hover);
+            background-color: var(--input-color-bg-hover);
         }
 
         &:focus {
-            box-shadow: 0 1px 0 0 var(--sd-colour-interactive);
-            border-color: var(--sd-colour-interactive);
-            background-color: var(--sd-colour-interactive--alpha-20);
+            box-shadow: var(--input-shadow-focus);
+            border-color: var(--input-color-border-focus);
+            background-color: var(--input-color-bg-focus);
         }
     }
 

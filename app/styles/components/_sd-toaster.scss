@@ -80,7 +80,7 @@ $toast-sizes: (
 	align-items: flex-start;
 	position: relative!important;
     margin: 2rem 0 0;
-    border-radius: dimensions.$border-radius__base--medium;
+    border-radius: var(--radius-md);
     overflow: hidden;
 	box-shadow: $sd-toast-shadow;
 	background-color: $sd-toast-colour-bg;

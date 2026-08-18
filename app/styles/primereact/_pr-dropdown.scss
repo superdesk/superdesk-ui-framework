@@ -1,7 +1,6 @@
 @use '../tag-labels';
 @use '../form-elements/checkbox';
 @use "../variables/colors";
-@use "../variables/dimensions";
 @use "pr-general";
 
 .p-dropdown {
@@ -45,7 +44,7 @@
 
 .p-dropdown-filter-container,
 .p-multiselect-filter-container {
-    border-radius: dimensions.$border-radius__base--small dimensions.$border-radius__base--small 0 0;
+    border-radius: var(--radius-sm) var(--radius-sm) 0 0;
     padding: 8px;
     box-shadow: 0 1px 0 var(--color-line-light);
 }
@@ -54,7 +53,7 @@
 .p-multiselect-filter {
     border: 1px solid var(--color-line-strong);
     box-shadow: inset 0px 1px 1px rgba(0, 0, 0, 0.12);
-    border-radius: dimensions.$border-radius__base--small;
+    border-radius: var(--radius-sm);
     padding-inline-end: 20px;
     padding: 4px;
     height: 28px;
@@ -115,7 +114,7 @@
         text-decoration: none;
         text-align: center;
         vertical-align: middle;
-        border-radius: var(--b-radius--full);
+        border-radius: var(--radius-full);
         background-color: var(--sd-colour__tag-label-remove-Bg);
         color: var(--color-text-default);
         cursor: pointer;

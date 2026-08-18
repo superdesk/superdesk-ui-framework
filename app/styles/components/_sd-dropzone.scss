@@ -1,4 +1,3 @@
-@use "../variables/dimensions";
 @use "../variables/typography";
 
 $iconSize-large: 3.6rem;
@@ -10,11 +9,11 @@ $iconSize-small: 2.4rem;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    border-radius: var(--b-radius--medium);
-    min-height: dimensions.$sd-base-increment * 9;
+    border-radius: var(--radius-md);
+    min-height: calc(var(--base-increment) * 9);
     width: 100%;
-    padding: dimensions.$sd-base-increment * 3;
-    gap: dimensions.$sd-base-increment * 1;
+    padding: var(--space-3);
+    gap: var(--gap-1);
     transition: all 0.2s ease;
     background-color: var(--sd-colour-bg-translucent--10);
 
@@ -58,7 +57,7 @@ $iconSize-small: 2.4rem;
     position: absolute;
     inset: 2px;
     border: 2px dashed var(--color-line-medium);
-    border-radius: var(--b-radius--medium);
+    border-radius: var(--radius-md);
     transition: all 0.3s ease;
     z-index: 0;
 }
@@ -70,7 +69,7 @@ $iconSize-small: 2.4rem;
     align-items: center;
     justify-content: center;
     background-color: hsla(0, 0%, 100%, 0.5);
-    border-radius: var(--b-radius--full);
+    border-radius: var(--radius-full);
 
     [class^="big-icon--"],
     [class*=" big-icon--"] {

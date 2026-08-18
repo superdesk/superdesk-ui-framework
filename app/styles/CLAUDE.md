@@ -39,6 +39,27 @@ Use full classnames when nesting. Like this:
 
 ---
 
+## Class Naming
+
+- **New classes are unprefixed.** Do not put `sd-` on a new class. Existing `sd-*`
+  classes stay as they are — the prefix is frozen legacy nomenclature, not something to
+  strip retroactively.
+- **Prefer distinctive compound nouns; avoid bare generics.** `floating-surface` greps
+  cleanly; `.menu`, `.popup`, `.panel`, `.tooltip` do not — several already exist bare
+  across the stack and are painful to search.
+- **No modifier without a base.** `--floating` implies a variant axis, so
+  `.surface--floating` is wrong when nothing else modifies `.surface`. Use a single
+  name: `.floating-surface`. (`.sd-shadow--z2` is legacy, not a pattern to copy.)
+
+The prefix was implicitly buying collision avoidance, which is why the compound-noun
+rule replaces it. That insurance isn't needed here: Bootstrap's CSS is never loaded into
+the Superdesk bundle — only its jQuery plugins, via `scripts/vendor.ts` — and PrimeReact
+self-segregates under `.p-*`. Against that, `sd-` only costs searchability: it sits on
+every class, so it discriminates nothing, and typing it in autocomplete returns the
+entire design system.
+
+---
+
 ## Folder Structure
 
 ```
@@ -109,11 +130,10 @@ Primitive Tokens  →  Semantic Tokens  →  Component Tokens
 
 The end state is that the SCSS variable is **deleted** and every call site reads the
 token directly. As an intermediate step you can bridge it — point the variable at the
-token so call sites keep compiling, as `variables/_dimensions.scss` still does for
-border radius:
+token so call sites keep compiling:
 
 ```scss
-$border-radius__base--small: var(--b-radius--small);
+$border-radius__base--small: var(--radius-sm);
 ```
 
 Bridge only to stage a large migration; do not leave the alias behind. Deleting the

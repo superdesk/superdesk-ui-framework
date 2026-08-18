@@ -97,32 +97,32 @@ h6 {
 }
 
 .sd-heading--h1 {
-    font-size: calc(var(--text-size--base) * 2.4);
+    font-size: calc(var(--text-size-base) * 2.4);
     font-weight: 400;
 }
 
 .sd-heading--h2 {
-    font-size: calc(var(--text-size--base) * 2);
+    font-size: calc(var(--text-size-base) * 2);
     font-weight: 500;
 }
 
 .sd-heading--h3 {
-    font-size: calc(var(--text-size--base) * 1.6);
+    font-size: calc(var(--text-size-base) * 1.6);
     font-weight: 400;
 }
 
 .sd-heading--h4 {
-    font-size: calc(var(--text-size--base) * 1.5);
+    font-size: calc(var(--text-size-base) * 1.5);
     font-weight: 500;
 }
 
 .sd-heading--h5 {
-    font-size: calc(var(--text-size--base) * 1.4);
+    font-size: calc(var(--text-size-base) * 1.4);
     font-weight: 500;
 }
 
 .sd-heading--h6 {
-    font-size: calc(var(--text-size--base) * 1.2);
+    font-size: calc(var(--text-size-base) * 1.2);
     font-weight: 500;
     text-transform: uppercase;
     color: var(--color-text-muted);

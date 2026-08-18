@@ -1,6 +1,5 @@
 @use "sass:color";
 @use "../variables/colors";
-@use "../variables/dimensions";
 
 // LIST ITEMS : components/list-items.scss
 
@@ -10,7 +9,7 @@ $sd-ListItem-column-border: var(--color-line-x-light);
 .sd-list-item {
     display: flex;
     position: relative;
-    min-height: dimensions.$sd-base-increment * 5;
+    min-height: calc(var(--base-increment) * 5);
     flex-direction: row;
     background-color: var(--color-item-bg-default);
     transition: background-color 0.2s linear;
@@ -49,7 +48,7 @@ $sd-ListItem-column-border: var(--color-line-x-light);
             background-position: center center;
             background-size: 45px;
             background-color: var(--sd-colour-overlay-actioning);
-            border-radius: var(--b-radius--small);
+            border-radius: var(--radius-sm);
         }
     }
 
@@ -154,7 +153,7 @@ $sd-ListItem-column-border: var(--color-line-x-light);
     inset-inline-start: 6px;
     width: 6px;
     height: 6px;
-    border-radius: dimensions.$border-radius__base--full;
+    border-radius: var(--radius-full);
     background-color: transparent;
 }
 
@@ -179,7 +178,7 @@ $sd-ListItem-column-border: var(--color-line-x-light);
     flex-direction: column;
     justify-content: center;
     border-inline-end: 1px solid $sd-ListItem-column-border;
-    padding: 0 dimensions.$sd-base-increment * 1.5;
+    padding: 0 var(--space-1-5);
     overflow: hidden;
     flex-shrink: 0;
 
@@ -476,7 +475,7 @@ $sd-ListItem-column-border: var(--color-line-x-light);
     height: 3rem;
     width: 3rem;
     background-color: colors.$avatarBG;
-    border-radius: dimensions.$border-radius__base--full;
+    border-radius: var(--radius-full);
     margin-inline-end: 0.6rem;
     color: colors.$white;
     text-align: center;
@@ -606,6 +605,7 @@ $sd-ListItem-column-border: var(--color-line-x-light);
 .sd-list-item-group {
     display: flex;
     flex-direction: column;
+    border-radius: var(--radius-md);
 
     .sd-list-item {
         + .sd-list-item {
@@ -624,14 +624,14 @@ $sd-ListItem-column-border: var(--color-line-x-light);
     gap: var(--gap--small);
 
     .sd-list-item {
-        border-radius: var(--b-radius--small);
+        border-radius: var(--radius-sm);
 
         + .sd-list-item {
             border-block-start: none;
         }
 
         .sd-list-item__border {
-            border-radius: var(--b-radius--small) 0 0 var(--b-radius--small);
+            border-radius: var(--radius-sm) 0 0 var(--radius-sm);
         }
     }
 
@@ -649,7 +649,7 @@ $sd-ListItem-column-border: var(--color-line-x-light);
 .sd-list-header {
     display: flex;
     height: 2.4rem;
-    margin-block-end: dimensions.$sd-base-increment;
+    margin-block-end: var(--space-1);
     align-items: center;
 
     .sd-list-header__name {

@@ -23,11 +23,11 @@ $tag-label-palette: $tag-bg-colors !default;
     --tag-label-padding: 1em 1em;
     --tag-label-padding-small: 1em;
 
-    --tag-label-font-size: var(--text-size-small);
+    --tag-label-font-size: var(--text-size-sm);
     --tag-label-font-size-small: 1.1rem;    
 
     --tag-label-minwidth: 1.8em;
-    --tag-label-radius: var(--b-radius--full);
+    --tag-label-radius: var(--radius-full);
     --tag-label-lineheight: 1;
 }
 
@@ -77,7 +77,7 @@ $tag-label-palette: $tag-bg-colors !default;
         text-decoration: none;
         text-align: center;
         vertical-align: middle;
-        border-radius: var(--b-radius--full);
+        border-radius: var(--radius-full);
         background-color: var(--sd-colour__tag-label-remove-Bg);
         color: var(--color-text-default);
         cursor: pointer;
@@ -154,7 +154,7 @@ $tag-label-palette: $tag-bg-colors !default;
             padding-inline-start: var(--space-1);
         }
         &.tag-label--draggable {
-            border-radius: var(--b-radius--small);
+            border-radius: var(--radius-sm);
             padding-inline-start: 4px;
             .drag-handle-wrapper {
                 margin-inline-end: 6px;
@@ -164,12 +164,12 @@ $tag-label-palette: $tag-bg-colors !default;
 }
 
 .tag-label--square {
-    border-radius: var(--b-radius--small);
+    border-radius: var(--radius-sm);
     padding-inline-start: var(--space-1);
 }
 
 .tag-label--draggable {
-    border-radius: var(--b-radius--small);
+    border-radius: var(--radius-sm);
     padding-inline-start: 6px;
     .drag-handle-wrapper {
         margin-inline-end: 6px;

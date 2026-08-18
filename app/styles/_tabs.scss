@@ -1,7 +1,5 @@
-@use "sass:math";
 @use "mixins";
 @use "variables/colors";
-@use "variables/dimensions";
 
 // TABS
 
@@ -23,7 +21,7 @@ $nav-tab-active-link-border-color: colors.$sd-colour-interactive;  // active sta
     flex-shrink: 0;
     padding-inline: 1rem 0;
     box-shadow: 0 1px 0 0 var(--color-border-line--light);
-    gap: dimensions.$sd-base-increment;
+    gap: var(--gap-1);
 }
 
 @mixin nav-tab-link(
@@ -177,7 +175,7 @@ $nav-tab-active-link-border-color: colors.$sd-colour-interactive;  // active sta
     // Smaller nav tabs
     &.sd-nav-tabs--small {
         padding: 0 .4rem;
-        gap: math.div(dimensions.$sd-base-increment, 2);
+        gap: var(--gap-0-5);
 
         .sd-nav-tabs__tab {
             font-size: $nav-tabs-font-size-small;
@@ -189,7 +187,7 @@ $nav-tab-active-link-border-color: colors.$sd-colour-interactive;  // active sta
     // Bigger nav tabs
     &.sd-nav-tabs--big,
     &.sd-nav-tabs--large {
-        gap: dimensions.$sd-base-increment * 1.5;
+        gap: var(--gap-1-5);
 
         .sd-nav-tabs__tab {
             font-size: $nav-tabs-font-size-big;

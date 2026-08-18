@@ -21,7 +21,7 @@
     &.pi {
         color: inherit !important;
         z-index: 1;
-        border-radius: dimensions.$border-radius__base--full;
+        border-radius: var(--radius-full);
         inset-inline-end:8px;
 
     }

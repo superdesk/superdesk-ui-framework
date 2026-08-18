@@ -1,13 +1,10 @@
-@use "sass:color";
-@use "sass:math";
 @use "../mixins";
 @use "../variables/colors";
-@use "../variables/dimensions";
 
 // SUBNAV
 
 .subnav {
-    @include mixins.transition(all, 0.3s, ease);
+    transition: all 0.3s ease;
     position: relative;
     display: flex;
     height: var(--subnav-height);
@@ -16,7 +13,7 @@
     box-shadow: var(--sd-shadow__subnav);
     z-index: 3;
     align-items: center;
-    color: colors.$sd-text;
+    color: var(--color-text-default);
     flex-shrink: 0;
 
     .sd-check__group {
@@ -37,7 +34,7 @@
 
 .subnav--dark-blue-grey, .subnav--blueGreyDarker {
     background: var(--subnav-color-bg-emphasis-strong) !important;
-    color: colors.$white;
+    color: var(--color-text-ondark);
 
     .navbtn:hover {
         background: rgba(255, 255, 255, 0.20);
@@ -46,7 +43,7 @@
 
 .subnav--mid-blue-grey, .subnav--blueGrey {
     background: var(--subnav-color-bg-emphasis) !important;
-    color: colors.$white;
+    color: var(--color-text-ondark);
 }
 
 .subnav--absolute {
@@ -66,12 +63,14 @@
 }
 
 .subnav__page-title {
-    @include mixins.text-overflow();
-    @include mixins.text-normal();
-    padding: 0 1.6rem;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    font-weight: 400;
+    padding: 0 var(--space-2);
     color: inherit;
-    font-size: 1.8rem;
-    line-height: 2.8rem;
+    font-size: var(--text-size-md);
+    line-height: var(--l-height-sm);
     flex-grow: 1;
 }
 
@@ -89,19 +88,19 @@
 }
 
 .subnav__divider--small {
-    width: dimensions.$sd-base-increment * 1.5;
+    width: var(--space-1-5);
 }
 
 .subnav__divider--medium {
-    width: dimensions.$sd-base-increment * 2;
+    width: var(--space-2);
 }
 
 .subnav__divider--large {
-    width: dimensions.$sd-base-increment * 3;
+    width: var(--space-3);
 }
 
 .subnav__divider--x-large {
-    width: dimensions.$sd-base-increment * 4;
+    width: var(--space-4);
 }
 
 .subnav {
@@ -140,9 +139,7 @@ $navbutton-focus-box-shadow: inset 0 0 0 1px var(--sd-colour-interactive--alpha-
     color: var(--color-text-default);
     text-align: center;
     text-decoration: none;
-    border: 0;
-    border: 0px solid var(--color-line-x-light);
-    border-inline-width: 1px 0;
+    border: none;
     cursor: pointer;
     transition: $navbutton-transition;
 
@@ -246,8 +243,8 @@ $navbutton-focus-box-shadow: inset 0 0 0 1px var(--sd-colour-interactive--alpha-
 
     .badge {
         position: absolute;
-        inset-block-start: math.div(dimensions.$sd-base-increment, 2);
-        inset-inline-end: math.div(dimensions.$sd-base-increment, 2);
+        inset-block-start: var(--space-0-5);
+        inset-inline-end: var(--space-0-5);
         z-index: 1;
     }
 }
@@ -265,12 +262,12 @@ $navbutton-focus-box-shadow: inset 0 0 0 1px var(--sd-colour-interactive--alpha-
         display: inline-flex;
         font-size: 1.4rem;
         position: relative;
-        margin-inline-end: math.div(dimensions.$sd-base-increment, 2);
-        margin-inline-start: dimensions.$sd-base-increment;
+        margin-inline-end: var(--space-0-5);
+        margin-inline-start: var(--space-1);
     }
 
     i {
-        margin-inline-start: math.div(dimensions.$sd-base-increment, 2);
+        margin-inline-start: var(--space-0-5);
     }
 }
 
@@ -296,7 +293,7 @@ $navbutton-focus-box-shadow: inset 0 0 0 1px var(--sd-colour-interactive--alpha-
                     border-inline-end: 4px solid transparent;
                     border-block-start:   4px solid currentColor;
                     opacity: .75;
-                    @include mixins.transition(all, 0.1s, ease-in);
+                    transition: all 0.1s ease-in;
                 }
             }
         }
@@ -305,20 +302,20 @@ $navbutton-focus-box-shadow: inset 0 0 0 1px var(--sd-colour-interactive--alpha-
 
 .dropdown.open {
     .sd-navbtn {
-        background-color: var(--color-dropdown-menu-Bg);
+        background-color: var(--color-surface-floating-default);
         position: relative;
-        box-shadow: 0 8px 0 0px var(--color-dropdown-menu-Bg), -2px -1px 8px -2px rgba(0, 0, 0, 0.24), 3px -1px 8px -2px rgba(0, 0, 0, 0.24);
+        box-shadow: 0 8px 0 0px var(--color-surface-floating-default), -2px -1px 8px -2px rgba(0, 0, 0, 0.24), 3px -1px 8px -2px rgba(0, 0, 0, 0.24);
         border-color: transparent !important;
-        z-index: 2001;
+        z-index: calc(var(--z-index-dropdown) + 1);
 
         i {
             opacity: 1;
-            color: colors.$sd-colour-interactive;
+            color: var(--color-interactive-default);
         }
 
         &.sd-navbtn--textual {
             .sd-navbtn__text {
-                color: colors.$sd-colour-interactive;
+                color: var(--color-interactive-text);
 
                 &::after {
                     opacity: 1;
@@ -328,11 +325,10 @@ $navbutton-focus-box-shadow: inset 0 0 0 1px var(--sd-colour-interactive--alpha-
     }
 
     .sd-create-btn {
-        background-color: var(--color-dropdown-menu-Bg);
+        background-color: var(--color-surface-floating-default);
         position: relative;
-        box-shadow: 0 8px 0 0px var(--color-dropdown-menu-Bg), -2px -1px 8px -2px rgba(0, 0, 0, 0.24), 3px -1px 8px -2px rgba(0, 0, 0, 0.24);
-        border-color: transparent !important;
-        z-index: 1001;
+        box-shadow: 0 8px 0 0px var(--color-surface-floating-default), -2px -1px 8px -2px rgba(0, 0, 0, 0.24), 3px -1px 8px -2px rgba(0, 0, 0, 0.24);
+        z-index: calc(var(--z-index-dropdown) + 1);
     }
 }
 
@@ -349,9 +345,9 @@ $navbutton-focus-box-shadow: inset 0 0 0 1px var(--sd-colour-interactive--alpha-
     color: colors.$sd-text;
     text-align: center;
     text-decoration: none;
-    border: 0px solid transparent;
-    border-color: var(--color-line-x-light);
-    border-inline-width: 1px 0;
+    border: none;
+    // border-color: var(--color-line-x-light);
+    // border-inline-width: 1px 0;
     cursor:pointer;
     background: transparent;
     transition: background-color 0.2s ease-out, color 0.1s ease-out;
@@ -413,13 +409,13 @@ $navbutton-focus-box-shadow: inset 0 0 0 1px var(--sd-colour-interactive--alpha-
     }
 
     &.navbtn--highlighted {
-        background-color: colors.$purple !important;
-        transition: all 0.3s;
+        background-color: var(--color-highlight-default) !important;
+        transition: all 0.3s ease;
         padding: 0 0 0 9px;
-        color: colors.$white;
+        color: var(--color-text-ondark);
 
         &:hover {
-            background-color: color.adjust(colors.$purple, $lightness: -10%);
+            background-color: var(--color-highlight-text);
         }
     }
 
@@ -428,11 +424,11 @@ $navbutton-focus-box-shadow: inset 0 0 0 1px var(--sd-colour-interactive--alpha-
     }
 
     &.navbtn--active {
-        background-color: colors.$sd-colour-interactive;
+        background-color: var(--color-interactive-default);
 
         > i {
             opacity: 1;
-            color: colors.$white;
+            color: var(--color-text-ondark);
         }
     }
 
@@ -443,20 +439,20 @@ $navbutton-focus-box-shadow: inset 0 0 0 1px var(--sd-colour-interactive--alpha-
 
 .dropdown.open {
     .navbtn {
-        background: var(--color-dropdown-menu-Bg);
-        color: colors.$sd-colour-interactive;
+        background: var(--color-surface-floating-default);
+        color: var(--color-interactive-default);
         box-shadow: -2px -1px 5px -2px rgba(0, 0, 0, 0.2), 3px -1px 5px -2px rgba(0, 0, 0, 0.2);
-        z-index: dimensions.$zindexDropdown + 1;
+        z-index: calc(var(--z-index-dropdown) + 1);
 
         > i {
             opacity: 1;
-            color: colors.$sd-colour-interactive;
+            color: var(--color-interactive-default);
         }
     }
 
     .sd-create-btn {
         i {
-            color: colors.$white;
+            color: var(--color-text-ondark);
         }
     }
 }
@@ -492,12 +488,12 @@ $navbutton-focus-box-shadow: inset 0 0 0 1px var(--sd-colour-interactive--alpha-
     width: 1px;
     height: var(--subnav-height);
     flex-grow: 0;
-    border-inline-start: 1px solid rgba(0,0,0,.1);
+    border-inline-start: 1px solid var(--color-line-light);
     margin: auto 2rem;
 }
 
 .subnav__spacer--dotted {
-    border-inline-start: 1px dotted rgba(0,0,0,.3);
+    border-inline-start: 1px dotted var(--color-line-medium);
     height: calc(var(--subnav-height) / 2);
 }
 
@@ -534,8 +530,6 @@ $navbutton-focus-box-shadow: inset 0 0 0 1px var(--sd-colour-interactive--alpha-
 .subnav__button-stack--custom-buttons {
     margin: 0 auto;
     padding: 10px 12px;
-    border: 1px solid rgba(0,0,0,0.1);
-    border-width: 0 1px;
     box-sizing: border-box;
     display: flex;
     max-width: 100%;

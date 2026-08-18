@@ -1,11 +1,10 @@
 @use "../mixins";
 @use "../variables/colors";
-@use "../variables/dimensions";
 
 // Default sd-card  styling
 
 //border-radius
-$sd-grid-item-border-radius: dimensions.$border-radius__base--medium;
+$sd-grid-item-border-radius: var(--radius-md);
 
 //shadows
 $sd-grid-item-shadow: 0 0 0 1px var(--sd-shadow-outline), 0 1px 4px hsla(0, 0%, 0%, 0.1), 0 1px 5px hsla(0, 0%, 0%, 0.16);
@@ -60,7 +59,7 @@ $sd-grid-item-shadow-activated: 0 0 0 2px var(--sd-colour-interactive--alpha-50)
         display: flex;
         flex-direction: row;
         align-items: center;
-        margin-inline-start: dimensions.$sd-base-increment;
+        margin-inline-start: var(--space-1);
         justify-content: flex-end;
         visibility: hidden;
         max-width: 0;
@@ -105,7 +104,7 @@ $sd-grid-item-shadow-activated: 0 0 0 2px var(--sd-colour-interactive--alpha-50)
         opacity: 0;
         height: 2.8rem;
         width: 2.8rem;
-        border-radius: dimensions.$border-radius__base--full;
+        border-radius: var(--radius-full);
         background-color: rgba(0, 0, 0, 0.5);
         transition: opacity ease-in-out 0.2;
     }
@@ -117,7 +116,7 @@ $sd-grid-item-shadow-activated: 0 0 0 2px var(--sd-colour-interactive--alpha-50)
         inset-inline-start: 12px;
         padding: 0.2rem;
         background: rgba(255, 255, 255, .15);
-        border-radius: dimensions.$border-radius__base--x-small;
+        border-radius: var(--radius-xs);
         z-index: 2;
         height: 1.6rem;
         width: 1.6rem;
@@ -166,7 +165,7 @@ $sd-grid-item-shadow-activated: 0 0 0 2px var(--sd-colour-interactive--alpha-50)
         margin: 4px auto 0 4px;
         padding: 0.2rem;
         background: rgba(255, 255, 255, .15);
-        border-radius: dimensions.$border-radius__base--x-small;
+        border-radius: var(--radius-xs);
         z-index: 3;
         height: 1.6rem;
         width: 1.6rem;
@@ -363,7 +362,7 @@ $sd-grid-item-shadow-activated: 0 0 0 2px var(--sd-colour-interactive--alpha-50)
         width: 5.6rem;
         inset-block-start: 50%;
         margin-block-start: -2.8rem;
-        border-radius: dimensions.$border-radius__base--full;
+        border-radius: var(--radius-full);
         background-color: rgba(0, 0, 0, 0.3);
         padding: 0.2rem;
     }
@@ -449,7 +448,7 @@ $sd-grid-item-shadow-activated: 0 0 0 2px var(--sd-colour-interactive--alpha-50)
             display: flex;
             flex-direction: row;
             align-items: center;
-            gap: dimensions.$sd-base-increment;
+            gap: var(--gap-1);
         }
 
         .sd-grid-item__footer-block--multi-l {
@@ -466,13 +465,13 @@ $sd-grid-item-shadow-activated: 0 0 0 2px var(--sd-colour-interactive--alpha-50)
 
         .sd-grid-item__footer-block--left,
         .sd-grid-item__footer-block--right {
-            gap: dimensions.$sd-base-increment;
+            gap: var(--gap-1);
         }
 
         .sd-grid-item__footer-block--left {
             margin-inline-end: auto;
             justify-content: flex-start;
-            padding-inline-start: dimensions.$sd-base-increment;
+            padding-inline-start: var(--space-1);
         }
 
         .sd-grid-item__footer-block--right {
