@@ -511,9 +511,9 @@
         position: absolute;
         inset-block-start: 1.8rem;
         inset-inline-start: 0;
-        height: 2.2rem;
-        width: 2.2rem;
-        background-color: var(--sd-colour-interactive--alpha-70);
+        height: var(--space-3);
+        width: var(--space-3);
+        background-color: var(--color-interactive-highlight);
         transition: var(--button-transition);
         border-radius: var(--radius-xs);
         cursor: pointer;
@@ -521,15 +521,14 @@
 
         &::before {
             @include icon-font.icon-base;
-            margin-block-start: 0.2rem;
             content: "\e629";
-            color: colors.$white;
+            color: var(--color-text-ondark);
             -webkit-font-smoothing: antialiased;
             -moz-osx-font-smoothing: grayscale;
         }
 
         &:hover {
-            background-color: colors.$sd-colour-interactive;
+            background-color: var(--color-interactive-highlight);
         }
     }
 
