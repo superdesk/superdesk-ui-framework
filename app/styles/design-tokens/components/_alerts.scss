@@ -9,8 +9,8 @@
     --alert-radius: var(--radius-md);
 
     // --- Shadows ---
-    --alert-shadow: var(--shadow-z2);
-    --alert-shadow-small: var(--shadow-z1);
+    --alert-shadow: none;
+    --alert-shadow-small: none;
 
     // --- Spacing: default size ---
     --alert-padding-block: var(--space-2);
@@ -40,21 +40,21 @@
 
     // --- Hollow variants: backgrounds ---
     --alert-color-bg-hollow-neutral: var(--color-surface-subdued);
-    --alert-color-bg-hollow-info: var(--color-info-translucent);
-    --alert-color-bg-hollow-success: var(--color-success-translucent);
-    --alert-color-bg-hollow-warning: var(--color-warning-translucent);
-    --alert-color-bg-hollow-alert: var(--color-alert-translucent);
-    --alert-color-bg-hollow-highlight: var(--color-highlight-translucent);
-    --alert-color-bg-hollow-primary: var(--color-primary-translucent);
+    --alert-color-bg-hollow-info: var(--color-info-translucent-subtle);
+    --alert-color-bg-hollow-success: var(--color-success-translucent-subtle);
+    --alert-color-bg-hollow-warning: var(--color-warning-translucent-subtle);
+    --alert-color-bg-hollow-alert: var(--color-alert-translucent-subtle);
+    --alert-color-bg-hollow-highlight: var(--color-highlight-translucent-subtle);
+    --alert-color-bg-hollow-primary: var(--color-primary-translucent-subtle);
 
     // --- Hollow variants: borders ---
-    --alert-color-border-hollow-neutral: var(--color-line-strong);
-    --alert-color-border-hollow-info: var(--color-info-default);
-    --alert-color-border-hollow-success: var(--color-success-default);
-    --alert-color-border-hollow-warning: var(--color-warning-default);
-    --alert-color-border-hollow-alert: var(--color-alert-default);
-    --alert-color-border-hollow-highlight: var(--color-highlight-default);
-    --alert-color-border-hollow-primary: var(--color-primary-default);
+    --alert-color-border-hollow-neutral: var(--color-line-medium);
+    --alert-color-border-hollow-info: var(--color-info-translucent-strong);
+    --alert-color-border-hollow-success: var(--color-success-translucent-strong);
+    --alert-color-border-hollow-warning: var(--color-warning-translucent-strong);
+    --alert-color-border-hollow-alert: var(--color-alert-translucent-strong);
+    --alert-color-border-hollow-highlight: var(--color-highlight-translucent-strong);
+    --alert-color-border-hollow-primary: var(--color-primary-translucent-strong);
 
     // --- Hollow variants: text / icon color ---
     --alert-color-text-hollow-neutral: var(--color-text-muted);

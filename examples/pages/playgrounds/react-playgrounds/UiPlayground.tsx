@@ -87,13 +87,13 @@ export class UiPlayground extends React.Component<IProps, IState> {
             <Components.Layout header="UI Playground" theme={this.state.theme}>
                 <Components.SidebarMenu
                     items={[
-                        {icon: 'dashboard', size: 'big'},
-                        {icon: 'view', size: 'big'},
-                        {icon: 'marked-star', size: 'big'},
-                        {icon: 'spike', size: 'big'},
-                        {icon: 'personal', size: 'big'},
-                        {icon: 'global-search', size: 'big'},
-                        {icon: 'picture', size: 'big', active: true},
+                        {icon: 'layout-dashboard'},
+                        {icon: 'eye'},
+                        {icon: 'star'},
+                        {icon: 'trash-2'},
+                        {icon: 'user-lock'},
+                        {icon: 'search-list'},
+                        {icon: 'image', active: true},
                     ]}
                 />
 

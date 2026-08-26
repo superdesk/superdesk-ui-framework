@@ -342,12 +342,10 @@ $navbutton-focus-box-shadow: inset 0 0 0 1px var(--sd-colour-interactive--alpha-
     width: 4.8rem;
     padding: 0;
     background: transparent;
-    color: colors.$sd-text;
+    color: var(--color-text-default);
     text-align: center;
     text-decoration: none;
     border: none;
-    // border-color: var(--color-line-x-light);
-    // border-inline-width: 1px 0;
     cursor:pointer;
     background: transparent;
     transition: background-color 0.2s ease-out, color 0.1s ease-out;
@@ -361,7 +359,7 @@ $navbutton-focus-box-shadow: inset 0 0 0 1px var(--sd-colour-interactive--alpha-
     [class^="big-icon--"],
     [class*=" big-icon--"] {
         line-height: 1;
-        color: colors.$sd-text;
+        color: var(--color-text-default);
         display: block;
     }
 
@@ -371,7 +369,7 @@ $navbutton-focus-box-shadow: inset 0 0 0 1px var(--sd-colour-interactive--alpha-
 
     [class^="icon-"],
     [class*=" icon-"] {
-        color: colors.$sd-text;
+        color: var(--color-text-default);
     }
 
     &:hover {
@@ -382,17 +380,14 @@ $navbutton-focus-box-shadow: inset 0 0 0 1px var(--sd-colour-interactive--alpha-
         }
     }
 
-    &.navbtn--left {
-        border-inline-width: 0 1px;
-    }
 
     &.navbtn--blue {
-        background: colors.$sd-colour-interactive;
-        border-color: var(--sd-colour-interactive--lighten-10);
-        color: colors.$white;
+        background: var(--color-interactive-default);
+        color: var(--color-text-ondark);
 
         &.disabled {
-            background: var(--sd-colour-interactive--lighten-30);
+            background: transparent;
+            opacity: 0.5;
         }
     }
 
@@ -400,13 +395,9 @@ $navbutton-focus-box-shadow: inset 0 0 0 1px var(--sd-colour-interactive--alpha-
         width: auto;
         line-height: var(--subnav-height);
         padding: 0 20px;
-        border-inline-width: 0 1px;
-        font-size: 1.5rem;
+        font-size: var(--text-size-sm);
     }
 
-    &.navbtn--border-r {
-        border-inline-end: 1px !important;
-    }
 
     &.navbtn--highlighted {
         background-color: var(--color-highlight-default) !important;
@@ -417,10 +408,6 @@ $navbutton-focus-box-shadow: inset 0 0 0 1px var(--sd-colour-interactive--alpha-
         &:hover {
             background-color: var(--color-highlight-text);
         }
-    }
-
-    &.navbtn--darker {
-        background-color: rgba(0, 0, 0, 0.05);
     }
 
     &.navbtn--active {

@@ -10,11 +10,20 @@
     --top-menu-color-text:                   var(--color-text-ondark);
 
     // Collapse / action button
-    --top-menu-button-color-bg-default:      var(--buoyant-grey-950);
-    --top-menu-button-color-bg-hover:        var(--buoyant-grey-850);
+    --top-menu-button-color-bg-default:      transparent;
+    --top-menu-button-color-bg-hover:        var(--buoyant-grey-950);
     --top-menu-button-color-bg-active:       transparent;
     --top-menu-button-color-bg-active-hover: transparent;
 
     // Header label
     --top-menu-header-color-text:            var(--buoyant-grey-300);
+    
+    // Desk selector dropdown colors
+    --top-menu-workspace-select-color-bg-desk: var(--color-interactive-default);
+    --top-menu-workspace-select-color-bg-custom: var(--color-highlight-default);
+}
+[data-theme="dark-ui"] {
+    // Desk selector dropdown colors
+    --top-menu-workspace-select-color-bg-desk: var(--color-interactive-translucent-strong);
+    --top-menu-workspace-select-color-bg-custom: var(--color-highlight-translucent-strong);
 }

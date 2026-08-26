@@ -292,8 +292,7 @@ $sd-alert-transition-small: font-size ease-out 20ms, padding ease-out 200ms, max
     flex-grow: 0;
     flex-shrink: 1;
     transition: all linear 100ms 0.2s, background-color ease-in 200ms;
-    // TODO: --sd-colour-neutral is 50% opacity grey with no direct semantic equivalent
-    background-color: var(--sd-colour-neutral);
+    background-color: var(--color-text-subdued);
 
     & [class^="icon-"], & [class*=" icon-"] {
         color: inherit;
@@ -301,8 +300,7 @@ $sd-alert-transition-small: font-size ease-out 20ms, padding ease-out 200ms, max
     }
 
     &:hover {
-        // TODO: --sd-colour-neutral--hover is 50% opacity grey with no direct semantic equivalent
-        background-color: var(--sd-colour-neutral--hover);
+        background-color: var(--color-text-muted);
     }
 }
 

@@ -92,14 +92,14 @@ $focus-box-shadow:              0 0 0 3px var(--color-shadow-focus);
     margin-inline-start: 6px;
     border-inline-start:  4px solid transparent;
     border-inline-end: 4px solid transparent;
-    border-block-start:   4px solid colors.$sd-text;
-    opacity: .3;
+    border-block-start:   4px solid var(--color-text-default);
+    opacity: .5;
     content: "";
     transition: all 0.1s ease-in;
 
     &.dropdown__caret--white, 
     &.white {
-        border-top-color: colors.$white;
+        border-top-color: var(--color-text-ondark);
     }
 }
 
@@ -109,7 +109,7 @@ $focus-box-shadow:              0 0 0 3px var(--color-shadow-focus);
 }
 
 .dropdown.open .dropdown__caret {
-    border-top-color: colors.$sd-colour-interactive;
+    border-top-color: var(--color-interactive-default);
 }
 
 // The dropdown menu

@@ -76,7 +76,7 @@ class SurfaceColorUtilitiesDoc extends React.Component {
                                 </tr>
                                 <tr>
                                     <td>surface-color-primary-translucent</td>
-                                    <td>{'background-color: var(--color-primary-translucent);'}</td>
+                                    <td>{'background-color: var(--color-primary-translucent-subtle);'}</td>
                                     <td>
                                         <div className="surface-color-primary-translucent p-3 shadow--z1 radius-md"></div>
                                     </td>
@@ -107,7 +107,7 @@ class SurfaceColorUtilitiesDoc extends React.Component {
                                 </tr>
                                 <tr>
                                     <td>surface-color-success-translucent</td>
-                                    <td>{'background-color: var(--color-success-translucent);'}</td>
+                                    <td>{'background-color: var(--color-success-translucent-subtle);'}</td>
                                     <td>
                                         <div className="surface-color-success-translucent p-3 shadow--z1 radius-md"></div>
                                     </td>
@@ -138,7 +138,7 @@ class SurfaceColorUtilitiesDoc extends React.Component {
                                 </tr>
                                 <tr>
                                     <td>surface-color-warning-translucent</td>
-                                    <td>{'background-color: var(--color-warning-translucent);'}</td>
+                                    <td>{'background-color: var(--color-warning-translucent-subtle);'}</td>
                                     <td>
                                         <div className="surface-color-warning-translucent p-3 shadow--z1 radius-md"></div>
                                     </td>
@@ -169,7 +169,7 @@ class SurfaceColorUtilitiesDoc extends React.Component {
                                 </tr>
                                 <tr>
                                     <td>surface-color-alert-translucent</td>
-                                    <td>{'background-color: var(--color-alert-translucent);'}</td>
+                                    <td>{'background-color: var(--color-alert-translucent-subtle);'}</td>
                                     <td>
                                         <div className="surface-color-alert-translucent p-3 shadow--z1 radius-md"></div>
                                     </td>
@@ -200,7 +200,7 @@ class SurfaceColorUtilitiesDoc extends React.Component {
                                 </tr>
                                 <tr>
                                     <td>surface-color-highlight-translucent</td>
-                                    <td>{'background-color: var(--color-highlight-translucent);'}</td>
+                                    <td>{'background-color: var(--color-highlight-translucent-subtle);'}</td>
                                     <td>
                                         <div className="surface-color-highlight-translucent p-3 shadow--z1 radius-md"></div>
                                     </td>
@@ -231,7 +231,7 @@ class SurfaceColorUtilitiesDoc extends React.Component {
                                 </tr>
                                 <tr>
                                     <td>surface-color-info-translucent</td>
-                                    <td>{'background-color: var(--color-info-translucent);'}</td>
+                                    <td>{'background-color: var(--color-info-translucent-subtle);'}</td>
                                     <td>
                                         <div className="surface-color-info-translucent p-3 shadow--z1 radius-md"></div>
                                     </td>

@@ -123,31 +123,31 @@
         &.btn--primary {
             --btn-border: var(--color-interactive-default);
             --btn-color: var(--color-interactive-text);
-            --btn-shadow: var(--color-interactive-translucent);
+            --btn-shadow: var(--color-interactive-translucent-subtle);
         }
 
         &.btn--success {
             --btn-border: var(--color-success-default);
             --btn-color: var(--color-success-text);
-            --btn-shadow: var(--color-success-translucent);
+            --btn-shadow: var(--color-success-translucent-subtle);
         }
 
         &.btn--warning {
             --btn-border: var(--color-warning-default);
             --btn-color: var(--color-warning-text);
-            --btn-shadow: var(--color-warning-translucent);
+            --btn-shadow: var(--color-warning-translucent-subtle);
         }
 
         &.btn--alert {
             --btn-border: var(--color-alert-default);
             --btn-color: var(--color-alert-text);
-            --btn-shadow: var(--color-alert-translucent);
+            --btn-shadow: var(--color-alert-translucent-subtle);
         }
 
         &.btn--highlight {
             --btn-border: var(--color-highlight-default);
             --btn-color: var(--color-highlight-text);
-            --btn-shadow: var(--color-highlight-translucent);
+            --btn-shadow: var(--color-highlight-translucent-subtle);
         }
 
         &.btn--sd-green {
@@ -175,33 +175,33 @@
         @include new-button-text-only;
 
         &.btn--primary {
-            --btn-shadow: var(--color-primary-translucent);
+            --btn-shadow: var(--color-primary-translucent-subtle);
             --btn-txt: var(--color-primary-text);
-            --btn-bg-hover: var(--color-primary-translucent);
+            --btn-bg-hover: var(--color-primary-translucent-subtle);
         }
 
         &.btn--success {
-            --btn-shadow: var(--color-success-translucent);
+            --btn-shadow: var(--color-success-translucent-subtle);
             --btn-txt: var(--color-success-text);
-            --btn-bg-hover: var(--color-success-translucent);
+            --btn-bg-hover: var(--color-success-translucent-subtle);
         }
 
         &.btn--warning {
-            --btn-shadow: var(--color-warning-translucent);
+            --btn-shadow: var(--color-warning-translucent-subtle);
             --btn-txt: var(--color-warning-text);
-            --btn-bg-hover: var(--color-warning-translucent);
+            --btn-bg-hover: var(--color-warning-translucent-subtle);
         }
 
         &.btn--alert {
-            --btn-shadow: var(--color-alert-translucent);
+            --btn-shadow: var(--color-alert-translucent-subtle);
             --btn-txt: var(--color-alert-text);
-            --btn-bg-hover: var(--color-alert-translucent);
+            --btn-bg-hover: var(--color-alert-translucent-subtle);
         }
 
         &.btn--highlight {
-            --btn-shadow: var(--color-highlight-translucent);
+            --btn-shadow: var(--color-highlight-translucent-subtle);
             --btn-txt: var(--color-highlight-text);
-            --btn-bg-hover: var(--color-highlight-translucent);
+            --btn-bg-hover: var(--color-highlight-translucent-subtle);
         }
 
         &.btn--sd-green {

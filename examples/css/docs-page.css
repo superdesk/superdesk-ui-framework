@@ -915,17 +915,17 @@ pre.prettyprint {
 .docs-page__caption-heading--do {
     border-color: var(--color-success-highlight);
     color: var(--color-success-default);
-    background-color: var(--color-success-translucent);
+    background-color: var(--color-success-translucent-subtle);
 }
 .docs-page__caption-heading--dont {
     border-color: var(--color-alert-highlight);
     color: var(--color-alert-default);
-    background-color: var(--color-alert-translucent);
+    background-color: var(--color-alert-translucent-subtle);
 }
 .docs-page__caption-heading--caution {
     border-color: var(--color-warning-highlight);
     color: var(--color-warning-default);
-    background-color: var(--color-warning-translucent);
+    background-color: var(--color-warning-translucent-subtle);
 }
 
 .docs-page__text-align--center {
@@ -1198,14 +1198,14 @@ pre[class*='language-'] {
         .docs-page__do-dont-block-title {
             border-color: var(--color-success-highlight);
             color: var(--color-success-default);
-            background-color: var(--color-success-translucent);
+            background-color: var(--color-success-translucent-subtle);
         }
     }
     &.docs-page__do-dont-block--dont {
         .docs-page__do-dont-block-title {
             border-color: var(--color-alert-highlight);
             color: var(--color-alert-default);
-            background-color: var(--color-alert-translucent);
+            background-color: var(--color-alert-translucent-subtle);
         }
     }
 }

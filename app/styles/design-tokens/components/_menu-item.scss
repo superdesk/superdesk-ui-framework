@@ -29,8 +29,8 @@
 
     // Background
     --menu-item-color-bg-default:        transparent;
-    --menu-item-color-bg-hover:          var(--color-interactive-translucent);
-    --menu-item-color-bg-focus:          var(--color-interactive-translucent);
+    --menu-item-color-bg-hover:          var(--color-interactive-translucent-subtle);
+    --menu-item-color-bg-focus:          var(--color-interactive-translucent-subtle);
     --menu-item-color-bg-active:         var(--color-interactive-translucent-strong);
     --menu-item-color-bg-disabled:       transparent;
     --menu-item-color-bg-selected:       var(--color-interactive-default);

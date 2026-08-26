@@ -39,38 +39,43 @@
     --color-primary-default: var(--brand-primary-700);
     --color-primary-highlight: var(--brand-primary);
     --color-primary-text: var(--brand-primary-800);
-    --color-primary-translucent: var(--brand-primary-a16);
+    --color-primary-translucent-subtle: var(--brand-primary-a16);
     --color-primary-translucent-strong: var(--brand-primary-a32);
     // SUCCESS
     // ----------------------------------------------------------------------------
     --color-success-default: var(--green-brier-400);
     --color-success-highlight: var(--green-brier-300);
     --color-success-text: var(--green-brier-600);
-    --color-success-translucent: var(--green-brier-400-a12);
+    --color-success-translucent-subtle: var(--green-brier-400-a12);
+    --color-success-translucent-strong: var(--green-brier-400-a32);
     // WARNING
     // ----------------------------------------------------------------------------
     --color-warning-default: var(--syrah-soil-300);
     --color-warning-highlight: var(--syrah-soil-200);
     --color-warning-text: var(--syrah-soil-400);
-    --color-warning-translucent: var(--syrah-soil-500-a12);
+    --color-warning-translucent-subtle: var(--syrah-soil-500-a12);
+    --color-warning-translucent-strong: var(--syrah-soil-500-a32);
     // ALERT
     // ----------------------------------------------------------------------------
     --color-alert-default: var(--morocco-red-500);
     --color-alert-highlight: var(--morocco-red-400);
     --color-alert-text: var(--morocco-red-600);
-    --color-alert-translucent: var(--morocco-red-500-a16);
+    --color-alert-translucent-subtle: var(--morocco-red-500-a16);
+    --color-alert-translucent-strong: var(--morocco-red-500-a32);
     // HIGHLIGHT
     // ----------------------------------------------------------------------------
     --color-highlight-default: var(--blissful-berry-400);
     --color-highlight-highlight: var(--blissful-berry-300);
     --color-highlight-text: var(--blissful-berry-600);
-    --color-highlight-translucent: var(--blissful-berry-500-a12);
+    --color-highlight-translucent-subtle: var(--blissful-berry-500-a12);
+    --color-highlight-translucent-strong: var(--blissful-berry-500-a32);
     // INFO
     // ----------------------------------------------------------------------------
     --color-info-default: var(--sorcerer-blue-500);
     --color-info-highlight: var(--sorcerer-blue-300);
     --color-info-text: var(--sorcerer-blue-700);
-    --color-info-translucent: var(--sorcerer-blue-500-a12);
+    --color-info-translucent-subtle: var(--sorcerer-blue-500-a12);
+    --color-info-translucent-strong: var(--sorcerer-blue-500-a32);
     // NEUTRAL
     // ----------------------------------------------------------------------------
     --color-neutral-light-default: var(--buoyant-grey-300-a24);
@@ -83,7 +88,7 @@
     --color-interactive-default: var(--brand-primary-700);
     --color-interactive-highlight: var(--brand-primary);
     --color-interactive-text: var(--brand-primary-800);
-    --color-interactive-translucent: var(--brand-primary-a16);
+    --color-interactive-translucent-subtle: var(--brand-primary-a16);
     --color-interactive-translucent-strong: var(--brand-primary-a32);
     --color-interactive-surface-selected: var(--brand-primary-100);
     --color-interactive-surface-activated: var(--brand-primary-050);
@@ -145,35 +150,43 @@
     --color-primary-default: var(--brand-primary-700);
     --color-primary-highlight: var(--brand-primary-600);
     --color-primary-text: var(--brand-primary-400);
-    --color-primary-translucent: var(--brand-primary-a16);
-    --color-primary-highlight-translucent: var(--brand-primary-600-a16);
+    --color-primary-translucent-subtle: var(--brand-primary-a16);
+    --color-primary-translucent-strong: var(--brand-primary-600-a16);
     // SUCCESS
     // ----------------------------------------------------------------------------
     --color-success-default: var(--green-brier-500);
     --color-success-highlight: var(--green-brier-400);
-    --color-success-text: var(--green-brier-300);
-    --color-success-translucent: var(--green-brier-400-a16);
+    --color-success-text: var(--green-brier-200);
+    --color-success-translucent-subtle: var(--green-brier-400-a16);
+    --color-success-translucent-strong: var(--green-brier-400-a32);
     // WARNING
     // ----------------------------------------------------------------------------
     --color-warning-default: var(--syrah-soil-400);
     --color-warning-highlight: var(--syrah-soil-300);
     --color-warning-text: var(--syrah-soil-300);
-    --color-warning-translucent: var(--syrah-soil-500-a16);
+    --color-warning-translucent-subtle: var(--syrah-soil-500-a16);
+    --color-warning-translucent-strong: var(--syrah-soil-500-a32);
     // ALERT
     // ----------------------------------------------------------------------------
     --color-alert-default: var(--morocco-red-600);
+    --color-alert-highlight: var(--morocco-red-500);
     --color-alert-text: var(--morocco-red-400);
-    --color-alert-translucent: var(--morocco-red-500-a16);
+    --color-alert-translucent-subtle: var(--morocco-red-500-a16);
+    --color-alert-translucent-strong: var(--morocco-red-500-a32);
     // HIGHLIGHT
     // ----------------------------------------------------------------------------
     --color-highlight-default: var(--blissful-berry-500);
+    --color-highlight-highlight: var(--blissful-berry-400);
     --color-highlight-text: var(--blissful-berry-300);
-    --color-highlight-translucent: var(--blissful-berry-500-a16);
+    --color-highlight-translucent-subtle: var(--blissful-berry-500-a16);
+    --color-highlight-translucent-strong: var(--blissful-berry-500-a32);
     // INFO
     // ----------------------------------------------------------------------------
     --color-info-default: var(--sorcerer-blue-600);
+    --color-info-highlight: var(--sorcerer-blue-500);
     --color-info-text: var(--sorcerer-blue-300);
-    --color-info-translucent: var(--sorcerer-blue-500-a16);
+    --color-info-translucent-subtle: var(--sorcerer-blue-500-a16);
+    --color-info-translucent-strong: var(--sorcerer-blue-500-a32);
     // NEUTRAL
     // ----------------------------------------------------------------------------
     --color-neutral-light-default: var(--buoyant-grey-500-a24);
@@ -186,7 +199,7 @@
     --color-interactive-default: var(--brand-primary-700);
     --color-interactive-highlight: var(--brand-primary);
     --color-interactive-text: var(--brand-primary-400);
-    --color-interactive-translucent: var(--brand-primary-a16);
+    --color-interactive-translucent-subtle: var(--brand-primary-a16);
     --color-interactive-translucent-strong: var(--brand-primary-a32);
     --color-interactive-surface-selected: var(--brand-primary-950);
     --color-interactive-surface-activated: var(--brand-primary-975);

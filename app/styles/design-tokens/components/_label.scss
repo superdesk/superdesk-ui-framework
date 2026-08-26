@@ -68,10 +68,10 @@
     --label-color-text-translucent-info: var(--color-info-text);
 
     // --- Translucent variants: backgrounds ---
-    --label-color-bg-translucent-success: var(--color-success-translucent);
-    --label-color-bg-translucent-warning: var(--color-warning-translucent);
-    --label-color-bg-translucent-alert: var(--color-alert-translucent);
-    --label-color-bg-translucent-highlight: var(--color-highlight-translucent);
-    --label-color-bg-translucent-primary: var(--color-primary-translucent);
-    --label-color-bg-translucent-info: var(--color-info-translucent);
+    --label-color-bg-translucent-success: var(--color-success-translucent-subtle);
+    --label-color-bg-translucent-warning: var(--color-warning-translucent-subtle);
+    --label-color-bg-translucent-alert: var(--color-alert-translucent-subtle);
+    --label-color-bg-translucent-highlight: var(--color-highlight-translucent-subtle);
+    --label-color-bg-translucent-primary: var(--color-primary-translucent-subtle);
+    --label-color-bg-translucent-info: var(--color-info-translucent-subtle);
 }

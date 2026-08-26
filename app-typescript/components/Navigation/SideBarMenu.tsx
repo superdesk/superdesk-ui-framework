@@ -1,5 +1,7 @@
 import * as React from 'react';
 import {Icon} from '../Icon';
+import {IconV2, getSpriteIcon, getSpriteIconSize} from '../IconV2';
+import type {ILegacyIconSize} from '../IconV2';
 
 interface IProps {
     items: Array<IItem | 'divider'>;
@@ -9,8 +11,12 @@ interface IProps {
 }
 
 interface IItem {
+    /**
+     * A sprite symbol name, or a legacy icon-font name that maps onto one. Names with no sprite
+     * equivalent fall back to the icon font.
+     */
     icon: string;
-    size: 'small' | 'big'; // defaults to 'small'
+    size: ILegacyIconSize; // defaults to 'small'
     tooltip?: string;
     active?: boolean;
     hover?: boolean;
@@ -60,6 +66,8 @@ export class SideBarMenu extends React.PureComponent<IProps, IState> {
                         if (item === 'divider') {
                             return <li key={index} className="sd-sidebar-menu__spacer"></li>;
                         } else {
+                            const spriteName = getSpriteIcon(item.icon);
+
                             return (
                                 <li
                                     key={index}
@@ -87,10 +95,23 @@ export class SideBarMenu extends React.PureComponent<IProps, IState> {
                                             }
                                         }}
                                     >
-                                        <span className="sd-sidebar-menu__main-icon ">
-                                            <Icon size={item['size']} name={item['icon']} />
+                                        <span className="sd-sidebar-menu__main-icon">
+                                            {spriteName != null ? (
+                                                <IconV2
+                                                    name={spriteName}
+                                                    size={getSpriteIconSize(item.size)}
+                                                    ariaLabel={item.tooltip}
+                                                />
+                                            ) : (
+                                                // LEGACY_ICON_FONT_FALLBACK
+                                                <Icon size={item.size} name={item.icon} />
+                                            )}
                                         </span>
-                                        <i className="sd-sidebar-menu__helper-icon big-icon--chevron-left"></i>
+                                        <IconV2
+                                            name="chevron-left"
+                                            size="medium"
+                                            className="sd-sidebar-menu__helper-icon"
+                                        />
                                     </a>
                                 </li>
                             );

@@ -111,7 +111,7 @@
     --fle-row-gap-total: calc(var(--space-0-5) * var(--fle-row-gap-count, 0));
 
     &.form-layout-editor__row-items--drag-over {
-        background-color: var(--color-interactive-translucent);
+        background-color: var(--color-interactive-translucent-subtle);
         outline: 1px dashed var(--color-interactive-translucent-strong);
         outline-offset: -1px;
         border-radius: var(--radius-md);

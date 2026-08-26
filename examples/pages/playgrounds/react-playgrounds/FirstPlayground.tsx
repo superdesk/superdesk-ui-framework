@@ -67,14 +67,14 @@ export class FirstPlayground extends React.Component<IProps, IState> {
             <Components.Layout header="First playground" theme={this.state.theme}>
                 <Components.SidebarMenu
                     items={[
-                        {icon: 'dashboard', size: 'big', tooltip: 'Dashboard'},
-                        {icon: 'view', size: 'big'},
-                        {icon: 'marked-star', size: 'big'},
-                        {icon: 'spike', size: 'big'},
+                        {icon: 'layout-dashboard', tooltip: 'Dashboard'},
+                        {icon: 'eye'},
+                        {icon: 'star'},
+                        {icon: 'trash-2'},
                         'divider',
-                        {icon: 'personal', size: 'big'},
-                        {icon: 'global-search', size: 'big'},
-                        {icon: 'picture', size: 'big'},
+                        {icon: 'user-lock'},
+                        {icon: 'search-list'},
+                        {icon: 'image'},
                     ]}
                 />
 

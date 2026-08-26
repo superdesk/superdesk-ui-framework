@@ -72,7 +72,7 @@ export class Colors extends React.Component<IProps, IState> {
                                 </div>
                                 <div
                                     className="color-swatch_item"
-                                    style={{backgroundColor: 'var(--color-primary-translucent)'}}
+                                    style={{backgroundColor: 'var(--color-primary-translucent-subtle)'}}
                                 >
                                     <span className="text-color-primary">primary</span>
                                 </div>
@@ -90,7 +90,16 @@ export class Colors extends React.Component<IProps, IState> {
                                 >
                                     <span className="text-color-on-dark">success</span>
                                 </div>
-                                <div className="color-swatch_item surface-color-success-translucent">
+                                <div
+                                    className="color-swatch_item"
+                                    style={{backgroundColor: 'var(--color-success-translucent-strong)'}}
+                                >
+                                    <span className="text-color-success">success</span>
+                                </div>
+                                <div
+                                    className="color-swatch_item"
+                                    style={{backgroundColor: 'var(--color-success-translucent-subtle)'}}
+                                >
                                     <span className="text-color-success">success</span>
                                 </div>
                                 <div className="color-swatch_item">
@@ -107,7 +116,16 @@ export class Colors extends React.Component<IProps, IState> {
                                 >
                                     <span className="text-color-on-dark">warning</span>
                                 </div>
-                                <div className="color-swatch_item surface-color-warning-translucent">
+                                <div
+                                    className="color-swatch_item"
+                                    style={{backgroundColor: 'var(--color-warning-translucent-strong)'}}
+                                >
+                                    <span className="text-color-warning">warning</span>
+                                </div>
+                                <div
+                                    className="color-swatch_item"
+                                    style={{backgroundColor: 'var(--color-warning-translucent-subtle)'}}
+                                >
                                     <span className="text-color-warning">warning</span>
                                 </div>
                                 <div className="color-swatch_item">
@@ -124,7 +142,16 @@ export class Colors extends React.Component<IProps, IState> {
                                 >
                                     <span className="text-color-on-dark">alert</span>
                                 </div>
-                                <div className="color-swatch_item surface-color-alert-translucent">
+                                <div
+                                    className="color-swatch_item"
+                                    style={{backgroundColor: 'var(--color-alert-translucent-strong)'}}
+                                >
+                                    <span className="text-color-alert">alert</span>
+                                </div>
+                                <div
+                                    className="color-swatch_item"
+                                    style={{backgroundColor: 'var(--color-alert-translucent-subtle)'}}
+                                >
                                     <span className="text-color-alert">alert</span>
                                 </div>
                                 <div className="color-swatch_item">
@@ -141,7 +168,16 @@ export class Colors extends React.Component<IProps, IState> {
                                 >
                                     <span className="text-color-on-dark">highlight</span>
                                 </div>
-                                <div className="color-swatch_item surface-color-highlight-translucent">
+                                <div
+                                    className="color-swatch_item"
+                                    style={{backgroundColor: 'var(--color-highlight-translucent-strong)'}}
+                                >
+                                    <span className="text-color-highlight">highlight</span>
+                                </div>
+                                <div
+                                    className="color-swatch_item"
+                                    style={{backgroundColor: 'var(--color-highlight-translucent-subtle)'}}
+                                >
                                     <span className="text-color-highlight">highlight</span>
                                 </div>
                                 <div className="color-swatch_item">
@@ -158,7 +194,16 @@ export class Colors extends React.Component<IProps, IState> {
                                 >
                                     <span className="text-color-on-dark">info</span>
                                 </div>
-                                <div className="color-swatch_item surface-color-info-translucent">
+                                <div
+                                    className="color-swatch_item"
+                                    style={{backgroundColor: 'var(--color-info-translucent-strong)'}}
+                                >
+                                    <span className="text-color-info">info</span>
+                                </div>
+                                <div
+                                    className="color-swatch_item"
+                                    style={{backgroundColor: 'var(--color-info-translucent-subtle)'}}
+                                >
                                     <span className="text-color-info">info</span>
                                 </div>
                                 <div className="color-swatch_item">

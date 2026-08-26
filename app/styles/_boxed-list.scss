@@ -90,24 +90,24 @@
     }
     &.boxed-list__item--colored-bg {
         &.boxed-list__item--primary {
-            background-color: var(--color-primary-translucent);
-            outline: 1px solid var(--color-primary-translucent);
+            background-color: var(--color-primary-translucent-subtle);
+            outline: 1px solid var(--color-primary-translucent-subtle);
         }
         &.boxed-list__item--success {
-            background-color: var(--color-success-translucent);
-            outline: 1px solid var(--color-success-translucent);
+            background-color: var(--color-success-translucent-subtle);
+            outline: 1px solid var(--color-success-translucent-subtle);
         }
         &.boxed-list__item--alert {
-            background-color: var(--color-alert-translucent);
-            outline: 1px solid var(--color-alert-translucent);
+            background-color: var(--color-alert-translucent-subtle);
+            outline: 1px solid var(--color-alert-translucent-subtle);
         }
         &.boxed-list__item--warning {
-            background-color: var(--color-warning-translucent);
-            outline: 1px solid var(--color-warning-translucent);
+            background-color: var(--color-warning-translucent-subtle);
+            outline: 1px solid var(--color-warning-translucent-subtle);
         }
         &.boxed-list__item--highlight {
-            background-color: var(--color-highlight-translucent);
-            outline: 1px solid var(--color-highlight-translucent);
+            background-color: var(--color-highlight-translucent-subtle);
+            outline: 1px solid var(--color-highlight-translucent-subtle);
         }
     }
 }
