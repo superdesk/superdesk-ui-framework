@@ -2,6 +2,7 @@ import * as React from 'react';
 import nextId from 'react-id-generator';
 import {OverlayPanel} from '@superdesk/primereact/overlaypanel';
 import {Loader} from './Loader';
+import {IconV2} from './IconV2';
 
 /**
  * @ngdoc react
@@ -189,7 +190,9 @@ export class SelectGrid extends React.PureComponent<IProps, IState> {
                     <div className="select-grid__panel">
                         <div className="select-grid__header">
                             <div className="sd-searchbar sd-searchbar--boxed">
-                                <label className="sd-searchbar__icon" />
+                                <label className="sd-searchbar__icon">
+                                    <IconV2 name="search" />
+                                </label>
                                 <input
                                     className="sd-searchbar__input"
                                     placeholder={this.props.filterPlaceholder || 'Search...'}

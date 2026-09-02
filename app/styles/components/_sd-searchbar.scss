@@ -1,6 +1,3 @@
-@use "../variables/colors";
-@use "../variables/dimensions";
-
 // Large Searchbar
 // Large searchbar is usualy used inside the 'subnav' component, hence the flex-grow property;
 
@@ -9,71 +6,57 @@
     display: flex;
     align-items: stretch;
     position: relative;
-    background-color: transparent;
-    transition: all 0.2s ease-out;
+    border-radius: var(--searchbar-radius);
+    transition: var(--searchbar-transition);
     height: 100%; // adapts to the height of the parent element, usually .subnav.
-    min-height: dimensions.$height-input--default;
-    max-height: var(--subnav-height);
+    min-height: var(--searchbar-height-min);
 }
 
-.sd-searchbar--focused {
-    background-color: var(--sd-colour-bg__searchbar);
-    box-shadow:
-        inset 0 0 0 1px var(--sd-colour-interactive--alpha-50),
-        inset 0 0 0 6px var(--sd-colour-interactive--alpha-20);
-}
-
-.sd-searchbar--border-r {
-    border-inline-end: 1px solid var(--color-line-x-light);
-}
-
-.sd-searchbar--border-l {
-    border-inline-start: 1px solid var(--color-line-x-light);
-}
-
-.sd-searchbar--border-l-r {
-    border-inline-end: 1px solid var(--color-line-x-light);
-    border-inline-start: 1px solid var(--color-line-x-light);
-}
-
-.sd-searchbar--border-bottom {
-    border-block-end: 1px solid var(--color-line-light);
-}
-
-.sd-searchbar--small {
-    height: 3.6rem;
-}
-
-.sd-searchbar--boxed {
-    height: 4rem;
-    border-radius: var(--radius-md);
-    border: 1px solid var(--color-border-line--medium);
-    background-color: var(--sd-colour-bg__searchbar);
-    box-shadow: inset 0 1px 3px hsla(0, 0%, 0%, 0.14);
-    transition: box-shadow 0.2s ease-out;
+// The flush bar's colours are guarded against the boxed variant, so the two
+// state sets never reach the same element.
+.sd-searchbar:not(.sd-searchbar--boxed) {
+    background-color: var(--searchbar-color-bg-default);
+    border: var(--searchbar-border-width) solid var(--searchbar-color-border-default);
+    height: var(--searchbar-height-sm);
 
     &:hover {
-        border-color: rgba(123, 123, 123, 0.6);
+        background-color: var(--searchbar-color-bg-hover);
+        border-color: var(--searchbar-color-border-hover);
+    }
+
+    &.sd-searchbar--focused {
+        background-color: var(--searchbar-color-bg-focus);
+        border-color: var(--searchbar-color-border-focus);
+        box-shadow: var(--searchbar-shadow-focus);
+    }
+}
+
+// Radius and transition are inherited from the base rule above.
+.sd-searchbar--boxed {
+    height: var(--searchbar-height-boxed);
+    border: var(--searchbar-border-width) solid var(--searchbar-color-border-boxed-default);
+    background-color: var(--searchbar-color-bg-boxed-default);
+    box-shadow: var(--searchbar-shadow-inset);
+
+    &:hover {
+        border-color: var(--searchbar-color-border-boxed-hover);
+        background-color: var(--searchbar-color-bg-boxed-hover);
     }
 
     &.sd-searchbar--focused,
     &:focus-within {
-        transition: box-shadow 0.2s ease-out;
-        border-color: var(--sd-colour-interactive--alpha-70);
-        box-shadow:
-            inset 0 0 0 1px var(--sd-colour-interactive--alpha-50),
-            inset 0 0 0 4px var(--sd-colour-interactive--alpha-20);
+        border-color: var(--searchbar-color-border-boxed-focus);
+        background-color: var(--searchbar-color-bg-boxed-focus);
+        box-shadow: var(--searchbar-shadow-focus);
     }
 
     &.sd-searchbar--invalid {
-        border-color: rgba(229, 28, 35, 0.75);
-        box-shadow:
-            inset 0 0 0 1px rgba(229, 28, 35, 0.1),
-            inset 0 0 0 4px rgba(229, 28, 35, 0.1);
+        border-color: var(--searchbar-color-border-boxed-invalid);
+        box-shadow: var(--searchbar-shadow-focus-invalid);
     }
 
     &.sd-searchbar--disabled {
-        opacity: 0.5;
+        opacity: var(--searchbar-opacity-disabled);
         cursor: not-allowed !important;
 
         .sd-searchbar__input {
@@ -81,43 +64,56 @@
         }
 
         &:hover {
-            border-color: rgba(123, 123, 123, 0.4);
+            border-color: var(--searchbar-color-border-boxed-default);
+            background-color: var(--searchbar-color-bg-boxed-default);
         }
     }
 
+    // The leading dropdown and input are only a divider and a matching corner —
+    // the bar underneath supplies the surface.
     .dropdown {
-        background-color: var(--sd-colour-bg__searchbar);
-        border-radius: var(--radius-md) 0 0 var(--radius-md);
-        border-inline-end: 1px solid var(--color-border-line--medium);
-        margin-inline-end: 1px;
-        transition: box-shadow 0.2s ease-out;
+        background-color: transparent;
+        border-radius: var(--searchbar-radius) 0 0 var(--searchbar-radius);
+        border-inline-end: var(--searchbar-border-width) solid var(--searchbar-color-border-boxed-default);
+        transition: var(--searchbar-transition);
         .dropdown__toggle {
             height: 100%;
-            padding-inline: var(--space-1-5);
+            padding-inline: var(--space-2) var(--space-1-5);
+            border-radius: var(--searchbar-radius) 0 0 var(--searchbar-radius);
         }
     }
     .sd-input {
         height: 100%;
-        border-inline-end: 1px solid var(--color-border-line--medium);
+        padding-inline: var(--space-2) var(--space-1-5);
+        border-inline-end: var(--searchbar-border-width) solid var(--searchbar-color-border-boxed-default);
         z-index: 1;
         position: relative;
-        background-color: var(--sd-colour-bg__searchbar);
-        border-radius: var(--radius-md) 0 0 var(--radius-md);
-        transition: box-shadow 0.2s ease-out;
+        background-color: transparent;
+        border-radius: var(--searchbar-radius) 0 0 var(--searchbar-radius);
+        transition: var(--searchbar-transition);
+        max-width: max-content;
         .sd-input__input {
             background-color: transparent;
             border: none;
+            &:focus-within {
+                box-shadow: none;
+            }
+        }
+        &:focus-within {
+            box-shadow: var(--searchbar-shadow-focus);
+            outline: 1px solid var(--searchbar-color-border-boxed-focus);
+            outline-offset: -1px;
         }
     }
     &.sd-searchbar--focused,
     &:focus-within {
         .dropdown,
         .sd-input {
-            border-inline-end-color: var(--sd-colour-interactive--alpha-50);
-            box-shadow:
-                inset 0 0 0 1px var(--sd-colour-interactive--alpha-50),
-                3px 0 0 var(--sd-colour-interactive--alpha-10);
+            border-inline-end-color: var(--searchbar-color-border-boxed-focus);
         }
+    }
+    .sd-searchbar__icon {
+        width: var(--searchbar-height-boxed);
     }
 }
 
@@ -126,18 +122,17 @@ input[type="text"].sd-searchbar__input,
 input[type="search"].sd-searchbar__input {
     flex-grow: 1;
     flex-shrink: 1;
-    font-size: 1.4rem;
+    font-size: var(--searchbar-font-size);
     padding: 0;
     color: var(--color-text-default);
-    align-self: auto;
     background-color: transparent;
     border: 0;
     box-shadow: none !important;
-    padding-inline-end: 1rem;
+    padding-inline-end: var(--space-1);
     height: auto;
-
+    width: 100%;
     &::placeholder {
-        color: var(--color-text-muted);
+        color: var(--color-text-subdued);
         font-weight: 300;
         letter-spacing: 0.03rem;
     }
@@ -145,130 +140,128 @@ input[type="search"].sd-searchbar__input {
 
 .sd-searchbar__icon {
     flex-grow: 0;
-    flex-shrink: 1;
-    align-self: auto;
-    width: var(--subnav-height);
+    flex-shrink: 0;
+    width: var(--space-4);
     position: relative;
-    opacity: 0.4;
+    opacity: var(--searchbar-icon-opacity);
+    color: var(--color-text-default);
     margin: 0;
+    margin-inline-start: var(--space-0-5);
     display: flex;
     align-items: center;
     justify-content: center;
 
-    &::after {
+    .sd-icon-v2 {
+        width: var(--searchbar-icon-size);
+        height: var(--searchbar-icon-size);
+    }
+
+    // Icon-font fallback for the legacy markup that leaves the label empty.
+    &:empty::after {
         content: "\e618";
-        width: 16px;
-        height: 16px;
-        line-height: 16px;
+        width: var(--searchbar-icon-size);
+        height: var(--searchbar-icon-size);
+        line-height: var(--searchbar-icon-size);
         font-family: "sd_icons";
-        font-size: 16px;
+        font-size: var(--searchbar-icon-size);
         font-style: normal;
         font-weight: normal;
         font-variant: normal;
         text-transform: none;
-        color: colors.$sd-text;
         -webkit-font-smoothing: antialiased;
         -moz-osx-font-smoothing: grayscale;
     }
 }
 
-.sd-searchbar--boxed {
-    .sd-searchbar__icon {
-        width: 4rem;
-        margin-inline-end: 0;
-    }
-}
-
 .sd-searchbar__search-btn {
-    height: 2.8rem;
-    width: 2.8rem;
+    height: var(--searchbar-search-btn-size);
+    width: var(--searchbar-search-btn-size);
     flex-grow: 0;
     flex-shrink: 0;
     align-self: center;
-    margin: 0;
-    margin-inline-end: 0.8rem;
+    margin-inline-end: var(--searchbar-search-btn-margin-inline-end);
     padding: 0;
-    opacity: 0.8;
-    transition: all 0.2s ease-out;
-    background-color: var(--sd-colour-interactive--alpha-30);
-    border-radius: var(--radius-full);
+    transition: var(--searchbar-transition);
+    background-color: var(--searchbar-btn-color-bg-default);
+    border-radius: var(--searchbar-radius);
     display: flex;
     align-items: center;
     justify-content: center;
 
-    i {
-        transition: color 0.2s ease-out;
-        color: var(--sd-colour-interactive);
+    // `i` covers the legacy icon-font markup still used by the Angular
+    // playground pages; `.sd-icon-v2` is the sprite icon React renders.
+    .sd-icon-v2, i {
+        transition: var(--searchbar-transition);
+        color: var(--searchbar-btn-color-icon-default);
+    }
+
+    .sd-icon-v2 {
+        width: var(--searchbar-icon-size);
+        height: var(--searchbar-icon-size);
+    }
+
+    &:hover,
+    &:active,
+    &.sd-searchbar__search-btn--active {
+        .sd-icon-v2, i {
+            color: var(--searchbar-btn-color-icon-active);
+        }
     }
 
     &:hover {
-        background-color: var(--sd-colour-interactive--alpha-80);
-        i {
-            color: var(--color-text-ondark);
-        }
+        background-color: var(--searchbar-btn-color-bg-hover);
     }
 
-    &:active {
-        background-color: var(--sd-colour-interactive);
-        opacity: 1;
-        i {
-            color: var(--color-text-ondark);
-        }
-    }
-}
-
-.sd-searchbar__search-btn--active {
-    background-color: var(--sd-colour-interactive);
-    opacity: 1;
-
-    i {
-        color: var(--color-text-ondark);
+    &:active,
+    &.sd-searchbar__search-btn--active {
+        background-color: var(--searchbar-btn-color-bg-active);
     }
 }
 
 [dir="rtl"] {
     .sd-searchbar__search-btn {
-        i.icon-chevron-right-thin {
+        .sd-icon-v2 {
             transform: rotate(180deg);
         }
     }
 }
 
 .sd-searchbar__cancel {
-    height: 1.6rem;
-    width: 1.6rem;
+    height: var(--searchbar-cancel-size);
+    width: var(--searchbar-cancel-size);
     align-self: center;
     flex-grow: 0;
     flex-shrink: 0;
     margin: 0;
-    margin-inline-end: 1rem;
+    margin-inline-end: var(--space-1);
     padding: 0;
-    opacity: 0.35;
-    transition: opacity 0.2s ease-out;
-    color: currentColor;
+    opacity: var(--searchbar-cancel-opacity-default);
+    transition: var(--searchbar-transition);
 
+    // The legacy icon-font markup still used by Autocomplete and the Angular
+    // playground pages; the sprite icon inherits the button's own colour.
     i {
         color: var(--color-text-default);
     }
 
     &:hover {
-        opacity: 0.7;
+        opacity: var(--searchbar-cancel-opacity-hover);
     }
 
     &:active {
         opacity: 1;
+        color: var(--color-interactive-default);
     }
 }
 .sd-searchbar__message-box {
-    font-size: 1.3rem;
-    line-height: 1.4rem;
-    transition: all 0.3s cubic-bezier(0.55, 0, 0.55, 0.2);
+    font-size: var(--searchbar-message-font-size);
+    line-height: var(--l-height-md);
+    transition: var(--searchbar-transition);
     color: var(--color-text-muted);
     font-weight: 300;
-    margin: 0.5rem 0;
     letter-spacing: 0.03em;
     display: block;
-    margin-block-start: 8px;
+    margin-block: var(--space-1) var(--space-0-5);
 
     .sd-searchbar__message {
         color: var(--color-alert-text);

@@ -1,19 +1,34 @@
 // Subnav component tokens.
 // Source: app/styles/components/_subnav.scss
 //
-// The background set for the subnav bar. `muted` is what the bar paints with no
-// `color` prop; `subdued` is the next step down the surface ladder, reached with
-// `color="darker"`. Both are named for the semantic step they alias, not for the
-// direction they move: the ladder recedes from the page surface under either
-// theme, but in dark theme `subdued` is the *lighter* of the two.
-//
-// `emphasis` and `emphasis-strong` back the bar's two standout variants (the
-// `blueGrey` / `blueGreyDarker` colours, which also flip the subtree to
-// `dark-ui`). Unlike `default` and `darker` these do not follow the theme —
-// they stay dark and carry light text under both. Neither has a surface token
-// behind it yet, so they still point at the deprecated blue-grey values they
-// always resolved to.
-//
+// The bar's own height is a layout singleton and lives in
+// semantic/_semantic-layout.scss as `--subnav-height`.
+
+// Structure, stacking and divider widths do not follow the theme, so they are
+// declared once on the root. `.subnav--boxed` overrides the margin, radius and
+// shadow tokens on the element itself.
+
+:root {
+    // --- Structure ---
+    --subnav-margin-inline: 0;
+    --subnav-margin-block: 0;
+    --subnav-padding-inline: 0;
+    --subnav-radius: 0;
+    --subnav-transition: all 0.3s ease;
+
+    // --- Stacking ---
+    // Local to the bar; a second stacked subnav drops to the lower value.
+    --subnav-z-index: 3;
+    --subnav-z-index-stacked: 2;
+
+    // --- Divider ---
+    // Widths for the SubNavDivider spacer element.
+    --subnav-divider-width-sm: var(--space-1-5);
+    --subnav-divider-width-md: var(--space-2);
+    --subnav-divider-width-lg: var(--space-3);
+    --subnav-divider-width-xl: var(--space-4);
+}
+
 // The identical block is repeated under every theme selector on purpose. A
 // `var()` inside a custom property is substituted on the element that declares
 // it, so a `:root`-only alias would resolve against `<html>` once and inherit
@@ -24,9 +39,44 @@
 :root,
 [data-theme="dark-ui"],
 .dark-ui {
-    --subnav-color-bg-muted: var(--color-surface-muted);
+    // --- Background ---
+    // One per value of the `color` prop. `default` is what the bar paints with
+    // no prop; the rest take their name from the shared surface scale — base,
+    // muted, subdued, faded, dimmed, deep — which fixes the vocabulary and the
+    // ordering, not the value. Each step here happens to resolve to the surface
+    // token of the same name today, but that is a component-level choice: a step
+    // may point somewhere else when the bar needs it to, and the name still
+    // reads correctly.
+    //
+    // Named for the position, not the direction it moves: the scale recedes from
+    // the page surface under either theme, but in dark theme each step is the
+    // *lighter* one.
+    //
+    // `emphasis` and `emphasis-strong` back the two standout variants, which
+    // also flip the subtree to `dark-ui`. Unlike the steps above they do not
+    // follow the theme — they stay dark and carry light text under both. They
+    // sit outside the scale entirely, which is why their names are not taken
+    // from it; neither has a surface token behind it yet, so they still point at
+    // the deprecated blue-grey values they always resolved to.
+    //
+    // `transparent` lets the bar inherit whatever surface it is placed on.
+    --subnav-color-bg-default: var(--color-surface-muted);
+    --subnav-color-bg-base: var(--color-surface-base);
     --subnav-color-bg-subdued: var(--color-surface-subdued);
+    --subnav-color-bg-faded: var(--color-surface-faded);
 
     --subnav-color-bg-emphasis: var(--color-subnav-bg--blueGrey-00);
     --subnav-color-bg-emphasis-strong: var(--color-subnav-bg--blueGrey-10);
+
+    --subnav-color-bg-transparent: transparent;
+
+    // --- Text ---
+    // `emphasis` covers both standout backgrounds, which are dark under either
+    // theme.
+    --subnav-color-text-default: var(--color-text-default);
+    --subnav-color-text-emphasis: var(--color-text-ondark);
+
+    // --- Shadow ---
+    // The bottom edge line under a flush bar. `.subnav--boxed` clears it.
+    --subnav-shadow: var(--sd-shadow__subnav);
 }

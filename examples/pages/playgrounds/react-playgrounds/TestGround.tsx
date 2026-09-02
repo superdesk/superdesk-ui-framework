@@ -2787,7 +2787,7 @@ export class TestGround extends React.Component<{}, IState> {
 
                         <hr />
 
-                        <SubNav color="darker">
+                        <SubNav color="subdued">
                             <Tooltip
                                 text={this.state.isExpanded ? 'Revert Authoring' : 'Expand Authoring'}
                                 flow="right"

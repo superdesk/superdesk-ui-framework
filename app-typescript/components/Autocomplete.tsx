@@ -2,6 +2,7 @@ import * as React from 'react';
 import {AutoComplete} from '@superdesk/primereact/autocomplete';
 import classNames from 'classnames';
 import nextId from 'react-id-generator';
+import {IconV2} from './IconV2';
 
 interface IProps {
     items: Array<any>;
@@ -135,7 +136,9 @@ export class Autocomplete extends React.Component<IProps, IState> {
                             className="sd-searchbar__icon"
                             htmlFor={this.htmlId}
                             aria-label={this.props.label}
-                        ></label>
+                        >
+                            <IconV2 name="search" />
+                        </label>
                     ) : null}
 
                     <AutoComplete

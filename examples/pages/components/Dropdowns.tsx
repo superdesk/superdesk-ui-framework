@@ -290,7 +290,7 @@ export default class DropdownDoc extends React.Component {
                 <p className="docs-page__paragraph">Example of a dropdown inside a subnavigation element.</p>
                 <Markup.ReactMarkup>
                     <Markup.ReactMarkupPreview>
-                        <SubNav color="darker">
+                        <SubNav color="subdued">
                             <h3 className="subnav__page-title">Subnav title</h3>
                             <Dropdown
                                 //align='right'
@@ -364,7 +364,7 @@ export default class DropdownDoc extends React.Component {
                     </Markup.ReactMarkupPreview>
                     <Markup.ReactMarkupCode>
                         {`
-                        <SubNav color='darker'>
+                        <SubNav color='subdued'>
                             <h3 className="subnav__page-title">Subnav title</h3>
                             <Dropdown
                                 items={[
@@ -398,7 +398,7 @@ export default class DropdownDoc extends React.Component {
                 <p className="docs-page__paragraph"></p>
                 <Markup.ReactMarkup>
                     <Markup.ReactMarkupPreview>
-                        <SubNav color="darker">
+                        <SubNav color="subdued">
                             <h3 className="subnav__page-title">Subnav title</h3>
                             <Dropdown
                                 header={[
@@ -503,7 +503,7 @@ export default class DropdownDoc extends React.Component {
                     </Markup.ReactMarkupPreview>
                     <Markup.ReactMarkupCode>
                         {`
-                        <SubNav color='darker'>
+                        <SubNav color='subdued'>
                             <h3 className="subnav__page-title">Subnav title</h3>
                             <Dropdown
                                 header={[

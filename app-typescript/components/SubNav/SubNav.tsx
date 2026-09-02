@@ -1,10 +1,14 @@
 import * as React from 'react';
 import classNames from 'classnames';
 
+type ISubNavColor = 'default' | 'base' | 'subdued' | 'faded' | 'emphasis' | 'emphasis-strong' | 'transparent';
+
 interface IProps {
-    color?: 'light' | 'darker' | 'blueGrey' | 'blueGreyDarker'; // defaults to 'light'
+    color?: ISubNavColor; // defaults to 'default'
+    boxed?: boolean; // detaches the bar with inline/block margins and a radius
     theme?: 'light' | 'dark'; // defaults to 'light
     className?: string;
+    children?: React.ReactNode;
     ['data-test-id']?: string;
 }
 interface IPropsDivider {
@@ -24,18 +28,20 @@ export class SubNavDivider extends React.PureComponent<IPropsDivider> {
 
 export class SubNav extends React.PureComponent<IProps> {
     render() {
-        const darkColors = ['blueGrey', 'blueGreyDarker'];
+        // These two backgrounds stay dark under either theme, so the subtree has
+        // to be flipped for the children to pick light text and borders.
+        const darkColors: Array<ISubNavColor> = ['emphasis', 'emphasis-strong'];
 
         let classes = classNames(
             'subnav',
             {
-                'subnav--light': this.props.color === undefined,
-                [`subnav--${this.props.color}`]: this.props.color || this.props.color !== undefined,
+                [`subnav--${this.props.color}`]: this.props.color !== undefined,
+                'subnav--boxed': this.props.boxed === true,
             },
             this.props.className,
         );
 
-        let defaultTheme = darkColors.includes(this.props.color || '') ? 'dark-ui' : null;
+        let defaultTheme = this.props.color !== undefined && darkColors.includes(this.props.color) ? 'dark-ui' : null;
 
         return (
             <div

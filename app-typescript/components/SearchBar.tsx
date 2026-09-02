@@ -1,7 +1,17 @@
 import React, {forwardRef, useState, useRef, useCallback, useImperativeHandle, useEffect, useMemo} from 'react';
 import classNames from 'classnames';
 import debounce from 'lodash/debounce';
-import {Icon} from './Icon';
+import uniqueId from 'lodash/uniqueId';
+import {IconV2} from './IconV2';
+
+/**
+ * The imperative handle a `ref` on SearchBar receives — not a component
+ * instance or a DOM node.
+ */
+export interface ISearchBarHandle {
+    focus: () => void;
+    search: () => void;
+}
 
 interface IProps {
     children?: React.ReactNode;
@@ -14,7 +24,20 @@ interface IProps {
     placeholder: string;
     boxed?: boolean;
 
+    /**
+     * Applied to the outer container, for spacing the bar in its layout.
+     */
+    className?: string;
+
     hideSearchButton?: boolean;
+
+    /**
+     * Text shown in the input. Changing it replaces what is currently there;
+     * while it stays the same the input follows the user's typing, so a parent
+     * only has to keep it in sync with what it last got from `onSubmit`.
+     * Omit it to let the component own the value entirely.
+     */
+    value?: string;
 
     searchOptions?: {
         searchOnType: true;
@@ -23,59 +46,90 @@ interface IProps {
          * Defaults to 300ms
          */
         searchDelay: number;
+
+        /**
+         * Shortest term that triggers a search while typing. Defaults to 3.
+         * Submitting explicitly is never subject to it.
+         */
+        minLength?: number;
     };
 
     onSubmit(value: string): void;
 }
 
-export const SearchBar = forwardRef<{focus: () => void; search: () => void}, IProps>((props, ref) => {
+export const SearchBar = forwardRef<ISearchBarHandle, IProps>((props, ref) => {
     const {type = 'expanded', boxed = false} = props;
+    const searchOnType = props.searchOptions?.searchOnType ?? false;
+    const minLength = props.searchOptions?.minLength ?? 3;
 
     const [focused, setFocused] = useState(false);
     const [keyDown, setKeyDown] = useState(false);
-    const [value, setValue] = useState('');
+    const [value, setValue] = useState(props.value ?? '');
 
-    const inputRef = useRef<HTMLDivElement>(null);
+    /**
+     * Adopt `value` when the parent changes it, but stay out of the way when
+     * the parent merely re-renders with the value it already had — otherwise
+     * every echo of a submitted search would overwrite what has been typed
+     * since.
+     */
+    const [previousValueProp, setPreviousValueProp] = useState(props.value);
+
+    if (props.value !== previousValueProp) {
+        setPreviousValueProp(props.value);
+        setValue(props.value ?? '');
+    }
+
+    const containerRef = useRef<HTMLDivElement>(null);
     const searchInputRef = useRef<HTMLInputElement>(null);
 
     /**
-     * Use a ref to keep track of the input value, so that the debounced search
-     * can have latest instances while also the latest value.
+     * Ties the icon to its own input, so several bars can share a page without
+     * colliding on a fixed id.
      */
-    const valueRef = useRef(value);
+    const inputId = useMemo(() => uniqueId('sd-searchbar-input-'), []);
 
-    const search = useCallback(() => {
-        const currentValue = valueRef.current;
+    /**
+     * Lets the debounced search reach the latest `onSubmit` without rebuilding
+     * — and so resetting — the debounce whenever the parent passes a new one.
+     */
+    const onSubmitRef = useRef(props.onSubmit);
 
-        // Require at least 3 characters before triggering search, or allow empty string to clear
-        if (currentValue.length > 0 && currentValue.length < 3) {
-            return;
-        }
-
-        props.onSubmit(currentValue);
+    useEffect(() => {
+        onSubmitRef.current = props.onSubmit;
     }, [props.onSubmit]);
 
-    const handleDebouncedSearch = useMemo(
-        () => debounce(search, props.searchOptions?.searchDelay ?? 300),
-        [search, props.searchOptions?.searchDelay],
+    const submitDebounced = useMemo(
+        () => debounce(
+            (nextValue: string) => onSubmitRef.current(nextValue),
+            props.searchOptions?.searchDelay ?? 300,
+        ),
+        [props.searchOptions?.searchDelay],
     );
+
+    useEffect(() => () => submitDebounced.cancel(), [submitDebounced]);
+
+    /**
+     * An explicit search: pressing Enter, the search button, or `search()` on
+     * the ref. It supersedes anything the debounce still has pending.
+     */
+    const submit = useCallback((nextValue: string) => {
+        submitDebounced.cancel();
+        props.onSubmit(nextValue);
+    }, [submitDebounced, props.onSubmit]);
 
     useImperativeHandle(ref, () => ({
         focus: () => {
             setFocused(true);
+            searchInputRef.current?.focus();
         },
-        search,
+        search: () => {
+            submit(value);
+        },
     }));
 
     useEffect(() => {
-        if (focused) {
-            searchInputRef.current?.focus();
-        }
-    }, [focused]);
-
-    useEffect(() => {
         const mouseDownHandler = (event: MouseEvent) => {
-            if (inputRef.current && !inputRef.current.contains(event.target as Node)) {
+            if (containerRef.current && !containerRef.current.contains(event.target as Node)) {
                 setFocused(false);
             }
         };
@@ -83,12 +137,11 @@ export const SearchBar = forwardRef<{focus: () => void; search: () => void}, IPr
         document.addEventListener('mousedown', mouseDownHandler);
 
         return () => {
-            handleDebouncedSearch.cancel();
             document.removeEventListener('mousedown', mouseDownHandler);
         };
-    }, [handleDebouncedSearch]);
+    }, []);
 
-    const containerClasses = classNames('sd-searchbar', {
+    const containerClasses = classNames('sd-searchbar', props.className, {
         [`sd-searchbar--${type}`]: type,
         'sd-searchbar--expanded': type === 'expanded',
         'sd-searchbar--focused': focused,
@@ -99,11 +152,13 @@ export const SearchBar = forwardRef<{focus: () => void; search: () => void}, IPr
     });
 
     return (
-        <div className={containerClasses} ref={inputRef}>
+        <div className={containerClasses} ref={containerRef}>
             {props.children}
-            <label className="sd-searchbar__icon"></label>
+            <label className="sd-searchbar__icon" htmlFor={inputId}>
+                <IconV2 name="search" />
+            </label>
             <input
-                id="search-input"
+                id={inputId}
                 ref={searchInputRef}
                 className="sd-searchbar__input"
                 type="text"
@@ -111,9 +166,7 @@ export const SearchBar = forwardRef<{focus: () => void; search: () => void}, IPr
                 value={value}
                 onKeyPress={(event) => {
                     if (event.key === 'Enter') {
-                        handleDebouncedSearch.cancel();
-
-                        props.onSubmit(value);
+                        submit(value);
                         setKeyDown(true);
                     }
                 }}
@@ -123,13 +176,18 @@ export const SearchBar = forwardRef<{focus: () => void; search: () => void}, IPr
                     }
                 }}
                 onChange={(event) => {
-                    const newValue = event.target.value;
+                    const nextValue = event.target.value;
 
-                    setValue(newValue);
-                    valueRef.current = newValue;
+                    setValue(nextValue);
 
-                    if (props.searchOptions?.searchOnType) {
-                        handleDebouncedSearch();
+                    if (searchOnType) {
+                        if (nextValue.length === 0 || nextValue.length >= minLength) {
+                            submitDebounced(nextValue);
+                        } else {
+                            // Keep a longer term that is still pending from firing
+                            // once it has been trimmed back below the threshold.
+                            submitDebounced.cancel();
+                        }
                     }
                 }}
                 onFocus={() => setFocused(true)}
@@ -138,26 +196,21 @@ export const SearchBar = forwardRef<{focus: () => void; search: () => void}, IPr
                 <button
                     className="sd-searchbar__cancel"
                     onClick={() => {
-                        handleDebouncedSearch.cancel();
                         setValue('');
-
-                        props.onSubmit('');
+                        submit('');
                     }}
                 >
-                    <Icon name="remove-sign" />
+                    <IconV2 name="circle-x" size="small" />
                 </button>
             )}
-            {!props.hideSearchButton && value && !props.searchOptions?.searchOnType && (
+            {!props.hideSearchButton && value && !searchOnType && (
                 <button
-                    id="sd-searchbar__search-btn"
                     className={searchButtonClasses}
                     onClick={() => {
-                        handleDebouncedSearch.cancel();
-
-                        props.onSubmit(value);
+                        submit(value);
                     }}
                 >
-                    <Icon name="chevron-right-thin" />
+                    <IconV2 name="chevron-right" />
                 </button>
             )}
         </div>

@@ -4,16 +4,20 @@
 // SUBNAV
 
 .subnav {
-    transition: all 0.3s ease;
+    transition: var(--subnav-transition);
     position: relative;
     display: flex;
     height: var(--subnav-height);
-    background: var(--subnav-color-bg-muted);
+    margin-inline: var(--subnav-margin-inline);
+    margin-block: var(--subnav-margin-block);
+    padding-inline: var(--subnav-padding-inline);
+    border-radius: var(--subnav-radius);
+    background: var(--subnav-color-bg-default);
     border-block-end: 0px;
-    box-shadow: var(--sd-shadow__subnav);
-    z-index: 3;
+    box-shadow: var(--subnav-shadow);
+    z-index: var(--subnav-z-index);
     align-items: center;
-    color: var(--color-text-default);
+    color: var(--subnav-color-text-default);
     flex-shrink: 0;
 
     .sd-check__group {
@@ -24,26 +28,50 @@
     }
 }
 
+// Detaches the bar from the surrounding layout: inline and block margins plus a
+// radius, and no bottom edge line to run under the rounded corners.
+.subnav--boxed {
+    --subnav-margin-inline: var(--space-1);
+    --subnav-margin-block: var(--space-1);
+    --subnav-radius: var(--radius-lg);
+    --subnav-shadow: none;
+}
+
 .subnav--padded {
     padding: 10px 20px;
 }
 
-.subnav--darker {
+.subnav--base {
+    background: var(--subnav-color-bg-base) !important;
+}
+
+// `--darker` is the legacy class name, written by hand in client-core and
+// planning; keep it resolving alongside the `color` prop's own class.
+.subnav--subdued, .subnav--darker {
     background: var(--subnav-color-bg-subdued) !important;
 }
 
-.subnav--dark-blue-grey, .subnav--blueGreyDarker {
+.subnav--faded {
+    background: var(--subnav-color-bg-faded) !important;
+}
+
+.subnav--transparent {
+    background: var(--subnav-color-bg-transparent) !important;
+    box-shadow: none;
+}
+
+.subnav--emphasis-strong, .subnav--dark-blue-grey, .subnav--blueGreyDarker {
     background: var(--subnav-color-bg-emphasis-strong) !important;
-    color: var(--color-text-ondark);
+    color: var(--subnav-color-text-emphasis);
 
     .navbtn:hover {
         background: rgba(255, 255, 255, 0.20);
     }
 }
 
-.subnav--mid-blue-grey, .subnav--blueGrey {
+.subnav--emphasis, .subnav--mid-blue-grey, .subnav--blueGrey {
     background: var(--subnav-color-bg-emphasis) !important;
-    color: var(--color-text-ondark);
+    color: var(--subnav-color-text-emphasis);
 }
 
 .subnav--absolute {
@@ -55,7 +83,7 @@
 
 .subnav + .subnav,
 .subnav--lower-z-index {
-    z-index: 2;
+    z-index: var(--subnav-z-index-stacked);
 }
 
 .subnav__element-grow {
@@ -88,19 +116,19 @@
 }
 
 .subnav__divider--small {
-    width: var(--space-1-5);
+    width: var(--subnav-divider-width-sm);
 }
 
 .subnav__divider--medium {
-    width: var(--space-2);
+    width: var(--subnav-divider-width-md);
 }
 
 .subnav__divider--large {
-    width: var(--space-3);
+    width: var(--subnav-divider-width-lg);
 }
 
 .subnav__divider--x-large {
-    width: var(--space-4);
+    width: var(--subnav-divider-width-xl);
 }
 
 .subnav {
@@ -108,7 +136,7 @@
         position: absolute;
         inset-block-start:0;
         inset-inline-start: 0;
-        z-index: 2;
+        z-index: var(--subnav-z-index-stacked);
         box-shadow: none;
     }
 
@@ -130,7 +158,7 @@ $navbutton-focus-box-shadow: inset 0 0 0 1px var(--sd-colour-interactive--alpha-
 @mixin navbutton-base {
     position: relative;
     height: var(--subnav-height);
-    width: 4.8rem;
+    width: var(--subnav-height);
     display: inline-flex;
     flex-direction: row;
     align-items: center;
@@ -142,6 +170,7 @@ $navbutton-focus-box-shadow: inset 0 0 0 1px var(--sd-colour-interactive--alpha-
     border: none;
     cursor: pointer;
     transition: $navbutton-transition;
+    border-radius: var(--subnav-radius);
 
     i {
         opacity: 0.75;
@@ -339,7 +368,7 @@ $navbutton-focus-box-shadow: inset 0 0 0 1px var(--sd-colour-interactive--alpha-
     align-items: center;
     justify-content: center;
     height: var(--subnav-height);
-    width: 4.8rem;
+    width: var(--subnav-height);
     padding: 0;
     background: transparent;
     color: var(--color-text-default);
@@ -349,6 +378,7 @@ $navbutton-focus-box-shadow: inset 0 0 0 1px var(--sd-colour-interactive--alpha-
     cursor:pointer;
     background: transparent;
     transition: background-color 0.2s ease-out, color 0.1s ease-out;
+    border-radius: var(--subnav-radius);
 
     i {
         opacity: 0.75;

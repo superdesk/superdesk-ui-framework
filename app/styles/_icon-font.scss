@@ -451,17 +451,17 @@ $sd-icon-font: (
 
 .subnav {
     .icn-mix__sub-icn {
-        background-color: var(--subnav-color-bg-muted) !important;
+        background-color: var(--subnav-color-bg-default) !important;
     }
 }
 
-.subnav--darker {
+.subnav--subdued, .subnav--darker {
     .icn-mix__sub-icn {
         background-color: var(--subnav-color-bg-subdued) !important;
     }
 }
 
-.subnav--dark-blue-grey {
+.subnav--emphasis-strong, .subnav--dark-blue-grey {
     .icn-mix__sub-icn {
         background-color: var(--subnav-color-bg-emphasis-strong) !important;
         color: color.scale(colors.$purple, $lightness: 50%);

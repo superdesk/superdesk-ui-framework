@@ -745,10 +745,8 @@ input[type="color" i].sd-input__color-input::-webkit-color-swatch {
     display: grid;
     grid-template-columns: auto 1fr auto;
     grid-template-rows: var(--form-label-height) auto 1fr;
-
     grid-gap: 0;
     position: relative;
-    align-self: stretch;
 
     .sd-input__input {
         grid-row: 2/3;

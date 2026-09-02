@@ -38,7 +38,7 @@ $mainListBackGround: var(--color-surface-muted);
 // Deprecated bridges — nothing in this repo reads them any more. Style the
 // subnav with the component tokens in design-tokens/components/_subnav.scss and
 // delete these once no consumer is left.
-$subnav-background: var(--subnav-color-bg-muted);
+$subnav-background: var(--subnav-color-bg-default);
 $subnav-background-darker: var(--subnav-color-bg-subdued);
 
 $subnav-background-blue-grey: var(--subnav-color-bg-emphasis);
