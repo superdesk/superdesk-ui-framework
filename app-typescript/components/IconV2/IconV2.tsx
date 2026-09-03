@@ -1,5 +1,6 @@
 import React from 'react';
 import {spriteContent} from './sprite';
+import {isSpriteSymbol} from './legacy-icon-compat';
 
 const iconSizes = {
     'x-small': 12,
@@ -47,8 +48,32 @@ export function injectIconSprite(): void {
     }
 }
 
+const warnedNames: {[name: string]: true} = {};
+
+/**
+ * A `<use>` pointing at a symbol the sprite does not carry draws nothing and raises no error, so an
+ * unresolved name is invisible rather than loud. Callers are meant to send legacy names through
+ * `getSpriteIcon` and render the icon font when it returns null; this catches the ones that do not.
+ */
+function warnMissingSymbol(name: string): void {
+    if (warnedNames[name] === true) {
+        return;
+    }
+
+    warnedNames[name] = true;
+
+    console.warn(
+        `IconV2: the sprite has no "icon-${name}" symbol, so nothing will render. `
+        + 'Resolve the name with getSpriteIcon() and fall back to the icon font when it returns null.',
+    );
+}
+
 export function IconV2({name, size = 'small', className, ariaLabel}: IIconV2Props): JSX.Element {
     injectIconSprite();
+
+    if (!isSpriteSymbol(name)) {
+        warnMissingSymbol(name);
+    }
 
     const px = iconSizes[size];
     const ariaProps = ariaLabel != null
