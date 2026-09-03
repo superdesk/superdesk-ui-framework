@@ -1,6 +1,6 @@
 import {describe, it} from 'mocha';
 import * as assert from 'assert';
-import {getSpriteIcon, getSpriteIconSize, getLegacyIconSize} from './legacy-icon-compat';
+import {getSpriteIcon, getSpriteIconSize, getLegacyIconSize, isSpriteSymbol} from './legacy-icon-compat';
 
 describe('getSpriteIcon', () => {
     it('maps a legacy icon-font name onto its sprite symbol', () => {
@@ -17,7 +17,9 @@ describe('getSpriteIcon', () => {
     });
 
     it('returns null for a name with no sprite equivalent', () => {
-        assert.strictEqual(getSpriteIcon('facebook'), null);
+        // Every name in the icon font now maps, so the fallback exists for names that reach us
+        // from outside it: extensions, and icons persisted before a rename.
+        assert.strictEqual(getSpriteIcon('unknown-legacy-icon'), null);
         assert.strictEqual(getSpriteIcon(''), null);
     });
 
@@ -66,6 +68,59 @@ describe('getSpriteIcon', () => {
         for (const type of itemTypes) {
             assert.notStrictEqual(getSpriteIcon(type), null, `${type} has no sprite equivalent`);
         }
+    });
+
+    it('resolves the icons a content profile can be given', () => {
+        // Names reach this map from the database via sd-icon-picker, so an unresolved one leaves a
+        // customer's profile on the icon font after upgrade.
+        const profileIcons = [
+            'home',
+            'code',
+            'cut',
+            'paste',
+            'align-center',
+            'to-uppercase',
+            'indent-left',
+            'grid-view-large',
+            'post',
+            'paywall',
+            'twitter',
+            'zoom-in',
+            'arrow-small',
+        ];
+
+        for (const icon of profileIcons) {
+            assert.notStrictEqual(getSpriteIcon(icon), null, `${icon} has no sprite equivalent`);
+        }
+    });
+
+    it('keeps the two indent directions the right way round', () => {
+        assert.strictEqual(getSpriteIcon('indent-left'), 'list-indent-increase');
+        assert.strictEqual(getSpriteIcon('indent-right'), 'list-indent-decrease');
+    });
+
+    it('resolves the struck-through type variants onto their -off symbols', () => {
+        assert.strictEqual(getSpriteIcon('photo-cancel'), 'camera-off');
+        assert.strictEqual(getSpriteIcon('video-cancel'), 'video-off');
+        assert.strictEqual(getSpriteIcon('audio-cancel'), 'volume-off');
+        assert.strictEqual(getSpriteIcon('text-cancel'), 'file-text-off');
+    });
+});
+
+describe('isSpriteSymbol', () => {
+    it('recognises a symbol the sprite carries', () => {
+        assert.strictEqual(isSpriteSymbol('star'), true);
+        assert.strictEqual(isSpriteSymbol('file-text'), true);
+    });
+
+    it('rejects a legacy font name that is not itself a symbol', () => {
+        assert.strictEqual(isSpriteSymbol('picture'), false);
+        assert.strictEqual(isSpriteSymbol('highlight-pack'), false);
+    });
+
+    it('rejects a name the sprite does not carry at all', () => {
+        assert.strictEqual(isSpriteSymbol('facebook'), false);
+        assert.strictEqual(isSpriteSymbol(''), false);
     });
 });
 

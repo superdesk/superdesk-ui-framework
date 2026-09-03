@@ -31,19 +31,19 @@ describe('SidebarMenu icon resolution', () => {
     });
 
     it('falls back to the icon font when a name has no sprite equivalent', () => {
-        wrapper = mount(<SidebarMenu items={[{icon: 'facebook', size: 'medium'}]} />);
+        wrapper = mount(<SidebarMenu items={[{icon: 'unknown-legacy-icon', size: 'medium'}]} />);
 
         const main = wrapper.find('.sd-sidebar-menu__main-icon');
 
         // the whole point of the fallback: an unmapped name must not reach IconV2, because a
         // <use> pointing at a missing symbol renders nothing at all
         assert.strictEqual(main.find('svg').length, 0);
-        assert.strictEqual(main.find('i.big-icon--facebook').length, 1);
+        assert.strictEqual(main.find('i.big-icon--unknown-legacy-icon').length, 1);
     });
 
     it('rounds the sprite size onto a font size on the fallback path', () => {
-        wrapper = mount(<SidebarMenu items={[{icon: 'facebook', size: 'x-small'}]} />);
+        wrapper = mount(<SidebarMenu items={[{icon: 'unknown-legacy-icon', size: 'x-small'}]} />);
 
-        assert.strictEqual(wrapper.find('.sd-sidebar-menu__main-icon').find('i.icon-facebook').length, 1);
+        assert.strictEqual(wrapper.find('.sd-sidebar-menu__main-icon').find('i.icon-unknown-legacy-icon').length, 1);
     });
 });
