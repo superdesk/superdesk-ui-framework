@@ -59,6 +59,14 @@ describe('getSpriteIcon', () => {
             assert.notStrictEqual(getSpriteIcon(icon), null, `${icon} has no sprite equivalent`);
         }
     });
+
+    it('resolves every item type the file type filter offers', () => {
+        const itemTypes = ['text', 'picture', 'graphic', 'composite', 'highlight-pack', 'video', 'audio'];
+
+        for (const type of itemTypes) {
+            assert.notStrictEqual(getSpriteIcon(type), null, `${type} has no sprite equivalent`);
+        }
+    });
 });
 
 describe('icon size translation', () => {

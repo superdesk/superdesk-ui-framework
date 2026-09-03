@@ -90,6 +90,7 @@ const LEGACY_ICON_TO_SPRITE: {[legacyName: string]: string} = {
     'heading-4': 'heading-4',
     'heading-5': 'heading-5',
     'heading-6': 'heading-6',
+    'highlight-pack': 'star',
     history: 'history',
     info: 'info',
     'info-large': 'info',
