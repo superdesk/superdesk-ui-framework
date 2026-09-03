@@ -125,7 +125,8 @@
         line-height: 16px;
         font-family: inherit;
 
-        [class^="icon-"], [class*=" icon-"] {
+        [class^="icon-"], [class*=" icon-"],
+        .sd-icon-v2 {
             vertical-align: middle;
         }
     }

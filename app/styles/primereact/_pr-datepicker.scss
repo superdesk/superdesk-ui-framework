@@ -253,7 +253,8 @@
         margin: 0 4px 0 0;
 
         [class^="icon-"],
-        [class*=" icon-"] {
+        [class*=" icon-"],
+        .sd-icon-v2 {
             color: var(--color-text-default);
             margin-block-start: -2px;
             opacity: 0.75;

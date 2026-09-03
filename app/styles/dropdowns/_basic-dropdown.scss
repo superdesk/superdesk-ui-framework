@@ -137,7 +137,9 @@ $focus-box-shadow:              0 0 0 3px var(--color-shadow-focus);
     // Links within the dropdown menu
     li, .dropdown__menu-item {
         a:not(.btn), button:not(.btn):not(.dropdown__menu-close):not(.toggle-button) {
-            display: block;
+            display: flex;
+            align-items: center;
+            gap: var(--menu-item-gap);
             font-weight: normal;
             line-height: var(--l-height-sm);
             white-space: nowrap;
@@ -154,17 +156,16 @@ $focus-box-shadow:              0 0 0 3px var(--color-shadow-focus);
             text-align: start;
             transition: var(--menu-item-transition);
 
-            > i[class^="icon-"], i[class*=" icon-"], i[class^="filetype-icon-"] {
-                margin-inline-end: var(--menu-item-gap);
-                margin-block-start: -0.3rem;
+            > i[class^="icon-"], i[class*=" icon-"], i[class^="filetype-icon-"],
+            .sd-icon-v2 {
+                flex-shrink: 0;
                 min-width: 1.9rem;
                 vertical-align: middle;
                 color: var(--color-text-muted);
             }
 
-            > i[class^="icon-"] {
-                margin-inline-end: var(--menu-item-gap);
-                margin-block-start: -0.3rem;
+            > i[class^="icon-"],
+            .sd-icon-v2 {
                 min-width: 1.9rem;
                 vertical-align: middle;
                 color: var(--color-icon-default);

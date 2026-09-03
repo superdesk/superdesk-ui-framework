@@ -94,7 +94,8 @@ $toast-sizes: (
     }
 
     .sd-toast__icon {
-        [class^="icon-"] {
+        [class^="icon-"],
+        .sd-icon-v2 {
             color: inherit;
             display: block;
             margin: 0.6rem 0.4rem 0.6rem 0.6rem;

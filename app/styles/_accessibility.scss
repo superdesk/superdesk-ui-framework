@@ -50,7 +50,8 @@
 	[class^="icon-"],
 	[class*=" icon-"],
 	[class^="big-icon--"],
-	[class*=" big-icon--"] {
+	[class*=" big-icon--"],
+	.sd-icon-v2 {
 		color: hsla(0, 0%, 0%, 1);
 	}
 
@@ -147,7 +148,8 @@
 			background-color: var(--color-bg-800);
 			color: colors.$white;
 
-			i[class^="icon-"] {
+			i[class^="icon-"],
+			.sd-icon-v2 {
 				color: colors.$white;
 			}
 
@@ -155,7 +157,8 @@
 				background-color: var(--color-bg-800);
 				color: colors.$white !important;
 
-				i[class^="icon-"] {
+				i[class^="icon-"],
+				.sd-icon-v2 {
 					color: colors.$white !important;
 				}
 
@@ -198,7 +201,8 @@
 		color: #111;
 
 		[class^="icon-"],
-		[class*=" icon-"] {
+		[class*=" icon-"],
+		.sd-icon-v2 {
 			color: currentColor;
 		}
 	}
@@ -233,7 +237,8 @@
 		background: var(--color-accessible-primary);
 		color: colors.$white;
 
-		>i[class^="icon-"] {
+		>i[class^="icon-"],
+		.sd-icon-v2 {
 			color: colors.$white;
 		}
 	}

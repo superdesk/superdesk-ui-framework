@@ -184,7 +184,8 @@
         .sd-avatar__icon {
             inset-block-end: -2px;
             inset-inline-end: -4px;
-            [class^="icon-"], [class*=" icon-"] {
+            [class^="icon-"], [class*=" icon-"],
+            .sd-icon-v2 {
                 --icon-base-size: 32px;
                 text-shadow: -2px 2px 0 var(--color-item-bg-default), 2px 2px 0 var(--color-item-bg-default), 2px -2px 0 var(--color-item-bg-default), -2px -2px 0 var(--color-item-bg-default);
             }
@@ -195,7 +196,8 @@
         .sd-avatar__icon {
             inset-block-end: -1px;
             inset-inline-end: -2px;
-            [class^="icon-"], [class*=" icon-"] {
+            [class^="icon-"], [class*=" icon-"],
+            .sd-icon-v2 {
                 --icon-base-size: 32px;
                 text-shadow: -2px 2px 0 var(--color-item-bg-default), 2px 2px 0 var(--color-item-bg-default), 2px -2px 0 var(--color-item-bg-default), -2px -2px 0 var(--color-item-bg-default);
             }

@@ -163,7 +163,8 @@ $sd-alert-transition-small: font-size ease-out 20ms, padding ease-out 200ms, max
         width: var(--alert-icon-size);
         height: var(--alert-icon-size);
 
-        [class^="icon-"], [class*=" icon-"] {
+        [class^="icon-"], [class*=" icon-"],
+        .sd-icon-v2 {
             width: var(--alert-icon-size);
             height: var(--alert-icon-size);
             font-size: var(--alert-icon-size);
@@ -175,7 +176,8 @@ $sd-alert-transition-small: font-size ease-out 20ms, padding ease-out 200ms, max
     &.sd-alert--small {
         .sd-alert__icon {
             margin-block-start: 0px;
-            [class^="icon-"], [class*=" icon-"] {
+            [class^="icon-"], [class*=" icon-"],
+            .sd-icon-v2 {
                 width: var(--alert-icon-size-small);
                 height: var(--alert-icon-size-small);
                 font-size: var(--alert-icon-size-small);
@@ -294,7 +296,8 @@ $sd-alert-transition-small: font-size ease-out 20ms, padding ease-out 200ms, max
     transition: all linear 100ms 0.2s, background-color ease-in 200ms;
     background-color: var(--color-text-subdued);
 
-    & [class^="icon-"], & [class*=" icon-"] {
+    & [class^="icon-"], & [class*=" icon-"],
+    .sd-icon-v2 {
         color: inherit;
         margin-block-start: 0.3rem;
     }

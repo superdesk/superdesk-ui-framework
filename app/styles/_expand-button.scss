@@ -24,7 +24,8 @@
         opacity: 1;
     }
     &.expand-button--expanded {
-        [class^="icon-"], [class*=" icon-"] {
+        [class^="icon-"], [class*=" icon-"],
+        .sd-icon-v2 {
             transform: rotate(180deg);
         }
     }

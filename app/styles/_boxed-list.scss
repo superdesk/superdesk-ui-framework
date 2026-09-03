@@ -172,7 +172,8 @@
     }
 
     [class^="icon-"],
-    [class*="icon-"] {
+    [class*="icon-"],
+    .sd-icon-v2 {
         color: var(--color-text-default);
         opacity: 0.5;
         width: 3.2rem;

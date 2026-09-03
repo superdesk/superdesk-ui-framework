@@ -434,7 +434,8 @@ $sd-icon-font: (
     width: 3.2rem;
 
     [class^="icon-"],
-    [class*=" icon-"] {
+    [class*=" icon-"],
+    .sd-icon-v2 {
         width: 32px;
         height: 32px;
         line-height: 32px;

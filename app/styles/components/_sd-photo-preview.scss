@@ -391,7 +391,8 @@ $photo-nav-transition: all 0.2s ease-out;
     transition: $photo-nav-transition;
 
     [class^="icon-"],
-    [class*=" icon-"] {
+    [class*=" icon-"],
+    .sd-icon-v2 {
         color: colors.$white; 
         flex-shrink: 0;
     }

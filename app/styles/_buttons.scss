@@ -427,7 +427,8 @@
     height: var(--icon-button-height-large);
     width: var(--icon-button-height-large);
 
-    [class^="icon-"], [class*=" icon-"] {
+    [class^="icon-"], [class*=" icon-"],
+    .sd-icon-v2 {
         vertical-align: baseline !important;
         font-size: 2.4rem;
         height: 2.4rem;
@@ -440,7 +441,8 @@
     height: var(--icon-button-height-x-large);
     width: var(--icon-button-height-x-large);
 
-    [class^="icon-"], [class*=" icon-"] {
+    [class^="icon-"], [class*=" icon-"],
+    .sd-icon-v2 {
         vertical-align: baseline !important;
         font-size: 2.4rem;
         height: 2.4rem;

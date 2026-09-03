@@ -837,7 +837,8 @@ $sd-grid-item-shadow-activated: 0 0 0 2px var(--sd-colour-interactive--alpha-50)
         }
 
         [class^="icon-"],
-        [class*=" icon-"] {
+        [class*=" icon-"],
+        .sd-icon-v2 {
             color: var(--sd-colour-interactive);
             margin-inline-start: 8px;
         }

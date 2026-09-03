@@ -107,7 +107,8 @@ tags-input,
                 transition: background-color .2s ease-out, color .1s ease-out, opacity .1s ease-out;
                 margin-inline-end: -1rem;
 
-                [class^="icon-"], [class*=" icon-"] {
+                [class^="icon-"], [class*=" icon-"],
+                .sd-icon-v2 {
                     color: var(--color-text-muted);
                     font-size: 1.6rem;
                     flex-grow: 0;

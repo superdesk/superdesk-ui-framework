@@ -40,7 +40,8 @@ a.text-link {
 	}
 
 	[class^="icon-"],
-	[class*=" icon-"] {
+	[class*=" icon-"],
+	.sd-icon-v2 {
 		color: currentColor;
 		vertical-align: middle;
 		margin-inline-end: 0.3rem;

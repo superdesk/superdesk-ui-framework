@@ -85,7 +85,8 @@ $tag-label-palette: $tag-bg-colors !default;
         margin-inline-start: 0.8rem;
         margin-inline-end: -1rem;
 
-        [class^="icon-"], [class*=" icon-"] {
+        [class^="icon-"], [class*=" icon-"],
+        .sd-icon-v2 {
             color: var(--color-text-muted);
             font-size: 1.6rem;
             flex-grow: 0;
@@ -142,7 +143,8 @@ $tag-label-palette: $tag-bg-colors !default;
             margin-inline-start: 0.6rem;
             margin-inline-end: -0.9rem;
     
-            [class^="icon-"], [class*=" icon-"] {
+            [class^="icon-"], [class*=" icon-"],
+            .sd-icon-v2 {
                 --icon-size: 1.2rem;
                 font-size: var(--icon-size);
                 height: var(--icon-size);

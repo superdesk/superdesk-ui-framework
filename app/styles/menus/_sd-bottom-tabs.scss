@@ -41,7 +41,8 @@
             }
 
             [class^="icon-"],
-            [class*=" icon-"] {
+            [class*=" icon-"],
+            .sd-icon-v2 {
                 flex-shrink: 0;
                 color: inherit !important;
                 opacity: 0.75;

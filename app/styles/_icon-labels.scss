@@ -40,7 +40,8 @@ $icon-size--small: 1.2rem;
     cursor: default;
     line-height: 1;
 
-    [class^="icon-"], & [class*=" icon-"] {
+    [class^="icon-"], & [class*=" icon-"],
+    .sd-icon-v2 {
         color: $label-icon-color;
         margin-inline-end: .4rem;
         opacity: 1 !important;
@@ -55,7 +56,8 @@ $icon-size--small: 1.2rem;
     padding-inline: 1.2rem;
     gap: 4px;
 
-    [class^="icon-"], & [class*=" icon-"] {
+    [class^="icon-"], & [class*=" icon-"],
+    .sd-icon-v2 {
         margin-inline-end: .2rem;
         margin-inline-start: -4px;
         line-height: 1;
@@ -89,7 +91,8 @@ $icon-size--small: 1.2rem;
         }
 
         &.label-icon--large {
-            [class^="icon-"], & [class*=" icon-"] {
+            [class^="icon-"], & [class*=" icon-"],
+            .sd-icon-v2 {
                 margin-inline-start: -4px;
                 height: $icon-size--large;
                 width: $icon-size--large;
@@ -99,7 +102,8 @@ $icon-size--small: 1.2rem;
         }
 
         &.label-icon--small {
-            [class^="icon-"], & [class*=" icon-"] {
+            [class^="icon-"], & [class*=" icon-"],
+            .sd-icon-v2 {
                 margin-inline-start: -3px;
                 height: $icon-size--small;
                 width: $icon-size--small;

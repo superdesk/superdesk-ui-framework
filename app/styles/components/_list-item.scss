@@ -359,7 +359,8 @@ $sd-ListItem-column-border: var(--color-line-x-light);
 .sd-list-item {
     time {
         [class^="icon-"],
-        [class*=" icon-"] {
+        [class*=" icon-"],
+        .sd-icon-v2 {
             vertical-align: top;
             margin-inline-end: 0.2rem;
         }
