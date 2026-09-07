@@ -388,7 +388,7 @@ export class CoreLayout extends React.Component<IProps, IState> {
                 {!this.state.fullEditor && !this.state.rightPanel && (
                     <Layout.LayoutContainer>
                         <Layout.HeaderPanel>
-                            <SubNav>
+                            <SubNav boxed={true} color="transparent" className="my-0 ps-0-5">
                                 <SearchBar placeholder="Search media"></SearchBar>
                                 <ButtonGroup align="end" spaces="no-space">
                                     <Dropdown
@@ -478,7 +478,7 @@ export class CoreLayout extends React.Component<IProps, IState> {
                                     </Dropdown>
                                 </ButtonGroup>
                             </SubNav>
-                            <SubNav>
+                            <SubNav boxed={true} color="faded" className="mb-0">
                                 <ButtonGroup align="start">
                                     <NavButton icon="filter-large" onClick={this.handleFilter} />
                                 </ButtonGroup>
