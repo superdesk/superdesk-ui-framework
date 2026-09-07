@@ -21,6 +21,8 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
+type RenderStory = Omit<Story, 'args'> & Partial<Pick<Story, 'args'>>;
+
 const themeOptions = [
     {label: 'Light', value: 'light', iconV2: 'sun'},
     {label: 'Dark', value: 'dark', iconV2: 'moon'},
@@ -30,7 +32,7 @@ const themeOptions = [
 export const Playground: Story = {
     args: {
         value: 'light',
-        options: themeOptions.map(({label, value}) => ({label, value})),
+        options: themeOptions,
         onChange: () => undefined,
     },
     render: (args) => {
@@ -68,3 +70,38 @@ export const SegmentedWithGroupLabel: Story = {
         return <RadioButtonGroup {...args} value={value} onChange={setValue} />;
     },
 };
+
+const fileTypeOptions = [
+    {label: 'Picture', value: 'picture', icon: 'picture', labelHidden: true},
+    {label: 'Video', value: 'video', icon: 'video', labelHidden: true},
+    {label: 'Audio', value: 'audio', icon: 'audio', labelHidden: true},
+];
+
+const IconsExample = () => {
+    const [theme, setTheme] = React.useState('light');
+    const [fileType, setFileType] = React.useState('picture');
+
+    return (
+        <div className="d-flex flex-col gap-2">
+            <RadioButtonGroup value={theme} onChange={setTheme} options={themeOptions} />
+            <RadioButtonGroup value={fileType} onChange={setFileType} options={fileTypeOptions} />
+        </div>
+    );
+};
+
+export const Icons = {
+    name: 'Icons',
+    render: () => <IconsExample />,
+    parameters: {
+        controls: {disable: true},
+        docs: {
+            description: {
+                story:
+                    'Options take either `iconV2`, a sprite symbol id, or `icon`, a legacy name resolved ' +
+                    'against the sprite and falling back to the icon font. The second row sets ' +
+                    '`labelHidden`, which leaves the icon on its own — the label stays for screen readers ' +
+                    'and appears as a tooltip on hover.',
+            },
+        },
+    },
+} satisfies RenderStory;

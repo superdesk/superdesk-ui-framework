@@ -1,14 +1,16 @@
 import * as React from 'react';
 import classNames from 'classnames';
 import {FormLabel} from '../Form/FormLabel';
+import {Icon} from '../Icon';
 import {IconV2} from '../IconV2';
+import {Tooltip} from '../Tooltip';
 import {SegmentedIndicator, useSegmentedIndicator} from './SegmentedIndicator';
 
 interface ISegmentedOption {
     label: string;
     value: string;
-    icon?: string;
-    iconV2?: string;
+    icon?: string; // legacy name, resolved against the sprite and falling back to the icon font
+    iconV2?: string; // sprite icon (IconV2)
     labelHidden?: boolean;
     disabled?: boolean;
 }
@@ -50,7 +52,7 @@ export function SegmentedRadioGroup(props: IProps) {
                 const isActive = item.value === props.value;
                 const showLabel = !item.labelHidden || (!item.icon && !item.iconV2);
 
-                return (
+                const option = (
                     <span className="sd-segmented-control__item-wrap" key={index}>
                         <input
                             type="radio"
@@ -75,12 +77,19 @@ export function SegmentedRadioGroup(props: IProps) {
                             {item.iconV2 != null ? (
                                 <IconV2 name={item.iconV2} className="sd-segmented-control__item-icon" />
                             ) : item.icon != null ? (
-                                <i className={`sd-segmented-control__item-icon icon-${item.icon}`} aria-hidden="true" />
+                                <Icon
+                                    name={item.icon}
+                                    className="sd-segmented-control__item-icon"
+                                    ariaHidden={true}
+                                />
                             ) : null}
                             {showLabel ? <span className="sd-segmented-control__item-label">{item.label}</span> : null}
                         </label>
                     </span>
                 );
+
+                // The text is there for screen readers only, so sighted users need it on hover instead.
+                return showLabel ? option : <Tooltip text={item.label} key={index}>{option}</Tooltip>;
             })}
         </div>
     );

@@ -2,13 +2,16 @@ import * as React from 'react';
 import classNames from 'classnames';
 import nextId from 'react-id-generator';
 import {FormLabel} from './Form/FormLabel';
+import {Icon} from './Icon';
+import {IconV2} from './IconV2';
 import {SegmentedRadioGroup} from './Segmented/SegmentedRadioGroup';
+import {Tooltip} from './Tooltip';
 
 interface IOption {
     label: string;
     value: string;
-    icon?: string; // legacy icon font (to be deprecated); kept for existing consumers
-    iconV2?: string; // sprite icon (IconV2), used by the segmented variant
+    icon?: string; // legacy name, resolved against the sprite and falling back to the icon font
+    iconV2?: string; // sprite icon (IconV2)
     labelHidden?: boolean;
     disabled?: boolean;
 }
@@ -46,6 +49,65 @@ export class RadioButtonGroup extends React.Component<IProps> {
         if (this.props.disabled !== true && item.disabled !== true) {
             this.props.onChange(item.value);
         }
+    }
+
+    renderOption(item: IOption, index: number, tabindex: number | undefined, testAttributes: boolean) {
+        const hasIcon = item.icon != null || item.iconV2 != null;
+
+        // The text is there for screen readers only, so sighted users need it on hover instead.
+        const iconOnly = item.labelHidden === true && hasIcon;
+
+        // `Icon` resolves the legacy name against the sprite and renders the icon font only for
+        // the names it has no symbol for.
+        const icon = (() => {
+            if (item.iconV2 != null) {
+                return <IconV2 name={item.iconV2} />;
+            }
+
+            if (item.icon != null) {
+                return <Icon name={item.icon} ariaHidden={true} />;
+            }
+
+            return null;
+        })();
+
+        const option = (
+            <span
+                className="sd-check-button sd-check-button--native"
+                key={index}
+                tabIndex={tabindex === undefined ? undefined : -1}
+            >
+                <input
+                    type="radio"
+                    className="sd-check-button__input"
+                    id={this.htmlId + index}
+                    tabIndex={tabindex}
+                    name={this.htmlId}
+                    onChange={() => this.handleChange(item)}
+                    disabled={this.props.disabled || item.disabled}
+                    required={this.props.required}
+                    checked={item.value === this.props.value}
+                />
+                <label
+                    className="sd-check-button__text-label"
+                    htmlFor={this.htmlId + index}
+                    aria-label={item.labelHidden ? item.label : undefined}
+                    data-test-id={testAttributes ? 'item' : undefined}
+                    data-test-value={testAttributes ? item.label : undefined}
+                >
+                    {icon}
+                    {!item.labelHidden || !hasIcon ? (
+                        <span className="sd-check-button__text-label-inner">{item.label}</span>
+                    ) : null}
+                </label>
+            </span>
+        );
+
+        if (iconOnly) {
+            return <Tooltip text={item.label} key={index}>{option}</Tooltip>;
+        }
+
+        return option;
     }
 
     render() {
@@ -87,37 +149,9 @@ export class RadioButtonGroup extends React.Component<IProps> {
                         data-test-id={this.props['data-test-id']}
                         data-test-value={selectedOption == null ? undefined : selectedOption.label}
                     >
-                        {this.props.options.map((item: any, index: number) => (
-                            <span
-                                className="sd-check-button sd-check-button--native"
-                                key={index}
-                                tabIndex={this.props.tabindex === undefined ? undefined : -1}
-                            >
-                                <input
-                                    type="radio"
-                                    className="sd-check-button__input"
-                                    id={this.htmlId + index}
-                                    tabIndex={this.props.tabindex}
-                                    name={this.htmlId}
-                                    onChange={() => this.handleChange(item)}
-                                    disabled={this.props.disabled || item.disabled}
-                                    required={this.props.required}
-                                    checked={item.value === this.props.value}
-                                />
-                                <label
-                                    className="sd-check-button__text-label"
-                                    htmlFor={this.htmlId + index}
-                                    aria-label={item.labelHidden ? item.label : undefined}
-                                    data-test-id="item"
-                                    data-test-value={item.label}
-                                >
-                                    {item.icon ? <i className={`icon-${item.icon}`} aria-hidden="true" /> : null}
-                                    {!item.labelHidden || !item.icon ? (
-                                        <span className="sd-check-button__text-label-inner">{item.label}</span>
-                                    ) : null}
-                                </label>
-                            </span>
-                        ))}
+                        {this.props.options.map((item, index) =>
+                            this.renderOption(item, index, this.props.tabindex, true),
+                        )}
                     </div>
                 ) : null}
                 {this.props.group?.groupLabel ? (
@@ -128,31 +162,9 @@ export class RadioButtonGroup extends React.Component<IProps> {
                     >
                         <FormLabel forId={this.htmlId + 'group'} text={this.props.group.groupLabel} />
                         <div role="radiogroup" id={this.htmlId + 'group'} className={classes}>
-                            {this.props.options.map((item: any, index: number) => (
-                                <span className="sd-check-button sd-check-button--native" key={index} tabIndex={-1}>
-                                    <input
-                                        type="radio"
-                                        className="sd-check-button__input"
-                                        id={this.htmlId + index}
-                                        tabIndex={0}
-                                        name={this.htmlId}
-                                        onChange={() => this.handleChange(item)}
-                                        disabled={this.props.disabled || item.disabled}
-                                        required={this.props.required}
-                                        checked={item.value === this.props.value}
-                                    />
-                                    <label
-                                        className="sd-check-button__text-label"
-                                        htmlFor={this.htmlId + index}
-                                        aria-label={item.labelHidden ? item.label : undefined}
-                                    >
-                                        {item.icon ? <i className={`icon-${item.icon}`} aria-hidden="true" /> : null}
-                                        {!item.labelHidden || !item.icon ? (
-                                            <span className="sd-check-button__text-label-inner">{item.label}</span>
-                                        ) : null}
-                                    </label>
-                                </span>
-                            ))}
+                            {this.props.options.map((item, index) =>
+                                this.renderOption(item, index, 0, false),
+                            )}
                         </div>
                     </div>
                 ) : null}
