@@ -133,6 +133,7 @@ describe('icon size translation', () => {
     it('rounds sprite sizes back onto the two the icon font has', () => {
         assert.strictEqual(getLegacyIconSize('x-small'), 'small');
         assert.strictEqual(getLegacyIconSize('small'), 'small');
+        assert.strictEqual(getLegacyIconSize('small-medium'), 'small');
         assert.strictEqual(getLegacyIconSize('medium'), 'big');
         assert.strictEqual(getLegacyIconSize('large'), 'big');
         assert.strictEqual(getLegacyIconSize('x-large'), 'big');

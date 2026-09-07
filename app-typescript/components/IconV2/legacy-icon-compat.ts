@@ -74,7 +74,7 @@ const LEGACY_ICON_TO_SPRITE: {[legacyName: string]: string} = {
     dashboard: 'layout-dashboard',
     descending: 'arrow-down-wide-narrow',
     dots: 'ellipsis',
-    'dots-vertical': 'ellipsis',
+    'dots-vertical': 'ellipsis-vertical',
     download: 'download',
     'download-alt': 'cloud-download',
     'edit-line': 'pencil-line',
@@ -302,8 +302,10 @@ export function getSpriteIconSize(size: ILegacyIconSize): ISpriteIconSize {
 
 /**
  * The inverse, for components that took sprite sizes but still need to render the icon font when
- * a name has no sprite equivalent. The font only has two sizes, so this rounds.
+ * a name has no sprite equivalent. The font only has two sizes, so this rounds. `small-medium`
+ * sits exactly between them and rounds down, so the fallback never outgrows the space the sprite
+ * size was laid out for.
  */
 export function getLegacyIconSize(size: ISpriteIconSize): ILegacyIconSize {
-    return size === 'x-small' || size === 'small' ? 'small' : 'big';
+    return size === 'x-small' || size === 'small' || size === 'small-medium' ? 'small' : 'big';
 }

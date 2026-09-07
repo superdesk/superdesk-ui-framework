@@ -31,7 +31,7 @@ const SCALE_TO_SPRITE_SIZE: {[scale: string]: NonNullable<IIconV2Props['size']>}
  * equivalent. Every name in the font maps today, so the fallback is reached only by names from
  * outside it — extensions, and icons persisted before a rename.
  *
- * Prefer `IconV2` in new code: it takes sprite symbol ids directly and offers five sizes against
+ * Prefer `IconV2` in new code: it takes sprite symbol ids directly and offers six sizes against
  * the two this component inherited from the font.
  */
 export class Icon extends React.PureComponent<IIconProps> {

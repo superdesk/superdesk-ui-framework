@@ -5,6 +5,7 @@ import {isSpriteSymbol} from './legacy-icon-compat';
 const iconSizes = {
     'x-small': 12,
     'small': 16,
+    'small-medium': 20,
     'medium': 24,
     'large': 32,
     'x-large': 48,

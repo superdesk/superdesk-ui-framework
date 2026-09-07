@@ -347,15 +347,13 @@
     width: var(--icon-button-height-medium);
     border-radius: var(--radius-full);
     background-color: transparent;
-    opacity: 0.75;
-    background-color: hsla(214, 13%, 55%, 0);
-    color: var(--color-icon-default);
+    color: var(--color-text-default);
     text-decoration: none;
     cursor: pointer;
     flex-shrink: 0;
 
     [class^="icon-"], [class*=" icon-"], .sd-icon-v2 {
-        color: var(--color-icon-default) !important;
+        color: var(--color-text-default) !important;
         vertical-align: baseline !important;
         pointer-events: none;
     }
@@ -365,7 +363,6 @@
     }
 
     &:hover {
-        opacity: 1;
         text-decoration: none;
         background-color: var(--color-surface-faded-translucent);
     }
@@ -374,14 +371,10 @@
         opacity: 1;
         background-color: var(--color-surface-faded-translucent);
         outline: 1px solid var(--color-interactive-highlight);
-
-        [class^="icon-"], [class*=" icon-"], .sd-icon-v2 {
-            opacity: 1;
-        }
     }
 
     &:active {
-        opacity: 1;
+
         background-color: var(--color-surface-faded-translucent);
         box-shadow: inset 0 0 0 3px var(--color-surface-deep);
 
@@ -736,7 +729,7 @@
         }
     }
 
-    i {
+    i, .sd-icon-v2 {
         position: absolute;
         z-index: 1;
         display: block;
@@ -746,7 +739,7 @@
         inset-inline-end: auto;
         margin-inline-start: -0.8rem;
         opacity: 1 !important;
-        color: hsl(0, 0%, 100%) !important;
+        color: var(--color-text-ondark);
         line-height: 1.6rem !important;
     }
 }

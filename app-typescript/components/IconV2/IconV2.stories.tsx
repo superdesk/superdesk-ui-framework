@@ -21,7 +21,7 @@ const meta = {
         name: {control: 'select', options: iconNames, description: 'Icon name (matches filename without .svg extension)'},
         size: {
             control: 'select',
-            options: ['x-small', 'small', 'medium', 'large', 'x-large'],
+            options: ['x-small', 'small', 'small-medium', 'medium', 'large', 'x-large'],
             description: 'Icon size',
             table: {defaultValue: {summary: 'small'}},
         },
@@ -48,7 +48,7 @@ export const Sizes = {
         const name = iconNames[0] ?? 'arrow-right';
         return (
             <div className="d-flex gap-3 items-center flex-wrap">
-                {(['x-small', 'small', 'medium', 'large', 'x-large'] as const).map((size) => (
+                {(['x-small', 'small', 'small-medium', 'medium', 'large', 'x-large'] as const).map((size) => (
                     <div key={size} className="d-flex flex-col items-center gap-1">
                         <IconV2 name={name} size={size} ariaLabel={`${name} ${size}`} />
                         <span className="text-xs">{size}</span>
@@ -61,7 +61,8 @@ export const Sizes = {
         controls: {disable: true},
         docs: {
             description: {
-                story: 'All five size variants: x-small (12px), small (16px), medium (24px), large (32px), x-large (48px).',
+                story: 'All six size variants: x-small (12px), small (16px), small-medium (20px), medium (24px), '
+                    + 'large (32px), x-large (48px).',
             },
         },
     },
