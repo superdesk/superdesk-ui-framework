@@ -60,6 +60,11 @@ const meta = {
                 defaultValue: {summary: 'false'},
             },
         },
+        className: {
+            control: 'text',
+            description:
+                'Additional CSS classes appended to the group. Use the spacing utilities (`p-*`, `m-*`, `px-*`, `mb-*`, etc.) for extra padding and margin.',
+        },
     },
 } satisfies Meta<typeof ButtonGroup>;
 

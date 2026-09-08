@@ -170,9 +170,9 @@ export default class ButtonGroupsDoc extends React.Component {
                     <Prop
                         name="spaces"
                         isRequired={false}
-                        type="comfort | compact | no-space"
+                        type="comfort | compact | loose | no-space"
                         default="comfort"
-                        description="Space (gap) between buttons: comfort (default), compact and no-space."
+                        description="Space (gap) between buttons: comfort (default), compact, loose and no-space."
                     />
                     <Prop
                         name="align"
@@ -194,6 +194,13 @@ export default class ButtonGroupsDoc extends React.Component {
                         type="boolean"
                         default="false"
                         description="For nested ButtonGroups. Set to true for a ButtonGroup nested inside a parent ButtonGroup."
+                    />
+                    <Prop
+                        name="className"
+                        isRequired={false}
+                        type="string"
+                        default="undefined"
+                        description="Additional CSS classes appended to the group. Use the spacing utilities (p-*, m-*, px-*, mb-*, etc.) for extra padding and margin."
                     />
                 </PropsList>
 
