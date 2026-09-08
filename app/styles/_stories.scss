@@ -94,3 +94,18 @@
 .sd-stories-icon-workflow {
     max-inline-size: 720px;
 }
+// ── AI assistant story ───────────────────────────────────────────────────────
+// Stands in for the assistant panel: a fixed-width, full-height column.
+
+.sd-stories-ai-assistant {
+    inline-size: var(--assistant-panel-width);
+    block-size: 70vh;
+    border: 1px solid var(--color-line-light);
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+}
+
+.sd-stories-ai-assistant.sd-stories-ai-assistant--wide {
+    inline-size: 100%;
+    max-inline-size: var(--width__container--large);
+}

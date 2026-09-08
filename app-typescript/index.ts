@@ -98,6 +98,16 @@ export {CreateButton} from './components/CreateButton';
 export {SearchBar} from './components/SearchBar';
 export type {ISearchBarHandle} from './components/SearchBar';
 export {OverflowStack} from './components/OverflowStack/OverflowStack';
+
+export {
+    AiAssistant,
+    AiAssistantHeader,
+    AiAssistantThread,
+    AiAssistantMessage,
+    AiAssistantComposer,
+    AiAssistantModelPicker,
+} from './components/AiAssistant';
+export type {IAssistantModel, IAssistantProvider} from './components/AiAssistant';
 export {WithSizeObserver} from './components/WithSizeObserver';
 export {SvgIconIllustration} from './components/SvgIconIllustration';
 export {IllustrationButton} from './components/IllustrationButton';

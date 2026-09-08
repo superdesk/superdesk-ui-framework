@@ -30,6 +30,7 @@ import {RundownEditor} from './RundownEditor';
 import {ContentList} from '../../../../app-typescript/components/Lists/ContentList';
 import {TableList} from '../../../../app-typescript/components/Lists/TableList';
 import {SearchBar} from './components/Index';
+import {AiAssistantDemo} from './components/AiAssistantDemo';
 
 interface IProps {
     children?: React.ReactNode;
@@ -44,6 +45,7 @@ interface IState {
     theme: 'dark' | 'light' | string;
     mainMenuOpen: boolean;
     notificationsOpen: boolean;
+    assistantPanelOpen: boolean;
     botNavArray: any;
     itemType: string;
     dropDownState: string;
@@ -77,6 +79,7 @@ export class CoreLayout extends React.Component<IProps, IState> {
             theme: 'light-ui',
             mainMenuOpen: false,
             notificationsOpen: false,
+            assistantPanelOpen: false,
             botNavArray: [
                 {
                     icon: 'photo',
@@ -175,6 +178,7 @@ export class CoreLayout extends React.Component<IProps, IState> {
 
         this.handleMainMenu = this.handleMainMenu.bind(this);
         this.handleNotifications = this.handleNotifications.bind(this);
+        this.handleAssistantPanel = this.handleAssistantPanel.bind(this);
         this.handleDelete = this.handleDelete.bind(this);
         this.handleFilter = this.handleFilter.bind(this);
         this.handlePreview = this.handlePreview.bind(this);
@@ -191,6 +195,12 @@ export class CoreLayout extends React.Component<IProps, IState> {
     handleNotifications() {
         this.setState((state) => ({
             notificationsOpen: !state.notificationsOpen,
+        }));
+    }
+
+    handleAssistantPanel() {
+        this.setState((state) => ({
+            assistantPanelOpen: !state.assistantPanelOpen,
         }));
     }
 
@@ -290,13 +300,28 @@ export class CoreLayout extends React.Component<IProps, IState> {
                     </Layout.MainMenu>
                 }
                 topMenu={
-                    <NavButton
-                        badgeValue="6"
-                        icon="bell"
-                        text="Show notifications"
-                        onClick={this.handleNotifications}
-                    />
+                    <>
+                    <ButtonGroup align="end" spaces="no-space" className="me-0-5">
+                        <NavButton
+                            badgeValue="6"
+                            icon="bell"
+                            text="Show notifications"
+                            onClick={this.handleNotifications}
+                        />
+                        <IconButton
+                            iconV2={this.state.assistantPanelOpen ? 'panel-right-close' : 'panel-right'}
+                            ariaValue={this.state.assistantPanelOpen ? 'Close assistant panel' : 'Open assistant panel'}
+                            toolTipFlow="left"
+                            onClick={this.handleAssistantPanel}
+                        />
+
+                    </ButtonGroup>
+
+                    </>
                 }
+                assistantPanelId="assistant-panel"
+                assistantPanelOpen={this.state.assistantPanelOpen}
+                assistantPanel={<AiAssistantDemo />}
                 footer={
                     <>
                         <Layout.BottomBarAction onClick={() => false} />

@@ -39,6 +39,11 @@ interface IMenu {
     children: React.ReactNode;
     onChange?(event?: any): void;
     maxHeight?: number;
+    /**
+     * The menu is portaled to the body, so it cannot inherit a theme from the element that opened
+     * it. Set this when the toggle sits on a surface whose theme differs from the page.
+     */
+    theme?: 'light' | 'dark';
 }
 
 const DROPDOWN_ID_CONTAINER = 'sd-dropdown-constainer';
@@ -61,7 +66,7 @@ function ensureDropdownContainer(): HTMLElement {
     return placeholder;
 }
 
-export const Dropdown = ({items, header, footer, children, align, onChange, maxHeight}: IMenu) => {
+export const Dropdown = ({items, header, footer, children, align, onChange, maxHeight, theme}: IMenu) => {
     const [zIndex] = React.useState(getNextZIndex);
     const [open, setOpen] = React.useState(false);
     const [container, setContainer] = React.useState<HTMLElement | null>(null);
@@ -182,9 +187,18 @@ export const Dropdown = ({items, header, footer, children, align, onChange, maxH
             ...(maxHeight != null ? {maxHeight, overflowY: 'auto' as const} : {}),
         };
 
+        const themeAttribute = theme == null ? undefined : `${theme}-ui`;
+
         if (header == null && footer == null) {
             return (
-                <ul className="dropdown__menu" id={menuID} role="menu" ref={setMenuRef} style={menuStyle}>
+                <ul
+                    className="dropdown__menu"
+                    id={menuID}
+                    role="menu"
+                    ref={setMenuRef}
+                    style={menuStyle}
+                    data-theme={themeAttribute}
+                >
                     {items.map(each)}
                 </ul>
             );
@@ -197,6 +211,7 @@ export const Dropdown = ({items, header, footer, children, align, onChange, maxH
                 role="menu"
                 ref={setMenuRef}
                 style={menuStyle}
+                data-theme={themeAttribute}
             >
                 {header != null && <ul className="dropdown__menu-header">{header.map(each)}</ul>}
                 <ul className="dropdown__menu-body">{items.map(each)}</ul>
