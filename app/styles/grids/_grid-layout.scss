@@ -906,12 +906,11 @@ $planningEditor-width: 53rem;
     overflow-y: auto;
 }
 
-// main page structure - top bar, slide-in main navigation, content area and footer (open items bar).
-.sd-page-grid,
-.sd-page-grid--test {
+// main page structure - top bar, slide-in main navigation, content area, slide-in assistant panel and footer (open items bar).
+.sd-app-shell {
     margin: 0;
     display: grid;
-    grid-template-columns: [slideInNavigation] auto [contentContainer] 1fr [notificationPanel] 0;
+    grid-template-columns: [slideInNavigation] auto [contentContainer] 1fr [assistantPanel] auto [notificationPanel] 0;
     grid-template-rows: [mainToolbar] 4.8rem [contentContainer] 1fr [footerBar] auto;
     grid-gap: 0;
     height: 100vh;
@@ -1041,6 +1040,38 @@ $planningEditor-width: 53rem;
         z-index: 2;
         position: relative;
         width: 0;
+    }
+
+    // Slide-in panel on the trailing edge. Mirrors .sd-main-menu, opening from the opposite side:
+    // the cell is sized by its inner element, so the content column reflows instead of being overlapped.
+    .sd-assistant-panel {
+        grid-column: assistantPanel;
+        grid-row: 1/-1;
+        background-color: var(--color-surface-base);
+        display: grid;
+        grid-template-columns: 1fr;
+        grid-template-rows: 1fr;
+
+        .sd-assistant-panel__inner {
+            display: grid;
+            background-color: var(--color-surface-base);
+            grid-template-columns: 1fr;
+            grid-template-rows: 1fr;
+            width: 0;
+            overflow: hidden;
+            transition: opacity ease-in-out 0.2s, width ease-in-out 0.1s;
+            opacity: 0;
+            border-radius: var(--radius-xl);
+        }
+
+        &.sd-assistant-panel--open {
+            .sd-assistant-panel__inner {
+                width: var(--assistant-panel-width);
+                opacity: 1;
+                margin: var(--space-0-5);
+                border:1px solid var(--color-line-light);
+            }
+        }
     }
 
     .bottom-bar,

@@ -1046,8 +1046,9 @@ pre.prettyprint {
     margin: 0;
 }
 
-.docs-page__full-width-helper {
-    /* helps to override some docs page containers in full width layouts */
+.docs-page .sd-app-shell {
+    /* the app shell is a grid item of .docs-page; break it out of the content column
+       so full width layouts span the viewport */
     width: 100vw;
 }
 

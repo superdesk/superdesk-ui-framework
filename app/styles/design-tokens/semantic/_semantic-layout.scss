@@ -13,4 +13,6 @@
     --subnav-height: calc(var(--base-increment) * 6); // 48px
     --sidebar-menu-width: calc(var(--base-increment) * 6); // 48px
     --main-menu-width: calc(var(--base-increment) * 37.5); // 300px
+    // Override on .sd-app-shell to resize a single instance — that is the hook a splitter drives.
+    --assistant-panel-width: calc(var(--base-increment) * 50); // 400px
 }
