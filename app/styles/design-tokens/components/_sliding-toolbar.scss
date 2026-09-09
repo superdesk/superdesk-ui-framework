@@ -1,0 +1,31 @@
+// Sliding toolbar component tokens.
+// Source: app/styles/_mixins.scss (sliding-toolbar mixin), app/styles/components/_subnav.scss
+//
+// The bar slides over the subnav it is mounted in and takes that subnav's box,
+// so its height, radius and inline padding track the bar it covers.
+
+// Structure does not follow the theme, so it is declared once on the root.
+
+:root {
+    // --- Structure ---
+    --sliding-toolbar-height: var(--nav-height);
+    --sliding-toolbar-radius: var(--radius-lg);
+    --sliding-toolbar-padding-inline: var(--space-2);
+}
+
+// Repeated under every theme selector on purpose: a `var()` inside a custom
+// property is substituted on the element that declares it, so a `:root`-only
+// alias would resolve against `<html>` once and inherit that fixed colour into
+// every subtree. Theme scoping here is applied on descendants
+// (`<div data-theme="dark-ui">`), so the alias has to be re-declared at each
+// scope for the surface tokens to re-resolve.
+
+:root,
+[data-theme="dark-ui"],
+.dark-ui {
+    // --- Colour ---
+    // The bar marks a selection, so it paints the selected-item surface and
+    // rings itself with the interactive highlight rather than a neutral line.
+    --sliding-toolbar-color-bg: var(--color-item-bg-selected);
+    --sliding-toolbar-color-outline: var(--color-interactive-highlight);
+}
