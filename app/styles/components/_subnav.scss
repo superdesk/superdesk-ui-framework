@@ -76,7 +76,9 @@
 
 .subnav--absolute {
     position: absolute;
-    inset-block-start:48px;
+    // Sits at the top of its positioned container. It used to carry a hardcoded 48px to clear a
+    // top menu, which is the page layout's job, not the component's.
+    inset-block-start: 0;
     inset-inline-start:0;
     inset-inline-end:0;
 }
