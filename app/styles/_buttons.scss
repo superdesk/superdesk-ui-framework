@@ -696,6 +696,7 @@
     justify-content: center;
     border: none;
     border-radius: var(--radius-lg);
+    color: var(--color-text-ondark);
 
     .circle {
         display: inline-block;
@@ -706,7 +707,7 @@
         padding: 0;
         border-radius: 50%;
         background-color: var(--sd-colour-interactive);
-        color: hsl(0, 0%, 100%);
+        color: var(--color-text-ondark);
         position: relative;
         transition: all 0.2s ease;
     }
