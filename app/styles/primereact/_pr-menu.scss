@@ -59,5 +59,10 @@
     .p-menuitem-icon {
         margin-inline-end: var(--menu-item-gap);
         color: var(--color-icon-default);
+
+        // Sprite icons sit inside the label text rather than beside it.
+        &.sd-icon-v2 {
+            vertical-align: middle;
+        }
     }
 }

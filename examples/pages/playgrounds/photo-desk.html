@@ -58,13 +58,13 @@
         <div id="leftContent"  ng-init="darkUI = true; gridView = true" class="sd-page-content__content-block sd-page-content__content-block--main" ng-class="{'open-filters': leftFilterOpen, 'open-preview': leftPreviewOpen}">
             <!-- left content -->
             <div class="subnav">
-                <div class="subnav__sliding-toolbar" ng-show="select1 || select2 || select3 || select4 || select5 || select6 || select7 || select8">
-                    <div class="sliding-toolbar__inner">
-                        <a class="btn" ng-click="select1 = false; select2 = false; select3 = false; select4 = false; select5 = false; select6 = false; select7 = false; select8 = false">Cancel</a>
-                        <span class="sliding-toolbar__info-text">1 item selected</span>
+                <div class="sliding-toolbar" ng-show="select1 || select2 || select3 || select4 || select5 || select6 || select7 || select8">
+                    <a class="btn" ng-click="select1 = false; select2 = false; select3 = false; select4 = false; select5 = false; select6 = false; select7 = false; select8 = false">Cancel</a>
+                    <span class="sliding-toolbar__info-text">1 item selected</span>
+                    <div class="sliding-toolbar__right">
+                        <a class="btn btn--primary" ng-click="openModal('imageModal'); multiEdit = true; select1 = false; select2 = false; select3 = false; select4 = false; select5 = false; select6 = false; select7 = false; select8 = false; select11 = true; select12 = true; select13 = true; select14 = true">Edit metadata</a>
+                        <a class="btn btn--alert"><i class="icon-trash"></i>Delete</a>
                     </div>
-                    <a class="btn btn--primary" ng-click="openModal('imageModal'); multiEdit = true; select1 = false; select2 = false; select3 = false; select4 = false; select5 = false; select6 = false; select7 = false; select8 = false; select11 = true; select12 = true; select13 = true; select14 = true">Edit metadata</a>
-                    <a class="btn btn--alert"><i class="icon-trash"></i>Delete</a>
                 </div>
                 
                 <div class="dropdown" dropdown>
@@ -919,9 +919,10 @@
     <div sd-modal data-model="imageModal" class="modal--fullscreen" ng-init="showMetadata = true" data-theme="dark-ui">
         <div class="modal__header modal__header--flex">
             <div class="modal__sliding-toolbar" ng-show="!contentChanged">
-                <div class="sliding-toolbar__inner"></div>
-                <a class="btn" ng-click="contentChanged = true">Cancel</a>
-                <a class="btn btn--primary" ng-click="contentChanged = true">Save</a>
+                <div class="sliding-toolbar__right">
+                    <a class="btn" ng-click="contentChanged = true">Cancel</a>
+                    <a class="btn btn--primary" ng-click="contentChanged = true">Save</a>
+                </div>
             </div>
             <h3 class="modal__heading modal__heading--no-grow">Details</h3>
             <div class="modal__header-buttons  modal__header-buttons--center modal__header-element-grow button-nav" ng-init="nav = 'view'">

@@ -125,7 +125,7 @@
 // with the cursor position (scoping it to all rows caused the phantom-row flicker).
 .form-layout-editor__row:not(.form-layout-editor__row--phantom) .form-layout-editor__row-items {
     > [data-rbd-placeholder-context-id] {
-        border-left: 3px solid var(--sd-colour-interactive) !important;
+        border-left: 3px solid var(--color-interactive-default) !important;
         background: transparent !important;
         min-width: 6px !important;
         max-width: 6px !important;
@@ -392,6 +392,6 @@
 
     &:hover::after,
     &--active::after {
-        background-color: var(--sd-colour-interactive);
+        background-color: var(--color-interactive-default);
     }
 }

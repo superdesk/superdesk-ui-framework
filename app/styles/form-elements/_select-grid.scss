@@ -43,7 +43,7 @@
     }
 
     &:focus {
-        outline: 2px solid var(--sd-colour-interactive);
+        outline: 2px solid var(--color-interactive-default);
         outline-offset: -2px;
     }
 }

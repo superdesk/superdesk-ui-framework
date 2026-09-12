@@ -181,11 +181,13 @@ interface IPropsSlidingToolbar {
 
 class PanelHeaderSlidingToolbar extends React.PureComponent<IPropsSlidingToolbar> {
     render() {
-        const classes = classNames('subnav__sliding-toolbar', {
-            'subnav__sliding-toolbar--right': this.props.right,
-        });
-
-        return <div className={classes}>{this.props.children}</div>;
+        return (
+            <div className="sliding-toolbar">
+                {this.props.right === true
+                    ? <div className="sliding-toolbar__right">{this.props.children}</div>
+                    : this.props.children}
+            </div>
+        );
     }
 }
 

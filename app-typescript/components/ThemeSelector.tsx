@@ -47,7 +47,7 @@ export class ThemeSelector extends React.Component<IProps> {
                                     <path d="m0 0h156v94h-156z" fill="var(--color-surface-muted)" />
                                     <circle cx="144" cy="33" fill="var(--color-text-subdued)" r="4" />
                                     <rect
-                                        fill="var(--sd-colour-interactive)"
+                                        fill="var(--color-interactive-default)"
                                         height="15"
                                         rx="2"
                                         width="58"
@@ -81,7 +81,7 @@ export class ThemeSelector extends React.Component<IProps> {
                                         <rect height="4" rx="2" width="23" x="43" y="31" />
                                     </g>
                                     <path d="m0 22h22v72h-22z" fill="var(--sidebar-menu-color-bg-1)" />
-                                    <circle cx="11" cy="52" fill="var(--sd-colour-interactive)" r="6" />
+                                    <circle cx="11" cy="52" fill="var(--color-interactive-default)" r="6" />
                                     <g fill="var(--color-icon-default)" opacity=".75">
                                         <circle cx="11" cy="34" r="6" />
                                         <circle cx="11" cy="70" r="6" />

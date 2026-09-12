@@ -27,6 +27,10 @@
     --subnav-divider-width-md: var(--space-2);
     --subnav-divider-width-lg: var(--space-3);
     --subnav-divider-width-xl: var(--space-4);
+
+    // --- Nav button ---
+    // Sprite icon size inside `.sd-navbtn` and `.navbtn`.
+    --navbutton-icon-size: 20px;
 }
 
 // The identical block is repeated under every theme selector on purpose. A

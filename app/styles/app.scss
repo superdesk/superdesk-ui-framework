@@ -122,6 +122,13 @@
 // Publisher specific
 @use 'publisher-styles';
 
+// Icon masks
+@use 'icon-mask';
+
+:root {
+    @include icon-mask.custom-properties;
+}
+
 
 
 // Prime React

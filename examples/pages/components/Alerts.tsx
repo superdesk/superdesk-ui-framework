@@ -268,6 +268,13 @@ export default class AlertDoc extends React.Component {
                         description="Setting to true will remove the box-shadow and border-radius. Use this option to display the alert in toolbars and similar."
                     />
                     <Prop name="restoreIcon" isRequired={false} type="info | help" default="info" description="" />
+                    <Prop
+                        name="className"
+                        isRequired={false}
+                        type="string"
+                        default="undefined"
+                        description="Additional CSS classes appended to the alert element (sd-alert), e.g. to change how its content is laid out."
+                    />
                 </PropsList>
             </section>
         );

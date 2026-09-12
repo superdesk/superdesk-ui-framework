@@ -246,7 +246,7 @@ export class DatePicker extends React.PureComponent<IDatePicker, IState> {
                     placeholder={this.props.dateFormat.replace('YYYY', 'yyyy').replace('MM', 'mm').replace('DD', 'dd')}
                     dateFormat={this.props.dateFormat.replace('YYYY', 'yy').replace('MM', 'mm').replace('DD', 'dd')}
                     showIcon={true}
-                    icon="icon-calendar"
+                    icon="date-picker-trigger-icon"
                     headerTemplate={() =>
                         this.props.headerButtonBar == null ? null : (
                             <div className="datepicker-header-toolbar">

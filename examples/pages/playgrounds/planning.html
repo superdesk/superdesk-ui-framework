@@ -61,13 +61,13 @@
             <!-- left content -->
             <div class="subnav">
 
-                <div class="subnav__sliding-toolbar" ng-show="editMode">
-                    <div class="sliding-toolbar__inner">
-                        <a class="btn" ng-click="editMode = false">Cancel</a>
-                        <span class="sliding-toolbar__info-text">1 item selected</span>
+                <div class="sliding-toolbar" ng-show="editMode">
+                    <a class="btn" ng-click="editMode = false">Cancel</a>
+                    <span class="sliding-toolbar__info-text">1 item selected</span>
+                    <div class="sliding-toolbar__right">
+                        <a class="btn btn--primary">Create Planning item</a>
+                        <a class="btn btn--alert"><i class="icon-trash"></i>Spike</a>
                     </div>
-                    <a class="btn btn--primary">Create Planning item</a>
-                    <a class="btn btn--alert"><i class="icon-trash"></i>Spike</a>
                 </div>
                 <div class="sd-searchbar" ng-class="{
                         'sd-searchbar--focused': focused}" >
@@ -1075,10 +1075,11 @@
                     <div class="sd-column-box__slide-in-column-inner sd-slide-in-panel">
 
                         <div class="sd-slide-in-panel__header">
-                            <div class="subnav__sliding-toolbar" ng-show="!contentChanged || newAgenda">
-                                <div class="sliding-toolbar__inner"></div>
-                                <a class="btn" ng-click="editAgendaOpen = false; contentChanged = true; activateList = false; newAgenda = false;">Cancel</a>
-                                <a class="btn btn--primary">Save</a>
+                            <div class="sliding-toolbar" ng-show="!contentChanged || newAgenda">
+                                <div class="sliding-toolbar__right">
+                                    <a class="btn" ng-click="editAgendaOpen = false; contentChanged = true; activateList = false; newAgenda = false;">Cancel</a>
+                                    <a class="btn btn--primary">Save</a>
+                                </div>
                             </div>
                             <h3 class="sd-slide-in-panel__heading" ng-hide="newAgenda">Edit Agenda</h3>
                             <h3 class="sd-slide-in-panel__heading" ng-show="newAgenda">New Agenda</h3>

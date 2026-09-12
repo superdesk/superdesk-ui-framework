@@ -42,11 +42,10 @@ $icon-size--small: 1.2rem;
 
     [class^="icon-"], & [class*=" icon-"],
     .sd-icon-v2 {
-        color: $label-icon-color;
+        color: inherit;
         margin-inline-end: .4rem;
         opacity: 1 !important;
     }
-    
 }
 
 @mixin label-icon-translucent {
@@ -61,6 +60,7 @@ $icon-size--small: 1.2rem;
         margin-inline-end: .2rem;
         margin-inline-start: -4px;
         line-height: 1;
+        color: inherit;
     }
 }
 

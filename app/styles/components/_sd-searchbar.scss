@@ -1,3 +1,5 @@
+@use "../icon-mask";
+
 // Large Searchbar
 // Large searchbar is usualy used inside the 'subnav' component, hence the flex-grow property;
 
@@ -156,20 +158,11 @@ input[type="search"].sd-searchbar__input {
         height: var(--searchbar-icon-size);
     }
 
-    // Icon-font fallback for the legacy markup that leaves the label empty.
+    // Fallback for legacy markup that leaves the label empty.
     &:empty::after {
-        content: "\e618";
+        @include icon-mask.icon-mask(search);
         width: var(--searchbar-icon-size);
         height: var(--searchbar-icon-size);
-        line-height: var(--searchbar-icon-size);
-        font-family: "sd_icons";
-        font-size: var(--searchbar-icon-size);
-        font-style: normal;
-        font-weight: normal;
-        font-variant: normal;
-        text-transform: none;
-        -webkit-font-smoothing: antialiased;
-        -moz-osx-font-smoothing: grayscale;
     }
 }
 

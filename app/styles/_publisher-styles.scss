@@ -64,14 +64,14 @@
 }
 
 .dashboard-thumbnail-block__link {
-    color: colors.$sd-colour-interactive;
+    color: var(--color-interactive-default);
     text-decoration: none;
-    border-block-end: 1px dotted colors.$sd-colour-interactive;
+    border-block-end: 1px dotted var(--color-interactive-default);
 
     &:hover {
-        border-block-end: 1px solid colors.$sd-colour-interactive;
+        border-block-end: 1px solid var(--color-interactive-default);
         text-decoration: none;
-        color: colors.$sd-colour-interactive;
+        color: var(--color-interactive-default);
     }
 }
 

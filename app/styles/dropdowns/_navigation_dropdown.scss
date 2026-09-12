@@ -28,7 +28,7 @@
     &.open {
         & > .dropdown__toggle {
             background-color: var(--color-surface-floating-default);
-            color: colors.$sd-colour-interactive;
+            color: var(--color-interactive-default);
             z-index: 3;
 
             &.sd-create-btn {
@@ -93,7 +93,7 @@
                     }
 
                     &:hover {
-                        background: colors.$sd-colour-interactive;
+                        background: var(--color-interactive-default);
                         color: #fff;
                     }
                 }
@@ -101,7 +101,7 @@
 
             &:active {
                 > button {
-                    background: colors.$sd-colour-interactive;
+                    background: var(--color-interactive-default);
                     color: #fff;
                 }
             }

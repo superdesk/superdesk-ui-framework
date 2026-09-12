@@ -1,6 +1,7 @@
 @use "sass:color";
 @use "../buttons";
 @use "../variables/colors";
+@use "../icon-mask";
 
 .sd-media-carousel {
     position: relative;
@@ -102,17 +103,11 @@
     }
 
     &::after {
-        content: " ";
-        font-family: 'sd_icons';
-        -webkit-font-smoothing: antialiased;
-        -moz-osx-font-smoothing: grayscale;
+        @include icon-mask.icon-mask-base(2.4rem);
         position: absolute;
-        inset-block-start:0;
-        text-align: center;
+        inset: 0;
         z-index: 2;
         color: inherit;
-        width: 3.6rem;
-        font-size: 2.4rem; 
     }
 }
 
@@ -127,7 +122,7 @@
     color: inherit;
 
     &::after {
-        content: "\e643";
+        @include icon-mask.icon-mask-image(chevron-right);
     }
 }
 
@@ -136,7 +131,7 @@
     color: inherit;
 
     &::after {
-        content: "\e642";
+        @include icon-mask.icon-mask-image(chevron-left);
     }
 }
 
@@ -147,7 +142,7 @@
     box-shadow: none;
 
     &::after {
-        content: "\e643";
+        @include icon-mask.icon-mask-image(chevron-right);
     }
 }
 
@@ -158,7 +153,7 @@
     box-shadow: none;
 
     &::after {
-        content: "\e642";
+        @include icon-mask.icon-mask-image(chevron-left);
     }
 
 }
@@ -180,7 +175,7 @@
 .sd-media-carousel__nav-button--next-inner, .sd-media-carousel__nav-button--prev-inner {
     &:active {
         &::after {
-            color: colors.$sd-colour-interactive;
+            color: var(--color-interactive-default);
         }
     }
 } 
@@ -258,7 +253,7 @@
 }
 
 .sd-media-carousel__thumb-strip-item--active {
-    outline: 1px solid colors.$sd-colour-interactive;
+    outline: 1px solid var(--color-interactive-default);
     border: 1px solid rgba(255,255,255,0.8);
     box-shadow: 0 1px 4px rgba(0,0,0,.35), 0 0 1px 1px rgba(0,0,0,.4);
     cursor: default;
@@ -332,12 +327,12 @@
     &[contenteditable="true"],
     &textarea:not(disabled) {
         &:hover {
-            border-color: var(--sd-colour-interactive--alpha-60);
+            border-color: var(--color-interactive-translucent-strong);
         }
 
         &:focus {
-            border-color: colors.$sd-colour-interactive;
-            box-shadow: inset 0 -1px 0 0 colors.$sd-colour-interactive;
+            border-color: var(--color-interactive-default);
+            box-shadow: inset 0 -1px 0 0 var(--color-interactive-default);
         }
 
         &:empty {
@@ -370,12 +365,12 @@ textarea.sd-media-carousel__media-title {
 
     &:not(disabled) {
         &:hover {
-            border-color: var(--sd-colour-interactive--alpha-60);
+            border-color: var(--color-interactive-translucent-strong);
         }
 
         &:focus {
-            border-color: colors.$sd-colour-interactive;
-            box-shadow: inset 0 0 0 4px var(--sd-colour-interactive--alpha-30);
+            border-color: var(--color-interactive-default);
+            box-shadow: inset 0 0 0 4px var(--color-interactive-translucent-strong);
         }
 
         &:empty {

@@ -26,7 +26,7 @@
     }
 
     &.checked {
-        background: var(--sd-colour-interactive--active);
+        background: var(--color-interactive-default);
 
         .inner {
             inset-inline-start:2.4rem;
@@ -43,7 +43,7 @@
     }
 
     &:focus-visible {
-        box-shadow: 0 0 0 3px var(--sd-colour-interactive--alpha-30);
+        box-shadow: 0 0 0 3px var(--color-interactive-translucent-strong);
     }
 }
 

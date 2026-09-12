@@ -38,7 +38,7 @@
             &:active {
                 .icn-btn {
                     background-color: hsla(214, 13%, 70%, 0.25);
-                    color: colors.$sd-colour-interactive;
+                    color: var(--color-interactive-default);
                     opacity: 1;
                 }
             }
@@ -136,10 +136,13 @@
     background-color: var(--sd-colour-bg__sliding-toolbar);
     box-shadow: var(--sd-shadow__sliding-toolbar);
     
-    .sliding-toolbar__inner {
-        flex-grow: 1;
+    .sliding-toolbar__right {
         display: flex;
         align-items: center;
+        justify-content: flex-end;
+        flex: 1 1 auto;
+        min-inline-size: 0;
+        gap: var(--space-1);
     }
 }
 
@@ -198,7 +201,7 @@
             }
         }
         &:focus-within {
-            outline-color: var(--sd-colour-interactive);
+            outline-color: var(--color-interactive-default);
         }
     }
     .sd-list-item {

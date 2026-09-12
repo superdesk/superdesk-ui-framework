@@ -5,6 +5,7 @@ import {TieredMenu} from '@superdesk/primereact/tieredmenu';
 import {MenuItem as IPrimeMenuItem} from '@superdesk/primereact/components/menuitem/MenuItem';
 import {assertNever} from '../helpers';
 import {getNextZIndex} from '../zIndex';
+import {Icon} from './Icon';
 
 /**
  * Known issues:
@@ -95,14 +96,12 @@ export class Menu extends React.Component<IProps, {}> {
                 return {separator: true};
             } else if (isMenuBranch(item)) {
                 return {
-                    label: item.label as string,
-                    icon: item.icon,
+                    label: this.renderLabel(item),
                     items: this.toPrimeReactInterface(item.children),
                 };
             } else if (isMenuLeaf(item)) {
                 return {
-                    label: item.label as string,
-                    icon: item.icon,
+                    label: this.renderLabel(item),
                     command: (event) => {
                         /**
                          * a click on menu item should not trigger other click handlers
@@ -119,6 +118,23 @@ export class Menu extends React.Component<IProps, {}> {
                 return assertNever(item);
             }
         });
+    }
+
+    /**
+     * PrimeReact 5 menus take an icon only as a class name, which draws from the icon font, and have
+     * no item template. They do render the label as given, so the sprite icon travels inside it.
+     */
+    private renderLabel(item: IMenuLeaf | IMenuBranch): string {
+        if (item.icon == null) {
+            return item.label as string;
+        }
+
+        return (
+            <>
+                <Icon name={item.icon} className="p-menuitem-icon" ariaHidden />
+                {item.label}
+            </>
+        ) as unknown as string;
     }
 
     private toggle(event: SyntheticEvent) {

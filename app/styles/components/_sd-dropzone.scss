@@ -18,33 +18,33 @@ $iconSize-small: 2.4rem;
     background-color: var(--sd-colour-bg-translucent--10);
 
     &.sd-dropzone__drop-target--ondragover {
-        background-color: var(--sd-colour-interactive--alpha-10);
+        background-color: var(--color-interactive-translucent-subtle);
 
         .sd-dropzone__target-border {
             inset: 4px;
-            border-color: var(--sd-colour-interactive);
+            border-color: var(--color-interactive-default);
         }
 
         .sd-dropzone__icon {
             opacity: 1;
-            color: var(--sd-colour-interactive);
+            color: var(--color-interactive-default);
         }
     }
 
     &:hover {
-        background-color: var(--sd-colour-interactive--alpha-10);
+        background-color: var(--color-interactive-translucent-subtle);
         cursor: pointer;
 
         .sd-dropzone__target-border {
-            border-color: var(--sd-colour-interactive--alpha-30);
+            border-color: var(--color-interactive-translucent-strong);
         }
     }
 
     &:active {
-        background-color: var(--sd-colour-interactive--alpha-20);
+        background-color: var(--color-interactive-translucent-subtle);
 
         .sd-dropzone__target-border {
-            border-color: var(--sd-colour-interactive);
+            border-color: var(--color-interactive-default);
         }
     }
 }

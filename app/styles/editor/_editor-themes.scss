@@ -174,7 +174,7 @@
 }
 
 $color-swatch-border-color: transparent;
-$color-swatch-border-active-color: colors.$sd-colour-interactive;
+$color-swatch-border-active-color: var(--color-interactive-default);
 
 $color-swatch-size: 6.8rem;
 $color-swatch-inner-size: 6rem;
@@ -385,7 +385,7 @@ $body-font-size: (
 		border-color: var(--sd-editor-colour__main-border);
 
 		&.checked {
-			border-color: var(--sd-colour-interactive--active) !important;
+			border-color: var(--color-interactive-text) !important;
 			color: colors.$white;
 
 			label {

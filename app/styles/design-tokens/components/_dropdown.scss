@@ -1,0 +1,14 @@
+// Dropdown toggle component tokens.
+// The chevron after a dropdown toggle's label (`.dropdown__caret`). The menu the
+// toggle opens is tokenised in _menu.scss.
+
+:root,
+[data-theme="dark-ui"],
+.dark-ui {
+    // --- Caret ---
+    --dropdown-caret-size: 20px;
+    --dropdown-caret-color-default: var(--color-text-default);
+    --dropdown-caret-color-open: var(--color-interactive-default);
+    --dropdown-caret-opacity-default: 0.75;
+    --dropdown-caret-opacity-hover: 1;
+}

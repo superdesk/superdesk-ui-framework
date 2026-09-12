@@ -2,7 +2,7 @@ import * as React from 'react';
 
 import * as Markup from '../../js/react';
 
-import {SubNav, NavButton, ButtonGroup, Tooltip, CreateButton, PropsList, Prop} from '../../../app-typescript';
+import {SubNav, NavButton, ButtonGroup, CreateButton, PropsList, Prop} from '../../../app-typescript';
 
 export default class CreateButtonDoc extends React.Component {
     render() {
@@ -20,22 +20,24 @@ export default class CreateButtonDoc extends React.Component {
                     <Markup.ReactMarkupPreview>
                         <SubNav>
                             <ButtonGroup align="start" spaces="no-space">
-                                <Tooltip text="Filters" flow="right">
-                                    <NavButton
-                                        icon="filter-large"
-                                        type="darker"
-                                        state="active"
-                                        text="Filter"
-                                        onClick={() => false}
-                                    />
-                                </Tooltip>
+                                <NavButton
+                                    toolTipFlow="right"
+                                    icon="filter-large"
+                                    type="darker"
+                                    state="active"
+                                    text="Filter"
+                                    onClick={() => false}
+                                />
                                 <NavButton icon="search" text="Search" onClick={() => false} />
                             </ButtonGroup>
                             <ButtonGroup align="end" spaces="no-space">
                                 <NavButton icon="list-plus" text="Add to list" onClick={() => false} />
-                                <Tooltip text="More actions" flow="down">
-                                    <NavButton icon="dots-vertical" text="More actions" onClick={() => false} />
-                                </Tooltip>
+                                <NavButton
+                                    toolTipFlow="down"
+                                    icon="dots-vertical"
+                                    text="More actions"
+                                    onClick={() => false}
+                                />
                                 <CreateButton ariaValue="Create" onClick={() => false} />
                             </ButtonGroup>
                         </SubNav>
@@ -44,19 +46,13 @@ export default class CreateButtonDoc extends React.Component {
                         {`
                         <SubNav>
                             <ButtonGroup align='start' spaces='no-space'>
-                                <Tooltip text='Filters' flow='right'>
-                                    <NavButton icon='filter-large' type='darker' state="active" text="Filter" onClick={() => false} />
-                                </Tooltip>
+                                <NavButton toolTipFlow='right' icon='filter-large' type='darker' state="active" text="Filter" onClick={() => false} />
                                 <NavButton icon='search' text="Search" onClick={() => false} />
                             </ButtonGroup>
                             <ButtonGroup align='end' spaces='no-space'>
                                 <NavButton icon='list-plus' text="Add to list" onClick={() => false} />
-                                <Tooltip text='More actions' flow='down'>
-                                    <NavButton icon='dots-vertical' text="More actions" onClick={() => false} />
-                                </Tooltip>
-                                <Tooltip text='Send to / Publish' flow='left'>
-                                    <NavButton icon='expand-thin' text='Send to / Publish' type='highlight' onClick={() => false} />
-                                </Tooltip>
+                                <NavButton toolTipFlow='down' icon='dots-vertical' text="More actions" onClick={() => false} />
+                                <NavButton toolTipFlow='left' icon='expand-thin' text='Send to / Publish' type='highlight' onClick={() => false} />
                             </ButtonGroup>
                         </SubNav>        
                     `}

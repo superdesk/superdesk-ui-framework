@@ -1,10 +1,10 @@
 @use "sass:math";
 @use "../buttons";
-@use "../icon-font";
 @use "../mixins";
 @use "../variables/colors";
 @use "../variables/dimensions";
 @use "../variables/typography";
+@use "../icon-mask";
 
 // FORM ELEMENTS : Input and select : form-elements/inputs.scss
 
@@ -69,19 +69,10 @@
 
 // The chevron drawn on select-style controls.
 @mixin Input-caret-base {
-    font-family: 'sd_icons';
-    content: "\e64b";
+    @include icon-mask.icon-mask(chevron-down);
     width: var(--input-caret-size);
     height: var(--input-caret-size);
-    line-height: var(--input-caret-size);
-    font-size: var(--input-caret-size);
-    speak: none;
-    font-style: normal;
-    font-weight: normal;
-    font-variant: normal;
-    text-transform: none;
     color: var(--input-caret-color);
-    -webkit-font-smoothing: antialiased;
     margin-inline-end: var(--space-1);
     pointer-events: none;
     opacity: var(--input-caret-opacity-default);
@@ -520,11 +511,10 @@
         text-align: center;
 
         &::before {
-            @include icon-font.icon-base;
-            content: "\e629";
+            @include icon-mask.icon-mask(plus, 16px);
+            display: block;
+            height: 100%;
             color: var(--color-text-ondark);
-            -webkit-font-smoothing: antialiased;
-            -moz-osx-font-smoothing: grayscale;
         }
 
         &:hover {
@@ -824,7 +814,7 @@ input[type="color" i].sd-input__color-input::-webkit-color-swatch {
         &::after {
             @include Input-caret-base;
             position: absolute;
-            inset-block-start: 10px;
+            inset-block-start: calc(50% - var(--input-caret-size) / 2);
             inset-inline-end: 0;
         }
 

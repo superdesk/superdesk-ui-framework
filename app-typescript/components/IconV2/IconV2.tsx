@@ -8,8 +8,14 @@ const iconSizes = {
     'small-medium': 20,
     'medium': 24,
     'large': 32,
-    'x-large': 48,
+    'x-large': 40,
+    '2x-large': 48,
 } as const;
+
+/** The pixel size `IconV2` draws `size` at, for markup that writes its own `<svg>`. */
+export function getSpriteIconPixels(size: keyof typeof iconSizes): number {
+    return iconSizes[size];
+}
 
 export interface IIconV2Props {
     name: string;

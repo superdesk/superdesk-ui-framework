@@ -109,7 +109,7 @@ $tag-label-palette: $tag-bg-colors !default;
             background-color: var(--sd-colour__tag-label-remove-Bg--hover);
 
             [class^="icon-"], [class*=" icon-"] {
-                color: colors.$sd-colour-interactive;
+                color: var(--color-interactive-default);
                 opacity: 1;
             }
         }

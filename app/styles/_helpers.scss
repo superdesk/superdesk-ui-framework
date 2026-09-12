@@ -223,7 +223,7 @@ h6 {
 
 .sd-panel-bg--gradient-1 {
     background-color: var(--color-item-bg-default);
-    background: linear-gradient(180deg, var(--sd-colour-interactive--alpha-20) 0%, var(--color-item-bg-default) 40%);
+    background: linear-gradient(180deg, var(--color-interactive-translucent-subtle) 0%, var(--color-item-bg-default) 40%);
 }
 
 .sd-state--focus:focus-within,

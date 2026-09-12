@@ -69,7 +69,7 @@ $icon-base-size: 16px;
 }
 
 .icon--blue {
-    color: colors.$sd-colour-interactive !important;
+    color: var(--color-interactive-default) !important;
 }
 
 .icon--white {

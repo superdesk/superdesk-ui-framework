@@ -2,14 +2,15 @@
 @use "../variables/colors";
 
 .side-panel {
-    margin: 0;
+    margin: var(--panel-floating-inset);
     display: grid;
     grid-template-columns: 1fr;
     grid-template-rows: auto 1fr auto;
     grid-gap: 0;
-    height: 100%;
+    height: calc(100% - 2 * var(--panel-floating-inset));
     position: relative;
     background-color: var(--panel-color-bg-base);
+    border-radius: var(--panel-floating-radius);
 
     .side-panel__header {
         grid-column: 1/2;
@@ -21,6 +22,8 @@
         flex-direction: column;
         justify-content: center;
         background-color: inherit;
+        border-start-start-radius: inherit;
+        border-start-end-radius: inherit;
 
         .nav-tabs {
             flex-grow: 1;
@@ -60,15 +63,6 @@
 
     .side-panel__sliding-toolbar {
         @include mixins.sliding-toolbar; // See mixins.scss for details
-
-        &.side-panel__sliding-toolbar {
-            text-align: end;
-            justify-content: flex-end;
-
-            &>.btn {
-                margin-inline-start: var(--space-1);
-            }
-        }
     }
 
     .side-panel__heading {
@@ -428,6 +422,8 @@
         grid-column: 1/2;
         grid-row: 3/4;
         z-index: 2;
+        border-end-start-radius: inherit;
+        border-end-end-radius: inherit;
 
         .side-panel__footer-buttons--flex {
             display: flex;
@@ -472,32 +468,6 @@
         gap: var(--gap-1-5);
     }
 
-    &.side-panel--shadow-left::after,
-    &.side-panel--left::after {
-        display: block;
-        inset-block-start: 0;
-        inset-block-end: 0;
-        content: '';
-        width: 4px;
-        position: absolute;
-        inset-inline-end: 0;
-        z-index: 80;
-        background-image: linear-gradient(to left, rgba(0, 0, 0, .12) 0%, rgba(0, 0, 0, 0) 100%);
-    }
-
-    &.side-panel--shadow-right::after,
-    &.side-panel--right::after {
-        display: block;
-        inset-block-start: 0;
-        inset-block-end: 0;
-        content: '';
-        width: 4px;
-        position: absolute;
-        inset-inline-start: 0;
-        z-index: 80;
-        background-image: linear-gradient(to right, rgba(0, 0, 0, .12) 0%, rgba(0, 0, 0, 0) 100%);
-    }
-
     &.side-panel--transparent {
         background-color: transparent;
     }
@@ -525,6 +495,35 @@
 
     .side-panel__heading {
         padding-inline-end: var(--space-5);
+    }
+}
+
+// Inside a container the inset is the container's padding instead, added around the
+// width the size class names, so the panel itself keeps that width.
+.side-panel__container > .side-panel {
+    margin: 0;
+    height: 100%;
+}
+
+// A panel that fills an overlay is that overlay's content, not a card of its own.
+.sd-overlay-panel > .side-panel,
+.side-panel__content-block-overlay .side-panel,
+.side-panel__content-block-overlay-grid .side-panel {
+    margin: 0;
+    height: 100%;
+    border-radius: 0;
+}
+
+.side-panel__container.panel-open,
+.panel-open .side-panel__container,
+.open-filters .side-panel__container,
+.open-preview .side-panel__container {
+    box-sizing: content-box;
+    padding: var(--panel-floating-inset);
+
+    // A full-width panel already fills the viewport, so its inset comes out of that width.
+    &.side-panel__container--full {
+        box-sizing: border-box;
     }
 }
 

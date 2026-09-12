@@ -4,6 +4,7 @@ import {IconV2} from './IconV2';
 import {spriteContent} from './sprite';
 
 const iconNames = Array.from(spriteContent.matchAll(/id="icon-([^"]+)"/g)).map((m) => m[1]);
+const SIZES = ['x-small', 'small', 'small-medium', 'medium', 'large', 'x-large', '2x-large'] as const;
 
 const meta = {
     title: 'Basic Components/IconV2',
@@ -21,7 +22,7 @@ const meta = {
         name: {control: 'select', options: iconNames, description: 'Icon name (matches filename without .svg extension)'},
         size: {
             control: 'select',
-            options: ['x-small', 'small', 'small-medium', 'medium', 'large', 'x-large'],
+            options: SIZES,
             description: 'Icon size',
             table: {defaultValue: {summary: 'small'}},
         },
@@ -48,7 +49,7 @@ export const Sizes = {
         const name = iconNames[0] ?? 'arrow-right';
         return (
             <div className="d-flex gap-3 items-center flex-wrap">
-                {(['x-small', 'small', 'small-medium', 'medium', 'large', 'x-large'] as const).map((size) => (
+                {SIZES.map((size) => (
                     <div key={size} className="d-flex flex-col items-center gap-1">
                         <IconV2 name={name} size={size} ariaLabel={`${name} ${size}`} />
                         <span className="text-xs">{size}</span>
@@ -61,8 +62,9 @@ export const Sizes = {
         controls: {disable: true},
         docs: {
             description: {
-                story: 'All six size variants: x-small (12px), small (16px), small-medium (20px), medium (24px), '
-                    + 'large (32px), x-large (48px).',
+                story:
+                    'All seven size variants: x-small (12px), small (16px), small-medium (20px), medium (24px), ' +
+                    'large (32px), x-large (40px), 2x-large (48px).',
             },
         },
     },

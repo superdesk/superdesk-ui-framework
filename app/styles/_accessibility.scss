@@ -243,7 +243,8 @@
 		}
 	}
 
-	.dropdown.open .navbtn>i {
+	.dropdown.open .navbtn>i,
+	.dropdown.open .navbtn>.sd-icon-v2 {
 		color: var(--color-accessible-primary);
 	}
 

@@ -54,13 +54,13 @@
             <!-- left content -->
             <div class="subnav">
 
-                <div class="subnav__sliding-toolbar" ng-show="editMode">
-                    <div class="sliding-toolbar__inner">
-                        <a class="btn" ng-click="editMode = false">Cancel</a>
-                        <span class="sliding-toolbar__info-text">1 item selected</span>
+                <div class="sliding-toolbar" ng-show="editMode">
+                    <a class="btn" ng-click="editMode = false">Cancel</a>
+                    <span class="sliding-toolbar__info-text">1 item selected</span>
+                    <div class="sliding-toolbar__right">
+                        <a class="btn btn--primary">Create Planning item</a>
+                        <a class="btn btn--alert"><i class="icon-trash"></i>Spike</a>
                     </div>
-                    <a class="btn btn--primary">Create Planning item</a>
-                    <a class="btn btn--alert"><i class="icon-trash"></i>Spike</a>
                 </div>
                 <div class="dropdown" dropdown="">
                     <button class="dropdown__toggle navbtn navbtn--text-only dropdown-toggle" dropdown-toggle="" aria-haspopup="true" aria-expanded="false">Monitoring<span class="dropdown__caret"></span></button>
@@ -686,9 +686,10 @@
                                     <div class="sd-collapse-box__content">
                                         <div class="sd-collapse-box__sliding-toolbar-wrapper" ng-show="!contentChanged0">
                                             <div class="sd-collapse-box__sliding-toolbar">
-                                                <div class="sliding-toolbar__inner"></div>
-                                                <a class="btn btn--hollow btn--ui-dark" ng-click="contentChanged0 = true; isOpen0 = false">Cancel</a>
-                                                <a class="btn btn--primary" ng-click="contentChanged0 = true; isOpen0 = false">Save</a>
+                                                <div class="sliding-toolbar__right">
+                                                    <a class="btn btn--hollow btn--ui-dark" ng-click="contentChanged0 = true; isOpen0 = false">Cancel</a>
+                                                    <a class="btn btn--primary" ng-click="contentChanged0 = true; isOpen0 = false">Save</a>
+                                                </div>
                                             </div>
                                         </div>
                                         <div class="sd-collapse-box__tools sd-collapse-box__tools--flex">
@@ -754,9 +755,10 @@
                                     <div class="sd-collapse-box__content">
                                         <div class="sd-collapse-box__sliding-toolbar-wrapper" ng-show="!contentChanged1">
                                             <div class="sd-collapse-box__sliding-toolbar">
-                                                <div class="sliding-toolbar__inner"></div>
-                                                <a class="btn btn--hollow btn--ui-dark" ng-click="contentChanged1 = true; isOpen1 = false">Cancel</a>
-                                                <a class="btn btn--primary" ng-click="contentChanged1 = true; isOpen1 = false">Save</a>
+                                                <div class="sliding-toolbar__right">
+                                                    <a class="btn btn--hollow btn--ui-dark" ng-click="contentChanged1 = true; isOpen1 = false">Cancel</a>
+                                                    <a class="btn btn--primary" ng-click="contentChanged1 = true; isOpen1 = false">Save</a>
+                                                </div>
                                             </div>
                                         </div>
                                         <div class="sd-collapse-box__tools sd-collapse-box__tools--flex">

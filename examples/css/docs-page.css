@@ -260,7 +260,7 @@ hr {
     opacity: 1;
 }
 .docs-page__header-button:active {
-    background: var(--sd-colour-interactive);
+    background: var(--color-interactive-default);
     opacity: 1;
 }
 .docs-page__header-logo {
@@ -352,11 +352,11 @@ hr {
     position: relative;
     background-color: var(--docs-page-color-bg-00);
     .docs-page__link {
-        color: var(--sd-colour-interactive--text);
+        color: var(--color-interactive-text);
         text-decoration: underline dotted;
         transition: all 0.2s ease;
         &:hover {
-            color: var(--sd-colour-interactive);
+            color: var(--color-interactive-default);
             text-decoration: underline;
         }
     }
@@ -422,7 +422,7 @@ hr {
 }
 .docs-page__nav-title:hover {
     cursor: pointer;
-    color: var(--sd-colour-interactive);
+    color: var(--color-interactive-default);
 }
 
 .docs-page__nav-title-caret {
@@ -575,16 +575,16 @@ hr {
 }
 
 .docs-page__nav-item a.docs-page__nav-item--active {
-    border-color: var(--sd-colour-interactive);
+    border-color: var(--color-interactive-default);
     font-weight: 400;
-    color: var(--sd-colour-interactive);
+    color: var(--color-interactive-default);
     box-shadow:
-        -1px 0 0 var(--sd-colour-interactive),
-        inset 1px 0 0 var(--sd-colour-interactive);
+        -1px 0 0 var(--color-interactive-default),
+        inset 1px 0 0 var(--color-interactive-default);
 }
 
 .docs-page__nav-item.docs-page__nav-item--active a {
-    color: var(--sd-colour-interactive);
+    color: var(--color-interactive-default);
 }
 
 .docs-page__section {
@@ -703,7 +703,7 @@ pre.prettyprint {
 .docs-page__unordered-list code {
     font-size: 95%;
     padding: 0 0.4em;
-    background-color: var(--sd-colour-interactive--alpha-20);
+    background-color: var(--color-interactive-translucent-subtle);
     border-radius: 3px;
     font-family: 'Source Code Pro', monospace;
     font-weight: 400;

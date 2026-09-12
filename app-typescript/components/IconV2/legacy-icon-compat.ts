@@ -265,21 +265,33 @@ export function isSpriteSymbol(name: string): boolean {
 }
 
 /**
+ * Returns `name` without the `icon-` class prefix, the form superdesk-planning and extensions store
+ * (`'icon-trash'`). No sprite symbol or legacy name starts with `icon-`, so stripping it never
+ * changes which icon a name refers to.
+ */
+export function getLegacyIconName(name: string): string {
+    return name.replace(/^icon-/, '');
+}
+
+/**
  * Returns the sprite symbol id to render for `name`, or null when there is no equivalent.
  * A null result means the caller should render the legacy icon font instead.
+ *
+ * `name` may carry the `icon-` class prefix; see `getLegacyIconName`.
  *
  * Legacy names are resolved before sprite ids, because legacy names are what actually arrive from
  * the sources listed above. Where the two namespaces collide the legacy meaning wins: `link` is a
  * legacy font name mapping to the `link-2` symbol, so it never resolves to the `link` symbol.
  */
 export function getSpriteIcon(name: string): string | null {
-    const mapped = LEGACY_ICON_TO_SPRITE[name];
+    const bareName = getLegacyIconName(name);
+    const mapped = LEGACY_ICON_TO_SPRITE[bareName];
 
     if (mapped != null) {
         return mapped;
     }
 
-    return isSpriteSymbol(name) ? name : null;
+    return isSpriteSymbol(bareName) ? bareName : null;
 }
 
 /** The two sizes the legacy icon-font `Icon` component understands. */

@@ -160,7 +160,7 @@ export class TimePicker extends React.PureComponent<IProps, IState> {
                         }}
                     />
                     <div className="time-picker__icon-wrapper">
-                        <Icon name="time" />
+                        <Icon name="time" className="time-picker__icon" />
                         <div className="clear-time-picker">
                             <IconButton
                                 icon="remove-sign"

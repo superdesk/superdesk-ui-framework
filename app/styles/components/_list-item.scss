@@ -1,5 +1,6 @@
 @use "sass:color";
 @use "../variables/colors";
+@use "../icon-mask";
 
 // LIST ITEMS : components/list-items.scss
 
@@ -85,7 +86,7 @@ $sd-ListItem-column-border: var(--color-line-x-light);
 
 .sd-list-item--selected, .sd-list-item--selected:hover, .sd-list-item.selected, .sd-list-item.selected:hover  {
     background-color: var(--color-item-bg-selected);
-    outline: 1px solid var(--sd-colour-interactive--alpha-50);
+    outline: 1px solid var(--color-interactive-translucent-strong);
 }
 
 .sd-list-item--activated, .sd-list-item--activated:hover {
@@ -451,20 +452,13 @@ $sd-ListItem-column-border: var(--color-line-x-light);
         position: relative;
 
         &::before {
+            @include icon-mask.icon-mask(map-pin);
             position: absolute;
             inset-inline-start: 0;
             inset-block-start:0.1rem;
-            font-family: 'sd_icons';
-            content: "\e602";
             display: inline-block;
             width: 1.4rem;
             height: 1.4rem;
-            line-height: 1.4rem;
-            font-size: 1.4rem;
-            font-style: normal;
-            font-weight: normal;
-            font-variant: normal;
-            text-transform: none;
             color: color.scale(colors.$grayLight, $alpha: -20%);
         }
     }
@@ -528,7 +522,7 @@ $sd-ListItem-column-border: var(--color-line-x-light);
         [class^="icon-"],
         [class*=" icon-"] {
             opacity: 1;
-            color: colors.$sd-colour-interactive;
+            color: var(--color-interactive-default);
         }
     }
 }
@@ -538,7 +532,7 @@ $sd-ListItem-column-border: var(--color-line-x-light);
         [class^="icon-"],
         [class*=" icon-"] {
             opacity: 1;
-            color: colors.$sd-colour-interactive;
+            color: var(--color-interactive-default);
         }
     }
 }
@@ -661,13 +655,13 @@ $sd-ListItem-column-border: var(--color-line-x-light);
         color: var(--color-text-muted);
 
         a {
-            color: colors.$sd-colour-interactive;
+            color: var(--color-interactive-default);
             text-decoration: none;
             display: inline-block;
             line-height: 1;
 
             &:hover {
-                color: var(--sd-colour-interactive--darken-20);
+                color: var(--color-interactive-text);
                 border-block-end: 1px dotted currentColor;
             }
         }

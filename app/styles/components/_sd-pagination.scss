@@ -25,18 +25,18 @@
     border: 1px solid transparent;
 
     &:hover {
-        border: 1px solid var(--sd-colour-interactive--alpha-30);
+        border: 1px solid var(--color-interactive-translucent-strong);
     }
 
     &:active {
-        background-color: var(--sd-colour-interactive--alpha-10);
-        border: 1px solid var(--sd-colour-interactive);
+        background-color: var(--color-interactive-translucent-subtle);
+        border: 1px solid var(--color-interactive-default);
     }
 }
 
 .sd-pagination__item--active {
-    background-color: var(--sd-colour-interactive--alpha-10);
-    color: var(--sd-colour-interactive);
+    background-color: var(--color-interactive-translucent-subtle);
+    color: var(--color-interactive-default);
 }
 
 .sd-pagination__item:disabled,

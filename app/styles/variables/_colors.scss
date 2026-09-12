@@ -32,8 +32,6 @@
 
 ///// =====================================================================
 
-$sd-colour-interactive: var(--sd-colour-interactive);
-
 $mainListBackGround: var(--color-surface-muted);
 // Deprecated bridges — nothing in this repo reads them any more. Style the
 // subnav with the component tokens in design-tokens/components/_subnav.scss and
@@ -62,12 +60,12 @@ $sd-colour-text__slugline: var(--sd-slugline-color);
 $sd-colour-background__sliding-toolbar: var(--sd-colour-bg__sliding-toolbar);
 
 $sd-colour-background__menu-item: transparent;
-$sd-colour-background__menu-item--hover: var(--sd-colour-interactive--alpha-20);
-$sd-colour-background__menu-item--active: var(--sd-colour-interactive--alpha-30);
+$sd-colour-background__menu-item--hover: var(--color-interactive-translucent-subtle);
+$sd-colour-background__menu-item--active: var(--color-interactive-translucent-strong);
 
-$sd-colour-background__button-primary--normal: var(--sd-colour-interactive);
-$sd-colour-background__button-primary--hover: var(--sd-colour-interactive--hover);
-$sd-colour-background__button-primary--active: var(--sd-colour-interactive--active);
+$sd-colour-background__button-primary--normal: var(--color-interactive-default);
+$sd-colour-background__button-primary--hover: var(--color-interactive-highlight);
+$sd-colour-background__button-primary--active: var(--color-interactive-default);
 
 // ==========================================================================
 

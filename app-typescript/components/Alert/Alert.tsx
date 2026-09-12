@@ -11,6 +11,7 @@ interface IProps {
     banner?: boolean;
     margin?: 'none' | 'small' | 'normal' | 'large';
     fullWidth?: boolean;
+    className?: string;
 }
 
 interface IState {
@@ -33,16 +34,20 @@ export class Alert extends React.PureComponent<IProps, IState> {
     }
 
     render() {
-        let classesAlert = classNames('sd-alert', {
-            'sd-alert--hollow': this.props.style === 'hollow',
-            'sd-alert--small': this.props.size === 'small',
-            [`sd-alert--${this.props.type}`]: this.props.type,
-            [`sd-alert--${this.props.type}`]: this.props.type,
-            'sd-alert--margin-normal': this.props.margin === undefined,
-            [`sd-alert--margin-${this.props.margin}`]: this.props.margin,
-            'sd-alert--hidden': !this.state.open,
-            'sd-alert--banner-style': this.props.banner,
-        });
+        let classesAlert = classNames(
+            'sd-alert',
+            {
+                'sd-alert--hollow': this.props.style === 'hollow',
+                'sd-alert--small': this.props.size === 'small',
+                [`sd-alert--${this.props.type}`]: this.props.type,
+                [`sd-alert--${this.props.type}`]: this.props.type,
+                'sd-alert--margin-normal': this.props.margin === undefined,
+                [`sd-alert--margin-${this.props.margin}`]: this.props.margin,
+                'sd-alert--hidden': !this.state.open,
+                'sd-alert--banner-style': this.props.banner,
+            },
+            this.props.className,
+        );
         let classesInfoBtn = classNames('sd-alert__info-btn shadow--z2', {
             [`sd-alert__info-btn--${this.props.type}`]: this.props.type,
             'sd-alert__info-btn--hidden': this.state.open,

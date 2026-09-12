@@ -50,7 +50,7 @@ $icon-color: colors.$grayDark !default;
 }
 
 .big-icon--blue {
-    color: colors.$sd-colour-interactive;
+    color: var(--color-interactive-default);
 }
 
 .big-icon--white {

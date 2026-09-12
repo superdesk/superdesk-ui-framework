@@ -1,4 +1,5 @@
 @use "variables/colors";
+@use "icon-mask";
 
 
 /// Base styles for a label.
@@ -150,20 +151,13 @@ a.label {
     transition: outline 0.12s ease;
 
     &::before {
+        @include icon-mask.icon-mask(arrow-up-right);
         display: inline-block;
-        font-family: 'sd_icons';
-        content: '\e6b0';
         position: absolute;
         inset-block-start: 0;
         inset-inline-end: var(--label-link-icon-inset-end);
         width: 1.6rem;
         height: 1.6rem;
-        font-size: 1.6rem;
-        font-family: 'sd_icons';
-        font-style: normal;
-        font-weight: normal;
-        font-variant: normal;
-        text-transform: none;
     }
 
     &:hover, &:focus {

@@ -3,6 +3,7 @@ import * as ReactDOM from 'react-dom';
 import {createPopper} from '@popperjs/core';
 import {useId} from 'react-id-generator';
 import {getNextZIndex} from './../zIndex';
+import {Icon} from './Icon';
 
 export interface IMenuItem {
     label: string | React.ReactNode;
@@ -271,7 +272,7 @@ const DropdownItem = ({label, icon, active, onSelect, onChange}: IMenuItemRes) =
                     onChange?.();
                 }}
             >
-                <i className={icon ? 'icon-' + icon : ''} />
+                {icon ? <Icon name={icon} ariaHidden /> : null}
                 {label}
             </button>
         </li>
@@ -380,7 +381,7 @@ const DropdownItemWithSubmenu = ({item, zIndex, subMenuItems, onChange}: IDropdo
                     }}
                     onMouseOver={openSubmenu}
                 >
-                    {item.icon ? <i className={'icon-' + item.icon} /> : null}
+                    {item.icon ? <Icon name={item.icon} ariaHidden /> : null}
                     {item.label}
                 </button>
             </div>

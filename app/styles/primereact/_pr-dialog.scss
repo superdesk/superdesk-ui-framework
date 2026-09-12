@@ -1,6 +1,7 @@
 @use "../buttons";
 @use "../variables/colors";
 @use "../variables/dimensions";
+@use "../icon-mask";
 
 .p-dialog-mask.p-component-overlay {
     background-color: hsla(214, 13%, 16%, 0.5) !important;
@@ -293,21 +294,14 @@
         display: inline-block;
         width: 16px;
         height: 16px;
-        line-height: 16px;
-        font-size: 16px;
-        font-family: 'sd_icons';
-        font-style: normal;
-        font-weight: normal;
-        font-variant: normal;
-        text-transform: none;
         color: var(--color-icon-default);
-        -webkit-font-smoothing: antialiased;
-        -moz-osx-font-smoothing: grayscale;
         opacity: 0.6;
         transition: color .1s ease-out, opacity .1s ease-out;
 
         &::before {
-            content: "\e647";
+            @include icon-mask.icon-mask(x);
+            display: block;
+            height: 100%;
         }
     }
 
@@ -319,7 +313,7 @@
 
     &:active {
         .p-dialog-header-close-icon {
-            color: colors.$sd-colour-interactive !important;
+            color: var(--color-interactive-default) !important;
             opacity: 1;
         }
     }

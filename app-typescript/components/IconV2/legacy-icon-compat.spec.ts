@@ -1,8 +1,31 @@
 import {describe, it} from 'mocha';
 import * as assert from 'assert';
-import {getSpriteIcon, getSpriteIconSize, getLegacyIconSize, isSpriteSymbol} from './legacy-icon-compat';
+import {
+    getSpriteIcon,
+    getSpriteIconSize,
+    getLegacyIconSize,
+    getLegacyIconName,
+    isSpriteSymbol,
+} from './legacy-icon-compat';
+
+describe('getLegacyIconName', () => {
+    it('strips the icon- class prefix and leaves other names alone', () => {
+        assert.strictEqual(getLegacyIconName('icon-trash'), 'trash');
+        assert.strictEqual(getLegacyIconName('trash'), 'trash');
+        assert.strictEqual(getLegacyIconName('big-icon--trash'), 'big-icon--trash');
+    });
+});
 
 describe('getSpriteIcon', () => {
+    it('accepts a name carrying the icon- class prefix', () => {
+        // superdesk-planning and extensions store icon-font class names rather than bare names.
+        assert.notStrictEqual(getSpriteIcon('icon-trash'), null);
+        assert.strictEqual(getSpriteIcon('icon-trash'), getSpriteIcon('trash'));
+        assert.strictEqual(getSpriteIcon('icon-close-small'), 'x');
+        assert.strictEqual(getSpriteIcon('icon-messages-square'), 'messages-square');
+        assert.strictEqual(getSpriteIcon('icon-unknown-legacy-icon'), null);
+    });
+
     it('maps a legacy icon-font name onto its sprite symbol', () => {
         assert.strictEqual(getSpriteIcon('picture'), 'image');
         assert.strictEqual(getSpriteIcon('close-small'), 'x');
@@ -137,6 +160,7 @@ describe('icon size translation', () => {
         assert.strictEqual(getLegacyIconSize('medium'), 'big');
         assert.strictEqual(getLegacyIconSize('large'), 'big');
         assert.strictEqual(getLegacyIconSize('x-large'), 'big');
+        assert.strictEqual(getLegacyIconSize('2x-large'), 'big');
     });
 
     it('round-trips the legacy sizes unchanged', () => {

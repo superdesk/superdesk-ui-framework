@@ -1,4 +1,3 @@
-@use "../mixins";
 @use "../variables/colors";
 
 // SUBNAV
@@ -147,15 +146,11 @@
     }
 }
 
-.subnav__sliding-toolbar {
-    @include mixins.sliding-toolbar; // See mixins.scss for details
-}
-
 
 // NEW NAVBUTTONS
 
 $navbutton-transition: all 0.2s ease-out, color 0.1s ease-out;
-$navbutton-focus-box-shadow: inset 0 0 0 1px var(--sd-colour-interactive--alpha-70), inset 0 0 0 3px var(--sd-colour-interactive--alpha-40);
+$navbutton-focus-box-shadow: inset 0 0 0 1px var(--color-interactive-translucent-strong), inset 0 0 0 3px var(--color-interactive-translucent-strong);
 
 @mixin navbutton-base {
     position: relative;
@@ -180,7 +175,7 @@ $navbutton-focus-box-shadow: inset 0 0 0 1px var(--sd-colour-interactive--alpha-
         transition: opacity 0.2s ease-out;
     }
     .sd-icon-v2 {
-        --sprite-size: 20px;
+        --sprite-size: var(--navbutton-icon-size);
         height: var(--sprite-size);
         width: var(--sprite-size);
     }
@@ -262,18 +257,18 @@ $navbutton-focus-box-shadow: inset 0 0 0 1px var(--sd-colour-interactive--alpha-
 
     &.sd-navbtn--primary,
     &.sd-navbtn--active {
-        background: var(--sd-colour-interactive);
-        border-color: var(--sd-colour-interactive);
+        background: var(--color-interactive-default);
+        border-color: var(--color-interactive-default);
         color: var(--color-text-ondark);
 
         &:hover {
-            background-color:  var(--sd-colour-interactive--hover);
-            border-color:  var(--sd-colour-interactive--hover);
+            background-color:  var(--color-interactive-highlight);
+            border-color:  var(--color-interactive-highlight);
         }
 
         &:active {
-            background: var(--sd-colour-interactive);
-            border-color: var(--sd-colour-interactive);
+            background: var(--color-interactive-default);
+            border-color: var(--color-interactive-default);
         }
     }
 
@@ -283,10 +278,6 @@ $navbutton-focus-box-shadow: inset 0 0 0 1px var(--sd-colour-interactive--alpha-
         inset-inline-end: var(--space-0-5);
         z-index: 1;
     }
-}
-
-.sd-navbtn--left {
-    border-width: 0 1px 0 0;
 }
 
 .sd-navbtn--textual {
@@ -386,9 +377,14 @@ $navbutton-focus-box-shadow: inset 0 0 0 1px var(--sd-colour-interactive--alpha-
     transition: background-color 0.2s ease-out, color 0.1s ease-out;
     border-radius: var(--radius-lg);
 
-    i {
+    i, .sd-icon-v2 {
         vertical-align: baseline !important;
         transition: opacity 0.2s ease-out;
+    }
+
+    .sd-icon-v2 {
+        width: var(--navbutton-icon-size);
+        height: var(--navbutton-icon-size);
     }
 
     [class^="big-icon--"],
@@ -410,7 +406,8 @@ $navbutton-focus-box-shadow: inset 0 0 0 1px var(--sd-colour-interactive--alpha-
     &:hover {
         background: var(--color-navbutton-bg-hover);
 
-        > i {
+        > i,
+        > .sd-icon-v2 {
             opacity: 1;
         }
     }
@@ -452,7 +449,8 @@ $navbutton-focus-box-shadow: inset 0 0 0 1px var(--sd-colour-interactive--alpha-
     &.navbtn--active {
         background-color: var(--color-interactive-default);
 
-        > i {
+        > i,
+        > .sd-icon-v2 {
             opacity: 1;
             color: var(--color-text-ondark);
         }
@@ -469,7 +467,8 @@ $navbutton-focus-box-shadow: inset 0 0 0 1px var(--sd-colour-interactive--alpha-
         color: var(--color-interactive-default);
         z-index: calc(var(--z-index-dropdown) + 1);
 
-        > i {
+        > i,
+        > .sd-icon-v2 {
             opacity: 1;
             color: var(--color-interactive-default);
         }
@@ -676,6 +675,7 @@ $navbutton-focus-box-shadow: inset 0 0 0 1px var(--sd-colour-interactive--alpha-
             position: absolute;
             inset-block-start: 50%;
             inset-inline-end: 1rem;
+            translate: 0 -50%;
         }
     }
 

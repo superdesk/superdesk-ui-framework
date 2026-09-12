@@ -1,3 +1,5 @@
+@use "icon-mask";
+
 /// @group sd-alert
 
 /// Transition between normal and hidden state
@@ -216,7 +218,11 @@ $sd-alert-transition-small: font-size ease-out 20ms, padding ease-out 200ms, max
 
 .sd-alert__content {
     display: flex;
-    align-items: center;
+    flex-direction: column;
+    gap: var(--gap-0-5);
+    p {
+        margin: 0;
+    }
 }
 
 .sd-alert__close {
@@ -233,21 +239,13 @@ $sd-alert-transition-small: font-size ease-out 20ms, padding ease-out 200ms, max
     border-radius: var(--radius-full);
 
     &::after {
-        font-family: sd_icons;
-        font-size: 16px;
-        content: "\e647";
+        @include icon-mask.icon-mask(x);
         width: 16px;
         height: 16px;
         position: absolute;
-        inset-block-start: 0;
-        inset-inline-start: 0.3rem;
-        line-height: inherit;
+        inset: 0;
+        margin: auto;
         color: inherit;
-        font-style: normal;
-        font-weight: 400;
-        font-variant: normal;
-        text-transform: none;
-        -webkit-font-smoothing: antialiased;
     }
 
     &:hover {

@@ -2,7 +2,7 @@ import * as React from 'react';
 import classNames from 'classnames';
 import {IconV2} from './IconV2';
 import type {IIconV2Props} from './IconV2';
-import {getSpriteIcon, getSpriteIconSize} from './IconV2';
+import {getSpriteIcon, getSpriteIconSize, getLegacyIconName} from './IconV2';
 
 export interface IIconProps {
     name?: string;
@@ -22,8 +22,8 @@ export interface IIconProps {
 const SCALE_TO_SPRITE_SIZE: {[scale: string]: NonNullable<IIconV2Props['size']>} = {
     '1.5x': 'medium',
     '2x': 'large',
-    '3x': 'x-large',
-    '4x': 'x-large',
+    '3x': '2x-large',
+    '4x': '2x-large',
 };
 
 /**
@@ -31,20 +31,24 @@ const SCALE_TO_SPRITE_SIZE: {[scale: string]: NonNullable<IIconV2Props['size']>}
  * equivalent. Every name in the font maps today, so the fallback is reached only by names from
  * outside it — extensions, and icons persisted before a rename.
  *
+ * `name` may carry the `icon-` class prefix, and may be a class list such as `icon-event icon--blue`,
+ * the form superdesk-planning stores: the first class names the icon and the rest are added to it.
+ *
  * Prefer `IconV2` in new code: it takes sprite symbol ids directly and offers six sizes against
  * the two this component inherited from the font.
  */
 export class Icon extends React.PureComponent<IIconProps> {
     render() {
-        const {name, size, type, className, scale, ariaHidden, color} = this.props;
-        const spriteName = name != null ? getSpriteIcon(name) : null;
+        const {size, type, className, scale, ariaHidden, color} = this.props;
+        const [name, ...modifiers] = (this.props.name ?? '').trim().split(/\s+/);
+        const spriteName = name !== '' ? getSpriteIcon(name) : null;
 
         if (spriteName != null) {
             const icon = (
                 <IconV2
                     name={spriteName}
                     size={scale != null ? SCALE_TO_SPRITE_SIZE[scale] : getSpriteIconSize(size ?? 'small')}
-                    className={classNames(className, {[`color--${type}`]: type != null})}
+                    className={classNames(className, modifiers, {[`color--${type}`]: type != null})}
                     ariaLabel={ariaHidden === true ? undefined : name}
                 />
             );
@@ -55,13 +59,21 @@ export class Icon extends React.PureComponent<IIconProps> {
         }
 
         // LEGACY_ICON_FONT_FALLBACK: the name has no sprite equivalent
-        const classes = classNames(className, {
-            [`icon-${name}`]: (name && !size) || (name && size === 'small'),
-            [`big-icon--${name}`]: name && size === 'big',
+        const legacyName = name !== '' ? getLegacyIconName(name) : '';
+        const classes = classNames(className, modifiers, {
+            [`icon-${legacyName}`]: legacyName !== '' && (!size || size === 'small'),
+            [`big-icon--${legacyName}`]: legacyName !== '' && size === 'big',
             [`color--${type}`]: type,
             [`scale--${scale}`]: scale,
         });
 
-        return <i className={classes} aria-label={name} aria-hidden={ariaHidden} style={{color}} />;
+        return (
+            <i
+                className={classes}
+                aria-label={name !== '' ? name : undefined}
+                aria-hidden={ariaHidden}
+                style={{color}}
+            />
+        );
     }
 }

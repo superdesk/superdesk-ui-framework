@@ -1,0 +1,39 @@
+@use 'sass:map';
+@use 'icon-mask-images';
+
+// Draws a sprite symbol from app/img/icons/ on a pseudo-element, in currentColor.
+// Run `npm run build:icons` after naming a symbol for the first time.
+
+// Declares the --icon-mask-* images the mixins below read. Included once, on :root in app.scss.
+@mixin custom-properties {
+    @each $name, $uri in icon-mask-images.$images {
+        --icon-mask-#{$name}: url("#{$uri}");
+    }
+}
+
+// Box only, for a base rule whose modifiers each pick a symbol with icon-mask-image.
+@mixin icon-mask-base($size: contain) {
+    content: '';
+    mask-position: center;
+    mask-repeat: no-repeat;
+    mask-size: $size;
+}
+
+@mixin icon-mask-image($name) {
+    @if not map.has-key(icon-mask-images.$images, $name) {
+        @error 'No mask image for "#{$name}". Run `npm run build:icons`.';
+    }
+
+    mask-image: var(--icon-mask-#{$name});
+    background-color: currentColor;
+
+    @media (forced-colors: active) {
+        forced-color-adjust: none;
+        background-color: CanvasText;
+    }
+}
+
+@mixin icon-mask($name, $size: contain) {
+    @include icon-mask-base($size);
+    @include icon-mask-image($name);
+}

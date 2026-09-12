@@ -60,10 +60,13 @@
     --input-char-count-color-text-error: var(--color-alert-text);
 
     // --- Select caret ---
-    --input-caret-size: 14px;
+    --input-caret-size: 20px;
     --input-caret-color: var(--color-text-default);
     --input-caret-opacity-default: 0.6;
     --input-caret-opacity-hover: 1;
+
+    // --- Date and time picker icon ---
+    --input-picker-icon-size: 16px;
 
     // --- Prefix, suffix and inline unit text ---
     --input-affix-font-size: var(--text-size-sm);

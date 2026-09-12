@@ -121,20 +121,15 @@
     gap: var(--space-1);
     height: var(--sliding-toolbar-height);
 
-    &--right {
-        text-align: end;
-        justify-content: flex-end;
-    }
-
-    .sliding-toolbar__inner {
-        flex-grow: 1;
+    // Trailing group. Takes the width the leading content leaves and may shrink below its own
+    // content, so an overflow menu inside it measures the space it actually has.
+    .sliding-toolbar__right {
         display: flex;
         align-items: center;
+        justify-content: flex-end;
+        flex: 1 1 auto;
+        min-inline-size: 0;
         gap: var(--space-1);
-
-        &--right {
-            text-align: end;
-        }
     }
 
     .sliding-toolbar__info-text {

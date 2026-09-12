@@ -1,5 +1,6 @@
 @use "../mixins";
 @use "../variables/colors";
+@use "../icon-mask";
 
 // Default sd-card  styling
 
@@ -10,7 +11,7 @@ $sd-grid-item-border-radius: var(--radius-md);
 $sd-grid-item-shadow: 0 0 0 1px var(--sd-shadow-outline), 0 1px 4px hsla(0, 0%, 0%, 0.1), 0 1px 5px hsla(0, 0%, 0%, 0.16);
 $sd-grid-item-shadow-hover: 0 0 0 1px var(--sd-shadow-outline), 0 1px 6px hsla(0, 0%, 0%, 0.16), 0 2px 8px hsla(0, 0%, 0%, 0.26);
 $sd-grid-item-shadow-selected: var(--sd-shadow__item--selected);
-$sd-grid-item-shadow-activated: 0 0 0 2px var(--sd-colour-interactive--alpha-50);
+$sd-grid-item-shadow-activated: 0 0 0 2px var(--color-interactive-translucent-strong);
 
 .sd-grid-item {
     @include mixins.transition(all, 100ms, ease-in);
@@ -580,14 +581,13 @@ $sd-grid-item-shadow-activated: 0 0 0 2px var(--sd-colour-interactive--alpha-50)
 
     .sd-grid-item__media {
         &::before {
-            font-family: 'sd_icons';
-            content: "\e605";
+            @include icon-mask.icon-mask(file);
             position: absolute;
             inset-block-start: 50%;
             margin: auto;
             margin-block-start: -2.4rem;
-            font-size: 4.8rem;
-            line-height: 4.8rem;
+            width: 4.8rem;
+            height: 4.8rem;
             color: currentColor;
             opacity: 0.25;
             z-index: 0;
@@ -602,7 +602,7 @@ $sd-grid-item-shadow-activated: 0 0 0 2px var(--sd-colour-interactive--alpha-50)
     &.sd-grid-item__type--file {
         .sd-grid-item__media {
             &::before {
-                content: "\e605";
+                @include icon-mask.icon-mask-image(file);
             }
         }
     }
@@ -610,7 +610,7 @@ $sd-grid-item-shadow-activated: 0 0 0 2px var(--sd-colour-interactive--alpha-50)
     &.sd-grid-item__type--audio {
         .sd-grid-item__media {
             &::before {
-                content: "\e608";
+                @include icon-mask.icon-mask-image(volume-2);
             }
         }
     }
@@ -618,7 +618,7 @@ $sd-grid-item-shadow-activated: 0 0 0 2px var(--sd-colour-interactive--alpha-50)
     &.sd-grid-item__type--composite {
         .sd-grid-item__media {
             &::before {
-                content: "\e607";
+                @include icon-mask.icon-mask-image(package);
             }
         }
     }
@@ -626,7 +626,7 @@ $sd-grid-item-shadow-activated: 0 0 0 2px var(--sd-colour-interactive--alpha-50)
     &.sd-grid-item__type--graphic {
         .sd-grid-item__media {
             &::before {
-                content: "\e66d";
+                @include icon-mask.icon-mask-image(shapes);
             }
         }
     }
@@ -634,7 +634,7 @@ $sd-grid-item-shadow-activated: 0 0 0 2px var(--sd-colour-interactive--alpha-50)
     &.sd-grid-item__type--photo {
         .sd-grid-item__media {
             &::before {
-                content: "\e600";
+                @include icon-mask.icon-mask-image(camera);
             }
         }
     }
@@ -642,7 +642,7 @@ $sd-grid-item-shadow-activated: 0 0 0 2px var(--sd-colour-interactive--alpha-50)
     &.sd-grid-item__type--slideshow {
         .sd-grid-item__media {
             &::before {
-                content: "\e603";
+                @include icon-mask.icon-mask-image(images);
             }
         }
     }
@@ -650,7 +650,7 @@ $sd-grid-item-shadow-activated: 0 0 0 2px var(--sd-colour-interactive--alpha-50)
     &.sd-grid-item__type--text {
         .sd-grid-item__media {
             &::before {
-                content: "\e604";
+                @include icon-mask.icon-mask-image(file-text);
             }
         }
     }
@@ -658,7 +658,7 @@ $sd-grid-item-shadow-activated: 0 0 0 2px var(--sd-colour-interactive--alpha-50)
     &.sd-grid-item__type--video {
         .sd-grid-item__media {
             &::before {
-                content: "\e601";
+                @include icon-mask.icon-mask-image(video);
             }
         }
     }
@@ -833,13 +833,13 @@ $sd-grid-item-shadow-activated: 0 0 0 2px var(--sd-colour-interactive--alpha-50)
         color: inherit;
 
         span {
-            border-block-end: 1px dotted var(--sd-colour-interactive);
+            border-block-end: 1px dotted var(--color-interactive-default);
         }
 
         [class^="icon-"],
         [class*=" icon-"],
         .sd-icon-v2 {
-            color: var(--sd-colour-interactive);
+            color: var(--color-interactive-default);
             margin-inline-start: 8px;
         }
 

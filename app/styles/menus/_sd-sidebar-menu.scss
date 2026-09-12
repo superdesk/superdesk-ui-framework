@@ -56,7 +56,7 @@
 	}
 
 	&:active {
-		background-color: var(--sd-colour-interactive--active);
+		background-color: var(--color-interactive-default);
 		opacity: 1;
 	}
 }
@@ -296,14 +296,14 @@ i.sd-sidetab-menu__helper-icon {
 	}
 
 	&:active {
-		background-color: colors.$sd-colour-interactive;
+		background-color: var(--color-interactive-default);
 		opacity: 1;
 	}
 }
 
 .sd-side-menu__btn--active,
 .sd-side-menu__btn--active:hover {
-	background-color: var(--sd-colour-interactive--active);
+	background-color: var(--color-interactive-default);
 	opacity: 1;
 }
 
@@ -399,7 +399,7 @@ i.sd-sidetab-menu__helper-icon {
 .sd-quickbar-menu--right {
 	.sd-quickbar__btn--active {
 		border-inline-end-color: transparent;
-		border-inline-start-color: var(--sd-colour-interactive);
+		border-inline-start-color: var(--color-interactive-default);
 	}
 
 }
@@ -408,8 +408,8 @@ i.sd-sidetab-menu__helper-icon {
 
 	.sd-quickbar__btn,
 	.sd-quickbar__btn:hover {
-		background-color: var(--sd-colour-interactive--alpha-10);
-		border-inline-end-color: var(--sd-colour-interactive);
+		background-color: var(--color-interactive-translucent-subtle);
+		border-inline-end-color: var(--color-interactive-default);
 	}
 }
 
@@ -443,11 +443,11 @@ i.sd-sidetab-menu__helper-icon {
 }
 
 .sd-quickbar__btn--active {
-	background-color: var(--sd-colour-interactive--alpha-10);
-	border-inline-end-color: var(--sd-colour-interactive);
+	background-color: var(--color-interactive-translucent-subtle);
+	border-inline-end-color: var(--color-interactive-default);
 
 	i {
 		opacity: 1;
-		color: var(--sd-colour-interactive);
+		color: var(--color-interactive-default);
 	}
 }

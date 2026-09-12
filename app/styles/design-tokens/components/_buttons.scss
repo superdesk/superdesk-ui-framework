@@ -19,20 +19,20 @@
     --button-transition: all 0.2s ease-out, color 0.1s ease-out;
     --button-shadow-focus: 0 0 0 3px var(--color-shadow-focus);
     --button-outline-focus: 1px solid var(--color-interactive-highlight);
-    --button-radius: var(--radius-sm);
+    --button-radius: var(--radius-lg);
 
-    --button-padding-x-default: 1.2rem;
-    --button-padding-x-small: 0.8rem;
-    --button-padding-x-large: 1.6rem;
+    --button-padding-x-default: var(--space-2);
+    --button-padding-x-small: var(--space-1);
+    --button-padding-x-large: var(--space-3);
 
     --button-height-small: calc(var(--base-increment) * 3);
     --button-height-medium: calc(var(--base-increment) * 4);
     --button-height-large: calc(var(--base-increment) * 5);
     --button-height-x-large: calc(var(--base-increment) * 7);
 
-    --button-font-size-default: 1.2rem;
-    --button-font-size-small: 1rem;
-    --button-font-size-large: 1.4rem;
+    --button-font-size-default: var(--text-size-sm);
+    --button-font-size-small: var(--text-size-xs);
+    --button-font-size-large: var(--text-size-md);
 
 
     // Icon button tokens

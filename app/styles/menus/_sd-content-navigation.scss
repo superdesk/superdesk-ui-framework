@@ -22,7 +22,7 @@ $sd-contentNavBtn-transition: background-color 0.2s ease-out, color 0.1s ease-ou
     transition: $sd-contentNavBtn-transition;
 
     &:hover {
-        background-color: var(--sd-colour-interactive--alpha-20);
+        background-color: var(--color-interactive-translucent-subtle);
         color: var(--color-text-default);
         text-decoration: none;
     }
@@ -30,12 +30,12 @@ $sd-contentNavBtn-transition: background-color 0.2s ease-out, color 0.1s ease-ou
 
 .sd-content-nav__btn:active,
 .sd-content-nav__btn--active {
-    background-color: var(--sd-colour-interactive--alpha-10);
-    color: var(--sd-colour-interactive);
+    background-color: var(--color-interactive-translucent-subtle);
+    color: var(--color-interactive-default);
 }
 
 .sd-content-nav__btn--active {
-    border-color: var(--sd-colour-interactive--active);
+    border-color: var(--color-interactive-text);
 }
 
 .sd-content-nav-title {

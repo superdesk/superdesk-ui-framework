@@ -26,6 +26,11 @@
         z-index: 1;
         pointer-events: none;
 
+        .time-picker__icon {
+            width: var(--input-picker-icon-size);
+            height: var(--input-picker-icon-size);
+        }
+
         .clear-time-picker {
             position: absolute;
             inset-block-start: 0;
@@ -36,7 +41,7 @@
         }
     }
     &:has(.sd-input__input--can-clear) {
-        .icon-time {
+        .time-picker__icon {
             opacity: 1;
             transition: opacity 0.2s ease;
         }
@@ -44,7 +49,7 @@
             pointer-events: all;
         }
         &:hover {
-            .icon-time {
+            .time-picker__icon {
                 opacity: 0;
             }
             .clear-time-picker {
@@ -52,7 +57,7 @@
             }
         }
         &:focus-within {
-            .icon-time {
+            .time-picker__icon {
                 opacity: 0;
             }
             .clear-time-picker {
@@ -71,7 +76,7 @@
         .clear-time-picker {
             display: none;
         }
-        .icon-time, {
+        .time-picker__icon {
             opacity: 1;
         }
     }
@@ -91,23 +96,23 @@
     transition: all ease 0.2s;
 
     &:hover {
-        background-color: var(--sd-colour-interactive--alpha-10);
-        box-shadow: inset 0 0 0 1px var(--sd-colour-interactive);
+        background-color: var(--color-interactive-translucent-subtle);
+        box-shadow: inset 0 0 0 1px var(--color-interactive-default);
         cursor: pointer;
     }
 
     &:active {
-        background-color: var(--sd-colour-interactive--alpha-20);
+        background-color: var(--color-interactive-translucent-subtle);
 
     }
 
     &:focus-visible {
-        outline: 2px solid var(--sd-colour-interactive--alpha-40);
+        outline: 2px solid var(--color-interactive-translucent-strong);
     }
 
     &.time-unit-highlight,
     &.time-unit-highlight:hover {
-        background-color: var(--sd-colour-interactive);
+        background-color: var(--color-interactive-default);
         color: var(--color-text-ondark);
     }
 }

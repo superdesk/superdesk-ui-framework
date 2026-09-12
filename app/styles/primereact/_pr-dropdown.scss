@@ -2,6 +2,7 @@
 @use '../form-elements/checkbox';
 @use "../variables/colors";
 @use "pr-general";
+@use "../icon-mask";
 
 .p-dropdown {
     @include pr-general.pr-input-item-base;
@@ -62,8 +63,8 @@
     color: colors.$sd-text;
 
     &:focus {
-        border: 1px solid colors.$sd-colour-interactive;
-        box-shadow: inset var(--sd-colour-interactive--alpha-20) 0px 0px 0px 0.2rem;
+        border: 1px solid var(--color-interactive-default);
+        box-shadow: inset var(--color-interactive-translucent-subtle) 0px 0px 0px 0.2rem;
     }
 }
 
@@ -123,10 +124,10 @@
         margin-inline-end: -1rem;
 
         &::before {
-            font-family: "sd_icons";
-            content: "";
+            @include icon-mask.icon-mask(x);
+            width: 1.6rem;
+            height: 1.6rem;
             color: var(--color-text-muted);
-            font-size: 1.6rem;
             flex-grow: 0;
             flex-shrink: 0;
             margin-inline-start: 1px;
@@ -167,8 +168,8 @@
     }
 
     .p-highlight {
-        background-color: var(--sd-colour-interactive--hover);
-        border: 2px solid var(--sd-colour-interactive--hover);
+        background-color: var(--color-interactive-highlight);
+        border: 2px solid var(--color-interactive-highlight);
         border-radius: var(--checkbox-radius);
         width: 1.6rem;
         height: 1.6rem;
@@ -206,7 +207,7 @@
 .p-multiselect-items {
     li.p-highlight {
         >span {
-            color: var(--sd-colour-interactive--hover);
+            color: var(--color-interactive-highlight);
         }
     }
 }

@@ -373,8 +373,8 @@ $card-item-shadow-hover-light: 0 1px 6px rgba(0,0,0,.1), 0 2px 12px rgba(31, 17,
         }
 
         .button__view-all {
-            border-block-end: 1px dotted var(--sd-colour-interactive);
-            color: var(--sd-colour-interactive);
+            border-block-end: 1px dotted var(--color-interactive-default);
+            color: var(--color-interactive-default);
             cursor: pointer;
         }
 
@@ -398,7 +398,7 @@ $card-item-shadow-hover-light: 0 1px 6px rgba(0,0,0,.1), 0 2px 12px rgba(31, 17,
             }
 
             &:hover {
-                background-color: var(--sd-colour-interactive--alpha-20);
+                background-color: var(--color-interactive-translucent-subtle);
 
                 i {
                     display: inline-flex;

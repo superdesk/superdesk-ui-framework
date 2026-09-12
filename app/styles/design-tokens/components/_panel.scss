@@ -29,3 +29,11 @@
 
     --panel-color-bg-emphasis: var(--color-subnav-bg--blueGrey-10);
 }
+
+// The floating panel: the gap it keeps from the edges of its container, and the
+// radius of its corners. Theme-invariant, so a single :root block is enough.
+
+:root {
+    --panel-floating-inset: var(--space-1);
+    --panel-floating-radius: var(--radius-xl);
+}

@@ -60,6 +60,11 @@ const meta = {
             description: 'Expands the alert to full container width.',
             table: {defaultValue: {summary: 'false'}},
         },
+        className: {
+            control: 'text',
+            description:
+                'Additional CSS classes appended to the alert element (`.sd-alert`), e.g. to change how its content is laid out.',
+        },
     },
 } satisfies Meta<typeof Alert>;
 
