@@ -1,0 +1,14 @@
+// Bottom bar component tokens.
+//
+// The always-dark footer bar and the open-item tabs inside it. It renders the
+// same in light and dark themes, so the tokens are declared once on the root.
+// `active` marks the item currently open.
+
+:root {
+    // Bar
+    --bottom-bar-color-bg:              var(--buoyant-grey-900);
+
+    // Item
+    --bottom-bar-item-color-bg-default: transparent;
+    --bottom-bar-item-color-bg-active:  var(--color-interactive-translucent-subtle);
+}
