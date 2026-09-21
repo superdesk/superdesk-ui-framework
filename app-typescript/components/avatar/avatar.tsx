@@ -114,8 +114,8 @@ export const Avatar = React.memo<IPropsAvatar>((props) => {
             {administratorIndicator === true && <i className="icon-settings sd-avatar--indicator-admin" />}
 
             {icon != null && (
-                <span className="sd-avatar__icon">
-                    <Icon name={icon.name} color={icon.color} />
+                <span style={{backgroundColor: icon.color}} className="sd-avatar__icon">
+                    <Icon name={icon.name} />
                 </span>
             )}
 

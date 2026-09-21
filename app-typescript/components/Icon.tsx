@@ -44,18 +44,17 @@ export class Icon extends React.PureComponent<IIconProps> {
         const spriteName = name !== '' ? getSpriteIcon(name) : null;
 
         if (spriteName != null) {
-            const icon = (
+            // `color` is a runtime value, so it cannot become a class. It goes on the svg itself:
+            // a wrapper span would join the parent's layout as an extra box and shift the icon.
+            return (
                 <IconV2
                     name={spriteName}
                     size={scale != null ? SCALE_TO_SPRITE_SIZE[scale] : getSpriteIconSize(size ?? 'small')}
                     className={classNames(className, modifiers, {[`color--${type}`]: type != null})}
                     ariaLabel={ariaHidden === true ? undefined : name}
+                    color={color}
                 />
             );
-
-            // `color` is a runtime value — planning tints coverage icons by status — so it cannot
-            // become a class. The svg strokes with currentColor, so colouring a wrapper is enough.
-            return color != null ? <span style={{color}}>{icon}</span> : icon;
         }
 
         // LEGACY_ICON_FONT_FALLBACK: the name has no sprite equivalent

@@ -27,6 +27,7 @@ interface IPropsBase {
     size?: TIconButtonSizeProp; // defaults to 'medium'; 24px / 32px / 40px / 48px
     style?: 'default' | 'outline' | 'outlineWhite';
     disabled?: boolean;
+    className?: string;
     'data-test-id'?: string;
     onClick(event: React.MouseEvent): void;
 }
@@ -70,11 +71,15 @@ function renderIcon(props: IProps, size: NonNullable<IIconV2Props['size']>): JSX
 export const IconButton: React.FC<IProps> = (props) => {
     const size = normalizeSize(props.size);
 
-    const classes = classNames('icn-btn', {
-        [`icn-btn--${size}`]: size !== 'medium',
-        [`icn-btn--${props.style}`]: props.style || props.style !== undefined,
-        'icn-btn--disabled': props.disabled,
-    });
+    const classes = classNames(
+        'icn-btn',
+        {
+            [`icn-btn--${size}`]: size !== 'medium',
+            [`icn-btn--${props.style}`]: props.style || props.style !== undefined,
+            'icn-btn--disabled': props.disabled,
+        },
+        props.className,
+    );
 
     return (
         <Tooltip text={props.disabled ? null : props.ariaValue} flow={props.toolTipFlow}>

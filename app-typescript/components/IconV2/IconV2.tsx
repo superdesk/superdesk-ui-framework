@@ -22,6 +22,8 @@ export interface IIconV2Props {
     size?: keyof typeof iconSizes;
     className?: string;
     ariaLabel?: string;
+    /** A runtime colour value, for the cases a `color--*` class cannot cover. */
+    color?: string;
 }
 
 const SPRITE_ID = 'sd-icon-v2-sprite';
@@ -75,7 +77,7 @@ function warnMissingSymbol(name: string): void {
     );
 }
 
-export function IconV2({name, size = 'small', className, ariaLabel}: IIconV2Props): JSX.Element {
+export function IconV2({name, size = 'small', className, ariaLabel, color}: IIconV2Props): JSX.Element {
     injectIconSprite();
 
     if (!isSpriteSymbol(name)) {
@@ -95,6 +97,7 @@ export function IconV2({name, size = 'small', className, ariaLabel}: IIconV2Prop
             height={px}
             focusable="false"
             className={classes}
+            style={color != null ? {color} : undefined}
             {...ariaProps}
         >
             <use href={`#icon-${name}`} />

@@ -58,8 +58,8 @@ export class AvatarWrapper extends React.PureComponent<IPropsAvatarWrapper> {
                 ) : null}
 
                 {icon != null && (
-                    <span className="sd-avatar__icon">
-                        <Icon name={icon.name} color={icon.color} />
+                    <span style={{backgroundColor: icon.color}} className="sd-avatar__icon">
+                        <Icon name={icon.name} />
                     </span>
                 )}
 

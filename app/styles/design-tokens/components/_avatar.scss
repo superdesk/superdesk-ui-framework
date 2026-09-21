@@ -1,0 +1,42 @@
+// Avatar component tokens
+// Source: app/styles/_avatar.scss
+
+:root,
+[data-theme="dark-ui"],
+.dark-ui {
+    // --- Icon badge ---
+    // Background is the fallback when the `icon.color` prop is not set.
+    --avatar-icon-color-bg: var(--color-text-subdued);
+    --avatar-icon-color-text: var(--color-text-ondark);
+    --avatar-icon-color-border: var(--color-item-bg-default);
+
+    // Badge diameter, border included.
+    --avatar-icon-size-x-small: 16px;
+    --avatar-icon-size-small: 18px;
+    --avatar-icon-size-medium: 20px;
+    --avatar-icon-size-large: 24px;
+    --avatar-icon-size-x-large: 36px;
+    --avatar-icon-size-xx-large: 44px;
+
+    --avatar-icon-glyph-size-x-small: 12px;
+    --avatar-icon-glyph-size-small: 12px;
+    --avatar-icon-glyph-size-medium: 14px;
+    --avatar-icon-glyph-size-large: 16px;
+    --avatar-icon-glyph-size-x-large: 22px;
+    --avatar-icon-glyph-size-xx-large: 26px;
+
+    // Unitless, in sprite units (24-unit viewBox).
+    --avatar-icon-glyph-stroke-width-x-small: 2.5;
+    --avatar-icon-glyph-stroke-width-small: 2.5;
+    --avatar-icon-glyph-stroke-width-medium: 2.25;
+    --avatar-icon-glyph-stroke-width-large: 2;
+    --avatar-icon-glyph-stroke-width-x-large: 1.75;
+    --avatar-icon-glyph-stroke-width-xx-large: 1.5;
+
+    --avatar-icon-border-width-x-small: 1px;
+    --avatar-icon-border-width-small: 1px;
+    --avatar-icon-border-width-medium: 1px;
+    --avatar-icon-border-width-large: 1.5px;
+    --avatar-icon-border-width-x-large: 2px;
+    --avatar-icon-border-width-xx-large: 2px;
+}

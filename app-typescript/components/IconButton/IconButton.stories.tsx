@@ -69,6 +69,10 @@ const meta = {
                 defaultValue: {summary: 'false'},
             },
         },
+        className: {
+            control: 'text',
+            description: 'Extra classes for the `<button>` element.',
+        },
         onClick: {
             action: 'clicked',
             description: 'Click handler function.',

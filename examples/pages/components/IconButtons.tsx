@@ -171,6 +171,13 @@ export default class IconButtonDoc extends React.Component {
                         description="Disables the Button, preventing mouse events."
                     />
                     <Prop
+                        name="className"
+                        isRequired={false}
+                        type="string"
+                        default="/"
+                        description="Extra classes for the button element."
+                    />
+                    <Prop
                         name="toolTipFlow"
                         isRequired={false}
                         type="top | left | right | down"
