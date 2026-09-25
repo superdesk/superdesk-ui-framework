@@ -185,9 +185,14 @@
 	}
 }
 
+// The icon may arrive wrapped in the host element of a consumer's icon component, so the cell is
+// claimed by whichever direct child lands in it rather than by the icon's own class.
+.sd-sidetab-menu__btn > * {
+	grid-area: icon;
+}
+
 .sd-sidetab-menu__helper-icon,
 .sd-sidetab-menu__main-icon {
-	grid-area: icon;
 	color: inherit;
 	transition: opacity 0.2s, transform 0.2s;
 
