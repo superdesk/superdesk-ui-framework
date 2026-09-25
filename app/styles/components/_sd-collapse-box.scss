@@ -183,6 +183,13 @@
     background-color: var(--color-surface-muted);
     transition: grid-template-rows 0.2s ease;
 }
+// Hidden after the collapse, so closed content can't take focus.
+.new-collapse-box:not(.new-collapse-box--open) {
+    > .new-collapse-box__content > .new-collapse-box__content-inner {
+        visibility: hidden;
+        transition: visibility 0s var(--duration-medium);
+    }
+}
 .new-collapse-box {
     &.new-collapse-box--open {
         grid-template-rows: auto 1fr auto;

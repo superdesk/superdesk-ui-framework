@@ -26,6 +26,12 @@
             transition: all ease-out .5s;
             overflow: hidden;
         }
+
+        // Hidden after the collapse, so closed content can't take focus.
+        .toggle-box__content {
+            visibility: hidden;
+            transition: visibility 0s var(--duration-medium);
+        }
     }
 
     .toggle-box__content--animation {
