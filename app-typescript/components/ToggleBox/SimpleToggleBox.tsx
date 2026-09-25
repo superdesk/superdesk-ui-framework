@@ -17,6 +17,7 @@ interface IState {
 export class SimpleToggleBox extends React.PureComponent<IPropsSimple, IState> {
     htmlId = nextId('togglebox-');
     contentRef = React.createRef<HTMLDivElement>();
+    rootRef = React.createRef<HTMLDivElement>();
 
     constructor(props: IPropsSimple) {
         super(props);
@@ -60,7 +61,40 @@ export class SimpleToggleBox extends React.PureComponent<IPropsSimple, IState> {
             if (this.contentRef.current) {
                 this.contentRef.current.addEventListener('animationend', this.handleAnimationEnd);
             }
+
+            if (this.state.isOpen && this.props.scrollInView) {
+                this.scrollIntoViewWhenExpanded();
+            }
         }
+    }
+
+    /**
+     * The content grows from zero height over a CSS transition. Scrolling before it has grown
+     * leaves the panel too short to bring the box up, so wait for the transition to finish.
+     */
+    scrollIntoViewWhenExpanded() {
+        const root = this.rootRef.current;
+
+        if (root == null) {
+            return;
+        }
+
+        const scroll = () => root.scrollIntoView({block: 'start', behavior: 'smooth'});
+        const durations = getComputedStyle(root).transitionDuration.split(',');
+
+        if (durations.every((duration) => parseFloat(duration) === 0)) {
+            scroll();
+            return;
+        }
+
+        const onTransitionEnd = (event: TransitionEvent) => {
+            if (event.target === root && event.propertyName === 'grid-template-rows') {
+                root.removeEventListener('transitionend', onTransitionEnd);
+                scroll();
+            }
+        };
+
+        root.addEventListener('transitionend', onTransitionEnd);
     }
 
     handleAnimationEnd = () => {
@@ -89,7 +123,7 @@ export class SimpleToggleBox extends React.PureComponent<IPropsSimple, IState> {
         const {isOpen} = this.state;
 
         return (
-            <div className={classes}>
+            <div className={classes} ref={this.rootRef}>
                 <a
                     className="toggle-box__header"
                     onClick={this.toggle}

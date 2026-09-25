@@ -267,6 +267,13 @@ const ToggleboxDocs = () => {
                     default="false"
                     description="This option will increase the size of the title. Always use a circled chevron (circledChevron) in combination with this option."
                 />
+                <Prop
+                    name="scrollInView"
+                    isRequired={false}
+                    type="boolean"
+                    default="false"
+                    description="Scrolls the togglebox into view each time it opens. Useful for a box at the bottom of a scrolling panel, whose content would otherwise open out of sight."
+                />
             </PropsList>
 
             <h3 className="docs-page__h3">Props: variant: 'custom-header'</h3>

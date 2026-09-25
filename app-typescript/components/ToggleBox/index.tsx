@@ -10,6 +10,7 @@ export interface IPropsSimple {
     circledChevron?: boolean;
     initiallyOpen?: boolean; // defaults to false
     largeTitle?: boolean;
+    scrollInView?: boolean; // scrolls the box into view each time it opens
 
     className?: string;
     margin?: 'none' | 'small' | 'normal' | 'large';
