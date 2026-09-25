@@ -680,6 +680,7 @@ tags-input,
     justify-content: stretch;
     padding-inline-start: var(--space-1);
     padding-inline-end: var(--space-3);
+    line-height: var(--l-height-none);
 
     .tags-input__helper-box {
         display: flex;
