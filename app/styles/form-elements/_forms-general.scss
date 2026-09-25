@@ -436,7 +436,8 @@
 	&.form-layout--preserve-spaces {
 		--form-layout-row-gap: var(--gap-1-5);
 		--form-heading-margin: var(--space-2);
-		.sd-input .sd-input__message-box {
+		// Only an item's own field; inputs nested inside a composite item are left alone.
+		.form-group-item > .sd-input > .sd-input__message-box {
 			min-height: var(--space-3);
 		}
 		&.form-layout--compact {
@@ -511,15 +512,16 @@
 		min-width: 0;
 		flex-basis: auto;
 	}
-	> *:not(.sd-input):not(.form-group-item__inner):not(.sd-check__group-new) {
-		margin-block-start: 1.6rem;
+	// Lines up label-less controls with the inputs beside them.
+	&:not(.form-group-item--composite) > *:not(.sd-input):not(.form-group-item__inner):not(.sd-check__group-new) {
+		margin-block-start: var(--form-label-height);
 	}
 	.form-group-item__inner {
 		display: flex;
 		gap: var(--space-1);
 		align-items: flex-start;
 		> *:not(.sd-input) {
-			margin-block-start: 1.6rem;
+			margin-block-start: var(--form-label-height);
 		}
 	}
 }

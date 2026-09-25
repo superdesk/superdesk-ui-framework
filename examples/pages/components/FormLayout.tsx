@@ -1026,6 +1026,13 @@ export default class FormLayoutDoc extends React.Component<{}, IState> {
                         description="Allow item to size based on content width. Only works with flex-based FormGroupV2 (when grid prop is not set). Useful for button groups and similar components."
                     />
                     <Prop
+                        name="composite"
+                        isRequired={false}
+                        type="boolean"
+                        default="false"
+                        description="For content that lays out its own labels, like a list of inputs under a shared header. Without it, anything other than a single input is pushed down by a label's height to line up with the inputs beside it."
+                    />
+                    <Prop
                         name="className"
                         isRequired={false}
                         type="string"
