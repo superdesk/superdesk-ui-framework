@@ -589,12 +589,14 @@
     }
 
     .sd-check-new__input {
-        inset-block-start: 0;
+        // Centred like the box it covers, so the two stay aligned in a stretched wrapper.
+        inset-block: 0;
         inset-inline-start: 0;
         width: 16px;
         cursor: inherit;
         height: 16px;
-        margin: 0;
+        margin-block: auto;
+        margin-inline: 0;
         opacity: 0;
         padding: 0;
         z-index: 1;
