@@ -18,9 +18,13 @@ interface IProps {
      * Additional CSS class names to apply to the form group item.
      */
     className?: string;
+
+    'data-test-id'?: string;
 }
 
-export const FormGroupItem: React.FC<IProps> = React.memo(({children, autoWidth, colSpan, className}) => {
+export const FormGroupItem: React.FC<IProps> = React.memo((props) => {
+    const {children, autoWidth, colSpan, className} = props;
+
     const classes = classNames(
         'form-group-item',
         {
@@ -33,5 +37,9 @@ export const FormGroupItem: React.FC<IProps> = React.memo(({children, autoWidth,
         className,
     );
 
-    return <div className={classes}>{children}</div>;
+    return (
+        <div className={classes} data-test-id={props['data-test-id']}>
+            {children}
+        </div>
+    );
 });
