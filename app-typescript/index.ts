@@ -69,6 +69,7 @@ export {DropdownItem} from './components/DropdownFirst';
 export {DropdownLabel} from './components/DropdownFirst';
 export {DropdownDivider} from './components/DropdownFirst';
 export {Dropdown} from './components/Dropdown';
+export type {IMenuItem} from './components/Dropdown';
 export {Tag} from './components/Tag';
 export {TagInput} from './components/TagInput';
 export {TabLabel, TabPanel, TabContent, Tabs} from './components/TabCustom';
