@@ -106,7 +106,7 @@ $sd-ListItem-column-border: var(--color-line-x-light);
 
 .sd-list-item--inactive {
     background-color: transparent;
-    color: rgba(123, 123, 123, 0.75);
+    color: var(--color-text-subdued);
 }
 
 .sd-list-item--draggable {
