@@ -175,7 +175,7 @@
 
 .sd-carousel__nav-button--end {
     inset-inline-end: -88px;
-    background-color: var(--sd-colour-success);
+    background-color: var(--color-success-default);
 
     &::after {
         @include icon-mask.icon-mask-image(check);
@@ -183,11 +183,11 @@
     }
 
     &:hover {
-        background-color: var(--sd-colour-success--hover);
+        background-color: var(--color-success-highlight);
     }
 
     &:active {
-        background-color: var(--sd-colour-success--active);
+        background-color: var(--color-success-default);
     }
 }
 

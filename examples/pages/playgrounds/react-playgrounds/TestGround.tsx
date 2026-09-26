@@ -157,33 +157,33 @@ export class TestGround extends React.Component<{}, IState> {
                 imageUrl: null,
                 initials: null,
                 displayName: 'Unassigned',
-                icon: {name: 'video', color: 'var(--sd-colour-state--default)'},
-                statusDot: {color: 'var(--sd-colour-coverage-state--not-covering)'},
+                icon: {name: 'video', color: 'var(--color-text-subdued)'},
+                statusDot: {color: 'var(--color-alert-default)'},
             },
             {
                 imageUrl: null,
                 initials: null,
                 displayName: 'Unassigned',
-                icon: {name: 'file', color: 'var(--sd-colour-state--unassigned)'},
-                statusDot: {color: 'var(--sd-colour-coverage-state--on-merit)'},
+                icon: {name: 'file', color: 'var(--color-text-subdued)'},
+                statusDot: {color: 'var(--color-warning-default)'},
             },
             {
                 imageUrl: null,
                 initials: 'VS',
                 displayName: 'Vladimir Stefanovic',
-                icon: {name: 'text', color: 'var(--sd-colour-state--in-progress)'},
+                icon: {name: 'text', color: 'var(--color-warning-default)'},
             },
             {
                 imageUrl: null,
                 initials: 'JL',
                 displayName: 'Jeffrey Lebowski',
-                icon: {name: 'photo', color: 'var(--sd-colour-state--in-workflow)'},
+                icon: {name: 'photo', color: 'var(--color-interactive-highlight)'},
             },
             {
                 imageUrl: null,
                 initials: 'WS',
                 displayName: 'Walter Sobchak',
-                icon: {name: 'text', color: 'var(--sd-colour-state--done)'},
+                icon: {name: 'text', color: 'var(--color-success-default)'},
             },
         ];
 
@@ -230,8 +230,8 @@ export class TestGround extends React.Component<{}, IState> {
                                 displayName="Jeffrey Lebowski"
                                 nameDisplay={{kind: 'inline', placement: 'start'}}
                                 administratorIndicator={true}
-                                icon={{name: 'print', color: 'var(--sd-colour-state--done)'}}
-                                statusDot={{color: 'var(--sd-colour-coverage-state--on-merit)'}}
+                                icon={{name: 'print', color: 'var(--color-success-default)'}}
+                                statusDot={{color: 'var(--color-warning-default)'}}
                             />
                             <Avatar
                                 size="x-small"
@@ -239,8 +239,8 @@ export class TestGround extends React.Component<{}, IState> {
                                 initials="JL"
                                 displayName="Jeffrey Lebowski"
                                 nameDisplay={{kind: 'inline', placement: 'end'}}
-                                icon={{name: 'print', color: 'var(--sd-colour-state--done)'}}
-                                statusDot={{color: 'var(--sd-colour-coverage-state--on-merit)'}}
+                                icon={{name: 'print', color: 'var(--color-success-default)'}}
+                                statusDot={{color: 'var(--color-warning-default)'}}
                             />
                             <Avatar
                                 size="small"
@@ -248,8 +248,8 @@ export class TestGround extends React.Component<{}, IState> {
                                 initials="JL"
                                 displayName="Jeffrey Lebowski"
                                 nameDisplay={{kind: 'inline', placement: 'end'}}
-                                icon={{name: 'print', color: 'var(--sd-colour-state--done)'}}
-                                statusDot={{color: 'var(--sd-colour-coverage-state--on-merit)'}}
+                                icon={{name: 'print', color: 'var(--color-success-default)'}}
+                                statusDot={{color: 'var(--color-warning-default)'}}
                             />
                             <Avatar
                                 size="small"
@@ -2192,7 +2192,7 @@ export class TestGround extends React.Component<{}, IState> {
                                                             imageUrl={null}
                                                             initials="JL"
                                                             size="medium"
-                                                            icon={{name: 'photo', color: 'var(--sd-colour-highlight)'}}
+                                                            icon={{name: 'photo', color: 'var(--color-highlight-default)'}}
                                                         />
                                                     </div>
                                                     <div className="sd-list-item__column sd-list-item__column--grow sd-list-item__column--no-border">
@@ -2513,7 +2513,7 @@ export class TestGround extends React.Component<{}, IState> {
                             imageUrl={null}
                             initials="JL"
                             size="small"
-                            statusDot={{color: 'var(--sd-colour-coverage-state--on-merit)'}}
+                            statusDot={{color: 'var(--color-warning-default)'}}
                             icon={{name: 'text'}}
                         />
 
@@ -2609,7 +2609,7 @@ export class TestGround extends React.Component<{}, IState> {
                                                             imageUrl={null}
                                                             initials="JL"
                                                             size="medium"
-                                                            icon={{name: 'photo', color: 'var(--sd-colour-highlight)'}}
+                                                            icon={{name: 'photo', color: 'var(--color-highlight-default)'}}
                                                         />
                                                     </div>
                                                     <div className="sd-list-item__column sd-list-item__column--grow sd-list-item__column--no-border">

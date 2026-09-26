@@ -10,23 +10,23 @@
     }
 
     &.color--primary {
-        color: var(--sd-colour-primary) !important;
+        color: var(--color-primary-default) !important;
     }
 
     &.color--success {
-        color: var(--sd-colour-success) !important;
+        color: var(--color-success-default) !important;
     }
 
     &.color--warning {
-        color: var(--sd-colour-warning) !important;
+        color: var(--color-warning-default) !important;
     }
 
     &.color--alert {
-        color: var(--sd-colour-alert) !important;
+        color: var(--color-alert-default) !important;
     }
 
     &.color--highlight {
-        color: var(--sd-colour-highlight) !important;
+        color: var(--color-highlight-default) !important;
     }
 
     &.color--light {

@@ -84,15 +84,15 @@ $board-header-border-color: var(--color-kanban-border);
     color: var(--color-text-muted);
 
     &.sd-board__list-item-title--to-do {
-        color: var(--color-assignment-to-do);
+        color: var(--color-alert-text);
     }
 
     &.sd-board__list-item-title--progress {
-        color: var(--color-assignment-progress);
+        color: var(--color-warning-text);
     }
 
     &.sd-board__list-item-title--completed {
-        color: var(--color-assignment-completed);
+        color: var(--color-success-text);
     }
 
     &.sd-board__list-item-title--to-do,

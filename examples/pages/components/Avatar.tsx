@@ -75,7 +75,7 @@ export default class AvatarDoc extends React.PureComponent {
                                 imageUrl={null}
                                 initials="Jeffrey Lebowski"
                                 size="large"
-                                icon={{name: 'print', color: 'var(--sd-colour-state--in-workflow)'}}
+                                icon={{name: 'print', color: 'var(--color-interactive-highlight)'}}
                                 statusIndicator="offline"
                                 administratorIndicator
                             />
@@ -85,7 +85,7 @@ export default class AvatarDoc extends React.PureComponent {
                                 imageUrl={null}
                                 initials="Jeffrey Lebowski"
                                 size="large"
-                                icon={{name: 'print', color: 'var(--sd-colour-state--done)'}}
+                                icon={{name: 'print', color: 'var(--color-success-default)'}}
                                 administratorIndicator
                             />
                         </Container>
@@ -165,7 +165,7 @@ export default class AvatarDoc extends React.PureComponent {
                                 imageUrl="/avatar.jpg"
                                 initials="JL"
                                 displayName="Jeffrey Lebowski"
-                                icon={{name: 'audio', color: 'var(--sd-colour-state--done)'}}
+                                icon={{name: 'audio', color: 'var(--color-success-default)'}}
                             />
 
                             <Avatar
@@ -173,7 +173,7 @@ export default class AvatarDoc extends React.PureComponent {
                                 imageUrl="/avatar.jpg"
                                 initials="JL"
                                 displayName="Jeffrey Lebowski"
-                                icon={{name: 'text', color: 'var(--sd-colour-state--in-workflow)'}}
+                                icon={{name: 'text', color: 'var(--color-interactive-highlight)'}}
                             />
 
                             <Avatar
@@ -182,7 +182,7 @@ export default class AvatarDoc extends React.PureComponent {
                                 initials={null}
                                 displayName="Unassigned"
                                 noAvatarPlaceholderColor="subtle"
-                                icon={{name: 'text', color: 'var(--sd-colour-state--canceled)'}}
+                                icon={{name: 'text', color: 'var(--color-text-subdued)'}}
                             />
 
                             <AvatarPlaceholder kind="plus-button" size="x-large" />
@@ -192,7 +192,7 @@ export default class AvatarDoc extends React.PureComponent {
                                 imageUrl={null}
                                 initials={null}
                                 displayName="Unassigned"
-                                icon={{name: 'text', color: 'var(--sd-colour-state--canceled)'}}
+                                icon={{name: 'text', color: 'var(--color-text-subdued)'}}
                             />
 
                             <Avatar
@@ -200,7 +200,7 @@ export default class AvatarDoc extends React.PureComponent {
                                 imageUrl={null}
                                 initials="JL"
                                 displayName="Jeffrey Lebowski"
-                                icon={{name: 'video-cancel', color: 'var(--sd-colour-state--canceled)'}}
+                                icon={{name: 'video-cancel', color: 'var(--color-text-subdued)'}}
                             />
                         </Container>
                         <p className="docs-page__paragraph">// With icon and Coverage status indicator</p>
@@ -210,16 +210,16 @@ export default class AvatarDoc extends React.PureComponent {
                                 imageUrl={null}
                                 initials={null}
                                 size="small"
-                                icon={{name: 'text', color: 'var(--sd-colour-state--assigned)'}}
-                                statusDot={{color: 'var(--sd-colour-coverage-state--on-merit)'}}
+                                icon={{name: 'text', color: 'var(--color-text-subdued)'}}
+                                statusDot={{color: 'var(--color-warning-default)'}}
                             />
                             <Avatar
                                 displayName="Unassigned"
                                 imageUrl={null}
                                 initials={null}
                                 size="small"
-                                icon={{name: 'photo', color: 'var(--sd-colour-state--assigned)'}}
-                                statusDot={{color: 'var(--sd-colour-coverage-state--not-covering)'}}
+                                icon={{name: 'photo', color: 'var(--color-text-subdued)'}}
+                                statusDot={{color: 'var(--color-alert-default)'}}
                             />
                         </Container>
                     </Markup.ReactMarkupPreview>
@@ -243,7 +243,7 @@ export default class AvatarDoc extends React.PureComponent {
                             imageUrl={null}
                             initials="Jeffrey Lebowski"
                             size="large"
-                            icon={{name: 'print', color: 'var(--sd-colour-state--in-workflow)}}
+                            icon={{name: 'print', color: 'var(--color-interactive-highlight)}}
                             statusIndicator="offline"
                             administratorIndicator
                         />
@@ -253,7 +253,7 @@ export default class AvatarDoc extends React.PureComponent {
                             imageUrl={null}
                             initials='Jeffrey Lebowski'
                             size="large"
-                            icon={{name: 'print', color: 'var(--sd-colour-state--done)'}}
+                            icon={{name: 'print', color: 'var(--color-success-default)'}}
                             administratorIndicator
                         />
 
@@ -343,7 +343,7 @@ export default class AvatarDoc extends React.PureComponent {
                             imageUrl="/avatar.jpg"
                             initials="JL"
                             displayName="Jeffrey Lebowski"
-                            icon={{name: 'audio', color: 'var(--sd-colour-state--done)'}}
+                            icon={{name: 'audio', color: 'var(--color-success-default)'}}
                         />
 
                         <Avatar
@@ -351,7 +351,7 @@ export default class AvatarDoc extends React.PureComponent {
                             imageUrl="/avatar.jpg"
                             initials="JL"
                             displayName="Jeffrey Lebowski"
-                            icon={{name: 'text', color: 'var(--sd-colour-state--in-workflow)'}}
+                            icon={{name: 'text', color: 'var(--color-interactive-highlight)'}}
                         />
 
                         <Avatar
@@ -360,7 +360,7 @@ export default class AvatarDoc extends React.PureComponent {
                             initials={null}
                             displayName="Unassigned"
                             noAvatarPlaceholderColor="subtle"
-                            icon={{name: 'text', color: 'var(--sd-colour-state--canceled)'}}
+                            icon={{name: 'text', color: 'var(--color-text-subdued)'}}
                         />
 
                         <Avatar
@@ -368,7 +368,7 @@ export default class AvatarDoc extends React.PureComponent {
                             imageUrl={null}
                             initials={null}
                             displayName="Unassigned"
-                            icon={{name: 'text', color: 'var(--sd-colour-state--canceled)'}}
+                            icon={{name: 'text', color: 'var(--color-text-subdued)'}}
                         />
 
                         <Avatar
@@ -376,7 +376,7 @@ export default class AvatarDoc extends React.PureComponent {
                             imageUrl={null}
                             initials="JL"
                             displayName="Jeffrey Lebowski"
-                            icon={{name: 'video-cancel', color: 'var(--sd-colour-state--canceled)'}}
+                            icon={{name: 'video-cancel', color: 'var(--color-text-subdued)'}}
                         />
 
                         // With icon and Coverage status indicator
@@ -385,16 +385,16 @@ export default class AvatarDoc extends React.PureComponent {
                             imageUrl={null}
                             initials={null}
                             size="small"
-                            icon={{name: 'text', color: 'var(--sd-colour-state--assigned)'}}
-                            statusDot={{color: 'var(--sd-colour-coverage-state--on-merit)'}}
+                            icon={{name: 'text', color: 'var(--color-text-subdued)'}}
+                            statusDot={{color: 'var(--color-warning-default)'}}
                         />
                         <Avatar
                             displayName="Unassigned"
                             imageUrl={null}
                             initials={null}
                             size="small"
-                            icon={{name: 'photo', color: 'var(--sd-colour-state--assigned)'}}
-                            statusDot={{color: 'var(--sd-colour-coverage-state--not-covering)'}}
+                            icon={{name: 'photo', color: 'var(--color-text-subdued)'}}
+                            statusDot={{color: 'var(--color-alert-default)'}}
                         />
 
                     `}
@@ -757,25 +757,25 @@ export default class AvatarDoc extends React.PureComponent {
                                     imageUrl: null,
                                     initials: 'DK',
                                     displayName: 'Donny Kerabatsos',
-                                    icon: {name: 'print', color: 'var(--sd-colour-state--in-workflow)'},
+                                    icon: {name: 'print', color: 'var(--color-interactive-highlight)'},
                                 },
                                 {
                                     imageUrl: 'avatar-3.jpg',
                                     initials: 'JJB',
                                     displayName: 'Jean-Jacques Burnel',
-                                    icon: {name: 'print', color: 'var(--sd-colour-state--in-progress)'},
+                                    icon: {name: 'print', color: 'var(--color-warning-default)'},
                                 },
                                 {
                                     imageUrl: 'avatar-4.jpg',
                                     initials: 'DH',
                                     displayName: 'Deborah Ann Harry',
-                                    icon: {name: 'print', color: 'var(--sd-colour-highlight)'},
+                                    icon: {name: 'print', color: 'var(--color-highlight-default)'},
                                 },
                                 {
                                     imageUrl: 'avatar-5.jpg',
                                     initials: 'CW',
                                     displayName: 'Christopher George Latore Wallace',
-                                    icon: {name: 'print', color: 'var(--sd-colour-state--in-progress)'},
+                                    icon: {name: 'print', color: 'var(--color-warning-default)'},
                                 },
                             ];
 
@@ -872,25 +872,25 @@ export default class AvatarDoc extends React.PureComponent {
                                     imageUrl: null,
                                     initials: "U3",
                                     displayName: 'User3',
-                                    icon:{name: 'print', color: 'var(--sd-colour-state--in-workflow)'},
+                                    icon:{name: 'print', color: 'var(--color-interactive-highlight)'},
                                 },
                                 {
                                     imageUrl: 'avatar-3.jpg',
                                     initials: "U4",
                                     displayName: 'User4',
-                                    icon:{name: 'print', color: 'var(--sd-colour-state--in-progress)'},
+                                    icon:{name: 'print', color: 'var(--color-warning-default)'},
                                 },
                                 {
                                     imageUrl: 'avatar-4.jpg',
                                     initials: "U5",
                                     displayName: 'User5',
-                                    icon:{name: 'print', color: 'var(--sd-colour-highlight)'},
+                                    icon:{name: 'print', color: 'var(--color-highlight-default)'},
                                 },
                                 {
                                     imageUrl: null,
                                     initials: "U6",
                                     displayName: 'User6',
-                                    icon:{name: 'print', color: 'var(--sd-colour-state--in-progress)'},
+                                    icon:{name: 'print', color: 'var(--color-warning-default)'},
                                 },
                             ];
 

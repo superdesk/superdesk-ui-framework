@@ -19,25 +19,25 @@ const avatars: Array<IAvatarInGroup> = [
         imageUrl: null,
         initials: 'VS',
         displayName: 'Vladimir Stefanovic',
-        icon: {name: 'text', color: 'var(--sd-colour-highlight)'},
+        icon: {name: 'text', color: 'var(--color-highlight-default)'},
     },
     {
         imageUrl: null,
         initials: 'JL',
         displayName: 'Jeffrey Lebowski',
-        icon: {name: 'photo', color: 'var(--sd-colour-highlight)'},
+        icon: {name: 'photo', color: 'var(--color-highlight-default)'},
     },
     {
         imageUrl: null,
         initials: 'WS',
         displayName: 'Walter Sobchak',
-        icon: {name: 'video', color: 'var(--sd-colour-highlight)'},
+        icon: {name: 'video', color: 'var(--color-highlight-default)'},
     },
     {
         imageUrl: null,
         initials: 'ML',
         displayName: 'Maude Lebowski',
-        icon: {name: 'file', color: 'var(--sd-colour-highlight)'},
+        icon: {name: 'file', color: 'var(--color-highlight-default)'},
     },
 ];
 
