@@ -1,0 +1,45 @@
+// NavButton component tokens.
+// Source: app/styles/components/_subnav.scss (`.sd-navbtn`)
+
+:root {
+    --navbutton-size: var(--subnav-height);
+    --navbutton-radius: var(--radius-lg);
+    // Sprite icon size inside `.sd-navbtn` and `.navbtn`.
+    --navbutton-icon-size: 20px;
+    --navbutton-padding-inline-textual: var(--space-1);
+    --navbutton-font-size: var(--text-size-sm);
+    --navbutton-transition: all 0.2s ease-out, color 0.1s ease-out;
+}
+
+:root,
+[data-theme="dark-ui"],
+.dark-ui {
+    --navbutton-color-bg-default: transparent;
+    --navbutton-color-bg-hover: var(--color-surface-muted-translucent);
+    --navbutton-color-text-default: var(--color-text-default);
+    // Text on the filled variants: primary, highlight, dark.
+    --navbutton-color-text-solid: var(--color-text-ondark);
+
+    --navbutton-color-bg-primary-default: var(--color-interactive-default);
+    --navbutton-color-bg-primary-hover: var(--color-interactive-highlight);
+
+    --navbutton-color-bg-highlight-default: var(--color-highlight-default);
+    --navbutton-color-bg-highlight-hover: var(--color-highlight-highlight);
+    --navbutton-color-bg-highlight-active: var(--color-highlight-highlight);
+
+    // `type="darker"`.
+    --navbutton-color-bg-muted-default: var(--color-surface-muted-translucent);
+    --navbutton-color-bg-muted-hover: var(--color-surface-subdued-translucent);
+
+    // `type="dark"`.
+    --navbutton-color-bg-emphasis-default: var(--color-navbutton-bg-dark);
+    --navbutton-color-bg-emphasis-hover: var(--color-navbutton-bg-dark-hover);
+
+    // Trigger of an open dropdown.
+    --navbutton-color-bg-open: var(--color-surface-floating-default);
+    --navbutton-color-icon-open: var(--color-interactive-default);
+    --navbutton-color-text-open: var(--color-interactive-text);
+
+    --navbutton-shadow-active: inset 0 0 0 4px var(--color-line-x-light);
+    --navbutton-shadow-focus: inset 0 0 0 1px var(--color-interactive-translucent-strong), inset 0 0 0 3px var(--color-interactive-translucent-strong);
+}

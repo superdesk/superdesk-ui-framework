@@ -149,25 +149,22 @@
 
 // NEW NAVBUTTONS
 
-$navbutton-transition: all 0.2s ease-out, color 0.1s ease-out;
-$navbutton-focus-box-shadow: inset 0 0 0 1px var(--color-interactive-translucent-strong), inset 0 0 0 3px var(--color-interactive-translucent-strong);
-
 @mixin navbutton-base {
     position: relative;
-    height: var(--subnav-height);
-    width: var(--subnav-height);
+    height: var(--navbutton-size);
+    width: var(--navbutton-size);
     display: inline-flex;
     flex-direction: row;
     align-items: center;
     justify-content: center;
-    background: transparent;
-    color: var(--color-text-default);
+    background: var(--navbutton-color-bg-default);
+    color: var(--navbutton-color-text-default);
     text-align: center;
     text-decoration: none;
     border: none;
     cursor: pointer;
-    transition: $navbutton-transition;
-    border-radius: var(--radius-lg);
+    transition: var(--navbutton-transition);
+    border-radius: var(--navbutton-radius);
 
     i, .sd-icon-v2 {
         opacity: 0.75;
@@ -186,7 +183,7 @@ $navbutton-focus-box-shadow: inset 0 0 0 1px var(--color-interactive-translucent
     }
 
     &:hover {
-        background: var(--color-navbutton-bg-hover);
+        background: var(--navbutton-color-bg-hover);
 
         > i,
         > .sd-icon-v2 {
@@ -195,8 +192,8 @@ $navbutton-focus-box-shadow: inset 0 0 0 1px var(--color-interactive-translucent
     }
 
     &:active {
-        background: transparent;
-        box-shadow: inset 0 0 0 4px var(--color-navbutton-shadow-active);
+        background: var(--navbutton-color-bg-default);
+        box-shadow: var(--navbutton-shadow-active);
 
         > i,
         > .sd-icon-v2 {
@@ -205,7 +202,7 @@ $navbutton-focus-box-shadow: inset 0 0 0 1px var(--color-interactive-translucent
     }
 
     &:focus-visible {
-        box-shadow: $navbutton-focus-box-shadow;
+        box-shadow: var(--navbutton-shadow-focus);
 
         > i,
         > .sd-icon-v2 {
@@ -218,57 +215,54 @@ $navbutton-focus-box-shadow: inset 0 0 0 1px var(--color-interactive-translucent
     @include navbutton-base;
 
     &.sd-navbtn--highlight {
-        background: var(--color-highlight-default);
-        color: var(--color-text-ondark);
+        background: var(--navbutton-color-bg-highlight-default);
+        color: var(--navbutton-color-text-solid);
 
         &:hover {
-            background-color: var(--color-highlight-text);
+            background-color: var(--navbutton-color-bg-highlight-hover);
         }
 
         &:active {
-            background: var(--color-highlight-highlight);
+            background: var(--navbutton-color-bg-highlight-active);
         }
     }
 
     &.sd-navbtn--darker {
-        background: var(--color-navbutton-bg-100);
+        background: var(--navbutton-color-bg-muted-default);
 
         &:hover {
-            background-color: var(--color-navbutton-bg-100-hover);
+            background-color: var(--navbutton-color-bg-muted-hover);
         }
 
         &:active {
-            background: var(--color-navbutton-bg-100);
+            background: var(--navbutton-color-bg-muted-default);
         }
     }
 
     &.sd-navbtn--dark {
-        background: var(--color-navbutton-bg-dark);
-        color: var(--color-text-ondark);
+        background: var(--navbutton-color-bg-emphasis-default);
+        color: var(--navbutton-color-text-solid);
 
         &:hover {
-            background-color: var(--color-navbutton-bg-dark-hover);
+            background-color: var(--navbutton-color-bg-emphasis-hover);
         }
 
         &:active {
-            background: var(--color-navbutton-bg-dark);
+            background: var(--navbutton-color-bg-emphasis-default);
         }
     }
 
     &.sd-navbtn--primary,
     &.sd-navbtn--active {
-        background: var(--color-interactive-default);
-        border-color: var(--color-interactive-default);
-        color: var(--color-text-ondark);
+        background: var(--navbutton-color-bg-primary-default);
+        color: var(--navbutton-color-text-solid);
 
         &:hover {
-            background-color:  var(--color-interactive-highlight);
-            border-color:  var(--color-interactive-highlight);
+            background-color: var(--navbutton-color-bg-primary-hover);
         }
 
         &:active {
-            background: var(--color-interactive-default);
-            border-color: var(--color-interactive-default);
+            background: var(--navbutton-color-bg-primary-default);
         }
     }
 
@@ -281,13 +275,13 @@ $navbutton-focus-box-shadow: inset 0 0 0 1px var(--color-interactive-translucent
 }
 
 .sd-navbtn--textual {
-    padding-inline: var(--space-1);
+    padding-inline: var(--navbutton-padding-inline-textual);
     width: auto;
 
     .sd-navbtn__text {
         margin-inline: var(--space-0-5);
         display: inline-flex;
-        font-size: 1.4rem;
+        font-size: var(--navbutton-font-size);
         position: relative;
         margin-inline-end: var(--space-0-5);
         margin-inline-start: var(--space-1);
@@ -329,19 +323,19 @@ $navbutton-focus-box-shadow: inset 0 0 0 1px var(--color-interactive-translucent
 
 .dropdown.open {
     .sd-navbtn {
-        background-color: var(--color-surface-floating-default);
+        background-color: var(--navbutton-color-bg-open);
         position: relative;
         border-color: transparent !important;
         z-index: calc(var(--z-index-dropdown) + 1);
 
         i {
             opacity: 1;
-            color: var(--color-interactive-default);
+            color: var(--navbutton-color-icon-open);
         }
 
         &.sd-navbtn--textual {
             .sd-navbtn__text {
-                color: var(--color-interactive-text);
+                color: var(--navbutton-color-text-open);
 
                 &::after {
                     opacity: 1;
@@ -404,7 +398,7 @@ $navbutton-focus-box-shadow: inset 0 0 0 1px var(--color-interactive-translucent
     }
 
     &:hover {
-        background: var(--color-navbutton-bg-hover);
+        background: var(--color-surface-muted-translucent);
 
         > i,
         > .sd-icon-v2 {
@@ -432,13 +426,13 @@ $navbutton-focus-box-shadow: inset 0 0 0 1px var(--color-interactive-translucent
 
 
     &.navbtn--highlighted {
-        background-color: var(--color-highlight-default) !important;
+        background-color: var(--color-highlight-default);
         transition: all 0.3s ease;
         padding: 0;
         color: var(--color-text-ondark);
 
             &:hover {
-                background-color: var(--color-highlight-text);
+                background-color: var(--color-highlight-highlight);
             }
 
             &:active {
