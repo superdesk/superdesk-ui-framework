@@ -1,12 +1,12 @@
 @use "variables/colors";
 
 /// Default background color for badges.
-$tag-label-BG-default:      var(--sd-colour__tag-label-Bg--1);
-$tag-label-BG-darker:       var(--sd-colour__tag-label-Bg--2);
-$tag-label-BG-highlight-1:  var(--sd-colour__tag-label-Bg--highlight-1);
+$tag-label-BG-default:      var(--tag-label-color-bg-default);
+$tag-label-BG-darker:       var(--tag-label-color-bg-strong);
+$tag-label-BG-highlight-1:  var(--tag-label-color-bg-highlight);
 $tag-label-BG-highlight-2:  var(--sd-colour__tag-label-Bg--highlight-2);
 $tag-label-BG-inverse:      var(--sd-colour__tag-label-Bg--inverse);
-$tag-label-Txt-inverse:     var(--sd-colour__tag-label-Txt--inverse);
+$tag-label-Txt-inverse:     var(--tag-label-color-text-inverse);
 
 $tag-bg-colors: (
     default: $tag-label-BG-default,
@@ -51,7 +51,7 @@ $tag-label-palette: $tag-bg-colors !default;
 
 .tag-label {
     @include tag-label;
-    background: var(--sd-colour__tag-label-Bg--1);
+    background: var(--tag-label-color-bg-default);
     @each $name, $color in $tag-label-palette {
         &.tag-label--#{$name} {
             background: $color;
@@ -78,7 +78,7 @@ $tag-label-palette: $tag-bg-colors !default;
         text-align: center;
         vertical-align: middle;
         border-radius: var(--radius-full);
-        background-color: var(--sd-colour__tag-label-remove-Bg);
+        background-color: var(--tag-label-remove-color-bg-default);
         color: var(--color-text-default);
         cursor: pointer;
         transition: background-color .2s ease-out, color .1s ease-out, opacity .1s ease-out;
@@ -98,7 +98,7 @@ $tag-label-palette: $tag-bg-colors !default;
 
         &:hover {
             text-decoration: none;
-            background-color: var(--sd-colour__tag-label-remove-Bg--hover);
+            background-color: var(--tag-label-remove-color-bg-hover);
 
             [class^="icon-"], [class*=" icon-"] {
                 opacity: 0.85;
@@ -106,7 +106,7 @@ $tag-label-palette: $tag-bg-colors !default;
         }
 
         &:active {
-            background-color: var(--sd-colour__tag-label-remove-Bg--hover);
+            background-color: var(--tag-label-remove-color-bg-hover);
 
             [class^="icon-"], [class*=" icon-"] {
                 color: var(--color-interactive-default);
@@ -116,7 +116,7 @@ $tag-label-palette: $tag-bg-colors !default;
     }
 
     &.tag-label--inverse {
-        color: var(--sd-colour__tag-label-Txt--inverse);
+        color: var(--tag-label-color-text-inverse);
         background-color: var(--sd-colour__tag-label-Bg--inverse);
     }
     .tag-label--text-wrapper {

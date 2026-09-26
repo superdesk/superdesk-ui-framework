@@ -1,0 +1,17 @@
+// Tag label component tokens.
+// Source: app/styles/_tag-labels.scss, _sd-tag-input.scss, primereact/_pr-dropdown.scss
+
+:root,
+[data-theme="dark-ui"],
+.dark-ui {
+    --tag-label-color-bg-default: var(--color-surface-faded-translucent);
+    // `.tag-label--darker`.
+    --tag-label-color-bg-strong: var(--color-surface-deep);
+    // `.tag-label--highlight1`.
+    --tag-label-color-bg-highlight: var(--color-interactive-translucent-strong);
+    --tag-label-color-text-inverse: var(--color-text-inverse);
+
+    // Round remove button inside the label.
+    --tag-label-remove-color-bg-default: hsl(from var(--color-surface-base) h s l / 0.35);
+    --tag-label-remove-color-bg-hover: hsl(from var(--color-surface-base) h s l / 0.85);
+}
