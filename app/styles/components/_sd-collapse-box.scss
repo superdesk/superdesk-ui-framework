@@ -133,7 +133,7 @@
     padding: 0 16px;
     color: var(--color-text-default);
     animation: dropOut2 0.3s cubic-bezier(0.695, 0.105, 0.285, 1.275) 1;
-    background-color: var(--sd-colour-bg__sliding-toolbar);
+    background-color: var(--color-item-bg-selected);
     box-shadow: var(--sd-shadow__sliding-toolbar);
     
     .sliding-toolbar__right {
@@ -258,15 +258,15 @@
         border-style: inherit;
     }
     .new-collapse-box__divider-label {
-        background-color: var(--collapse-box-button-color-bg-default);
-        color: var(--collapse-box-button-color-fg-default);
+        background-color: var(--color-surface-dimmed);
+        color: var(--color-text-default);
         transition: all 0.2s ease;
     }
     &:hover {
         border-block-start-color: var(--color-line-medium);
         .new-collapse-box__divider-label {
-            background-color: var(--collapse-box-button-color-bg-hover);
-            color: var(--collapse-box-button-color-fg-hover);
+            background-color: var(--color-surface-deep);
+            color: var(--color-text-default);
             transition: all 0.2s ease;
         }           
     }

@@ -519,10 +519,10 @@
     text-align: center;
     text-decoration: none;
     cursor: pointer;
-    background-color: var(--sd-colour-bg__button-nav-btn);
+    background-color: transparent;
 
     &:hover {
-        background-color: var(--sd-colour-bg__button-nav-btn--hover);
+        background-color: var(--color-surface-faded-translucent);
     }
 
     &:active, &--active, &--active:hover {

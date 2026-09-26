@@ -336,7 +336,7 @@ export class SvgIconIllustration extends React.PureComponent<IProps> {
                                 fill="var(--color-text-muted)"
                                 fillOpacity="0.8"
                             />
-                            <circle cx="45" cy="16" r="7" fill="var(--color-bg-00)" />
+                            <circle cx="45" cy="16" r="7" fill="var(--color-surface-base)" />
                             <path
                                 fillRule="evenodd"
                                 clipRule="evenodd"

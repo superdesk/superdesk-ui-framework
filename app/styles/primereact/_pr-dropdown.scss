@@ -59,7 +59,7 @@
     padding: 4px;
     height: 28px;
     transition: all ease 0.2s;
-    background-color: var(--sd-colour-bg__searchbar);
+    background-color: var(--color-surface-floating-default);
     color: colors.$sd-text;
 
     &:focus {

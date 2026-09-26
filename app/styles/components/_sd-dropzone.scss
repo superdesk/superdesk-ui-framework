@@ -15,7 +15,7 @@ $iconSize-small: 2.4rem;
     padding: var(--space-3);
     gap: var(--gap-1);
     transition: all 0.2s ease;
-    background-color: var(--sd-colour-bg-translucent--10);
+    background-color: var(--color-surface-muted-translucent);
 
     &.sd-dropzone__drop-target--ondragover {
         background-color: var(--color-interactive-translucent-subtle);

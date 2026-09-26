@@ -65,7 +65,7 @@
     &.boxed-list__item--selected.boxed-list__item--clickable {
         &:hover {
             box-shadow: var(--sd-shadow__item--selected);
-            background-color: var(--color-selected-bg--hover) !important;
+            background-color: var(--color-item-bg-selected) !important;
         }
     }
 

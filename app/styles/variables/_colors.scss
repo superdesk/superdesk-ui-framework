@@ -42,7 +42,7 @@ $subnav-background-darker: var(--subnav-color-bg-subdued);
 $subnav-background-blue-grey: var(--subnav-color-bg-emphasis);
 $subnav-background-blue-grey-darker: var(--subnav-color-bg-emphasis-strong);
 $subnav-background-dark-blue-grey: var(--subnav-color-bg-emphasis-strong);
-$subnav-background-darkUi: var(--color-subnav-bg--00);
+$subnav-background-darkUi: var(--color-surface-muted);
 
 // NEWLY DEFINED COLOURS
 // =========================================================================
@@ -57,7 +57,7 @@ $sd-colour-text__base: var(--color-text-default);
 $sd-colour-text__base--light: var(--color-text-muted);
 $sd-colour-text__slugline: var(--color-text-slugline);
 
-$sd-colour-background__sliding-toolbar: var(--sd-colour-bg__sliding-toolbar);
+$sd-colour-background__sliding-toolbar: var(--color-item-bg-selected);
 
 $sd-colour-background__menu-item: transparent;
 $sd-colour-background__menu-item--hover: var(--color-interactive-translucent-subtle);

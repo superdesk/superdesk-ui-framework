@@ -374,17 +374,17 @@
     }
 
     ::-webkit-scrollbar:hover {
-        background-color: var(--sd-colour__webkit-scrollbar--hover);
+        background-color: var(--color-surface-faded-translucent);
         background-color: transparent;
         cursor: pointer;
     }
 
     ::-webkit-scrollbar-thumb {
-        background: var(--sd-colour__webkit-scrollbar-thumb);
+        background: var(--color-surface-faded-translucent);
     }
 
     ::-webkit-scrollbar-thumb:hover {
-        background: var(--sd-colour__webkit-scrollbar-thumb--hover);
+        background: var(--color-line-light);
         cursor: pointer;
     }
 }

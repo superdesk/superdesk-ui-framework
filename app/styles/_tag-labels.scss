@@ -188,7 +188,7 @@ $tag-label-palette: $tag-bg-colors !default;
     align-items: center;
     padding-inline: var(--space-1);
     box-shadow: 0 1px 1px 0 hsla(0, 0%, 0%, 0.12);
-    background-color: var(--sd-colour-bg-translucent--10);
+    background-color: var(--color-surface-muted-translucent);
 }
 
 .sd-search-tags__tag-list {

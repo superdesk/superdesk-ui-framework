@@ -476,7 +476,7 @@ hr {
         0 4px 12px rgba(0, 0, 0, 0.12),
         0 6px 24px rgba(0, 0, 0, 0.16);
     transition: all 0.2s ease;
-    background-color: var(--sd-colour-background__base--00);
+    background-color: var(--color-surface-base);
 }
 .docs-page__fla-button i[class^='icon-'] {
     color: var(--color-text-default);
@@ -962,7 +962,7 @@ pre.prettyprint {
 .docs-page__grid-page-example {
     position: relative;
     min-height: 600px;
-    background-color: var(--sd-colour-background__main-list);
+    background-color: var(--color-surface-muted);
     overflow: hidden;
     border: 1px solid var(--color-line-x-light);
     display: grid;
@@ -1086,7 +1086,7 @@ doc-gif-img:hover img {
     align-items: center;
     justify-content: center;
     padding: var(--space-1);
-    background-color: var(--sd-item__main-Bg);
+    background-color: var(--color-item-bg-default);
     border-radius: var(--radius-full);
 }
 
@@ -1189,7 +1189,7 @@ pre[class*='language-'] {
 }
 
 .docs-page__do-dont-block {
-    background-color: var(--sd-item__main-Bg);
+    background-color: var(--color-item-bg-default);
     border-radius: var(--radius-lg);
     overflow: hidden;
     border: 1px solid var(--color-line-medium);

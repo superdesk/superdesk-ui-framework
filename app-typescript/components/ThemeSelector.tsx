@@ -86,14 +86,14 @@ export class ThemeSelector extends React.Component<IProps> {
                                         <circle cx="11" cy="34" r="6" />
                                         <circle cx="11" cy="70" r="6" />
                                     </g>
-                                    <path d="m0 0h156v22h-156z" fill="var(--sd-colour-top-menu)" />
+                                    <path d="m0 0h156v22h-156z" fill="var(--top-menu-color-bg)" />
                                     <path d="m0 22h156v1h-156z" fill="var(--sd-colour--shadow-line)" />
                                     <g fill="hsla(214, 13%, 65%, 1)" opacity="1">
                                         <rect height="4" rx="2" width="11" x="31" y="9" />
                                         <rect height="4" rx="2" width="23" x="45" y="9" />
                                     </g>
                                     <path d="m22 44h134v1h-134z" fill="var(--color-line-medium)" />
-                                    <path d="m0 0h22v22h-22z" fill="var(--sd-colour-top-menu__btn)" />
+                                    <path d="m0 0h22v22h-22z" fill="var(--top-menu-button-color-bg-hover)" />
                                     <path d="m15 13v1h-8v-1zm0-3v1h-8v-1zm0-3v1h-8v-1z" fill="#fff" />
                                 </g>
                             </svg>

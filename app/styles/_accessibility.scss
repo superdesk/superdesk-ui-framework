@@ -145,7 +145,7 @@
 		}
 
 		&.side-panel--dark-ui {
-			background-color: var(--color-bg-800);
+			background-color: var(--color-surface-dark);
 			color: colors.$white;
 
 			i[class^="icon-"],
@@ -154,7 +154,7 @@
 			}
 
 			.side-panel__header {
-				background-color: var(--color-bg-800);
+				background-color: var(--color-surface-dark);
 				color: colors.$white !important;
 
 				i[class^="icon-"],

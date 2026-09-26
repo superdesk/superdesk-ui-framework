@@ -92,7 +92,7 @@ $card-item-shadow-hover-light: 0 1px 6px rgba(0,0,0,.1), 0 2px 12px rgba(31, 17,
         background-color: $card-item-header-bg-light;
 
         .sd-card__thumbnail {
-            background-color: var(--sd-item__thumb-Bg--light);
+            background-color: var(--color-neutral-strong-default);
         }
     }
 
@@ -220,7 +220,7 @@ $card-item-shadow-hover-light: 0 1px 6px rgba(0,0,0,.1), 0 2px 12px rgba(31, 17,
     .sd-card__thumbnail {
         margin-block-start: 0.4rem;
         line-height: 0;
-        background-color: var(--sd-item__thumb-Bg);
+        background-color: var(--color-surface-dark);
 
         & + .sd-card__heading {
             background-color: var(--color-item-bg-default);
