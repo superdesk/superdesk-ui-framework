@@ -104,7 +104,7 @@
 
         &~.sd-check-new,
         &~.sd-radio-new {
-            border-color: var(--color-checkbox-border-hover);
+            border-color: var(--color-line-strong);
         }
 
         &:not(:checked) {
@@ -164,7 +164,7 @@
 
         &~.sd-radio-new {
             opacity: 0.4;
-            border-color: var(--color-checkbox-border) !important;
+            border-color: var(--color-line-medium) !important;
         }
     }
 }

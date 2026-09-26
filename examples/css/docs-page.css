@@ -563,7 +563,7 @@ hr {
     cursor: pointer;
     text-decoration: none;
     transition: all ease 0.2s;
-    border-inline-start: 1px solid var(--color-border-line--medium);
+    border-inline-start: 1px solid var(--color-line-medium);
 }
 .docs-page__nav-item a:hover {
     color: var(--color-text-default);
@@ -964,7 +964,7 @@ pre.prettyprint {
     min-height: 600px;
     background-color: var(--sd-colour-background__main-list);
     overflow: hidden;
-    border: 1px solid var(--color-border-line--light);
+    border: 1px solid var(--color-line-x-light);
     display: grid;
     grid-template-rows: auto 1fr;
     grid-template-columns: auto 1fr;

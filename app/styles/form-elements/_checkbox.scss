@@ -536,7 +536,7 @@
     input:hover {
         & ~ .sd-check-new,
         & ~ .sd-radio-new  {
-            border-color: var(--color-checkbox-border-hover);
+            border-color: var(--checkbox-color-border-hover);
         }
     }
 
@@ -583,7 +583,7 @@
         &:hover {
             & ~ .sd-check-new,
             & ~ .sd-radio-new  {
-                border-color: var(--color-checkbox-border);
+                border-color: var(--checkbox-color-border-default);
             }
         }
     }

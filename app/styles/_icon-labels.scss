@@ -9,7 +9,7 @@ $label-icon-background: transparent !default;
 $label-icon-background-translucent: hsla(0, 0%, 48%, 0.16);
 
 /// Default text color for icon labels.
-$label-icon-color: var(--color-label-text);
+$label-icon-color: var(--color-text-muted);
 
 /// Alternate text color for icon labels.
 $label-icon-color-alt: colors.$white !default;
