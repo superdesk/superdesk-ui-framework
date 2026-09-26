@@ -8,28 +8,28 @@
 
     &.sd-avatar--indicator-status--offline {
         .sd-avatar-content {
-            outline: 2px solid var(--sd-colour-avatar-outline--offline);
+            outline: 2px solid var(--avatar-color-outline-offline);
             outline-offset: 2px;
         }
 
         &.sd-avatar--x-small,
         &.sd-avatar--small {
             .sd-avatar-content {
-                outline: 1px solid var(--sd-colour-avatar-outline--offline);
+                outline: 1px solid var(--avatar-color-outline-offline);
             }
         }
     }
 
     &.sd-avatar--indicator-status--online {
         .sd-avatar-content {
-            outline: 2px solid var(--sd-colour-avatar-outline--online);
+            outline: 2px solid var(--avatar-color-outline-online);
             outline-offset: 2px;
         }
 
         &.sd-avatar--x-small,
         &.sd-avatar--small {
             .sd-avatar-content {
-                outline: 1px solid var(--sd-colour-avatar-outline--online);
+                outline: 1px solid var(--avatar-color-outline-online);
             }
         }
     }
@@ -51,9 +51,9 @@
         }
 
         &.sd-avatar-content--add-item {
-            background-color: var(--sd-colour-avatar-bg--light);
-            border: 1px dashed var(--sd-colour-avatar-border--light);
-            background-image: linear-gradient(var(--sd-colour-avatar-add) 0 0), linear-gradient(var(--sd-colour-avatar-add) 0 0);
+            background-color: var(--avatar-color-bg-light);
+            border: 1px dashed var(--avatar-color-border-light);
+            background-image: linear-gradient(var(--avatar-color-add) 0 0), linear-gradient(var(--avatar-color-add) 0 0);
             background-position:center;
             background-size: 50% 2px,2px 50%; /*thickness = 2px, length = 50% (25px)*/
             background-repeat:no-repeat;
@@ -64,20 +64,20 @@
 
         &.sd-avatar-content--add-item--clickable {
             &:hover {
-                background-image: linear-gradient(var(--sd-colour-avatar-add--hover) 0 0), linear-gradient(var(--sd-colour-avatar-add--hover) 0 0);
+                background-image: linear-gradient(var(--avatar-color-add-hover) 0 0), linear-gradient(var(--avatar-color-add-hover) 0 0);
                 cursor: pointer;
                 outline: 1px solid var(--color-interactive-default);
                 outline-offset: 2px;
             }
             &:active {
-                background-image: linear-gradient(var(--sd-colour-avatar-add) 0 0), linear-gradient(var(--sd-colour-avatar-add) 0 0);
+                background-image: linear-gradient(var(--avatar-color-add) 0 0), linear-gradient(var(--avatar-color-add) 0 0);
                 cursor: pointer;
                 outline: 2px solid var(--color-interactive-default);
             }
         }
 
         &.sd-avatar-content--number {
-            background-color: var(--sd-colour-avatar-bg--light);
+            background-color: var(--avatar-color-bg-light);
             color: var(--color-text-muted);
             outline: 1px solid transparent;
             outline-offset: 0px;
@@ -95,7 +95,7 @@
     }
 
     .sd-avatar-content--text {
-        background-color: var(--sd-colour-avatar-bg);
+        background-color: var(--avatar-color-bg);
         cursor: default;
         span {
             pointer-events: none;
@@ -103,7 +103,7 @@
     }
 
     .sd-avatar-content--dummy-img {
-        background-color: var(--sd-colour-avatar-bg--empty);
+        background-color: var(--avatar-color-bg-empty);
         background-image: url('~../../images/avatar_dummy.svg');
         background-repeat: no-repeat;
         background-size: cover;
@@ -112,8 +112,8 @@
 
     &.sd-avatar--empty-light {
         .sd-avatar-content--dummy-img {
-            background-color: var(--sd-colour-avatar-bg--light);
-            border: 1px dashed var(--sd-colour-avatar-border--light);
+            background-color: var(--avatar-color-bg-light);
+            border: 1px dashed var(--avatar-color-border-light);
             svg {
                 opacity: 0.25;
             }

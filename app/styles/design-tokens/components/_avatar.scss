@@ -4,6 +4,21 @@
 :root,
 [data-theme="dark-ui"],
 .dark-ui {
+    // --- Avatar ---
+    --avatar-color-bg: var(--color-primary-default);
+    // Placeholder with no image or initials.
+    --avatar-color-bg-empty: var(--color-neutral-strong-default);
+    // Light and "add" avatars, and their dashed border.
+    --avatar-color-bg-light: var(--color-surface-faded);
+    --avatar-color-border-light: var(--color-line-medium);
+    // Silhouette in the dummy-image avatar.
+    --avatar-color-dummy: var(--color-line-medium);
+    // Plus glyph on the "add" avatar.
+    --avatar-color-add: var(--color-text-subdued);
+    --avatar-color-add-hover: var(--color-text-muted);
+    --avatar-color-outline-offline: var(--color-line-medium);
+    --avatar-color-outline-online: var(--color-success-default);
+
     // --- Icon badge ---
     // Background is the fallback when the `icon.color` prop is not set.
     --avatar-icon-color-bg: var(--color-text-subdued);
