@@ -17,7 +17,7 @@
             }
         }
         .toggle-box__chevron--circle {
-            background-color: var(--sd-colour-btn-bg-neutral);
+            background-color: var(--toggle-box-color-bg-chevron);
             i {
                 color: var(--color-text-muted);
             }
@@ -41,7 +41,7 @@
     // Stylings
     &.toggle-box--circle {
         .toggle-box__chevron {
-            background-color: var(--sd-colour-btn-bg-neutral);
+            background-color: var(--toggle-box-color-bg-chevron);
 
             i {
                 color: var(--toggle-box-color-text-chevron);

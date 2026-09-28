@@ -1,7 +1,7 @@
 @use "variables/colors";
 @use "icon-mask";
 
-$board-header-border-color: var(--color-kanban-border);
+$board-header-border-color: var(--color-line-x-strong);
 
 .sd-board {
     display: grid;

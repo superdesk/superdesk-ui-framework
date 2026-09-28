@@ -176,7 +176,7 @@
 .sd-column-box__main-column--photo-preview {
     display: flex;
     flex-direction: column;
-    background-color: var(--sd-colour-bg__photo-preview);
+    background-color: var(--color-surface-floating-dark);
     position: relative;
 
     .sd-photo-preview {
@@ -220,7 +220,7 @@
     overflow-x: hidden;
     position: relative;
     flex-shrink: 0;
-    background-color: var(--sd-colour-bg__slide-in-column-inner);
+    background-color: var(--color-surface-inverted-medium);
 
     &::before {
         display: block;
@@ -238,7 +238,7 @@
         opacity: 1;
         transition: all 0.1s ease-out;
         transition-delay: 0.2s;
-        background-color: var(--sd-colour-bg__slide-in-column-inner);
+        background-color: var(--color-surface-inverted-medium);
     }
 
     &.sd-column-box__slide-in-column--light {
@@ -348,7 +348,7 @@
         inset-inline-start: 0;
         inset-inline-end: 0;
         height: 0.4rem;
-        border-block-end: 1px solid var(--sd-colour--shadow-line);
+        border-block-end: 1px solid var(--color-line-shadow);
         background-image: linear-gradient(to top, rgba(0, 0, 0, 0.12) 0%, rgba(0, 0, 0, 0) 100%);
     }
 }
@@ -391,7 +391,7 @@
 }
 
 .sd-page-content__content-block--right::before {
-    border-inline-start: 3px solid var(--sd-colour__splitter);
+    border-inline-start: 3px solid var(--splitter-color-border);
     background-image: linear-gradient(to right, rgba(0, 0, 0, .2) 0, transparent 100%);
     display: block;
     inset-block-end: 0;
@@ -621,7 +621,7 @@ $planningEditor-width: 53rem;
 
 .sd-content-navigation-panel {
     width: 20rem;
-    background-color: var(--sd-colour-background__left-nav);
+    background-color: var(--color-surface-base);
     flex-shrink: 0;
     display: flex;
     flex-direction: column;

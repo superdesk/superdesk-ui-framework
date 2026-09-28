@@ -37,6 +37,9 @@
     --color-line-medium: var(--buoyant-grey-500-a32);
     --color-line-strong: var(--buoyant-grey-500-a40);
     --color-line-x-strong: var(--buoyant-grey-400);
+    // Edge that stands in for a shadow; invisible in light theme.
+    --color-line-shadow: hsla(214, 13%, 70%, 0);
+    --color-line-shadow-strong: hsla(214, 13%, 80%, 0);
     // PRIMARY
     // ----------------------------------------------------------------------------
     --color-primary-default: var(--brand-primary-700);
@@ -103,6 +106,9 @@
     --color-item-bg-activated: var(--color-interactive-surface-activated);
     --color-item-border-selected: var(--color-interactive-translucent-strong);
     --color-item-overlay-actioning: hsl(from var(--color-surface-base) h s l / .70);
+    --shadow-item-selected: 0 0 0 2px var(--color-interactive-default), 0 0 0 5px var(--color-interactive-translucent-strong);
+    --shadow-item-selected-thin: 0 0 0 1px var(--color-interactive-default), inset 0 0 0 2px var(--color-interactive-translucent-strong);
+    --shadow-item-unread: 0 0 0 1px var(--color-interactive-translucent-strong), inset 0 0 0 3px var(--color-interactive-translucent-strong);
     // Deprecated aliases — delete once every call site reads the names above
     --color-item-bg-normal: var(--color-item-bg-default);
     --color-item-bg-active: var(--color-item-bg-selected);
@@ -150,6 +156,8 @@
     --color-line-medium: var(--buoyant-grey-300-a32);
     --color-line-strong: var(--buoyant-grey-300-a40);
     --color-line-x-strong: var(--buoyant-grey-400);
+    --color-line-shadow: hsla(214, 13%, 70%, 0.12);
+    --color-line-shadow-strong: hsla(214, 13%, 80%, 0.2);
     // PRIMARY
     // ----------------------------------------------------------------------------
     --color-primary-default: var(--brand-primary-700);
@@ -216,6 +224,9 @@
     --color-item-bg-activated: var(--color-interactive-surface-activated);
     --color-item-border-selected: var(--color-interactive-translucent-strong);
     --color-item-overlay-actioning: hsl(from var(--color-surface-base) h s l / .70);
+    --shadow-item-selected: 0 0 0 2px var(--color-interactive-default), 0 0 0 5px var(--color-interactive-translucent-strong);
+    --shadow-item-selected-thin: 0 0 0 1px var(--color-interactive-default), inset 0 0 0 2px var(--color-interactive-translucent-strong);
+    --shadow-item-unread: 0 0 0 1px var(--color-interactive-translucent-strong), inset 0 0 0 3px var(--color-interactive-translucent-subtle);
     // Deprecated aliases — delete once every call site reads the names above
     --color-item-bg-normal: var(--color-item-bg-default);
     --color-item-bg-active: var(--color-item-bg-selected);

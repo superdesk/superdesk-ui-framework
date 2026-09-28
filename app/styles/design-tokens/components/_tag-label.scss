@@ -9,6 +9,9 @@
     --tag-label-color-bg-strong: var(--color-surface-deep);
     // `.tag-label--highlight1`.
     --tag-label-color-bg-highlight: var(--color-interactive-translucent-strong);
+    // `.tag-label--highlight2`.
+    --tag-label-color-bg-highlight-strong: var(--color-interactive-highlight);
+    --tag-label-color-bg-inverse: var(--color-neutral-strong-default);
     --tag-label-color-text-inverse: var(--color-text-inverse);
 
     // Round remove button inside the label.

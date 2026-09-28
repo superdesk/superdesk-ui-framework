@@ -21,7 +21,7 @@
     --grid-item-shadow-default:          var(--shadow-z1);
     --grid-item-shadow-hover:            var(--shadow-z3);
     --grid-item-shadow-activated:        0 0 0 2px var(--color-interactive-translucent-strong);
-    --grid-item-shadow-selected:         0 0 0 2px var(--color-interactive-default), 0 0 0 5px var(--color-interactive-translucent-strong);
+    --grid-item-shadow-selected:         var(--shadow-item-selected);
 
     // Overlay shown while an action runs
     --grid-item-color-overlay-actioning: var(--color-item-overlay-actioning);

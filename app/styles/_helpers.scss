@@ -228,7 +228,7 @@ h6 {
 
 .sd-state--focus:focus-within,
 .sd-state--active {
-    box-shadow: var(--sd-shadow__item--selected) !important;
+    box-shadow: var(--shadow-item-selected) !important;
     transition: box-shadow 0.3s ease, filter 0.3s ease;
 }
 

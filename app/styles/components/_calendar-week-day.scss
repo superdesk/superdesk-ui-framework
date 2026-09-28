@@ -63,7 +63,7 @@
 }
 
 .calendar-week-day__item--selected {
-    box-shadow: var(--sd-shadow__item--selected);
+    box-shadow: var(--shadow-item-selected);
 }
 .calendar-week-day__item--clickable {
     &:hover {

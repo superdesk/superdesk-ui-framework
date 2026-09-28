@@ -4,8 +4,8 @@
 $tag-label-BG-default:      var(--tag-label-color-bg-default);
 $tag-label-BG-darker:       var(--tag-label-color-bg-strong);
 $tag-label-BG-highlight-1:  var(--tag-label-color-bg-highlight);
-$tag-label-BG-highlight-2:  var(--sd-colour__tag-label-Bg--highlight-2);
-$tag-label-BG-inverse:      var(--sd-colour__tag-label-Bg--inverse);
+$tag-label-BG-highlight-2:  var(--tag-label-color-bg-highlight-strong);
+$tag-label-BG-inverse:      var(--tag-label-color-bg-inverse);
 $tag-label-Txt-inverse:     var(--tag-label-color-text-inverse);
 
 $tag-bg-colors: (
@@ -117,7 +117,7 @@ $tag-label-palette: $tag-bg-colors !default;
 
     &.tag-label--inverse {
         color: var(--tag-label-color-text-inverse);
-        background-color: var(--sd-colour__tag-label-Bg--inverse);
+        background-color: var(--tag-label-color-bg-inverse);
     }
     .tag-label--text-wrapper {
         display: flex;

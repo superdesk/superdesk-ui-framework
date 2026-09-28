@@ -46,8 +46,7 @@
     }
 
     &.badge--secondary {
-        // TODO: --sd-colour-secondary has no semantic token equivalent; left unmapped
-        --badge-color-bg: var(--sd-colour-secondary);
+        --badge-color-bg: var(--badge-color-bg-secondary);
     }
 
     // light gray

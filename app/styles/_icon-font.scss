@@ -18,7 +18,7 @@
 @use "variables/colors";
 @use "variables/dimensions";
 
-$icon-color: var(--color-icon-default) !default;
+$icon-color: var(--color-text-muted) !default;
 
 @font-face {
     font-family: 'sd_icons';
@@ -51,7 +51,7 @@ $icon-base-size: 16px;
 [class^="icon-"],
 [class*=" icon-"] {
     @include icon-base;
-    color: var(--color-icon-default);
+    color: var(--color-text-muted);
     /* Better Font Rendering =========== */
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;

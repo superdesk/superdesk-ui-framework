@@ -294,7 +294,7 @@
         display: inline-block;
         width: 16px;
         height: 16px;
-        color: var(--color-icon-default);
+        color: var(--color-text-muted);
         opacity: 0.6;
         transition: color .1s ease-out, opacity .1s ease-out;
 
@@ -369,7 +369,7 @@
 }
 
 .p-dialog-content-bg--default {
-    --dialog-content-bg: var(--color-modal-Bg) !important;
+    --dialog-content-bg: var(--modal-color-bg) !important;
 }
 
 .p-dialog-content-bg--dark {

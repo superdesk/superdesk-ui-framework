@@ -3,28 +3,13 @@
 
 // Default sd-card  styling
 
-//color variables
-$card-item-header-bg-normal: var(--sd-card-header-bg-color--normal);
-$card-item-header-bg-inactive: var(--sd-card-header-bg-color--inactive);
-$card-item-header-bg-active: var(--sd-card-header-bg-color--active);
-$card-item-header-bg-light: var(--sd-card-header-bg-color--light);
-$card-item-header-bg-secondary: var(--sd-card-header-bg-color--secondary);
-$card-item-header-bg-gradient-1: var(--sd-card-header-bg-color--gradient-1);
 $card-item-top-border-height: 0.4rem;
-$card-item-rounded-radius: var(--radius-lg);
-$card-item-default-radius: var(--radius-md);
-
-//shadows
-$card-item-shadow: 0 1px 4px rgba(0,0,0,.1), 0 1px 5px rgba(0,0,0,.16);
-$card-item-shadow-hover: 0 1px 6px rgba(0,0,0,.16), 0 2px 12px rgba(0,0,0,.36);
-$card-item-shadow-active: 0 0 4px rgba(0,0,0,.1), 0 1px 2px rgba(0,0,0,.16);
-$card-item-shadow-hover-light: 0 1px 6px rgba(0,0,0,.1), 0 2px 12px rgba(31, 17, 17, 0.16);
 
 .sd-card {
     position: relative;
-    border-radius: $card-item-default-radius;
-    box-shadow: $card-item-shadow;
-    background-color: var(--color-item-bg-default);
+    border-radius: var(--card-radius);
+    box-shadow: var(--card-shadow-default);
+    background-color: var(--card-color-bg);
     color: colors.$sd-text;
     min-height: 12rem;
     display: flex;
@@ -54,11 +39,11 @@ $card-item-shadow-hover-light: 0 1px 6px rgba(0,0,0,.1), 0 2px 12px rgba(31, 17,
         display: flex;
         flex-direction: row;
         align-items: center;        
-        background-color: $card-item-header-bg-normal;
+        background-color: var(--card-header-color-bg-default);
         padding: 0;
         min-height: calc(var(--base-increment) * 5 + #{$card-item-top-border-height});
         color: colors.$white;
-        border-radius: $card-item-default-radius $card-item-default-radius 0 0;
+        border-radius: var(--card-radius) var(--card-radius) 0 0;
 
         &::before {
             content: "";
@@ -67,8 +52,8 @@ $card-item-shadow-hover-light: 0 1px 6px rgba(0,0,0,.1), 0 2px 12px rgba(31, 17,
             inset-inline-start: 0;
             inset-inline-end: 0;
             height: $card-item-top-border-height;
-            background-color: rgba(0,0,0,.2);
-            border-radius: $card-item-default-radius $card-item-default-radius 0 0;
+            background-color: var(--card-header-color-strip-default);
+            border-radius: var(--card-radius) var(--card-radius) 0 0;
         }
     }
 
@@ -79,25 +64,25 @@ $card-item-shadow-hover-light: 0 1px 6px rgba(0,0,0,.1), 0 2px 12px rgba(31, 17,
 
     .sd-card__header--light,
     .sd-card__header--white  {
-        background-color: var(--color-item-bg-default);
+        background-color: var(--card-color-bg);
         color: colors.$sd-text;
         box-shadow: 0 1px 0 var(--color-line-light);
 
         &::before {
-            background-color: hsla(214, 13%, 50%, 0.5);
+            background-color: var(--card-header-color-strip-light);
         }
     }
 
     .sd-card__header--light {
-        background-color: $card-item-header-bg-light;
+        background-color: var(--card-header-color-bg-light);
 
         .sd-card__thumbnail {
-            background-color: var(--color-neutral-strong-default);
+            background-color: var(--card-header-thumbnail-color-bg-light);
         }
     }
 
     .sd-card__header--gradient-1 {
-        background: $card-item-header-bg-gradient-1;
+        background: var(--card-header-bg-gradient);
 
         .sd-card__thumbnail {
             background-color: transparent;
@@ -133,12 +118,12 @@ $card-item-shadow-hover-light: 0 1px 6px rgba(0,0,0,.1), 0 2px 12px rgba(31, 17,
     }
 
     .sd-card__header--secondary-color {
-        background-color: $card-item-header-bg-secondary;
+        background-color: var(--card-header-color-bg-secondary);
     }
     
     // sd-card__heading should go inside sd-card__header
     .sd-card__heading {
-        padding-inline: var(--space-1-5);
+        padding-inline: var(--card-padding-inline);
         padding-block-start: $card-item-top-border-height;
         flex-grow: 1;
         font-size: 1.2rem;
@@ -175,8 +160,8 @@ $card-item-shadow-hover-light: 0 1px 6px rgba(0,0,0,.1), 0 2px 12px rgba(31, 17,
     }
 
     .sd-card__sub-header {
-        padding-inline: var(--space-1-5);
-        background-color: hsl(201, 15%, 67%);
+        padding-inline: var(--card-padding-inline);
+        background-color: var(--card-sub-header-color-bg-default);
         display: flex;
         align-items: center;
         color: colors.$white;
@@ -189,7 +174,7 @@ $card-item-shadow-hover-light: 0 1px 6px rgba(0,0,0,.1), 0 2px 12px rgba(31, 17,
     }
 
     .sd-card__sub-header--success {
-        background-color: colors.$green;
+        background-color: var(--card-sub-header-color-bg-success);
     }
 
     .sd-card__btn-group {
@@ -220,10 +205,10 @@ $card-item-shadow-hover-light: 0 1px 6px rgba(0,0,0,.1), 0 2px 12px rgba(31, 17,
     .sd-card__thumbnail {
         margin-block-start: 0.4rem;
         line-height: 0;
-        background-color: var(--color-surface-dark);
+        background-color: var(--card-thumbnail-color-bg);
 
         & + .sd-card__heading {
-            background-color: var(--color-item-bg-default);
+            background-color: var(--card-color-bg);
             font-weight: 500;
             text-align: center;
             color: colors.$sd-text;
@@ -253,7 +238,7 @@ $card-item-shadow-hover-light: 0 1px 6px rgba(0,0,0,.1), 0 2px 12px rgba(31, 17,
                 padding: 3px 5px 0;
                 border-radius: 8px;
                 color: rgba(255,255,255,1);
-                background: rgba(0,0,0,.25);
+                background: var(--card-content-label-color-bg);
                 font-size: 10px;
                 line-height: 100%;
                 letter-spacing: .06em;
@@ -422,13 +407,13 @@ $card-item-shadow-hover-light: 0 1px 6px rgba(0,0,0,.1), 0 2px 12px rgba(31, 17,
     }
 
     .sd-card__footer {
-        padding-inline: var(--space-1-5);
+        padding-inline: var(--card-padding-inline);
         display: flex;
         flex-direction: row;
         align-items: center;
         min-height: calc(var(--base-increment) * 6);
-        background-color: var(--color-item-bg-default);
-        border-radius: 0 0 $card-item-default-radius $card-item-default-radius;
+        background-color: var(--card-color-bg);
+        border-radius: 0 0 var(--card-radius) var(--card-radius);
         box-shadow: 0 -1px 0 0 var(--color-line-light);
         gap: var(--gap-1);
     }
@@ -535,23 +520,23 @@ $card-item-shadow-hover-light: 0 1px 6px rgba(0,0,0,.1), 0 2px 12px rgba(31, 17,
     text-decoration: none;
 
     &:hover {
-        box-shadow: $card-item-shadow-hover;
+        box-shadow: var(--card-shadow-hover);
         transform: translate(0, -2px);
     }
 
     &:active {
-        box-shadow: $card-item-shadow-active;
+        box-shadow: var(--card-shadow-active);
     }
 }
 
 .sd-card--rounded {
-    border-radius: $card-item-rounded-radius;
+    border-radius: var(--card-radius-rounded);
 
     .sd-card__header {
-        border-radius: $card-item-rounded-radius $card-item-rounded-radius 0 0;
+        border-radius: var(--card-radius-rounded) var(--card-radius-rounded) 0 0;
 
         &::before {
-            border-radius: $card-item-rounded-radius $card-item-rounded-radius 0 0;
+            border-radius: var(--card-radius-rounded) var(--card-radius-rounded) 0 0;
         }
     }
 }
@@ -569,17 +554,17 @@ $card-item-shadow-hover-light: 0 1px 6px rgba(0,0,0,.1), 0 2px 12px rgba(31, 17,
     box-shadow: none;
     
     &:hover {
-        box-shadow: $card-item-shadow-hover-light;
+        box-shadow: var(--card-shadow-blank-hover);
     }
 }
 
 .sd-card--active {
     .sd-card__header {
-        background-color: $card-item-header-bg-active;
+        background-color: var(--card-header-color-bg-active);
     }
 }
 .sd-card--inactive {
     .sd-card__header {
-        background-color: $card-item-header-bg-inactive;
+        background-color: var(--card-header-color-bg-inactive);
     }
 }

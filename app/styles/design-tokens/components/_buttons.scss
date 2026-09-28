@@ -18,6 +18,9 @@
     --button-opacity-disabled: 0.60;    
     --button-transition: all 0.2s ease-out, color 0.1s ease-out;
     --button-shadow-focus: 0 0 0 3px var(--color-shadow-focus);
+    --button-color-bg-default: var(--color-surface-faded-translucent);
+    --button-color-bg-hover: var(--color-line-strong);
+    --button-color-bg-active: var(--color-line-strong);
     --button-outline-focus: 1px solid var(--color-interactive-highlight);
     --button-radius: var(--radius-lg);
 

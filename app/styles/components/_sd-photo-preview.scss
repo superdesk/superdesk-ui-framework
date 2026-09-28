@@ -54,7 +54,7 @@ $photo-nav-transition: all 0.2s ease-out;
     grid-column: 1/2;
     grid-row: 1/2;
     text-align: center;
-    background-color: var(--sd-colour-bg__photo-preview);
+    background-color: var(--color-surface-floating-dark);
     max-height: 100%; // needed for firefox
 
     &.actioning {

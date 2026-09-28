@@ -43,7 +43,7 @@ $icon-color: colors.$grayDark !default;
 [class^="big-icon--"],
 [class*=" big-icon--"] {
     @include big-icon-base;
-    color: var(--color-icon-default);
+    color: var(--color-text-muted);
     /* Better Font Rendering =========== */
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;

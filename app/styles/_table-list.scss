@@ -42,7 +42,7 @@ $table-list-palette: colors.$sd-basic-palette;
 
     &.table-list__item--selected.table-list__item--clickable {
         &:hover {
-            box-shadow: var(--sd-shadow__item--selected-thin);
+            box-shadow: var(--shadow-item-selected-thin);
         }
     }
 
@@ -72,7 +72,7 @@ $table-list-palette: colors.$sd-basic-palette;
 }
 
 .table-list__item--selected {
-    box-shadow: var(--sd-shadow__item--selected-thin);
+    box-shadow: var(--shadow-item-selected-thin);
 }
 
 .table-list__item--clickable {

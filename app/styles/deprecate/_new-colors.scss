@@ -662,7 +662,6 @@
     --color-label-text:                   hsla(214, 13%, 45%, 1) !important;
     --color-input-border:                 hsla(214, 13%, 10%, 0.2);
     --color-input-border-hover:           hsla(214, 13%, 10%, 0.35);
-    --color-form-bg:                      hsla(0, 0%, 100%, 0);
     --color-checkbox-border:              hsla(0, 0%, 0%, 0.2);
     --color-checkbox-border-hover:        hsla(0, 0%, 0%, 0.4);
 
@@ -700,16 +699,12 @@
     // SubNav & Nav Buttons
     --color-subnav-bg--00:                hsla(214, 13%, 96%, 1);
     --color-subnav-bg--10:                hsla(214, 13%, 87%, 1);
-    --color-subnav-bg--blueGrey-00:       hsla(200, 34%, 30%, 1);
-    --color-subnav-bg--blueGrey-10:       hsla(200, 34%, 24%, 1);
     --color-navbutton-bg-hover:           hsla(214, 13%, 10%, 0.05);
     --color-navbutton-bg-active:          hsla(214, 13%, 100%, 1);
 
     --color-navbutton-bg-100:             hsla(214, 13%, 10%, 0.06);
     --color-navbutton-bg-100-hover:       hsla(214, 13%, 10%, 0.12);
 
-    --color-navbutton-bg-dark:            hsla(214, 13%, 55%, 1);
-    --color-navbutton-bg-dark-hover:      hsla(214, 13%, 60%, 1);
 
     --color-navbutton-shadow-active:      hsla(214, 13%, 5%, 0.12);
 
@@ -744,7 +739,6 @@
     --color-input-bg--focus:              var(--sd-colour-interactive--alpha-20);
     --color-input-border:                 hsla(214, 13%, 80%, 0.2);
     --color-input-border-hover:           hsla(214, 13%, 80%, 0.5);
-    --color-form-bg:                      hsla(0, 0%, 23%, 1);
     --color-checkbox-border:              hsla(0, 0%, 100%, 0.2);
     --color-checkbox-border-hover:        hsla(0, 0%, 100%, 0.4);
 
@@ -778,8 +772,6 @@
     //SubNav & Nav Buttons
     --color-subnav-bg--00:                hsla(0, 0%, 16%, 1);
     --color-subnav-bg--10:                hsla(0, 0%, 32%, 1);
-    --color-subnav-bg--blueGrey-00:       hsla(200, 34%, 30%, 1);
-    --color-subnav-bg--blueGrey-10:       hsla(200, 34%, 24%, 1);
 
     --color-navbutton-bg-hover:           hsla(0, 0%, 0%, 0.1);
     --color-navbutton-bg-active:          hsla(0, 0%, 100%, 0.08);
@@ -787,8 +779,6 @@
     --color-navbutton-bg-100:             hsla(0, 0%, 0%, 0.1);
     --color-navbutton-bg-100-hover:       hsla(0, 0%, 0%, 0.2);
 
-    --color-navbutton-bg-dark:            hsla(214, 13%, 30%, 1);
-    --color-navbutton-bg-dark-hover:      hsla(214, 13%, 35%, 1);
 
     --color-navbutton-shadow-active:      hsla(214, 13%, 96%, 0.12);
 

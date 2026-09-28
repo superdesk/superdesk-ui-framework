@@ -56,8 +56,7 @@
     // also flip the subtree to `dark-ui`. Unlike the steps above they do not
     // follow the theme — they stay dark and carry light text under both. They
     // sit outside the scale entirely, which is why their names are not taken
-    // from it; neither has a surface token behind it yet, so they still point at
-    // the deprecated blue-grey values they always resolved to.
+    // from it, and hold their own values.
     //
     // `transparent` lets the bar inherit whatever surface it is placed on.
     --subnav-color-bg-default: var(--color-surface-muted);
@@ -65,8 +64,8 @@
     --subnav-color-bg-subdued: var(--color-surface-subdued);
     --subnav-color-bg-faded: var(--color-surface-faded);
 
-    --subnav-color-bg-emphasis: var(--color-subnav-bg--blueGrey-00);
-    --subnav-color-bg-emphasis-strong: var(--color-subnav-bg--blueGrey-10);
+    --subnav-color-bg-emphasis-default: hsla(200, 34%, 30%, 1);
+    --subnav-color-bg-emphasis-strong: hsla(200, 34%, 24%, 1);
 
     --subnav-color-bg-transparent: transparent;
 
@@ -78,5 +77,10 @@
 
     // --- Shadow ---
     // The bottom edge line under a flush bar. `.subnav--boxed` clears it.
-    --subnav-shadow: var(--sd-shadow__subnav);
+    --subnav-shadow: 0 1px 0 var(--color-line-shadow), 0 1px 0 0 hsla(0, 0%, 0%, 0.1);
+}
+
+[data-theme="dark-ui"],
+.dark-ui {
+    --subnav-shadow: 0 1px 0 var(--color-line-shadow);
 }

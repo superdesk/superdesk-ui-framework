@@ -102,9 +102,9 @@
 }
 
 .btn {
-    --btn-bg: var(--sd-colour-btn-bg-neutral);
-    --btn-bg-hover: var(--sd-colour-btn-bg-neutral--hover);
-    --btn-bg--active: var(--sd-colour-btn-bg-neutral--active);
+    --btn-bg: var(--button-color-bg-default);
+    --btn-bg-hover: var(--button-color-bg-hover);
+    --btn-bg--active: var(--button-color-bg-active);
     color: var(--color-text-default);
     @include new-button-base;
 
@@ -526,7 +526,7 @@
     }
 
     &:active, &--active, &--active:hover {
-        background-color: var(--sd-colour-bg__button-nav-btn--active);
+        background-color: var(--color-surface-deep);
         box-shadow: inset 0 2px 0 0 hsla(0, 0%, 0%, 0.25);
     }
 }

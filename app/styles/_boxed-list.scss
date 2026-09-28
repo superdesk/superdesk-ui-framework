@@ -64,7 +64,7 @@
 
     &.boxed-list__item--selected.boxed-list__item--clickable {
         &:hover {
-            box-shadow: var(--sd-shadow__item--selected);
+            box-shadow: var(--shadow-item-selected);
             background-color: var(--color-item-bg-selected) !important;
         }
     }
@@ -113,11 +113,11 @@
 }
 
 .boxed-list__item--selected {
-    box-shadow: var(--sd-shadow__item--selected);
+    box-shadow: var(--shadow-item-selected);
 }
 
 .boxed-list__item--unread {
-    box-shadow: var(--sd-shadow__item--unread);
+    box-shadow: var(--shadow-item-unread);
 }
 
 .boxed-list__item--clickable {

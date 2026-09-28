@@ -5,5 +5,6 @@
 [data-theme="dark-ui"],
 .dark-ui {
     // Chevron of `.toggle-box--circle` (`circledChevron` prop).
+    --toggle-box-color-bg-chevron: var(--color-surface-faded-translucent);
     --toggle-box-color-text-chevron: var(--color-text-muted);
 }

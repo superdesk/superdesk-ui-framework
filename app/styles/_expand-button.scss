@@ -1,7 +1,7 @@
 .expand-button {
-    --btn-bg: var(--sd-colour-btn-bg-neutral);
-    --btn-bg-hover: var(--sd-colour-btn-bg-neutral--hover);
-    --btn-bg--active: var(--sd-colour-btn-bg-neutral--active);
+    --btn-bg: var(--color-surface-faded-translucent);
+    --btn-bg-hover: var(--color-line-strong);
+    --btn-bg--active: var(--color-line-strong);
     display: inline-flex;
     justify-content: center;
     align-items: center;

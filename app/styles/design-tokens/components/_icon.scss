@@ -6,7 +6,7 @@
     // `!important` matches those copies: without it a context rule such as `.icn-btn .sd-icon-v2`
     // ties on specificity and wins on source order.
     &.color--default {
-        color: var(--color-icon-default);
+        color: var(--color-text-muted);
     }
 
     &.color--primary {

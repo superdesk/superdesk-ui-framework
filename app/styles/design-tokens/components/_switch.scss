@@ -1,0 +1,9 @@
+// Switch component tokens.
+// Source: app/styles/form-elements/_switch.scss
+
+:root,
+[data-theme="dark-ui"],
+.dark-ui {
+    // Track in the off state.
+    --switch-color-bg-default: var(--color-surface-deep);
+}
