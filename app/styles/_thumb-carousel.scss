@@ -1,3 +1,4 @@
+@use "buttons";
 @use "mixins";
 @use "variables/colors";
 @use "variables/dimensions";
@@ -161,7 +162,9 @@
     }
 }
 
-.sd-thumb-carousel__indicator--highlight, .sd-thumb-carousel__indicator.p-highlight {
+.sd-thumb-carousel__indicator--highlight,
+.sd-thumb-carousel__indicator.p-highlight,
+.p-carousel-indicator.p-highlight {
     > button {
         width: 16px;
         background-color: var(--color-interactive-default);
@@ -175,7 +178,7 @@
 
 .sd-thumb-carousel__btn--prev, .sd-thumb-carousel__btn--next,
 .p-carousel-prev, .p-carousel-next {
-    @extend .icn-btn !optional;
+    @extend .icn-btn;
     display: flex;
     align-self: center;
     flex-grow: 0;
