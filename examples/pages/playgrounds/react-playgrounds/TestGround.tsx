@@ -4267,8 +4267,6 @@ export class TestGround extends React.Component<{}, IState> {
                         <hr />
 
                         <div className="button-group button-group--comfort">
-                            <div className="color-swatch colour-test--1"></div>
-                            <div className="color-swatch colour-test--2"></div>
                             <Spinner />
                         </div>
 

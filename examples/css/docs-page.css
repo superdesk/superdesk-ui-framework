@@ -567,7 +567,7 @@ hr {
 }
 .docs-page__nav-item a:hover {
     color: var(--color-text-default);
-    border-color: var(--color-border-line--strong);
+    border-color: var(--color-line-strong);
     /* background-color: var(--docs-page-color-bg-00); */
 }
 .docs-page__nav-item a:active {

@@ -1121,57 +1121,6 @@ export class Colors extends React.Component<IProps, IState> {
                         </div>
                         <hr />
 
-                        <Heading type="h4" color="light" className="mt-3">
-                            Old surface colors to new
-                        </Heading>
-
-                        <div className="d-flex flex-col">
-                            {([
-                                {prev: '--sd-colour-panel-bg--000', next: '--color-surface-base', bg: '--sd-colour-bg--99', bgText: 'text-color-on-light'},
-                                {prev: '--sd-colour-panel-bg--100', next: '--color-surface-muted', bg: '--sd-colour-bg--99-a', bgText: 'text-color-on-light'},
-                                {prev: '--sd-colour-panel-bg--200', next: '--color-surface-subdued', bg: '--sd-colour-bg--95', bgText: 'text-color-on-light'},
-                                {prev: null, next: '--color-surface-faded', bg: '--sd-colour-bg--22', bgText: 'text-color-on-light'},
-                                {prev: '--sd-colour-panel-bg--300', next: '--color-surface-dimmed', bg: '--sd-colour-bg--21', bgText: 'text-color-on-light'},
-                                {prev: null, next: '--color-surface-deep', bg: '--sd-colour-bg--20', bgText: 'text-color-on-light'},
-                                {prev: null, next: '--color-surface-dark', nextText: 'text-color-on-dark', bg: '--sd-colour-bg--10', bgText: 'text-color-on-dark'},
-                                {prev: null, next: '--color-surface-inverted-medium', nextText: 'text-color-inverse', bg: '--sd-colour-bg--09', bgText: 'text-color-on-dark'},
-                                {prev: null, next: '--color-surface-inverted-strong', nextText: 'text-color-inverse', bg: '--sd-colour-bg--08', bgText: 'text-color-on-dark'},
-                                {prev: null, next: null, bg: '--sd-colour-bg--07', bgText: 'text-color-on-dark'},
-                                {prev: null, next: null, bg: '--sd-colour-bg--06', bgText: 'text-color-on-dark'},
-                                {prev: null, next: null, bg: '--sd-colour-bg--05', bgText: 'text-color-on-dark'},
-                                {prev: null, next: null, bg: '--sd-colour-bg--04-a', bgText: 'text-color-on-dark'},
-                                {prev: null, next: null, bg: '--sd-colour-bg--04', bgText: 'text-color-on-dark'},
-                                {prev: null, next: null, bg: '--sd-colour-bg--03', bgText: 'text-color-on-dark'},
-                                {prev: null, next: null, bg: '--sd-colour-bg--02', bgText: 'text-color-on-dark'},
-                                {prev: null, next: null, bg: '--sd-colour-bg--01', bgText: 'text-color-on-dark'},
-                                {prev: null, next: null, bg: '--sd-colour-bg--00', bgText: 'text-color-on-dark'},
-                            ] as Array<{prev: string | null; next: string | null; nextText?: string; bg: string; bgText?: string}>)
-                                .map(({prev, next, nextText, bg, bgText}) => (
-                                <div key={bg} className="surface-color-swatch_grid surface-color-swatch_grid--large">
-                                    {prev != null ? (
-                                        <div
-                                            style={{backgroundColor: `var(${prev})`}}
-                                            className="surface-color-swatch_item"
-                                        >{prev}</div>
-                                    ) : (
-                                        <div className="surface-color-swatch_item" />
-                                    )}
-                                    {next != null ? (
-                                        <div
-                                            style={{backgroundColor: `var(${next})`}}
-                                            className={`surface-color-swatch_item ${nextText ?? ''}`}
-                                        >{next}</div>
-                                    ) : (
-                                        <div className="surface-color-swatch_item" />
-                                    )}
-                                    <div
-                                        style={{backgroundColor: `var(${bg})`}}
-                                        className={`surface-color-swatch_item ${bgText ?? ''}`}
-                                    >{bg}</div>
-                                </div>
-                            ))}
-                        </div>
-                        <hr />
                     </Components.MainPanel>
                     {/* MAIN CONTENT (Monitoring) */}
                 </Components.LayoutContainer>

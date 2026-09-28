@@ -431,12 +431,3 @@ $modal-sizes: (
         min-width: 12rem;
     }
 }
-
-.dark-ui,
-[data-theme="dark-ui"] {
-    .modal__content {
-        .side-panel {
-            --color-bg-00: hsla(0, 0%, 14%, 1);
-        }
-    }
-}

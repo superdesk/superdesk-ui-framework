@@ -176,31 +176,24 @@
 
     figure[data-theme="dark-ui"] {
         --color-text-default: hsla(0, 0%, 96%, 1);
-        --color-text-light: hsla(214, 13%, 96%, 0.75);
-        --color-text-lighter: hsla(214, 13%, 96%, 0.55);
-        --color-icon-default: hsla(214, 13%, 96%, 0.65);
+        --color-text-muted: hsla(214, 13%, 96%, 0.65);
 
         --color-surface-muted: hsla(214, 13%, 16%, 1);
-        --sd-colour-interactive: hsla(160, 50%, 50%, 1);
-        --sd-colour-btn-bg-neutral: hsla(214, 13%, 50%, 0.4);
+        --color-surface-faded-translucent: hsla(214, 13%, 50%, 0.4);
         --sidebar-menu-color-bg-1: hsla(214, 13%, 25%, 1);
-        --color-icon-default: hsla(214, 13%, 96%, 0.65);
-        --sd-colour--shadow-line: hsla(214, 13%, 74%, 0.2);
+        --color-line-shadow: hsla(214, 13%, 74%, 0.2);
         --color-line-medium: hsla(214, 13%, 70%, 0.2);
 
     }
 
     figure[data-theme="light-ui"] {
         --color-text-default: hsla(0, 0%, 20%, 1);
-        --color-text-light: hsla(214, 13%, 20%, 0.75);
-        --color-text-lighter: hsla(214, 13%, 20%, 0.55);
-        --color-icon-default: hsla(214, 13%, 30%, 1);
+        --color-text-muted: hsla(214, 13%, 30%, 1);
 
         --color-surface-muted: hsla(214, 13%, 96%, 1);
-        --sd-colour-interactive: hsla(198, 50%, 50%, 1);
-        --sd-colour-btn-bg-neutral: hsla(214, 13%, 50%, 0.4);
+        --color-surface-faded-translucent: hsla(214, 13%, 50%, 0.4);
         --sidebar-menu-color-bg-1: hsla(214, 13%, 85%, 1);
-        --sd-colour--shadow-line: hsla(214, 13%, 70%, 0);
+        --color-line-shadow: hsla(214, 13%, 70%, 0);
         --color-line-medium: hsla(214, 13%, 20%, 0.2);
 
 
@@ -208,13 +201,11 @@
 
     figure[data-theme="contrast-light-ui"] {
         --color-text-default: hsla(0, 0%, 0%, 1);
-        --color-text-light: hsla(214, 13%, 10%, 0.85);
-        --color-text-lighter: hsla(214, 13%, 10%, 0.65);
-        --color-icon-default: hsla(214, 13%, 20%, 1);
+        --color-text-muted: hsla(214, 13%, 20%, 1);
 
         --color-surface-muted: hsla(214, 13%, 96%, 1);
         --sidebar-menu-color-bg-1: hsla(214, 13%, 90%, 1);
-        --sd-colour--shadow-line: hsla(214, 13%, 60%, 0);
+        --color-line-shadow: hsla(214, 13%, 60%, 0);
         --color-line-medium: hsla(214, 13%, 20%, 0.4);
     }
 }
