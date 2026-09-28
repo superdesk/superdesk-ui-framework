@@ -4,7 +4,7 @@ import {Icon} from '../Icon';
 interface IProps {
     text: string;
     innerLabel?: string;
-    type?: 'default' | 'primary' | 'success' | 'warning' | 'alert' | 'highlight' | 'sd-green';
+    type?: 'default' | 'primary' | 'success' | 'warning' | 'alert' | 'highlight';
     size?: 'default' | 'large' | 'small';
     icon?: string;
     style?: 'basic' | 'translucent'; // defaults to 'basic'

@@ -27,7 +27,7 @@ const meta = {
         },
         type: {
             control: 'select',
-            options: ['default', 'primary', 'success', 'warning', 'alert', 'highlight', 'sd-green'],
+            options: ['default', 'primary', 'success', 'warning', 'alert', 'highlight'],
             description: 'Semantic colour variant.',
             table: {defaultValue: {summary: 'default'}},
         },
@@ -75,7 +75,6 @@ export const Types = {
             <IconLabel text="Label warning" icon="paywall" type="warning" />
             <IconLabel text="Label alert" icon="trash" type="alert" />
             <IconLabel text="Label highlight" icon="composite" type="highlight" />
-            <IconLabel text="Label sd-green" icon="video" type="sd-green" />
         </div>
     ),
     parameters: {
@@ -96,7 +95,6 @@ export const Translucent = {
             <IconLabel innerLabel="End:" style="translucent" text="00:30" type="warning" icon="time" />
             <IconLabel style="translucent" text="Label alert" type="alert" icon="time" />
             <IconLabel style="translucent" text="Label highlight" type="highlight" icon="calendar" />
-            <IconLabel style="translucent" text="Label sd-green" type="sd-green" icon="calendar" />
             <IconLabel style="translucent" text="Default label" icon="bell" />
         </div>
     ),

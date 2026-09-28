@@ -29,7 +29,6 @@ export default class IconLabelDoc extends React.Component {
                             <IconLabel text="Label warning" icon="paywall" type="warning" />
                             <IconLabel text="Label alert" icon="trash" type="alert" />
                             <IconLabel text="Label highlight" icon="composite" type="highlight" />
-                            <IconLabel text="Label sd-green" icon="video" type="sd-green" />
 
                             <p className="docs-page__paragraph">// Translucent</p>
                             <IconLabel
@@ -42,7 +41,6 @@ export default class IconLabelDoc extends React.Component {
                             <IconLabel innerLabel="end:" style="translucent" text="00:30" type="warning" icon="time" />
                             <IconLabel style="translucent" text="Label alert" type="alert" icon="time" />
                             <IconLabel style="translucent" text="Label highlight" type="highlight" icon="calendar" />
-                            <IconLabel style="translucent" text="Label sd-green" type="sd-green" icon="calendar" />
                             <IconLabel style="translucent" text="Default label" icon="bell" />
                             <br />
                             <IconLabel innerLabel="Start:" style="translucent" text="00:45" type="success" />
@@ -155,14 +153,12 @@ export default class IconLabelDoc extends React.Component {
                         <IconLabel text='Label warning' icon='paywall' type='warning' />
                         <IconLabel text='Label alert' icon='trash' type='alert' />
                         <IconLabel text='Label highlight' icon='composite' type='highlight' />
-                        <IconLabel text='Label sd-green' icon='video' type='sd-green' />
 
                         // Translucent
                         <IconLabel style='translucent' text='Label success' type='success' icon='time' />
                         <IconLabel style='translucent' text='Label warning' type='warning' icon='time' />
                         <IconLabel style='translucent' text='Label alert' type='alert' icon='time' />
                         <IconLabel style='translucent' text='Label highlight' type='highlight' icon='calendar' />
-                        <IconLabel style='translucent' text='Label sd-green' type='sd-green' icon='calendar' />
                         <IconLabel style='translucent' text='Default label' icon='bell' />
                     `}
                     </Markup.ReactMarkupCode>
@@ -174,7 +170,7 @@ export default class IconLabelDoc extends React.Component {
                     <Prop
                         name="type"
                         isRequired={false}
-                        type="default | primary | success | warning | alert | highlight | sd-green"
+                        type="default | primary | success | warning | alert | highlight"
                         default="default"
                         description="Default + semantic colour variations (e.g. primary, success etc.)."
                     />

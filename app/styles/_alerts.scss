@@ -150,12 +150,6 @@ $sd-alert-transition-small: font-size ease-out 20ms, padding ease-out 200ms, max
             color: var(--sd-alert-color);
         }
 
-        &.sd-alert--sd-green {
-            --sd-alert-border: var(--alert-color-border-hollow-primary);
-            --sd-alert-bg: var(--alert-color-bg-hollow-primary);
-            --sd-alert-color: var(--alert-color-text-hollow-primary);
-            color: var(--sd-alert-color);
-        }
     }
 
     .sd-alert__icon {
@@ -188,7 +182,7 @@ $sd-alert-transition-small: font-size ease-out 20ms, padding ease-out 200ms, max
     }
 }
 
-.sd-alert--primary, .sd-alert--info, .sd-alert--success, .sd-alert--warning, .sd-alert--alert, .sd-alert--highlight, .sd-alert--sd-green {
+.sd-alert--primary, .sd-alert--info, .sd-alert--success, .sd-alert--warning, .sd-alert--alert, .sd-alert--highlight {
     color: var(--alert-color-text-solid);
 }
 
@@ -212,9 +206,6 @@ $sd-alert-transition-small: font-size ease-out 20ms, padding ease-out 200ms, max
     --sd-alert-bg: var(--alert-color-bg-highlight);
 }
 
-.sd-alert--sd-green {
-    --sd-alert-bg: var(--alert-color-bg-primary);
-}
 
 .sd-alert__content {
     display: flex;
@@ -353,13 +344,6 @@ $sd-alert-transition-small: font-size ease-out 20ms, padding ease-out 200ms, max
     }
 }
 
-.sd-alert__info-btn--sd-green {
-    background-color: var(--alert-color-bg-primary);
-
-    &:hover {
-        background-color: var(--alert-color-bg-info-btn-primary-hover);
-    }
-}
 
 .sd-alert__container {
     .sd-alert {

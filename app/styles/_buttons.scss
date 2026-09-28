@@ -150,18 +150,11 @@
             --btn-shadow: var(--color-highlight-translucent-subtle);
         }
 
-        &.btn--sd-green {
-            --btn-border: var(--sd-colour-superdesk-btn-border);
-            --btn-color: var(--sd-colour-superdesk);
-            --btn-shadow: var(--sd-colour-superdesk--translucent);
-        }
-
         &.btn--primary,
         &.btn--success,
         &.btn--warning,
         &.btn--alert,
-        &.btn--highlight,
-        &.btn--sd-green {
+        &.btn--highlight {
             color: var(--btn-color);
 
             .sd-spinner__path {
@@ -204,16 +197,11 @@
             --btn-bg-hover: var(--color-highlight-translucent-subtle);
         }
 
-        &.btn--sd-green {
-            --sd-btn-hs: var(--sd-colour-superdesk-hs);
-        }
-
         &.btn--primary,
         &.btn--success,
         &.btn--warning,
         &.btn--alert,
-        &.btn--highlight,
-        &.btn--sd-green {
+        &.btn--highlight {
             color: var(--btn-txt);
 
             .sd-spinner__path {
@@ -286,7 +274,7 @@
 }
 
 // Colours
-.btn--primary, .btn--success, .btn--warning, .btn--alert, .btn--highlight, .btn--sd-green {
+.btn--primary, .btn--success, .btn--warning, .btn--alert, .btn--highlight {
     color: var(--color-text-ondark);
 
     [class^="icon-"], [class*=" icon-"], .sd-icon-v2 {
@@ -326,12 +314,6 @@
     --btn-bg: var(--color-highlight-default);
     --btn-bg-hover: var(--color-highlight-default);
     --btn-bg--active: var(--color-highlight-default);
-}
-
-.btn--sd-green {
-    --btn-bg: var(--sd-colour-superdesk);
-    --btn-bg-hover: var(--sd-colour-superdesk);
-    --btn-bg--active: var(--sd-colour-superdesk);
 }
 
 ////////////////////////////// END NEW BUTTONS /////////////////////////////

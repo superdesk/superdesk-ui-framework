@@ -85,7 +85,7 @@ export default class CreateButtonDoc extends React.Component {
                     <Prop
                         name="type"
                         isRequired={false}
-                        type="default | primary | success | warning | alert | highlight | sd-green"
+                        type="default | primary | success | warning | alert | highlight"
                         default="default"
                         description="Default + semantic colour variations (e.g. primary, success etc.)."
                     />

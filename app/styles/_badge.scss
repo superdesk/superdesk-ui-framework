@@ -40,11 +40,6 @@
         --badge-color-bg: var(--badge-color-bg-highlight);
     }
 
-    &.badge--sd-green {
-        // TODO: --sd-colour-superdesk has no semantic token equivalent; left unmapped
-        --badge-color-bg: var(--sd-colour-superdesk);
-    }
-
     &.badge--secondary {
         --badge-color-bg: var(--badge-color-bg-secondary);
     }

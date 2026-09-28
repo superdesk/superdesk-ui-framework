@@ -5,7 +5,7 @@ import {getTextColor} from '../../helpers';
 interface IProps {
     text: string;
     link?: string;
-    type?: 'default' | 'primary' | 'success' | 'warning' | 'alert' | 'highlight' | 'sd-green';
+    type?: 'default' | 'primary' | 'success' | 'warning' | 'alert' | 'highlight';
     color?: string; //  https://ui-framework.superdesk.org/#/components/colors
     size?: 'small' | 'normal' | 'large'; // defaults to 'normal'
     onClick?(): void;

@@ -73,7 +73,6 @@ $sd-colour-background__button-primary--active: var(--color-interactive-default);
 $sd-blue: hsla(198, 49%, 58%, 1);
 $sd-blueMedium: hsla(198, 49%, 47%, 1);
 $sd-blueDark: hsla(197, 100%, 25%, 1);
-$sd-green: hsla(152, 71%, 40%, 1);
 
 $green: hsla(120, 40%, 46%, 1);
 $red: hsla(358, 79%, 50%, 1);
@@ -160,7 +159,6 @@ $sd-basic-palette: (
 	warning: $orange,
 	alert: $red,
 	highlight: $purple,
-	sd-green: $sd-green,
 );
 
 $sd-extended-palette: (
@@ -179,7 +177,6 @@ $sd-extended-palette: (
 	highlight3: $darkMagenta,
 	highlight4: $darkViolet,
 	darkBlue2: $navy,
-	sd-green: $sd-green,
 );
 
 $sd-basic-palette-ui-dark: (
@@ -189,7 +186,6 @@ $sd-basic-palette-ui-dark: (
 	warning: $orange,
 	alert: $red,
 	highlight: #bf00e0,
-	sd-green: $sd-green,
 );
 
 // Dark UI

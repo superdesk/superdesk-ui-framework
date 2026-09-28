@@ -40,8 +40,7 @@ interface IPropsButton {
         | 'success'
         | 'warning'
         | 'alert'
-        | 'highlight'
-        | 'sd-green';
+        | 'highlight';
     size?: TButtonSizeProp; // defaults to 'medium'; 24px / 32px / 40px
     textAlign?: 'start' | 'center' | 'end'; // defaults to 'center'
     children?: never;

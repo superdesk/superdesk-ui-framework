@@ -24,7 +24,7 @@ const meta = {
         },
         type: {
             control: 'select',
-            options: ['default', 'primary', 'success', 'warning', 'alert', 'highlight', 'sd-green'],
+            options: ['default', 'primary', 'success', 'warning', 'alert', 'highlight'],
             description: 'Semantic colour variant. Cannot be combined with `color`.',
             table: {
                 defaultValue: {summary: 'default'},
@@ -117,7 +117,6 @@ export const Types = {
             <Label text="warning label" type="warning" />
             <Label text="alert label" type="alert" />
             <Label text="highlight label" type="highlight" />
-            <Label text="sd-green label" type="sd-green" />
         </div>
     ),
     parameters: {
@@ -171,7 +170,6 @@ export const Hollow = {
                 <Label text="warning label" type="warning" style="hollow" />
                 <Label text="alert label" type="alert" style="hollow" />
                 <Label text="highlight label" type="highlight" style="hollow" />
-                <Label text="sd-green label" type="sd-green" style="hollow" />
             </div>
             <div style={{display: 'flex', gap: '8px', flexWrap: 'wrap'}}>
                 <Label text="hollow large" size="large" style="hollow" />
@@ -217,7 +215,6 @@ export const Translucent = {
                 <Label text="warning label" type="warning" style="translucent" />
                 <Label text="alert label" type="alert" style="translucent" />
                 <Label text="highlight label" type="highlight" style="translucent" />
-                <Label text="sd-green label" type="sd-green" style="translucent" />
             </div>
             <div style={{display: 'flex', gap: '8px', flexWrap: 'wrap'}}>
                 <Label text="Translucent large" size="large" style="translucent" />

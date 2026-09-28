@@ -20,7 +20,7 @@ type StateType =
     | string;
 
 interface IStateColorConfig {
-    type?: 'default' | 'primary' | 'success' | 'warning' | 'alert' | 'highlight' | 'sd-green';
+    type?: 'default' | 'primary' | 'success' | 'warning' | 'alert' | 'highlight';
     color?: string;
     style?: 'filled' | 'hollow';
 }
@@ -37,7 +37,7 @@ const DEFAULT_STATE_COLOR_MAP: Record<string, IStateColorConfig> = {
     recalled: {type: 'alert', style: 'hollow'},
     killed: {type: 'alert', style: 'hollow'},
     scheduled: {type: 'warning', style: 'hollow'},
-    corrected: {type: 'sd-green', style: 'hollow'},
+    corrected: {type: 'primary', style: 'hollow'},
     correction: {color: 'pink--500', style: 'filled'},
     being_corrected: {color: 'pink--500', style: 'hollow'},
     unpublished: {type: 'alert', style: 'hollow'},
