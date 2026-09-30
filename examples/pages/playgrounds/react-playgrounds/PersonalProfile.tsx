@@ -226,14 +226,14 @@ export class PersonalProfile extends React.Component<IProps, IState> {
                                                 <Text
                                                     className="mb-1 text-md"
                                                     align="center"
-                                                    color="light"
+                                                    color="muted"
                                                 >
                                                     the_dude
                                                 </Text>
                                                 <Text
                                                     className="mb-1-5 text-xs"
                                                     align="center"
-                                                    color="lighter"
+                                                    color="subdued"
                                                 >
                                                     Member since 24.04.2011
                                                 </Text>
@@ -560,7 +560,7 @@ export class PersonalProfile extends React.Component<IProps, IState> {
                                             direction="column"
                                             className="radius-md sd-panel-bg--000 shadow--z2 p-3 sd-state--focus"
                                         >
-                                            <Text color="light" className="">
+                                            <Text color="muted" className="">
                                                 Select the prefered default view format for specific areas of Superdesks
                                                 interface. The sections will always open in the selected view format,
                                                 but can be always changed using the view option dropdown in each
@@ -677,7 +677,7 @@ export class PersonalProfile extends React.Component<IProps, IState> {
                                             className="radius-md sd-panel-bg--000 shadow--z2 p-3 sd-state--focus"
                                         >
                                             <Heading type="h4">Preferred Categories</Heading>
-                                            <Text color="light" className="">
+                                            <Text color="muted" className="">
                                                 By selecting the categories you are interested in, the system will only
                                                 display these in a menu for setting the content item's categories (along
                                                 with any of its existing categories).
@@ -735,7 +735,7 @@ export class PersonalProfile extends React.Component<IProps, IState> {
                                             className="radius-md sd-panel-bg--000 shadow--z2 p-3 sd-state--focus"
                                         >
                                             <Heading type="h4">Preferred Desks</Heading>
-                                            <Text color="light" className="mb-2">
+                                            <Text color="muted" className="mb-2">
                                                 By selecting the desks as your preferred desks, they appear first in the
                                                 order when sending or publishing items.
                                             </Text>
@@ -780,7 +780,7 @@ export class PersonalProfile extends React.Component<IProps, IState> {
                                             className="radius-md p-2 border-medium border-dashed"
                                         >
                                             <Text
-                                                color="lighter"
+                                                color="subdued"
                                                 size="medium"
                                                 className="m-auto"
                                                 align="center"
@@ -796,7 +796,7 @@ export class PersonalProfile extends React.Component<IProps, IState> {
                                             className="radius-md sd-panel-bg--000 shadow--z2 p-3 sd-state--focus"
                                         >
                                             <Heading type="h4">Themes</Heading>
-                                            <Text color="light" className="mb-2">
+                                            <Text color="muted" className="mb-2">
                                                 Change the appearance of Superdesk across the whole application.
                                             </Text>
                                             <ThemeSelector

@@ -719,11 +719,11 @@ export class Rundowns extends React.Component<IProps, IState> {
                                     <Layout.PanelContentBlock flex={true}>
                                         <Container direction="column" gap="x-small">
                                             <Container direction="row" gap="small">
-                                                <Text color="light">Created 09.06.2022 by </Text>
+                                                <Text color="muted">Created 09.06.2022 by </Text>
                                                 <Text weight="medium">Mika Karapet</Text>
                                             </Container>
                                             <Container direction="row" gap="small">
-                                                <Text color="light">Updated 3 hours ago by </Text>
+                                                <Text color="muted">Updated 3 hours ago by </Text>
                                                 <Text weight="medium">John Doe</Text>
                                             </Container>
                                         </Container>
@@ -748,7 +748,7 @@ export class Rundowns extends React.Component<IProps, IState> {
                                         <Container direction="row" gap="large" className="mb-3">
                                             <Label size="large" text="Tabu" color="blue--800" />
                                             <Container direction="row" gap="small">
-                                                <Text color="light" size="small" style="italic">
+                                                <Text color="muted" size="small" style="italic">
                                                     Template:
                                                 </Text>
                                                 <Text size="small" style="italic" weight="medium">
@@ -774,7 +774,7 @@ export class Rundowns extends React.Component<IProps, IState> {
                                                 text="00:56"
                                                 type="warning"
                                             />
-                                            <Text color="light" size="small" className="m-0">
+                                            <Text color="muted" size="small" className="m-0">
                                                 OF
                                             </Text>
                                             <IconLabel style="translucent" innerLabel="Planned:" text="01:00" />
@@ -1174,7 +1174,7 @@ export class Rundowns extends React.Component<IProps, IState> {
                                 >
                                     <Container className="justify-between">
                                         <Heading type="h4">Marker</Heading>
-                                        <Text color="lighter">3 template</Text>
+                                        <Text color="subdued">3 template</Text>
                                     </Container>
                                 </BoxedListItem>
                                 <BoxedListItem
@@ -1192,7 +1192,7 @@ export class Rundowns extends React.Component<IProps, IState> {
                                 >
                                     <Container className="justify-between">
                                         <Heading type="h4">Tabu</Heading>
-                                        <Text color="lighter">3 template</Text>
+                                        <Text color="subdued">3 template</Text>
                                     </Container>
                                 </BoxedListItem>
                                 <BoxedListItem
@@ -1210,7 +1210,7 @@ export class Rundowns extends React.Component<IProps, IState> {
                                 >
                                     <Container className="justify-between">
                                         <Heading type="h4">Život u ringu</Heading>
-                                        <Text color="lighter">1 template</Text>
+                                        <Text color="subdued">1 template</Text>
                                     </Container>
                                 </BoxedListItem>
                                 <BoxedListItem
@@ -1228,7 +1228,7 @@ export class Rundowns extends React.Component<IProps, IState> {
                                 >
                                     <Container className="justify-between">
                                         <Heading type="h4">Intervju</Heading>
-                                        <Text color="lighter">3 templates</Text>
+                                        <Text color="subdued">3 templates</Text>
                                     </Container>
                                 </BoxedListItem>
                             </BoxedList>
@@ -1267,11 +1267,11 @@ export class Rundowns extends React.Component<IProps, IState> {
                                     <Layout.PanelContentBlock flex={true}>
                                         <Container direction="column" gap="x-small">
                                             <Container direction="row" gap="small">
-                                                <Text color="light">Created 09.06.2022 by </Text>
+                                                <Text color="muted">Created 09.06.2022 by </Text>
                                                 <Text weight="medium">Mika Karapet</Text>
                                             </Container>
                                             <Container direction="row" gap="small">
-                                                <Text color="light">Updated 3 hours ago by </Text>
+                                                <Text color="muted">Updated 3 hours ago by </Text>
                                                 <Text weight="medium">John Doe</Text>
                                             </Container>
                                         </Container>

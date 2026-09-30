@@ -81,7 +81,7 @@ export default class DropZoneDoc extends React.Component<IProps> {
 
                         <Container gap="large" direction='column' className='radius-md sd-panel-bg--000 shadow--z2 p-3 sd-state--focus'>
                             <Heading type='h3'>Curabitur blandit tempus porttitor.</Heading>
-                            <Text color='light'>
+                            <Text color='muted'>
                                 Praesent commodo cursus magna, vel scelerisque nisl consectetur et...
                             </Text>
                             <ButtonGroup align="end">
@@ -92,7 +92,7 @@ export default class DropZoneDoc extends React.Component<IProps> {
 
                         <Container gap="large" theme='dark-ui' direction='column' className='radius-md sd-panel-bg--000 shadow--z2 p-3 sd-state--focus'>
                         <Heading type='h3'>Curabitur blandit tempus porttitor.</Heading>
-                        <Text color='light'>
+                        <Text color='muted'>
                             Praesent commodo cursus magna, vel scelerisque nisl consectetur et...
                         </Text>
                         <ButtonGroup align="end">

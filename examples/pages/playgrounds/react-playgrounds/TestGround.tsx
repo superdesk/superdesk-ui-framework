@@ -1871,7 +1871,7 @@ export class TestGround extends React.Component<{}, IState> {
                                     <Text size="medium" className="mt-1 mb-0-5 line-height-sm">
                                         Ido Borneman
                                     </Text>
-                                    <Text size="small" color="light">
+                                    <Text size="small" color="muted">
                                         @COR110
                                     </Text>
                                 </CalendarWeekDayItem>
@@ -3363,7 +3363,7 @@ export class TestGround extends React.Component<{}, IState> {
                             className="radius-md sd-panel-bg--000 shadow--z2 p-3 sd-state--focus my-5"
                         >
                             <Heading type="h3">Curabitur blandit tempus porttitor.</Heading>
-                            <Text color="light">
+                            <Text color="muted">
                                 Praesent commodo cursus magna, vel scelerisque nisl consectetur et...
                             </Text>
                             <ButtonGroup align="end">

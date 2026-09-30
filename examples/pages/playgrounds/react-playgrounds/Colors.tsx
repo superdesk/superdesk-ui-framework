@@ -50,7 +50,7 @@ export class Colors extends React.Component<IProps, IState> {
                             </ButtonGroup>
                         </Container>
 
-                        <Heading type="h2" fontStyle="serif" color="light" weight="strong" className="mb-2">
+                        <Heading type="h2" fontStyle="serif" color="muted" weight="strong" className="mb-2">
                             Semantic
                         </Heading>
                         <div className="d-flex flex-col">
@@ -212,7 +212,7 @@ export class Colors extends React.Component<IProps, IState> {
                             </div>
                         </div>
 
-                        <Heading type="h4" color="light" className="mt-3 mb-1-5">
+                        <Heading type="h4" color="muted" className="mt-3 mb-1-5">
                             Surface
                         </Heading>
 
@@ -283,7 +283,7 @@ export class Colors extends React.Component<IProps, IState> {
                             </div>
                         </div>
 
-                        <Heading type="h4" color="light" className="mt-3 mb-1-5">
+                        <Heading type="h4" color="muted" className="mt-3 mb-1-5">
                             Text
                         </Heading>
 
@@ -302,7 +302,7 @@ export class Colors extends React.Component<IProps, IState> {
                             </div> */}
                         </div>
 
-                        <Heading type="h4" color="light" className="mt-3 mb-1-5">
+                        <Heading type="h4" color="muted" className="mt-3 mb-1-5">
                             Line / Border
                         </Heading>
 
@@ -325,7 +325,7 @@ export class Colors extends React.Component<IProps, IState> {
                             ></div>
                         </div>
 
-                        <Heading type="h4" color="light" className="mt-3 mb-1-5">
+                        <Heading type="h4" color="muted" className="mt-3 mb-1-5">
                             Shadows
                         </Heading>
                         <div className="d-flex flex-row gap-2 mb-5">
@@ -357,10 +357,10 @@ export class Colors extends React.Component<IProps, IState> {
 
                         <hr />
 
-                        <Heading type="h2" fontStyle="serif" color="light" weight="strong" className="mb-2 mt-5">
+                        <Heading type="h2" fontStyle="serif" color="muted" weight="strong" className="mb-2 mt-5">
                             Brand Colors
                         </Heading>
-                        <Heading type="h4" color="light" className="mb-1">
+                        <Heading type="h4" color="muted" className="mb-1">
                             Brand primary
                         </Heading>
                         <div className="color-swatch_grid">
@@ -404,7 +404,7 @@ export class Colors extends React.Component<IProps, IState> {
                             </div>
                         </div>
 
-                        <Heading type="h4" color="light" className="mt-2 mb-1">
+                        <Heading type="h4" color="muted" className="mt-2 mb-1">
                             Brand secondary
                         </Heading>
                         <div className="color-swatch_grid">
@@ -450,10 +450,10 @@ export class Colors extends React.Component<IProps, IState> {
 
                         <hr />
 
-                        <Heading type="h2" fontStyle="serif" color="light" weight="strong" className="mb-2 mt-5">
+                        <Heading type="h2" fontStyle="serif" color="muted" weight="strong" className="mb-2 mt-5">
                             Primitives
                         </Heading>
-                        <Heading type="h4" color="light" className="mb-2">
+                        <Heading type="h4" color="muted" className="mb-2">
                             Neutral color
                         </Heading>
                         <div className="color-swatch_grid">
@@ -560,7 +560,7 @@ export class Colors extends React.Component<IProps, IState> {
                                 999
                             </div>
                         </div>
-                        <Heading type="h4" color="light" className="mt-3 mb-1-5">
+                        <Heading type="h4" color="muted" className="mt-3 mb-1-5">
                             Neutral with alpha
                         </Heading>
                         <div className="d-flex flex-col">
@@ -726,7 +726,7 @@ export class Colors extends React.Component<IProps, IState> {
                             </div>
                         </div>
 
-                        <Heading type="h4" color="light" className="mt-2">
+                        <Heading type="h4" color="muted" className="mt-2">
                             Core colors
                         </Heading>
 
@@ -981,7 +981,7 @@ export class Colors extends React.Component<IProps, IState> {
                             </div>
                         </div>
 
-                        <Heading type="h4" color="light" className="mt-3">
+                        <Heading type="h4" color="muted" className="mt-3">
                             Core colors with alpha
                         </Heading>
 

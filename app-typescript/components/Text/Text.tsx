@@ -8,7 +8,7 @@ interface IProps {
     style?: 'normal' | 'italic';
     align?: 'start' | 'end' | 'center' | 'justify';
     size?: 'x-small' | 'small' | 'medium' | 'large';
-    color?: 'normal' | 'light' | 'lighter';
+    color?: 'default' | 'muted' | 'subdued'; // defaults to 'default'
     fontStyle?: 'sans' | 'serif';
     noMargin?: boolean;
 }
@@ -18,7 +18,7 @@ export class Text extends React.PureComponent<IProps> {
         const weightClass: Record<string, string> = {light: 'font-light', normal: 'font-normal', medium: 'font-medium', strong: 'font-bold'};
         const alignClass: Record<string, string> = {end: 'text-end', center: 'text-center', justify: 'text-justify'};
         const sizeClass: Record<string, string> = {'x-small': 'text-xs', medium: 'text-md', large: 'text-lg'};
-        const colorClass: Record<string, string> = {light: 'text-color-muted', lighter: 'text-color-subdued'};
+        const colorClass: Record<string, string> = {muted: 'text-color-muted', subdued: 'text-color-subdued'};
 
         let classes = classNames(
             'sd-text',
@@ -31,7 +31,7 @@ export class Text extends React.PureComponent<IProps> {
                 [sizeClass[this.props.size!] ?? '']: this.props.size && this.props.size !== 'small',
                 'font-primary': this.props.fontStyle === undefined,
                 'font-secondary': this.props.fontStyle === 'serif',
-                [colorClass[this.props.color!] ?? '']: this.props.color && this.props.color !== 'normal',
+                [colorClass[this.props.color!] ?? '']: this.props.color && this.props.color !== 'default',
             },
             this.props.className,
         );

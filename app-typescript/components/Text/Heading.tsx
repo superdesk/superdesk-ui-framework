@@ -8,7 +8,7 @@ interface IProps {
     style?: 'normal' | 'italic';
     align?: 'start' | 'end' | 'center' | 'justify';
     fontStyle?: 'sans' | 'serif';
-    color?: 'normal' | 'light' | 'lighter';
+    color?: 'default' | 'muted' | 'subdued'; // defaults to 'default'
     type: 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6';
 }
 
@@ -16,7 +16,7 @@ export class Heading extends React.PureComponent<IProps> {
     render() {
         const weightClass: Record<string, string> = {normal: 'font-normal', medium: 'font-medium', strong: 'font-bold'};
         const alignClass: Record<string, string> = {end: 'text-end', center: 'text-center', justify: 'text-justify'};
-        const colorClass: Record<string, string> = {light: 'text-color-muted', lighter: 'text-color-subdued'};
+        const colorClass: Record<string, string> = {muted: 'text-color-muted', subdued: 'text-color-subdued'};
 
         let classes = classNames(
             'sd-heading',
@@ -28,7 +28,7 @@ export class Heading extends React.PureComponent<IProps> {
                 'font-primary': this.props.fontStyle === undefined,
                 'font-secondary': this.props.fontStyle === 'serif',
                 [`sd-heading--${this.props.type}`]: this.props.type,
-                [colorClass[this.props.color!] ?? '']: this.props.color && this.props.color !== 'normal',
+                [colorClass[this.props.color!] ?? '']: this.props.color && this.props.color !== 'default',
             },
             this.props.className,
         );

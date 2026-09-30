@@ -234,7 +234,7 @@ export default class BoxedListDoc extends React.Component {
                                     <Heading className="me-auto" align="start" type="h4">
                                         Dolor Bibenduma
                                     </Heading>
-                                    <Text align="end" color="light">
+                                    <Text align="end" color="muted">
                                         23.12.2021
                                     </Text>
                                 </BoxedListContentRow>
@@ -400,7 +400,7 @@ export default class BoxedListDoc extends React.Component {
                                 >
                                 <BoxedListContentRow>
                                     <Heading className='me-auto' align='start' type='h4'>Dolor Bibenduma</Heading>
-                                    <Text align='end' color='light'>23.12.2021</Text>
+                                    <Text align='end' color='muted'>23.12.2021</Text>
                                 </BoxedListContentRow>
                                 <BoxedListContentRow>
                                     <Text>

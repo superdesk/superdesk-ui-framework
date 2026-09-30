@@ -861,11 +861,11 @@ export class CoreLayout extends React.Component<IProps, IState> {
                                     <Layout.PanelContentBlock flex={true}>
                                         <Layout.Container direction="column" gap="x-small">
                                             <Layout.Container direction="row" gap="small">
-                                                <Text color="light">Created 09.06.2022 by </Text>
+                                                <Text color="muted">Created 09.06.2022 by </Text>
                                                 <Text weight="medium">Mika Karapet</Text>
                                             </Layout.Container>
                                             <Layout.Container direction="row" gap="small">
-                                                <Text color="light">Updated 3 hours ago by </Text>
+                                                <Text color="muted">Updated 3 hours ago by </Text>
                                                 <Text weight="medium">John Doe</Text>
                                             </Layout.Container>
                                         </Layout.Container>
@@ -890,7 +890,7 @@ export class CoreLayout extends React.Component<IProps, IState> {
                                         <Layout.Container direction="row" gap="large" className="mb-3">
                                             <Label size="large" text="Tabu" color="blue--800" />
                                             <Layout.Container direction="row" gap="small">
-                                                <Text color="light" size="small" style="italic">
+                                                <Text color="muted" size="small" style="italic">
                                                     Template:
                                                 </Text>
                                                 <Text size="small" style="italic" weight="medium">
@@ -916,7 +916,7 @@ export class CoreLayout extends React.Component<IProps, IState> {
                                                 text="00:56"
                                                 type="warning"
                                             />
-                                            <Text color="light" size="small" className="m-0">
+                                            <Text color="muted" size="small" className="m-0">
                                                 OF
                                             </Text>
                                             <IconLabel style="translucent" innerLabel="Planned:" text="01:00" />

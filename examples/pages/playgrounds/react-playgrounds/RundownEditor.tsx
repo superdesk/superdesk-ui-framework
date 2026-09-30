@@ -408,7 +408,7 @@ export class RundownEditor extends React.Component<IProps, IState> {
                                 size="large"
                                 type="warning"
                             />
-                            <Text color="light" size="medium" className="m-0">
+                            <Text color="muted" size="medium" className="m-0">
                                 OF
                             </Text>
                             <IconLabel style="translucent" innerLabel="Planned:" text="00:45" size="large" />

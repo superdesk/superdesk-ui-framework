@@ -8,7 +8,7 @@ interface IProps {
     style?: 'normal' | 'italic';
     align?: 'start' | 'end' | 'center' | 'justify';
     size?: 'x-small' | 'small' | 'medium' | 'large';
-    color?: 'normal' | 'light' | 'lighter';
+    color?: 'default' | 'muted' | 'subdued'; // defaults to 'default'
     datetime?: string;
 }
 
@@ -17,7 +17,7 @@ export class Time extends React.PureComponent<IProps> {
         const weightClass: Record<string, string> = {light: 'font-light', normal: 'font-normal', medium: 'font-medium', strong: 'font-bold'};
         const alignClass: Record<string, string> = {end: 'text-end', center: 'text-center', justify: 'text-justify'};
         const sizeClass: Record<string, string> = {small: 'text-sm', medium: 'text-md', large: 'text-lg'};
-        const colorClass: Record<string, string> = {light: 'text-color-muted', lighter: 'text-color-subdued'};
+        const colorClass: Record<string, string> = {muted: 'text-color-muted', subdued: 'text-color-subdued'};
 
         let classes = classNames(
             'sd-time',
@@ -28,7 +28,7 @@ export class Time extends React.PureComponent<IProps> {
                 'text-start': this.props.align === undefined,
                 [alignClass[this.props.align!] ?? '']: this.props.align && this.props.align !== 'start',
                 [sizeClass[this.props.size!] ?? '']: this.props.size && this.props.size !== 'x-small',
-                [colorClass[this.props.color!] ?? '']: this.props.color && this.props.color !== 'normal',
+                [colorClass[this.props.color!] ?? '']: this.props.color && this.props.color !== 'default',
             },
             this.props.className,
         );

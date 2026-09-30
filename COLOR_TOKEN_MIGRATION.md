@@ -23,6 +23,7 @@ Then look each hit up in the [replacement table](#replacement-table). Hits on `-
 - `colour-test--1` and `colour-test--2` are removed.
 - The SCSS variable `$sd-green` is removed.
 - `PanelHeader`'s `color` prop follows the SubNav naming: `light` → `base`, `darker` → `muted`, `blueGrey` → `emphasis`, `blueGreyDarker` → `emphasis-strong`. The matching classes are renamed the same way: `side-panel__header--light`, `--darker`, `--blueGreyDarker` and `--dark-blue-grey` are now `side-panel__header--base`, `--muted` and `--emphasis-strong`, and `side-panel__top-tools--dark-blue-grey` is `side-panel__top-tools--emphasis-strong`.
+- `Text`, `Heading` and `Time` take `color="default" | "muted" | "subdued"` instead of `"normal" | "light" | "lighter"`.
 
 ## Renamed and new tokens
 

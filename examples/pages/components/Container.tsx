@@ -64,7 +64,7 @@ export default class ContainerDoc extends React.Component<IProps> {
                                 className="radius-md sd-panel-bg--000 shadow--z2 p-3 sd-state--focus"
                             >
                                 <Heading type="h3">Curabitur blandit tempus porttitor.</Heading>
-                                <Text color="light">
+                                <Text color="muted">
                                     Praesent commodo cursus magna, vel scelerisque nisl consectetur et. Sed posuere
                                     consectetur est at lobortis. Vivamus sagittis lacus vel augue laoreet rutrum
                                     faucibus dolor auctor. Morbi leo risus, porta ac consectetur ac, vestibulum at eros.
@@ -86,7 +86,7 @@ export default class ContainerDoc extends React.Component<IProps> {
                                 className="radius-md sd-panel-bg--000 shadow--z2 p-3 sd-state--focus"
                             >
                                 <Heading type="h3">Curabitur blandit tempus porttitor.</Heading>
-                                <Text color="light">
+                                <Text color="muted">
                                     Praesent commodo cursus magna, vel scelerisque nisl consectetur et. Sed posuere
                                     consectetur est at lobortis. Vivamus sagittis lacus vel augue laoreet rutrum
                                     faucibus dolor auctor. Morbi leo risus, porta ac consectetur ac, vestibulum at eros.
@@ -122,7 +122,7 @@ export default class ContainerDoc extends React.Component<IProps> {
 
                         <Container gap="large" direction='column' className='radius-md sd-panel-bg--000 shadow--z2 p-3 sd-state--focus'>
                             <Heading type='h3'>Curabitur blandit tempus porttitor.</Heading>
-                            <Text color='light'>
+                            <Text color='muted'>
                                 Praesent commodo cursus magna, vel scelerisque nisl consectetur et...
                             </Text>
                             <ButtonGroup align="end">
@@ -133,7 +133,7 @@ export default class ContainerDoc extends React.Component<IProps> {
 
                         <Container gap="large" theme='dark' direction='column' className='radius-md sd-panel-bg--000 shadow--z2 p-3 sd-state--focus'>
                         <Heading type='h3'>Curabitur blandit tempus porttitor.</Heading>
-                        <Text color='light'>
+                        <Text color='muted'>
                             Praesent commodo cursus magna, vel scelerisque nisl consectetur et...
                         </Text>
                         <ButtonGroup align="end">

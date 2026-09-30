@@ -71,7 +71,7 @@ export default class TextDoc extends React.Component<IProps> {
                             </Text>
                         </div>
                         <div className="docs-page__content-row mb-5">
-                            <Text fontStyle="serif" weight="strong" size="medium" color="light" align="center">
+                            <Text fontStyle="serif" weight="strong" size="medium" color="muted" align="center">
                                 Large size, justified. Praesent commodo cursus magna, vel scelerisque nisl consectetur
                                 et. Sed posuere consectetur est at lobortis. Vivamus sagittis lacus vel augue laoreet
                                 rutrum faucibus dolor auctor. Morbi leo risus, porta ac consectetur ac, vestibulum at
@@ -115,11 +115,11 @@ export default class TextDoc extends React.Component<IProps> {
                             Large size, justified. Praesent commodo cursus magna, vel scelerisque nisl consectetur et...
                         </Text>
 
-                        <Text fontStyle='serif' weight='medium' size='medium' color='light' align='center'>
+                        <Text fontStyle='serif' weight='medium' size='medium' color='muted' align='center'>
                             Large size, justified. Praesent commodo cursus magna, vel scelerisque nisl consectetur et... 
                         </Text>
 
-                        <Text className='' fontStyle='serif' weight='medium' size='medium' color='light' align='center'>
+                        <Text className='' fontStyle='serif' weight='medium' size='medium' color='muted' align='center'>
                             Large size, justified. Praesent commodo cursus magna, vel scelerisque nisl consectetur et... 
                         </Text>
                     `}
