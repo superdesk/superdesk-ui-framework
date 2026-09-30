@@ -5,9 +5,9 @@
 [data-theme="dark-ui"],
 .dark-ui {
     // --- Avatar ---
-    --avatar-color-bg: var(--color-primary-default);
+    --avatar-color-bg: var(--color-primary-highlight);
     // Placeholder with no image or initials.
-    --avatar-color-bg-empty: var(--color-neutral-strong-default);
+    --avatar-color-bg-empty: var(--color-surface-deep);
     // Light and "add" avatars, and their dashed border.
     --avatar-color-bg-light: var(--color-surface-faded);
     --avatar-color-border-light: var(--color-line-medium);
