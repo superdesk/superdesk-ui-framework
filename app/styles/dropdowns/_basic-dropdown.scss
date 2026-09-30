@@ -309,7 +309,8 @@ $focus-box-shadow:              0 0 0 3px var(--color-shadow-focus);
             color: var(--menu-item-color-text-selected) !important;
 
             [class^="icon-"], [class*=" icon-"],
-            [class^="filetype-icon-"], [class*=" filetype-icon-"] {
+            [class^="filetype-icon-"], [class*=" filetype-icon-"],
+            .sd-icon-v2 {
                 color: var(--menu-item-color-text-selected) !important;
             }
         }

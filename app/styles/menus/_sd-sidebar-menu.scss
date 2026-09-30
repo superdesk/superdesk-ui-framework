@@ -185,9 +185,11 @@
 	}
 }
 
-// The icon may arrive wrapped in the host element of a consumer's icon component, so the cell is
-// claimed by whichever direct child lands in it rather than by the icon's own class.
-.sd-sidetab-menu__btn > * {
+// The icon may arrive wrapped in a consumer's icon element. The cell goes on the direct child for a
+// wrapper that has a box, and on the icon's own class for one that is `display: contents`.
+.sd-sidetab-menu__btn > *,
+.sd-sidetab-menu__helper-icon,
+.sd-sidetab-menu__main-icon {
 	grid-area: icon;
 }
 
