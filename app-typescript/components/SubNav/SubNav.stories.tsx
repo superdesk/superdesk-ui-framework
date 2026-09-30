@@ -26,7 +26,7 @@ const meta = {
     argTypes: {
         color: {
             control: 'select',
-            options: ['default', 'base', 'subdued', 'faded', 'emphasis', 'emphasis-strong', 'transparent'],
+            options: ['default', 'base', 'muted', 'subdued', 'faded', 'emphasis', 'emphasis-strong', 'transparent'],
             description:
                 'Background variant. Each value maps to the matching `--subnav-color-bg-*` token. ' +
                 '`emphasis` and `emphasis-strong` stay dark under both themes and flip the subtree to `dark-ui`.',
@@ -92,10 +92,11 @@ export const Colors = {
         <div className="d-flex flex-col gap-2">
             {(
                 [
-                    ['default', 'The bar with no `color` prop — `--color-surface-muted`.'],
-                    ['base', 'Flush with the page surface — `--color-surface-base`.'],
-                    ['subdued', 'One step down the surface ladder.'],
-                    ['faded', 'Two steps down the surface ladder.'],
+                    ['default', 'The bar with no `color` prop; matches the page — `--color-surface-sunken`.'],
+                    ['base', 'The item surface — `--color-surface-base`.'],
+                    ['muted', 'One step down the surface ladder — `--color-surface-muted`.'],
+                    ['subdued', 'Two steps down the surface ladder.'],
+                    ['faded', 'Three steps down the surface ladder.'],
                     ['emphasis', 'Standout surface; stays dark under both themes.'],
                     ['emphasis-strong', 'Darkest standout surface; stays dark under both themes.'],
                     ['transparent', 'Inherits whatever surface it is placed on.'],

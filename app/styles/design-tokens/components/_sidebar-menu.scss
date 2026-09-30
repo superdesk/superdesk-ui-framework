@@ -21,9 +21,17 @@
 :root,
 [data-theme="dark-ui"],
 .dark-ui {
+    --sidebar-menu-shadow-left: none;
+}
+:root {
     --sidebar-menu-color-bg-1: var(--color-surface-faded);
     --sidebar-menu-color-bg-2: var(--color-surface-dimmed);
     --sidebar-menu-color-bg-3: var(--color-surface-deep);
-    --sidebar-menu-shadow-left: none;
+}
 
+[data-theme="dark-ui"],
+.dark-ui {
+    --sidebar-menu-color-bg-1: var(--color-surface-muted);
+    --sidebar-menu-color-bg-2: var(--color-surface-subdued);
+    --sidebar-menu-color-bg-3: var(--color-surface-faded);
 }

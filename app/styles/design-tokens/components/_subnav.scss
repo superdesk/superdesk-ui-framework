@@ -41,7 +41,7 @@
 .dark-ui {
     // --- Background ---
     // One per value of the `color` prop. `default` is what the bar paints with
-    // no prop; the rest take their name from the shared surface scale — base,
+    // no prop, and matches the page background so the bar blends into it; the rest take their name from the shared surface scale — base,
     // muted, subdued, faded, dimmed, deep — which fixes the vocabulary and the
     // ordering, not the value. Each step here happens to resolve to the surface
     // token of the same name today, but that is a component-level choice: a step
@@ -53,19 +53,19 @@
     // *lighter* one.
     //
     // `emphasis` and `emphasis-strong` back the two standout variants, which
-    // also flip the subtree to `dark-ui`. Unlike the steps above they do not
-    // follow the theme — they stay dark and carry light text under both. They
-    // sit outside the scale entirely, which is why their names are not taken
-    // from it, and hold their own values.
+    // also flip the subtree to `dark-ui`. They sit outside the scale and read
+    // the shared `--color-surface-emphasis-*` pair, which stays dark and carries
+    // light text under both themes.
     //
     // `transparent` lets the bar inherit whatever surface it is placed on.
-    --subnav-color-bg-default: var(--color-surface-muted);
+    --subnav-color-bg-default: var(--color-surface-sunken);
     --subnav-color-bg-base: var(--color-surface-base);
+    --subnav-color-bg-muted: var(--color-surface-muted);
     --subnav-color-bg-subdued: var(--color-surface-subdued);
     --subnav-color-bg-faded: var(--color-surface-faded);
 
-    --subnav-color-bg-emphasis-default: hsla(200, 34%, 30%, 1);
-    --subnav-color-bg-emphasis-strong: hsla(200, 34%, 24%, 1);
+    --subnav-color-bg-emphasis-default: var(--color-surface-emphasis-default);
+    --subnav-color-bg-emphasis-strong: var(--color-surface-emphasis-strong);
 
     --subnav-color-bg-transparent: transparent;
 
@@ -83,4 +83,8 @@
 [data-theme="dark-ui"],
 .dark-ui {
     --subnav-shadow: 0 1px 0 var(--color-line-shadow);
+
+    // The dark surface steps are wider near black: faded sits 12.9 L above the
+    // page here against 5.3 L in light, so the bar takes the muted step instead.
+    --subnav-color-bg-faded: var(--color-surface-muted);
 }

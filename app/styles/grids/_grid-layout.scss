@@ -13,7 +13,7 @@
     grid-gap: 0;
     height: 100vh;
     position: relative;
-    background-color: var(--color-surface-muted);
+    background-color: var(--page-color-bg);
 
     .sd-main-menu {
         grid-column: 1/2;
@@ -45,7 +45,7 @@
         // No z-index: it ordered nothing (this row does not overlap the toolbar row above or the
         // bottom bar below), but as a grid item any z-index makes it a stacking context, which
         // trapped overlays rendered inside the page - they could not rise above the chrome.
-        background-color: var(--color-surface-muted);
+        background-color: var(--page-color-bg);
         overflow: auto;
     }
 
@@ -706,7 +706,7 @@ $planningEditor-width: 53rem;
     grid-column: mainContent;
     grid-row: contentBlock;
     overflow-y: auto;
-    background-color: var(--color-surface-muted);
+    background-color: var(--page-color-bg);
 
     &.sd-main-content-grid__content--with-filters {
         display: grid;
@@ -923,7 +923,7 @@ $planningEditor-width: 53rem;
         grid-row: contentContainer;
         z-index: 1;
         overflow: auto;
-        background-color: var(--color-surface-muted);
+        background-color: var(--page-color-bg);
     }
 
     > .sd-notifications-slot {

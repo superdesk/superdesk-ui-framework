@@ -44,6 +44,10 @@
     background: var(--subnav-color-bg-base) !important;
 }
 
+.subnav--muted {
+    background: var(--subnav-color-bg-muted) !important;
+}
+
 // `--darker` is the legacy class name, written by hand in client-core and
 // planning; keep it resolving alongside the `color` prop's own class.
 .subnav--subdued, .subnav--darker {

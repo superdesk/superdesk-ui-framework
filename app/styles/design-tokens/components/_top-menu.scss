@@ -3,6 +3,8 @@
 // The top menu is a single, always-dark chrome bar that renders identically in
 // light and dark themes, so these tokens skip the semantic layer and link
 // straight to primitives. There is only one top menu across the app.
+// Dark theme darkens the bar; that value is keyed to the app-level theme so
+// descendants that set `data-theme="dark-ui"` in light theme keep the light value.
 
 :root {
     // Bar
@@ -22,6 +24,13 @@
     --top-menu-workspace-select-color-bg-desk: var(--color-interactive-default);
     --top-menu-workspace-select-color-bg-custom: var(--color-highlight-default);
 }
+// App-level dark theme only.
+:root[data-theme="dark-ui"],
+body[data-theme="dark-ui"] {
+    --top-menu-color-bg:                     var(--buoyant-grey-950);
+    --top-menu-button-color-bg-hover:        var(--buoyant-grey-900);
+}
+
 [data-theme="dark-ui"] {
     // Desk selector dropdown colors
     --top-menu-workspace-select-color-bg-desk: var(--color-interactive-translucent-strong);

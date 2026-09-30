@@ -160,6 +160,11 @@ export default class SubNavDoc extends React.Component {
                                     <Button text="base" onClick={() => false} />
                                 </ButtonGroup>
                             </SubNav>
+                            <SubNav color="muted">
+                                <ButtonGroup align="start" padded={true}>
+                                    <Button text="muted" onClick={() => false} />
+                                </ButtonGroup>
+                            </SubNav>
                             <SubNav color="subdued">
                                 <ButtonGroup align="start" padded={true}>
                                     <Button text="subdued" onClick={() => false} />
@@ -191,6 +196,7 @@ export default class SubNavDoc extends React.Component {
                         {`
                         <SubNav color='default'> ... </SubNav>
                         <SubNav color='base'> ... </SubNav>
+                        <SubNav color='muted'> ... </SubNav>
                         <SubNav color='subdued'> ... </SubNav>
                         <SubNav color='faded'> ... </SubNav>
                         <SubNav color='emphasis'> ... </SubNav>

@@ -1,7 +1,7 @@
 import * as React from 'react';
 import classNames from 'classnames';
 
-type ISubNavColor = 'default' | 'base' | 'subdued' | 'faded' | 'emphasis' | 'emphasis-strong' | 'transparent';
+type ISubNavColor = 'default' | 'base' | 'muted' | 'subdued' | 'faded' | 'emphasis' | 'emphasis-strong' | 'transparent';
 
 interface IProps {
     color?: ISubNavColor; // defaults to 'default'
