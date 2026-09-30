@@ -51,7 +51,7 @@ $icon-base-size: 16px;
 [class^="icon-"],
 [class*=" icon-"] {
     @include icon-base;
-    color: var(--color-text-muted);
+    color: inherit;
     /* Better Font Rendering =========== */
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -480,9 +480,9 @@ $sd-icon-font: (
     }
 }
 
-.side-panel__top-tools--dark-blue-grey {
+.side-panel__top-tools--emphasis-strong {
     .icn-mix__sub-icn {
-        background-color: var(--panel-color-bg-emphasis);
+        background-color: var(--panel-color-bg-emphasis-strong);
         color: color.scale(colors.$purple, $lightness: 50%);
     }
 

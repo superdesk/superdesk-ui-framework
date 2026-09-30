@@ -190,7 +190,7 @@ export default class PanelDoc extends React.Component<IProps, IState> {
                                 <PanelElements.PanelHeader
                                     title="Right panel title"
                                     onClose={() => this.setState({openPanel2: false})}
-                                    color="blueGreyDarker"
+                                    color="emphasis-strong"
                                 ></PanelElements.PanelHeader>
                                 <PanelElements.PanelContent>
                                     <PanelElements.PanelContentBlock>
@@ -244,7 +244,7 @@ export default class PanelDoc extends React.Component<IProps, IState> {
                             </div>
                         }
                         <PanelElements.Panel side='right' background='light' open={this.state.openPanel2} size='small' theme="dark-ui">
-                            <PanelElements.PanelHeader title='Right panel title' onClose={()=> this.setState({openPanel2: false})} color='blueGreyDarker'>
+                            <PanelElements.PanelHeader title='Right panel title' onClose={()=> this.setState({openPanel2: false})} color='emphasis-strong'>
                             </PanelElements.PanelHeader>
                             <PanelElements.PanelContent>
                                 <PanelElements.PanelContentBlock>
@@ -562,9 +562,9 @@ export default class PanelDoc extends React.Component<IProps, IState> {
                     <Prop
                         name="color"
                         isRequired={false}
-                        type="light | darker | blueGrey | blueGreyDarker"
-                        default="light"
-                        description="Background colour of the Panel Header. blueGrey and blueGreyDarker will also change the text colour to white."
+                        type="base | muted | emphasis | emphasis-strong"
+                        default="base"
+                        description="Background colour of the Panel Header. emphasis and emphasis-strong stay dark in every theme and switch the header to the dark theme."
                     />
                     <Prop
                         name="ClassName"

@@ -6,12 +6,10 @@
 // are selected by the panel-background modifier classes at the foot of the
 // source file and by the header's `darker` colour.
 //
-// `emphasis` is the standout surface behind the panel's dark header and
-// top-tools variants. Unlike the three above it does not follow the theme — it
-// stays dark and carries light text under both. It has no surface token behind
-// it yet, so it still points at the deprecated blue-grey value it always
-// resolved to, but the panel no longer borrows the subnav's variable to get
-// there.
+// `emphasis-default` and `emphasis-strong` back the header's two standout
+// colours (`strong` also backs the top-tools variant). They read the shared
+// `--color-surface-emphasis-*` pair, which the subnav uses too, and stay dark
+// with light text under both themes.
 //
 // The identical block is repeated under every theme selector on purpose. A
 // `var()` inside a custom property is substituted on the element that declares
@@ -27,7 +25,10 @@
     --panel-color-bg-muted: var(--color-surface-muted);
     --panel-color-bg-subdued: var(--color-surface-subdued);
 
-    --panel-color-bg-emphasis: hsla(200, 34%, 24%, 1);
+    --panel-color-bg-emphasis-default: var(--color-surface-emphasis-default);
+    --panel-color-bg-emphasis-strong: var(--color-surface-emphasis-strong);
+
+    --panel-color-text-emphasis: var(--color-text-ondark);
 }
 
 // The floating panel: the gap it keeps from the edges of its container, and the

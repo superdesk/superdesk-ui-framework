@@ -22,10 +22,12 @@ Then look each hit up in the [replacement table](#replacement-table). Hits on `-
   `btn--sd-green`, `badge--sd-green`, `label-icon--sd-green`, `sd-alert--sd-green`, `sd-alert__info-btn--sd-green`, `sd-toast--sd-green`.
 - `colour-test--1` and `colour-test--2` are removed.
 - The SCSS variable `$sd-green` is removed.
+- `PanelHeader`'s `color` prop follows the SubNav naming: `light` → `base`, `darker` → `muted`, `blueGrey` → `emphasis`, `blueGreyDarker` → `emphasis-strong`. The matching classes are renamed the same way: `side-panel__header--light`, `--darker`, `--blueGreyDarker` and `--dark-blue-grey` are now `side-panel__header--base`, `--muted` and `--emphasis-strong`, and `side-panel__top-tools--dark-blue-grey` is `side-panel__top-tools--emphasis-strong`.
 
 ## Renamed and new tokens
 
 - `--subnav-color-bg-emphasis` is now `--subnav-color-bg-emphasis-default`, alongside `--subnav-color-bg-emphasis-strong`.
+- `--panel-color-bg-emphasis` is now `--panel-color-bg-emphasis-strong`, alongside the new `--panel-color-bg-emphasis-default` and `--panel-color-text-emphasis`.
 - `--navbutton-icon-size` moved to `design-tokens/components/_navbutton.scss`; the name is unchanged.
 - New semantic tokens: `--color-line-shadow`, `--color-line-shadow-strong`, and `--shadow-item-selected`, `--shadow-item-selected-thin`, `--shadow-item-unread`.
 - New component token files: `_navbutton.scss`, `_card.scss`, `_splitter.scss`, `_switch.scss`, `_tooltip.scss`, `_tag-label.scss`, `_toggle-box.scss`. Avatar, Button and Badge gained colour tokens in their existing files.
@@ -36,6 +38,7 @@ Then look each hit up in the [replacement table](#replacement-table). Hits on `-
 - Status colours (success, alert, warning, highlight, primary) follow the design-tokens palette: deeper fills, and text colours that adapt to the theme.
 - Interactive and primary colours are blue in every theme, including dark and the accessible themes.
 - Subdued text is darker in the light theme.
+- `PanelHeader color="emphasis"` (formerly `blueGrey`) now paints its blue-grey background. It used to switch the header to the dark theme without giving it a background of its own.
 - In the dark theme, modals, the left navigation and forms sit on the page surface instead of a lighter one.
 - The theme-invariant dark surfaces (login screen, photo preview) use `--color-surface-floating-dark` and `--color-surface-inverted-medium`.
 

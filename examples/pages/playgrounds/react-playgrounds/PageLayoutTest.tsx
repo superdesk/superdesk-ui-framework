@@ -133,7 +133,7 @@ export class PageLayoutTest extends React.Component<IProps, IState> {
                 rightPanel={
                     <Layout.Panel side="right" background="subdued" open={this.state.rightPanelOpen} size="small">
                         <Layout.PanelHeader
-                            color="blueGreyDarker"
+                            color="emphasis-strong"
                             title="Right Panel Title"
                             onClose={() => this.setState({rightPanelOpen: false})}
                         />
