@@ -2,6 +2,8 @@
     // SURFACE (backgrounds etc.)
     // ----------------------------------------------------------------------------
     --color-surface-base: var(--buoyant-grey-000);  
+    // sits below base; main content pages
+    --color-surface-sunken: var(--buoyant-grey-050);
     --color-surface-muted: var(--buoyant-grey-050);
     --color-surface-subdued: var(--buoyant-grey-100);
     --color-surface-faded: var(--buoyant-grey-125);
@@ -18,6 +20,10 @@
     // backgrond for floating elements (dropdowns, selects, popovers, etc.)
     --color-surface-floating-default: var(--buoyant-grey-000);
     --color-surface-floating-dark: var(--buoyant-grey-950);
+
+    // background for standout chrome (emphasis panel headers and subnavs); pair with --color-text-ondark
+    --color-surface-emphasis-default: hsla(200, 34%, 30%, 1);
+    --color-surface-emphasis-strong: hsla(200, 34%, 24%, 1);
 
     // TEXT
     // ----------------------------------------------------------------------------
@@ -42,11 +48,11 @@
     --color-line-shadow-strong: hsla(214, 13%, 80%, 0);
     // PRIMARY
     // ----------------------------------------------------------------------------
-    --color-primary-default: var(--brand-primary-700);
-    --color-primary-highlight: var(--brand-primary);
-    --color-primary-text: var(--brand-primary-800);
-    --color-primary-translucent-subtle: var(--brand-primary-a16);
-    --color-primary-translucent-strong: var(--brand-primary-a32);
+    --color-primary-default: var(--sorcerer-blue-600);
+    --color-primary-highlight: var(--sorcerer-blue-500);
+    --color-primary-text: var(--sorcerer-blue-700);
+    --color-primary-translucent-subtle: var(--sorcerer-blue-500-a16);
+    --color-primary-translucent-strong: var(--sorcerer-blue-500-a32);
     // SUCCESS
     // ----------------------------------------------------------------------------
     --color-success-default: var(--green-brier-400);
@@ -91,7 +97,7 @@
     --color-neutral-strong-text: var(--buoyant-grey-100);
     // INTERACTIVE
     // ----------------------------------------------------------------------------
-    --color-interactive-default: var(--brand-primary-700);
+    --color-interactive-default: var(--brand-primary-600);
     --color-interactive-highlight: var(--brand-primary);
     --color-interactive-text: var(--brand-primary-800);
     --color-interactive-translucent-subtle: var(--brand-primary-a16);
@@ -122,11 +128,12 @@
     // SURFACE (backgrounds etc.)
     // ----------------------------------------------------------------------------
     --color-surface-base: var(--buoyant-grey-900);
-    --color-surface-muted: var(--buoyant-grey-850);
-    --color-surface-subdued: var(--buoyant-grey-825);
-    --color-surface-faded: var(--buoyant-grey-800);
-    --color-surface-dimmed: var(--buoyant-grey-700);
-    --color-surface-deep: var(--buoyant-grey-600);
+    --color-surface-sunken: var(--buoyant-grey-925);
+    --color-surface-muted: var(--buoyant-grey-875);
+    --color-surface-subdued: var(--buoyant-grey-850);
+    --color-surface-faded: var(--buoyant-grey-825);
+    --color-surface-dimmed: var(--buoyant-grey-800);
+    --color-surface-deep: var(--buoyant-grey-700);
     --color-surface-dark: var(--buoyant-grey-900);
     --color-surface-inverted-medium: var(--buoyant-grey-700);
     --color-surface-inverted-strong: var(--buoyant-grey-300);
@@ -160,11 +167,11 @@
     --color-line-shadow-strong: hsla(214, 13%, 80%, 0.2);
     // PRIMARY
     // ----------------------------------------------------------------------------
-    --color-primary-default: var(--brand-primary-700);
-    --color-primary-highlight: var(--brand-primary-600);
-    --color-primary-text: var(--brand-primary-400);
-    --color-primary-translucent-subtle: var(--brand-primary-a16);
-    --color-primary-translucent-strong: var(--brand-primary-a32);
+    --color-primary-default: var(--sorcerer-blue-700);
+    --color-primary-highlight: var(--sorcerer-blue-600);
+    --color-primary-text: var(--sorcerer-blue-400);
+    --color-primary-translucent-subtle: var(--sorcerer-blue-500-a16);
+    --color-primary-translucent-strong: var(--sorcerer-blue-500-a32);
     // SUCCESS
     // ----------------------------------------------------------------------------
     --color-success-default: var(--green-brier-500);
@@ -238,4 +245,12 @@
 [data-theme="dark-ui"],
 .dark-ui {
     --color-shadow-focus: var(--color-interactive-translucent-strong);
+}
+
+// Emphasis surfaces set their own subtree to dark-ui, so the dark value is keyed
+// to the app-level theme only and inherited from there.
+:root[data-theme="dark-ui"],
+body[data-theme="dark-ui"] {
+    --color-surface-emphasis-default: hsla(200, 34%, 30%, 1);
+    --color-surface-emphasis-strong: hsla(200, 34%, 24%, 1);
 }

@@ -6,7 +6,8 @@
     --brand-secondary-c-base: 40  ;
 
     // Brand primary
-    --brand-primary: lch(var(--brand-primary-l-base) var(--brand-primary-c-base) 237);
+    //--brand-primary: lch(var(--brand-primary-l-base) var(--brand-primary-c-base) 171); // old H: 237
+    --brand-primary: lch(66.81 45.41 171.32); // old H: 237
     --brand-primary-050: lch(from var(--brand-primary) calc(l + 43) calc(c - 37) h);
     --brand-primary-100: lch(from var(--brand-primary) calc(l + 36) calc(c - 34) h);
     --brand-primary-200: lch(from var(--brand-primary) calc(l + var(--l-200-add)) calc(c - 32) h);
