@@ -55,6 +55,29 @@ export class Colors extends React.Component<IProps, IState> {
                         </Heading>
                         <div className="d-flex flex-col">
                             <div className="color-swatch_grid mb-1">
+                                <div className="color-swatch_item swatch-interactive-default">
+                                    <span className="text-color-on-dark">interactive</span>
+                                </div>
+                                <div className="color-swatch_item swatch-interactive-highlight">
+                                    <span className="text-color-on-dark">interactive</span>
+                                </div>
+                                <div className="color-swatch_item swatch-interactive-translucent-strong">
+                                    <span className="swatch-text-interactive">interactive</span>
+                                </div>
+                                <div className="color-swatch_item swatch-interactive-translucent-subtle">
+                                    <span className="swatch-text-interactive">interactive</span>
+                                </div>
+                                <div className="color-swatch_item">
+                                    <span className="swatch-text-interactive">interactive</span>
+                                </div>
+                                <div className="color-swatch_item swatch-interactive-surface-selected">
+                                    <span className="swatch-text-interactive">selected</span>
+                                </div>
+                                <div className="color-swatch_item swatch-interactive-surface-activated">
+                                    <span className="swatch-text-interactive">activated</span>
+                                </div>
+                            </div>
+                            <div className="color-swatch_grid mb-1">
                                 <div className="color-swatch_item surface-color-primary">
                                     <span className="text-color-on-dark">primary</span>
                                 </div>
@@ -542,10 +565,22 @@ export class Colors extends React.Component<IProps, IState> {
                                 850
                             </div>
                             <div
+                                style={{backgroundColor: 'var(--buoyant-grey-875)'}}
+                                className="color-swatch_item text-color-on-dark"
+                            >
+                                875
+                            </div>
+                            <div
                                 style={{backgroundColor: 'var(--buoyant-grey-900)'}}
                                 className="color-swatch_item text-color-on-dark"
                             >
                                 900
+                            </div>
+                            <div
+                                style={{backgroundColor: 'var(--buoyant-grey-925)'}}
+                                className="color-swatch_item text-color-on-dark"
+                            >
+                                925
                             </div>
                             <div
                                 style={{backgroundColor: 'var(--buoyant-grey-950)'}}
