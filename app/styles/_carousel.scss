@@ -130,7 +130,7 @@
     inset-block-start: calc(50% - 2.8rem);
     width: 5.6rem;
     box-shadow: 0 4px 24px rgba(0,0,0,.20), 0 10px 28px rgba(0,0,0,.35);
-    color: var(--color-primary-default);
+    color: var(--color-interactive-default);
     transition: var(--button-transition);
     background-color: $background;
 
@@ -147,7 +147,7 @@
         position: absolute;
         inset: 0;
         z-index: 2;
-        color: var(--color-primary-default);
+        color: var(--color-interactive-default);
     }
 }
 

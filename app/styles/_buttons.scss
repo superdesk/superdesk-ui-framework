@@ -168,9 +168,9 @@
         @include new-button-text-only;
 
         &.btn--primary {
-            --btn-shadow: var(--color-primary-translucent-subtle);
-            --btn-txt: var(--color-primary-text);
-            --btn-bg-hover: var(--color-primary-translucent-subtle);
+            --btn-shadow: var(--color-interactive-translucent-subtle);
+            --btn-txt: var(--color-interactive-text);
+            --btn-bg-hover: var(--color-interactive-translucent-subtle);
         }
 
         &.btn--success {
@@ -287,9 +287,9 @@
 }
 
 .btn--primary {
-    --btn-bg: var(--color-primary-default);
-    --btn-bg-hover: var(--color-primary-default);
-    --btn-bg--active: var(--color-primary-default);
+    --btn-bg: var(--color-interactive-default);
+    --btn-bg-hover: var(--color-interactive-default);
+    --btn-bg--active: var(--color-interactive-default);
 }
 
 .btn--success {
