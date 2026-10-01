@@ -233,43 +233,43 @@ h6 {
 }
 
 .sd-width--xxx-small {
-    width: var(--width__container--xxx-small) !important;
+    width: var(--width-container-3xs) !important;
 }
 
 .sd-width--xx-small {
-    width: var(--width__container--xx-small);
+    width: var(--width-container-2xs);
 }
 
 .sd-width--x-small {
-    width: var(--width__container--x-small);
+    width: var(--width-container-xs);
 }
 
 .sd-width--small {
-    width: var(--width__container--small);
+    width: var(--width-container-sm);
 }
 
 .sd-width--medium {
-    width: var(--width__container--medium);
+    width: var(--width-container-md);
 }
 
 .sd-width--large {
-    width: var(--width__container--large);
+    width: var(--width-container-lg);
 }
 
 .sd-width--x-large {
-    width: var(--width__container--x-large);
+    width: var(--width-container-xl);
 }
 
 .sd-width--xx-large {
-    width: var(--width__container--xx-large);
+    width: var(--width-container-2xl);
 }
 
 .sd-width--xxx-large {
-    width: var(--width__container--xxx-large);
+    width: var(--width-container-3xl);
 }
 
 .sd-width--full {
-    width: var(--width__container--full);
+    width: var(--width-container-full);
 }
 
 
