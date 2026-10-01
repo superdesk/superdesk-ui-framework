@@ -27,8 +27,8 @@
 // App-level dark theme only.
 :root[data-theme="dark-ui"],
 body[data-theme="dark-ui"] {
-    --top-menu-color-bg:                     var(--buoyant-grey-950);
-    --top-menu-button-color-bg-hover:        var(--buoyant-grey-900);
+    --top-menu-color-bg:                     var(--buoyant-grey-900);
+    --top-menu-button-color-bg-hover:        var(--buoyant-grey-925);
 }
 
 [data-theme="dark-ui"] {

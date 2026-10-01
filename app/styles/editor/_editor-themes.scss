@@ -59,7 +59,7 @@
 	}
 
 	.sd-editor--theme-dark {
-		--theme-color-base: hsl(214 13% 12%);
+		--theme-color-base: var(--buoyant-grey-925);
 		--sd-editor-colour__main-bg: var(--theme-color-base);
 		--sd-editor-colour__main-bg--alt: lch(from var(--theme-color-base) calc(l - 5) c h);
 		--sd-editor-colour__main-border: lch(from var(--theme-color-base) calc(l + 55) c h / 0.3);
