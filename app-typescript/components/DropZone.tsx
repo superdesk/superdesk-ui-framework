@@ -1,90 +1,197 @@
 import * as React from 'react';
 import classNames from 'classnames';
-import {Icon} from './Icon';
-// import * as PanelElements from '../../app-typescript/components/Layouts/Panel';
+import {IconV2} from './IconV2';
 
-interface IProps {
+export interface IDropZoneProps {
+    /**
+     * `panel` draws the dashed drop target with the icon, heading and text, followed by `children`.
+     * `plain` draws no chrome and wraps `children`, showing the drop target only while something is
+     * dragged over it. Defaults to `panel`.
+     */
+    appearance?: 'panel' | 'plain';
+
     icon?: boolean;
     iconSmall?: boolean;
-    text?: string;
     heading?: string;
+    text?: string;
+    children?: React.ReactNode;
     className?: string;
+
+    /** Whether a drag is accepted. Defaults to accepting everything. */
+    canDrop?(event: DragEvent): boolean;
+    onDrop?(event: DragEvent): void;
+
+    /** Makes a `panel` clickable, opening the file picker. */
+    onFileSelect?(files: Array<File>): void;
+    fileAccept?: string;
+    multiple?: boolean;
+
+    disabled?: boolean;
+
+    /** @deprecated Has no effect. */
     width?: 'auto' | 'full';
-    type?: 'default' | 'primary' | 'highlight' | 'darker';
-    state?: 'normal' | 'active'; // defaults to 'normal'
-    value?: 'button' | 'submit' | 'reset'; // defaults to 'button'
-    // onClick(): void;
+    /** @deprecated Has no effect. */
+    state?: 'normal' | 'active';
+    /** @deprecated Has no effect. */
+    value?: 'button' | 'submit' | 'reset';
 }
 
 interface IState {
-    dragClass: boolean;
-    dropClass: boolean;
+    dragOver: boolean;
 }
 
-export class DropZone extends React.PureComponent<IProps, IState> {
-    constructor(props: IProps) {
+export class DropZone extends React.PureComponent<IDropZoneProps, IState> {
+    private elem = React.createRef<HTMLDivElement>();
+
+    /**
+     * dragenter and dragleave fire for every child the pointer crosses, so the target counts them
+     * rather than trusting the last one.
+     */
+    private dragDepth = 0;
+
+    constructor(props: IDropZoneProps) {
         super(props);
+
         this.state = {
-            dragClass: false,
-            dropClass: false,
+            dragOver: false,
         };
 
-        this.drop = this.drop.bind(this);
-        this.dragOver = this.dragOver.bind(this);
-        this.dragEnter = this.dragEnter.bind(this);
-        this.dragLeave = this.dragLeave.bind(this);
+        this.onDragEnter = this.onDragEnter.bind(this);
+        this.onDragOver = this.onDragOver.bind(this);
+        this.onDragLeave = this.onDragLeave.bind(this);
+        this.onDrop = this.onDrop.bind(this);
     }
 
-    drop(event: any) {
-        event.preventDefault();
-        this.setState({dropClass: true, dragClass: false});
-        // var data = event.dataTransfer.getData("Text");
+    /**
+     * Native listeners rather than React's: a drop this zone takes must not reach drop handlers
+     * further up, including the jQuery and Angular ones that React's stopPropagation cannot stop.
+     */
+    componentDidMount() {
+        const elem = this.elem.current;
+
+        if (elem != null) {
+            elem.addEventListener('dragenter', this.onDragEnter);
+            elem.addEventListener('dragover', this.onDragOver);
+            elem.addEventListener('dragleave', this.onDragLeave);
+            elem.addEventListener('drop', this.onDrop);
+        }
     }
 
-    dragOver(event: any) {
-        event.preventDefault();
-        this.setState({dragClass: true});
+    componentWillUnmount() {
+        const elem = this.elem.current;
+
+        if (elem != null) {
+            elem.removeEventListener('dragenter', this.onDragEnter);
+            elem.removeEventListener('dragover', this.onDragOver);
+            elem.removeEventListener('dragleave', this.onDragLeave);
+            elem.removeEventListener('drop', this.onDrop);
+        }
     }
 
-    dragEnter(event: any) {
-        event.preventDefault();
+    private accepts(event: DragEvent): boolean {
+        return this.props.disabled !== true && (this.props.canDrop == null || this.props.canDrop(event));
     }
 
-    dragLeave(event: any) {
+    private onDragEnter(event: DragEvent) {
+        if (!this.accepts(event)) {
+            return;
+        }
+
         event.preventDefault();
-        this.setState({dragClass: false});
+        event.stopPropagation();
+        this.dragDepth += 1;
+
+        if (!this.state.dragOver) {
+            this.setState({dragOver: true});
+        }
+    }
+
+    private onDragOver(event: DragEvent) {
+        if (!this.accepts(event)) {
+            return;
+        }
+
+        event.preventDefault();
+        event.stopPropagation();
+
+        if (!this.state.dragOver) {
+            this.setState({dragOver: true});
+        }
+    }
+
+    private onDragLeave() {
+        this.dragDepth = Math.max(0, this.dragDepth - 1);
+
+        if (this.dragDepth === 0 && this.state.dragOver) {
+            this.setState({dragOver: false});
+        }
+    }
+
+    private onDrop(event: DragEvent) {
+        this.dragDepth = 0;
+
+        if (this.state.dragOver) {
+            this.setState({dragOver: false});
+        }
+
+        if (!this.accepts(event)) {
+            return;
+        }
+
+        event.preventDefault();
+        event.stopPropagation();
+        this.props.onDrop?.(event);
     }
 
     render() {
-        let classes = classNames(
+        const {appearance = 'panel', disabled, onFileSelect} = this.props;
+        const plain = appearance === 'plain';
+        const canPickFiles = !plain && disabled !== true && onFileSelect != null;
+
+        const classes = classNames(
             'sd-dropzone__drop-target',
             {
-                'sd-dropzone__drop-target--ondragover': this.state.dragClass,
-                'sd-dropzone__drop-target--ondrop': this.state.dropClass,
-                [`sd-dropzone__drop-target--${this.props.type}`]: this.props.type,
+                'sd-dropzone__drop-target--plain': plain,
+                'sd-dropzone__drop-target--disabled': disabled === true,
+                'sd-dropzone__drop-target--ondragover': this.state.dragOver,
             },
             this.props.className,
         );
 
         return (
-            <div
-                className={classes}
-                onDragLeave={(event) => this.dragLeave(event)}
-                onDragEnter={(event) => this.dragEnter(event)}
-                onDragOver={(event) => this.dragOver(event)}
-                onDrop={(event) => this.drop(event)}
-                onDragStart={() => false}
-                onDragEnd={() => false}
-            >
-                <div className="sd-dropzone__target-border"></div>
-                <input type="file" className="sd-dropzone__input" />
-                {this.props.icon ? (
-                    <figure className="sd-dropzone__icon" aria-hidden="true">
-                        <Icon name="upload-alt" size="big" />
+            <div className={classes} ref={this.elem}>
+                <div className="sd-dropzone__target-border" />
+                {canPickFiles && (
+                    <input
+                        type="file"
+                        className="sd-dropzone__input"
+                        accept={this.props.fileAccept}
+                        multiple={this.props.multiple}
+                        onChange={(event) => {
+                            const files = event.target.files;
+
+                            if (files != null && files.length > 0) {
+                                onFileSelect(Array.from(files));
+                            }
+
+                            // lets the same file be picked again
+                            event.target.value = '';
+                        }}
+                    />
+                )}
+                {!plain && this.props.icon ? (
+                    <figure
+                        className={classNames('sd-dropzone__icon', {
+                            'sd-dropzone__icon--small': this.props.iconSmall,
+                        })}
+                        aria-hidden="true"
+                    >
+                        <IconV2 name="cloud-upload" size={this.props.iconSmall ? 'medium' : 'large'} />
                     </figure>
                 ) : null}
-                {this.props.heading ? <h4 className="sd-dropzone__heading">{this.props.heading}</h4> : null}
-                <p className="sd-dropzone__description">{this.props.text}</p>
+                {!plain && this.props.heading ? <h4 className="sd-dropzone__heading">{this.props.heading}</h4> : null}
+                {!plain && this.props.text ? <p className="sd-dropzone__description">{this.props.text}</p> : null}
+                {this.props.children}
             </div>
         );
     }

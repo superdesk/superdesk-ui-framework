@@ -10,6 +10,7 @@ import {
     Input,
     Label,
     Icon,
+    IconV2,
     IconButton,
     Badge,
     ThemeSelector,
@@ -4316,7 +4317,7 @@ export class TestGround extends React.Component<{}, IState> {
                             <div className="sd-dropzone__drop-target">
                                 <div className="sd-dropzone__target-border"></div>
                                 <figure className="sd-dropzone__icon">
-                                    <Icon name="upload-alt" size="big" />
+                                    <IconV2 name="cloud-upload" size="large" />
                                 </figure>
                                 <h4 className="sd-dropzone__heading">Upload files</h4>
                                 <p className="sd-dropzone__description">

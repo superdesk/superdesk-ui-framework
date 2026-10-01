@@ -1,0 +1,10 @@
+:root {
+    // DropZone
+    --dropzone-min-height: calc(var(--base-increment) * 9); // 72px
+    --dropzone-min-height-lg: calc(var(--base-increment) * 30); // 240px
+    --dropzone-border-width: 2px;
+    --dropzone-icon-size: 5.6rem;
+    --dropzone-icon-size-sm: 4rem;
+    --dropzone-radius: var(--radius-lg);
+    --dropzone-content-opacity: 0.75;
+}

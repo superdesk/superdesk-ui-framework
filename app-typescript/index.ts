@@ -101,6 +101,7 @@ export {SelectGrid} from './components/SelectGrid';
 export {IconPicker} from './components/IconPicker';
 export {ThemeSelector} from './components/ThemeSelector';
 export {DropZone} from './components/DropZone';
+export type {IDropZoneProps} from './components/DropZone';
 export {CreateButton} from './components/CreateButton';
 export {SearchBar} from './components/SearchBar';
 export type {ISearchBarHandle} from './components/SearchBar';
