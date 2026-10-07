@@ -3,6 +3,7 @@
 @use "../variables/colors";
 @use "pr-general";
 @use "../icon-mask";
+@use "../form-elements/input-caret";
 
 .p-dropdown {
     @include pr-general.pr-input-item-base;
@@ -32,6 +33,25 @@
 .p-dropdown-trigger-icon,
 .p-multiselect-trigger-icon {
     margin-inline-start: 8px;
+}
+
+.p-dropdown-trigger-icon,
+.p-multiselect-trigger-icon {
+    @include input-caret.Input-caret-base;
+    margin-inline-end: 0;
+
+    &::before {
+        content: none;
+    }
+}
+
+.p-multiselect-trigger-icon {
+    margin-inline-end: var(--space-0-5);
+}
+
+.p-dropdown:hover .p-dropdown-trigger-icon,
+.p-multiselect:hover .p-multiselect-trigger-icon {
+    opacity: var(--input-caret-opacity-hover);
 }
 
 .p-dropdown-item {

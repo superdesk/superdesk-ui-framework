@@ -10,6 +10,7 @@ import {
     Select,
     Option,
 } from '../../../../app-typescript/index';
+import * as Layout from '../../../../app-typescript/components/Layouts';
 
 interface IProps {
     children?: React.ReactNode;
@@ -227,7 +228,7 @@ export class FirstPlayground extends React.Component<IProps, IState> {
                     <Components.RightPanel open={this.state.openPreview} />
                     {/* PREVIEW PANEL*/}
 
-                    <Components.OverlayPanel />
+                    <Layout.OverlayPanel />
                     {/* OVERLAY PANEL (Send To) */}
                 </div>
             </Components.Layout>

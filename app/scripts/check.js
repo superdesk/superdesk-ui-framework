@@ -1,5 +1,22 @@
 /* eslint-disable */
 
+import {getSpriteIcon, getSpriteIconPixels} from '../../app-typescript/components/IconV2';
+
+// `data-icon` takes a legacy icon-font name. Draw it from the sprite where it has an equivalent,
+// and from the icon font where it does not.
+function createIcon(name) {
+    var spriteName = getSpriteIcon(name);
+
+    if (spriteName == null) {
+        return '<i class="icon-' + name + '"></i>';
+    }
+
+    var pixels = getSpriteIconPixels('small');
+
+    return '<svg class="sd-icon-v2" width="' + pixels + '" height="' + pixels + '" focusable="false" aria-hidden="true">' +
+        '<use href="#icon-' + spriteName + '"></use></svg>';
+}
+
 sdCheck.$inject = ['$parse'];
 function sdCheck($parse) {
     return {
@@ -70,7 +87,7 @@ function sdCheck($parse) {
                 }
 
                 if (attrs.icon) {
-                    checkbox.html('<i class="icon-' + attrs.icon + '">').append(label).addClass('sd-checkbox sd-checkbox--button-style');
+                    checkbox.html(createIcon(attrs.icon)).append(label).addClass('sd-checkbox sd-checkbox--button-style');
                 }
 
                 checkbox.toggleClass('checked', !!value).attr('checked', !!value);
@@ -85,7 +102,7 @@ function sdCheck($parse) {
                 checkbox.html(label).addClass('sd-checkbox sd-checkbox--button-style');
 
                 if (attrs.icon) {
-                    checkbox.prepend('<i class="icon-' + attrs.icon + '">');
+                    checkbox.prepend(createIcon(attrs.icon));
                 }
 
             } else if (attrs.labelPosition === 'left') {

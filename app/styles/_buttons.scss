@@ -334,8 +334,13 @@
     cursor: pointer;
     flex-shrink: 0;
 
-    [class^="icon-"], [class*=" icon-"], .sd-icon-v2 {
+    [class^="icon-"], [class*=" icon-"] {
         color: var(--color-text-default) !important;
+        vertical-align: baseline !important;
+        pointer-events: none;
+    }
+    .sd-icon-v2 {
+        color: inherit;
         vertical-align: baseline !important;
         pointer-events: none;
     }

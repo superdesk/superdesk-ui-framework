@@ -1,27 +1,24 @@
-@use "../variables/colors";
-
 // LEFT NAVIGATION
 
-$sd-leftNav-bgColor: var(--color-surface-base);
-$sd-leftNav-borderColor: var(--color-line-light);
-$sd-leftNav-width: 24rem;
-$sd-leftNav-width-large: 32rem;
-
-$sd-leftNavBtn-bgColor: transparent;
-$sd-leftNavBtn-bgHoverColor: colors.$sd-colour-background__menu-item--hover;
-$sd-leftNavBtn-bgActiveColor: var(--color-interactive-translucent-subtle);
-$sd-leftNavBtn-transition: background-color 0.2s ease-out, color 0.1s ease-out;
-
-$sd-leftNavBtn-border: 4px solid rgba(94, 169, 200, 0);
-$sd-leftNavBtn-borderActive: 4px solid var(--color-interactive-text);
-
 .sd-left-nav {
-    background: $sd-leftNav-bgColor;
-    border-inline-end: 1px solid $sd-leftNav-borderColor;
-    display: block;
-    width: $sd-leftNav-width;
+    background: var(--left-nav-color-bg);
+    border-radius: var(--left-nav-radius);
+    margin-block: var(--left-nav-margin-block);
+    margin-inline: var(--left-nav-margin-inline-start) var(--left-nav-margin-inline-end);
+    display: flex;
+    flex-direction: column;
+    width: var(--left-nav-width-md);
+    max-width: calc(100% - var(--left-nav-margin-inline-start) - var(--left-nav-margin-inline-end));
     overflow: auto;
+    height: calc(100% - 2 * var(--left-nav-margin-block));
+}
+
+.sd-left-nav--docked {
+    border-radius: 0;
+    margin: 0;
+    max-width: 100%;
     height: 100%;
+    border-inline-end: 1px solid var(--left-nav-color-border);
 }
 
 .sd-left-nav--absolute {
@@ -31,92 +28,95 @@ $sd-leftNavBtn-borderActive: 4px solid var(--color-interactive-text);
     inset-inline-start: 0;
 }
 
-.sd-left-nav--default {
-    background: $sd-leftNav-bgColor;
-    border-inline-end: 1px solid $sd-leftNav-borderColor;
-}
-
 .sd-left-nav--blanc {
     border-color: transparent;
     background: transparent;
-    border-right-width: 0;
+    border-inline-end-width: 0;
 
     .sd-left-nav__group-header {
-        border-top-color: transparent;
+        border-block-start-color: transparent;
     }
 }
 
 .sd-left-nav--large {
-    width: $sd-leftNav-width-large;
-    max-width: 100%;
+    width: var(--left-nav-width-lg);
 
     .sd-left-nav__group-header {
-        padding-inline: 2.4rem 0;
+        padding-inline: var(--space-3) 0;
     }
 
     .sd-left-nav__btn {
-        padding-inline: 4rem 0;
+        padding-inline: var(--space-5) 0;
     }
 }
 
 .sd-left-nav--reverse-border {
     .sd-left-nav__btn {
+        margin-inline: 0 var(--space-1-5);
         border-inline-end: none;
-        border-inline-start: $sd-leftNavBtn-border;
+        border-inline-start: var(--left-nav-item-border-width) solid var(--left-nav-item-color-border-default);
+        border-start-start-radius: 0;
+        border-end-start-radius: 0;
+        border-start-end-radius: var(--left-nav-item-radius);
+        border-end-end-radius: var(--left-nav-item-radius);
     }
 
     .sd-left-nav__btn--active {
         border-inline-end: none;
-        border-inline-start: $sd-leftNavBtn-borderActive;
+        border-inline-start-color: var(--left-nav-item-color-border-active);
     }
 }
 
 .sd-left-nav__btn {
-    width: 100%;
     text-align: start;
     display: block;
-    font-size: 1.4rem;
-    line-height: 100%;
+    font-size: var(--text-size-sm);
+    line-height: var(--l-height-xs);
     text-decoration: none;
-    background-color: $sd-leftNavBtn-bgColor;
-    padding-block-start: 1.6rem;
-    padding-block-end: 1.6rem;
-    padding-inline: 3rem 0;
-    border-inline-end: $sd-leftNavBtn-border;
-    transition: $sd-leftNavBtn-transition;
-    color: var(--color-text-default);
+    background-color: var(--left-nav-item-color-bg-default);
+    padding-block: var(--space-1-5);
+    padding-inline: var(--space-3) 0;
+    margin-inline-start: var(--space-1-5);
+    margin-block-end: var(--left-nav-item-gap);
+    border-inline-end: var(--left-nav-item-border-width) solid var(--left-nav-item-color-border-default);
+    transition: var(--left-nav-item-transition);
+    color: var(--left-nav-item-color-text-default);
+    min-height: var(--space-5);
+    border-start-start-radius: var(--left-nav-item-radius);
+    border-end-start-radius: var(--left-nav-item-radius);
 
     &:hover {
-        background-color: $sd-leftNavBtn-bgHoverColor;
-        color: var(--color-text-default);
+        background-color: var(--left-nav-item-color-bg-hover);
+        color: var(--left-nav-item-color-text-default);
         text-decoration: none;
         cursor: pointer;
     }
 }
 
 .sd-left-nav__btn:active,
-.sd-left-nav__btn--active {
-    background-color: $sd-leftNavBtn-bgActiveColor;
-    color: var(--color-interactive-default);
+.sd-left-nav__btn--active,
+.sd-left-nav__btn.sd-left-nav__btn--active:hover {
+    background-color: var(--left-nav-item-color-bg-active);
+    color: var(--left-nav-item-color-text-active);
 }
 
 .sd-left-nav__btn--active {
-    border-inline-end: $sd-leftNavBtn-borderActive;
+    border-inline-end-color: var(--left-nav-item-color-border-active);
 }
 
 .sd-left-nav__group-header {
     display: block;
-    font-size: 1.1rem;
+    font-size: var(--text-size-xs);
     font-weight: 500;
     line-height: 100%;
     text-transform: uppercase;
     letter-spacing: 0.1em;
     color: var(--color-text-subdued);
-    padding-block-start: 2.6rem;
-    padding-block-end: 0.9rem;
-    padding-inline: 1.6rem 0;
-    border-block-start: 1px solid $sd-leftNav-borderColor;
-    margin-block-start: 1rem;
+    padding-block-start: var(--space-3);
+    padding-block-end: var(--space-1);
+    padding-inline: var(--space-2) 0;
+    border-block-start: 1px solid var(--left-nav-color-border);
+    margin-block-start: var(--space-1);
 }
 
 .sd-left-nav__group-header--first,

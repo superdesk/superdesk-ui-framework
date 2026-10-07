@@ -131,7 +131,8 @@
         color: currentColor;
     }
 
-    i + label {
+    i + label,
+    .sd-icon-v2 + label {
         margin-inline-start: var(--space-1);
         font-size: var(--text-size-sm);
     }

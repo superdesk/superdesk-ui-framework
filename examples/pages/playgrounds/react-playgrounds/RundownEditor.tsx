@@ -47,6 +47,7 @@ interface IState {
     inputValue: string;
     activeTab: string | null;
     isExpanded: boolean;
+    openOverlayPanel: boolean;
 }
 
 export class RundownEditor extends React.Component<IProps, IState> {
@@ -176,6 +177,7 @@ export class RundownEditor extends React.Component<IProps, IState> {
             ],
             activeTab: null,
             isExpanded: false,
+            openOverlayPanel: false,
         };
         this.handleTheme = this.handleTheme.bind(this);
     }
@@ -239,7 +241,7 @@ export class RundownEditor extends React.Component<IProps, IState> {
                                         icon="send-to"
                                         iconSize="big"
                                         text="Send to / Publish"
-                                        onClick={() => false}
+                                        onClick={() => this.setState({openOverlayPanel: !this.state.openOverlayPanel})}
                                     />
                                 </Tooltip>
                             </ButtonGroup>
@@ -574,6 +576,18 @@ export class RundownEditor extends React.Component<IProps, IState> {
                         </Layout.PanelContent>
                     </Layout.Panel>
                 </Layout.RightPanel>
+
+                <Layout.OverlayPanel open={this.state.openOverlayPanel} theme="dark-ui">
+                    <Layout.PanelHeader
+                        title="Send to / Publish"
+                        onClose={() => this.setState({openOverlayPanel: false})}
+                    />
+                    <Layout.PanelContent>
+                        <Layout.PanelContentBlock>
+                            <Text>Overlay panel content</Text>
+                        </Layout.PanelContentBlock>
+                    </Layout.PanelContent>
+                </Layout.OverlayPanel>
             </Layout.LayoutContainer>
         );
     }

@@ -3,6 +3,11 @@
 @use "../variables/colors";
 @use "../icon-mask";
 
+:root {
+    --carousel-color-bg: transparent;
+    --carousel-radius: var(--radius-lg);
+}
+
 .sd-media-carousel {
     position: relative;
     align-items: center;
@@ -22,13 +27,16 @@
 }
 
 .sd-media-carousel__content {
+    background-color: var(--carousel-color-bg);
     background-clip: padding-box;
     outline: 0;
-    box-shadow: 0 1px 4px rgba(0,0,0,.25), 0 0 1px 1px rgba(0,0,0,.12);
+    box-shadow: 0 1px 4px lch(0% 0 0 / 0.25), 0 0 1px 1px lch(0% 0 0 / 0.12);
     display: flex;
     flex-direction: column;
     flex: 0 0 100%;
     position: relative;
+    border-radius: var(--carousel-radius);
+    overflow: clip;
 }
 
 .sd-media-carousel__page {
@@ -61,12 +69,13 @@
     flex-grow: 0;
     flex-shrink: 0;
     align-items: center;
-    background-color: rgba(0,0,0,0.12);
-    color: #fff;
+    background-color: var(--color-surface-dark);
+    color: var(--color-text-ondark);
     width: 100%;
     position: relative;
     overflow: hidden;
     text-align: center;
+    border-radius: var(--carousel-radius) var(--carousel-radius) 0 0;
 
     img {
         max-width: 100%;
@@ -77,7 +86,7 @@
 }
 
 @mixin carouselNavButton-style(
-    $background: rgba(255,255,255,0.3),
+    $background: lch(100% 0.01 296.81 / 0.3),
     $background-hover: color.scale($background, $alpha: 50%),
     $background-active: color.scale($background, $alpha: 100%)) 
 {
@@ -89,7 +98,7 @@
     inset-block-start: calc(50% - 6.5rem);
     width: 3.6rem;
     box-shadow: 0 0 6px rgba(0,0,0,.25), 0 0 1px 1px rgba(0,0,0,.12);
-    color: colors.$sd-text;
+    color: var(--color-text-default);
     transition: var(--button-transition);
     background-color: $background;
     z-index: 3;
@@ -245,6 +254,7 @@
     flex-direction: column;
     cursor: pointer;
     transition: all ease-in 0.2s;
+    border-radius: var(--radius-md);
 
     &:hover {
         box-shadow: 0 1px 4px rgba(0,0,0,.35), 0 0 1px 1px rgba(0,0,0,.4);
@@ -362,6 +372,7 @@ textarea.sd-media-carousel__media-title {
     border: 1px solid transparent;
     transition: all ease-in-out 0.2s;
     background-color: transparent; 
+    border-radius: 0 0 var(--carousel-radius) var(--carousel-radius);
 
     &:not(disabled) {
         &:hover {

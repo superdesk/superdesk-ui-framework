@@ -1,6 +1,8 @@
 @use "sass:color";
 @use "tag-labels";
 @use "variables/colors";
+@use "primereact/pr-general";
+@use "form-elements/input-caret";
 
 sd-tag-input {
     display: block;
@@ -8,7 +10,52 @@ sd-tag-input {
 
     &[data-label] {
         position: relative;
-        padding-block-start: 1rem;
+        // Same label offset as .sd-line-input, so it lines up with neighbouring fields.
+        padding-block-start: 1.8rem;
+    }
+
+    // The field carries TreeSelect's classes (see template/tags.html); these undo
+    // what only the Angular markup adds on top.
+    .tags-input .tags-input__host {
+        margin-block-start: 0;
+    }
+
+    // Kept to the add button's height so the field stays as tall as TreeSelect.
+    .tags-input .tags-input__tags .tags-input__input {
+        height: var(--space-3);
+        margin-block: 0;
+
+        &::placeholder {
+            color: var(--input-color-text-placeholder);
+            font-weight: 400;
+            font-style: normal;
+            opacity: 0.75;
+        }
+    }
+
+    // The Angular suggestion popup, styled like the Autocomplete (PrimeReact) panel.
+    // Scoped here because TreeSelect shares the .autocomplete and .suggestion-* classes.
+    .autocomplete {
+        @include pr-general.pr-dropdown-panel-base;
+        margin-block-start: var(--space-0-5);
+        padding-block: var(--menu-padding-block);
+
+        .suggestion-item {
+            @include pr-general.pr-menu-item-base;
+            overflow: hidden;
+            text-overflow: ellipsis;
+
+            // ngTagsInput moves .selected with both the mouse and the arrow keys,
+            // so it is the hover state, not a selection.
+            &.selected {
+                background-color: var(--menu-item-color-bg-hover);
+                color: var(--menu-item-color-text-default);
+
+                &:active {
+                    background-color: var(--menu-item-color-bg-active);
+                }
+            }
+        }
     }
 }
 
@@ -501,7 +548,7 @@ tags-input,
     padding-block-end: 0.5rem;
     z-index: 999;
     width: 100%;
-    border-radius: var(--radius-sm);
+    border-radius: var(--menu-radius);
     background-color: var(--menu-color-bg);
     box-shadow: var(--menu-shadow);
 
@@ -644,25 +691,16 @@ tags-input,
     }
 
     &::after {
+        @include input-caret.Input-caret-base;
         position: absolute;
-        z-index: 1;
         display: inline-block;
-        margin-inline-end: 1rem;
-        vertical-align: middle;
-        border-inline-start: 0.4rem solid transparent;
-        border-inline-end: 0.4rem solid transparent;
-        border-block-start: 0.4rem solid var(--color-text-default);
-        pointer-events: none;
-        opacity: 0.4;
-        content: "";
-        z-index: 0;
         inset-inline-end: 0;
-        inset-block-start: 1.5rem;
+        inset-block-start: calc(50% - var(--input-caret-size) / 2);
     }
 
     &:hover {
         &::after {
-            opacity: 0.6;
+            opacity: var(--input-caret-opacity-hover);
         }
     }
 }

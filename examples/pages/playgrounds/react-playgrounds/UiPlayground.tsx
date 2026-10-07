@@ -18,6 +18,7 @@ import {
     Badge,
 } from '../../../../app-typescript/index';
 import * as GridElements from '../../../../app-typescript/components/GridItem';
+import * as Layout from '../../../../app-typescript/components/Layouts';
 
 import dummy_items from '../dummy-data/items';
 
@@ -401,7 +402,7 @@ export class UiPlayground extends React.Component<IProps, IState> {
                     </Components.RightPanel>
                     {/* PREVIEW PANEL*/}
 
-                    <Components.OverlayPanel />
+                    <Layout.OverlayPanel />
                     {/* OVERLAY PANEL (Send To) */}
                 </Components.LayoutContainer>
             </Components.Layout>

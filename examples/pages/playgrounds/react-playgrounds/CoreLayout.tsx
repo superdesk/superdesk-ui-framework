@@ -51,6 +51,7 @@ interface IState {
     dropDownState: string;
     openPreview: boolean;
     openFilter: boolean;
+    openOverlayPanel: boolean;
     itemSelected1: boolean;
     itemSelected2: boolean;
     itemSelected3: boolean;
@@ -104,6 +105,7 @@ export class CoreLayout extends React.Component<IProps, IState> {
             dropDownState: '',
             openPreview: false,
             openFilter: false,
+            openOverlayPanel: false,
             itemSelected1: false,
             itemSelected2: false,
             itemSelected3: false,
@@ -266,6 +268,7 @@ export class CoreLayout extends React.Component<IProps, IState> {
                         footer={<p>Menu footer testing</p>}
                     >
                         <LeftMenu
+                            docked={true}
                             style="blanc"
                             reverseItemBorder={true}
                             size="large"
@@ -416,6 +419,11 @@ export class CoreLayout extends React.Component<IProps, IState> {
                             <SubNav boxed={true} color="transparent" className="my-0 ps-0-5">
                                 <SearchBar placeholder="Search media"></SearchBar>
                                 <ButtonGroup align="end" spaces="no-space">
+                                    <NavButton
+                                        icon="send-horizontal"
+                                        text="Send to"
+                                        onClick={() => this.setState({openOverlayPanel: !this.state.openOverlayPanel})}
+                                    />
                                     <Dropdown
                                         items={[
                                             {
@@ -942,7 +950,17 @@ export class CoreLayout extends React.Component<IProps, IState> {
                         </Layout.RightPanel>
                         {/* PREVIEW PANEL*/}
 
-                        <Layout.OverlayPanel />
+                        <Layout.OverlayPanel open={this.state.openOverlayPanel} theme="dark-ui">
+                            <Layout.PanelHeader
+                                title="Send to"
+                                onClose={() => this.setState({openOverlayPanel: false})}
+                            />
+                            <Layout.PanelContent>
+                                <Layout.PanelContentBlock>
+                                    <Text>Overlay panel content</Text>
+                                </Layout.PanelContentBlock>
+                            </Layout.PanelContent>
+                        </Layout.OverlayPanel>
                         {/* OVERLAY PANEL (Send To) */}
                     </Layout.LayoutContainer>
                 )}

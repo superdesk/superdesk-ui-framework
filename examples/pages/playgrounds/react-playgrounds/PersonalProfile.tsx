@@ -510,7 +510,7 @@ export class PersonalProfile extends React.Component<IProps, IState> {
                             {/* MAIN CONTENT (Monitoring) */}
                             <Components.RightPanel open={this.state.openPreview}></Components.RightPanel>
                             {/* PREVIEW PANEL*/}
-                            <Components.OverlayPanel />
+                            <Layout.OverlayPanel />
                             {/* OVERLAY PANEL (Send To) */}
                         </TabPanel>
                         <TabPanel indexValue={1}>

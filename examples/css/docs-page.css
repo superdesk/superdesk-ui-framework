@@ -977,6 +977,9 @@ pre.prettyprint {
     grid-row: 2/3;
     grid-column: 2/3;
 }
+.docs-page__scrollspy-example {
+    block-size: 600px;
+}
 
 #scrollContainer {
     overflow: scroll;

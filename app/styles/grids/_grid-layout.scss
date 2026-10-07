@@ -22,14 +22,7 @@
         width: 30rem;
         box-shadow: inset -4px 0 12px hsla(0, 0%, 0%, 0.9);
         display: none;
-
-        .sd-left-nav__btn {
-            color: hsla(0, 0%, 100%, 0.75);
-        }
-
-        .sd-left-nav__group-header {
-            border-block-start: 1px solid hsla(0, 0%, 100%, 0.14);
-        }
+        --left-nav-item-color-text-default: var(--color-text-ondark);
     }
 
     .sd-top-menu {
@@ -140,7 +133,7 @@
     flex-grow: 1;
     flex-shrink: 1;
     overflow: auto;
-    background-color: colors.$mainListBackGround;
+    background-color: var(--page-color-bg);
 }
 
 .sd-column-box__main-column--padded {

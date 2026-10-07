@@ -1,0 +1,14 @@
+@use "../icon-mask";
+
+// The chevron drawn on select-style controls.
+@mixin Input-caret-base {
+    @include icon-mask.icon-mask(chevron-down);
+    width: var(--input-caret-size);
+    height: var(--input-caret-size);
+    color: var(--input-caret-color);
+    margin-inline-end: var(--space-1);
+    pointer-events: none;
+    opacity: var(--input-caret-opacity-default);
+    z-index: 0;
+    transition: opacity 0.2s ease;
+}

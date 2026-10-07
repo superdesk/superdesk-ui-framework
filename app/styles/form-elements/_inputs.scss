@@ -5,6 +5,7 @@
 @use "../variables/dimensions";
 @use "../variables/typography";
 @use "../icon-mask";
+@use "input-caret";
 
 // FORM ELEMENTS : Input and select : form-elements/inputs.scss
 
@@ -65,19 +66,6 @@
         border-color: var(--input-color-border-invalid);
         box-shadow: var(--input-shadow-focus-invalid);
     }
-}
-
-// The chevron drawn on select-style controls.
-@mixin Input-caret-base {
-    @include icon-mask.icon-mask(chevron-down);
-    width: var(--input-caret-size);
-    height: var(--input-caret-size);
-    color: var(--input-caret-color);
-    margin-inline-end: var(--space-1);
-    pointer-events: none;
-    opacity: var(--input-caret-opacity-default);
-    z-index: 0;
-    transition: opacity 0.2s ease;
 }
 
 // Applied to a control in the disabled state, on top of Line-input-base.
@@ -432,19 +420,12 @@
 
     &.sd-line-input--is-select {
         &::after {
+            @include input-caret.Input-caret-base;
             position: absolute;
-            inset-block-start: 3.2rem;
+            inset-block-start: calc(3.4rem - var(--input-caret-size) / 2);
             inset-inline-end: var(--input-padding-inline-md);
             display: inline-block;
-            width: 0;
-            height: 0;
-            vertical-align: middle;
-            border-inline-start: 0.4rem solid transparent;
-            border-inline-end: 0.4rem solid transparent;
-            border-block-start: 0.4rem solid var(--input-caret-color);
-            opacity: var(--input-caret-opacity-default);
-            content: "";
-            z-index: 0;
+            margin-inline-end: 0;
         }
 
         &:hover {
@@ -463,13 +444,13 @@
 
         &.sd-line-input--no-label {
             &::after {
-                inset-block-start: 1.4rem;
+                inset-block-start: calc(1.6rem - var(--input-caret-size) / 2);
             }
         }
 
         &.sd-line-input--label-left {
             &::after {
-                inset-block-start: 1.2rem;
+                inset-block-start: calc(1.6rem - var(--input-caret-size) / 2);
             }
         }
     }
@@ -793,7 +774,7 @@ input[type="color" i].sd-input__color-input::-webkit-color-swatch {
 
     &.sd-input--is-select {
         &::after {
-            @include Input-caret-base;
+            @include input-caret.Input-caret-base;
             position: relative;
             grid-row: 2/3;
             grid-column: 2/4;
@@ -812,7 +793,7 @@ input[type="color" i].sd-input__color-input::-webkit-color-swatch {
         position: relative;
         display: block;
         &::after {
-            @include Input-caret-base;
+            @include input-caret.Input-caret-base;
             position: absolute;
             inset-block-start: calc(50% - var(--input-caret-size) / 2);
             inset-inline-end: 0;
