@@ -5,54 +5,68 @@ interface IProps {
     children?: React.ReactNode;
     density?: 'compact' | 'comfortable' | 'loose'; // defaults to 'compact'
     border?: boolean;
+    borderTop?: boolean; // defaults to true; only applies with `border`
+    borderBottom?: boolean; // defaults to true; only applies with `border`
+    paddingBottom?: boolean; // defaults to true
+    width?: 'none' | 'x-small' | 'small' | 'medium' | 'large'; // defaults to 'none'
     className?: string;
-    width?: 'none' | 'x-small' | 'small' | 'medium' | 'large';
     id?: string;
 }
 
 interface IPropsItem {
+    children?: React.ReactNode;
     stacked?: boolean;
-    justify?: 'flex-start' | 'flex-end' | 'center' | 'space-between';
-    gap?: 'none' | 'small' | 'medium' | 'large';
+    justify?: 'flex-start' | 'flex-end' | 'center' | 'space-between'; // defaults to 'flex-start'
+    gap?: 'none' | 'small' | 'medium' | 'large'; // defaults to 'medium'
+    className?: string;
     id?: string;
 }
 
-class SimpleListItem extends React.PureComponent<IPropsItem> {
-    render() {
-        let classes = classNames('simple-list__item', {
-            'simple-list__item--stacked': this.props.stacked,
-            'simple-list__item--justify-flex-start': this.props.justify === undefined,
-            [`simple-list__item--justify-${this.props.justify}`]:
-                this.props.justify || this.props.justify !== undefined,
-            [`simple-list__item--gap-${this.props.gap}`]: this.props.gap || this.props.gap !== undefined,
-        });
-        return (
-            <li className={classes} id={this.props.id || undefined}>
-                {this.props.children}
-            </li>
-        );
-    }
-}
-
-class SimpleList extends React.PureComponent<IProps> {
-    render() {
-        let classes = classNames(
-            'simple-list',
+const SimpleListItem = ({children, stacked, justify = 'flex-start', gap, className, id}: IPropsItem) => (
+    <li
+        className={classNames(
+            'simple-list__item',
+            `simple-list__item--justify-${justify}`,
             {
-                'simple-list--compact': this.props.density === undefined,
-                'simple-list--dotted': this.props.border === true,
-                [`simple-list--${this.props.density}`]: this.props.density || this.props.density !== undefined,
-                '': this.props.width === undefined,
-                [`simple-list--fixedW-${this.props.width}`]: this.props.width || this.props.width !== undefined,
+                'simple-list__item--stacked': stacked,
+                [`simple-list__item--gap-${gap}`]: gap != null,
             },
-            this.props.className,
-        );
-        return (
-            <ul className={classes} id={this.props.id || undefined}>
-                {this.props.children}
-            </ul>
-        );
-    }
-}
+            className,
+        )}
+        id={id}
+    >
+        {children}
+    </li>
+);
+
+const SimpleList = ({
+    children,
+    density = 'compact',
+    border,
+    borderTop = true,
+    borderBottom = true,
+    paddingBottom = true,
+    width,
+    className,
+    id,
+}: IProps) => (
+    <ul
+        className={classNames(
+            'simple-list',
+            `simple-list--${density}`,
+            {
+                'simple-list--dotted': border,
+                'simple-list--no-border-t': border && !borderTop,
+                'simple-list--no-border-b': border && !borderBottom,
+                'simple-list--no-padding-b': !paddingBottom,
+                [`simple-list--fixedW-${width}`]: width != null && width !== 'none',
+            },
+            className,
+        )}
+        id={id}
+    >
+        {children}
+    </ul>
+);
 
 export {SimpleList, SimpleListItem};

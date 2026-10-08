@@ -1,0 +1,26 @@
+// Simple list component tokens
+// Source: app/styles/_simple-list.scss
+
+:root,
+[data-theme="dark-ui"],
+.dark-ui {
+    // Space below the list, removed by `paddingBottom={false}`.
+    --simple-list-padding-block-end: var(--space-3);
+
+    // Item block padding, per `density`.
+    --simple-list-item-padding-block-compact: var(--space-1);
+    --simple-list-item-padding-block-comfortable: var(--space-1-5);
+    --simple-list-item-padding-block-loose: var(--space-2);
+
+    // Space between an item's children, per `gap`.
+    --simple-list-item-gap-none: var(--gap-0);
+    --simple-list-item-gap-small: var(--gap-0-5);
+    --simple-list-item-gap-medium: var(--gap-1);
+    --simple-list-item-gap-large: var(--gap-1-5);
+
+    // List width, per `width`.
+    --simple-list-width-x-small: var(--width-container-xs);
+    --simple-list-width-small: var(--width-container-sm);
+    --simple-list-width-medium: var(--width-container-md);
+    --simple-list-width-large: var(--width-container-lg);
+}

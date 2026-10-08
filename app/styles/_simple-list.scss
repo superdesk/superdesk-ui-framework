@@ -1,81 +1,109 @@
-@use "variables/colors";
-
-// Simple lists
-
-//colors
-$simple-list-border-color: colors.$neutral-border-color;
-
 .simple-list {
-    padding: 0 0 var(--space-3);
+    --simple-list-item-padding-block: var(--simple-list-item-padding-block-compact);
     align-self: stretch;
+    padding-block: 0 var(--simple-list-padding-block-end);
+    padding-inline: 0;
+
+    &.simple-list--comfortable {
+        --simple-list-item-padding-block: var(--simple-list-item-padding-block-comfortable);
+    }
+
+    &.simple-list--loose {
+        --simple-list-item-padding-block: var(--simple-list-item-padding-block-loose);
+    }
+
+    &.simple-list--fixedW-x-small {
+        inline-size: var(--simple-list-width-x-small);
+    }
+
+    &.simple-list--fixedW-small {
+        inline-size: var(--simple-list-width-small);
+    }
+
+    &.simple-list--fixedW-medium {
+        inline-size: var(--simple-list-width-medium);
+    }
+
+    &.simple-list--fixedW-large {
+        inline-size: var(--simple-list-width-large);
+    }
+
+    &.simple-list--no-padding,
+    &.simple-list--no-padding-b {
+        padding-block-end: 0;
+    }
 
     .simple-list__item {
-        padding: var(--space-1) 0;
+        --simple-list-item-gap: var(--simple-list-item-gap-medium);
         display: flex;
         flex-direction: row;
         align-items: center;
-        gap: var(--gap-1);
+        gap: var(--simple-list-item-gap);
+        padding-block: var(--simple-list-item-padding-block);
+        padding-inline: 0;
         color: var(--color-text-default);
 
-        [class^="icon-"], [class*=" icon-"],
+        [class^="icon-"],
+        [class*=" icon-"],
         .sd-icon-v2 {
             flex-grow: 0;
             flex-shrink: 0;
+            vertical-align: middle;
         }
+
         &.simple-list__item--gap-none {
-            gap: 0;
+            --simple-list-item-gap: var(--simple-list-item-gap-none);
         }
+
         &.simple-list__item--gap-small {
-            gap: var(--gap-0-5);
+            --simple-list-item-gap: var(--simple-list-item-gap-small);
         }
-        &.simple-list__item--gap-medium {
-            gap: var(--gap-1);
-        }
+
         &.simple-list__item--gap-large {
-            gap: var(--gap-1-5);
-        }
-    }
-
-    .simple-list__item--stacked {
-        display: flex;
-        flex-direction: column;
-        align-items: stretch;
-
-        .simple-list__item-data {
-            text-align: start;
+            --simple-list-item-gap: var(--simple-list-item-gap-large);
         }
 
-        .simple-list__item-label {
-            padding: 0 0 0.6rem 0;
+        &.simple-list__item--justify-flex-start {
+            justify-content: flex-start;
         }
-    }
 
-    .simple-list__item--justify-flex-start {
-        justify-content: flex-start;
-    }
+        &.simple-list__item--justify-flex-end {
+            justify-content: flex-end;
+        }
 
-    .simple-list__item--justify-flex-end {
-        justify-content: flex-end;
-    }
+        &.simple-list__item--justify-center {
+            justify-content: center;
+        }
 
-    .simple-list__item--justify-center {
-        justify-content: center;
-    }
+        &.simple-list__item--justify-space-between {
+            justify-content: space-between;
+        }
 
-    .simple-list__item--justify-space-between {
-        justify-content: space-between;
+        &.simple-list__item--stacked {
+            flex-direction: column;
+            align-items: stretch;
+
+            .simple-list__item-label {
+                padding-inline-end: 0;
+                padding-block-end: var(--space-0-5);
+            }
+
+            .simple-list__item-data {
+                text-align: start;
+            }
+        }
     }
 
     .simple-list__item-label {
         flex-grow: 0;
-        font-size: 1.1rem;
-        line-height: 100%;
-        text-transform: uppercase;
-        padding-inline-end: 1rem;
         margin: 0;
+        padding-inline-end: var(--space-1);
+        font-size: var(--text-size-xs);
+        font-weight: 500;
+        line-height: 1;
+        text-transform: uppercase;
         color: inherit;
         opacity: 0.65;
-        font-weight: 500;
     }
 
     .simple-list__item-data {
@@ -83,77 +111,21 @@ $simple-list-border-color: colors.$neutral-border-color;
         text-align: end;
     }
 
-    [class^="icon-"], [class*=" icon-"],
-    .sd-icon-v2 {
-        vertical-align: middle;
-    }
-}
-
-.simple-list--dotted {
-    .simple-list__item {
-        padding: var(--space-1) 0;
-        border-block-end: 1px dotted $simple-list-border-color;
-
-        &:first-child {
-            border-block-start: 1px dotted $simple-list-border-color;
-        }
-    }
-
-    &.simple-list--no-border-b {
+    &.simple-list--dotted {
         .simple-list__item {
-            &:last-child {
-                border-block-end: none;
-            }
-        }
-    }
+            border-block-end: 1px dotted var(--color-line-medium);
 
-    &.simple-list--no-border-t {
-        .simple-list__item {
             &:first-child {
-                border-block-start: none;
+                border-block-start: 1px dotted var(--color-line-medium);
             }
         }
+
+        &.simple-list--no-border-t .simple-list__item:first-child {
+            border-block-start: none;
+        }
+
+        &.simple-list--no-border-b .simple-list__item:last-child {
+            border-block-end: none;
+        }
     }
-}
-.simple-list--comfortable {
-    .simple-list__item {
-        padding: 1.2rem 0;
-    }
-}
-
-.simple-list--comfortable {
-    .simple-list__item {
-        padding: var(--space-1-5) 0;
-    }
-}
-
-.simple-list--loose {
-    .simple-list__item {
-        padding: var(--space-2) 0;
-    }
-}
-
-
-.simple-list--no-padding {
-    padding: 0 0 2rem 0;
-}
-
-.simple-list--no-padding-b {
-    padding-block-end: 0;
-}
-
-.simple-list--fixedW-x-small {
-    width: var(--width-container-xs);
-}
-
-.simple-list--fixedW-small {
-    width: var(--width-container-sm);
-}
-
-.simple-list--fixedW-medium {
-    width: var(--width-container-md);
-}
-
-.simple-list--fixedW-large {
-    width: var(--width-container-lg);
 }
