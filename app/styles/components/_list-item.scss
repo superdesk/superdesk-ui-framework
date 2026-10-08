@@ -318,6 +318,14 @@ $sd-ListItem-column-border: var(--color-line-x-light);
     flex-direction: row;
 }
 
+// Shown at all times instead of on row hover.
+.sd-list-item__action-menu.sd-list-item__action-menu--always-visible {
+    padding-inline: calc(0.75 * var(--base-increment));
+    width: auto;
+    overflow: visible;
+    opacity: 1;
+}
+
 .sd-list-item__thumbnail, figure.sd-list-item__thumbnail {
     width: 6.4rem;
     height: 4.2rem;
