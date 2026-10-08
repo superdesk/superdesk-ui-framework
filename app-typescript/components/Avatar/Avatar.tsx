@@ -1,10 +1,10 @@
 import * as React from 'react';
 import classNames from 'classnames';
-import {AvatarContentImage} from './avatar-image';
-import {AvatarContentText} from './avatar-text';
+import {AvatarContentImage} from './AvatarContentImage';
+import {AvatarContentText} from './AvatarContentText';
 import {Icon} from '../Icon';
 import {TooltipV2} from '../TooltipV2';
-import {AvatarWithInlineTextWrapper} from './avatar-with-inline-text-wrapper';
+import {AvatarWithInlineTextWrapper} from './AvatarWithInlineTextWrapper';
 import {assertNever} from '../../helpers';
 
 export type IAvatarWithTooltip = {
@@ -38,6 +38,7 @@ export interface IPropsAvatar {
         name: string;
         color?: string;
     };
+    /** Rendered inside the `icon` badge; ignored when there is no `icon`. */
     statusDot?: {
         color?: string;
     };
@@ -116,11 +117,10 @@ export const Avatar = React.memo<IPropsAvatar>((props) => {
             {icon != null && (
                 <span style={{backgroundColor: icon.color}} className="sd-avatar__icon">
                     <Icon name={icon.name} />
+                    {statusDot != null && (
+                        <span style={{backgroundColor: statusDot.color}} className="sd-avatar__coverage-state" />
+                    )}
                 </span>
-            )}
-
-            {statusDot != null && (
-                <span style={{backgroundColor: statusDot.color}} className="sd-avatar__coverage-state" />
             )}
         </span>
     );

@@ -26,19 +26,19 @@
     --avatar-icon-color-border: var(--color-item-bg-default);
 
     // Badge diameter, border included.
-    --avatar-icon-size-x-small: 16px;
-    --avatar-icon-size-small: 18px;
-    --avatar-icon-size-medium: 20px;
-    --avatar-icon-size-large: 24px;
-    --avatar-icon-size-x-large: 36px;
-    --avatar-icon-size-xx-large: 44px;
+    --avatar-icon-size-x-small: 18px;
+    --avatar-icon-size-small: 20px;
+    --avatar-icon-size-medium: 24px;
+    --avatar-icon-size-large: 32px;
+    --avatar-icon-size-x-large: 50px;
+    --avatar-icon-size-xx-large: 64px;
 
-    --avatar-icon-glyph-size-x-small: 12px;
+    --avatar-icon-glyph-size-x-small: 10px;
     --avatar-icon-glyph-size-small: 12px;
     --avatar-icon-glyph-size-medium: 14px;
-    --avatar-icon-glyph-size-large: 16px;
-    --avatar-icon-glyph-size-x-large: 22px;
-    --avatar-icon-glyph-size-xx-large: 26px;
+    --avatar-icon-glyph-size-large: 18px;
+    --avatar-icon-glyph-size-x-large: 32px;
+    --avatar-icon-glyph-size-xx-large: 40px;
 
     // Unitless, in sprite units (24-unit viewBox).
     --avatar-icon-glyph-stroke-width-x-small: 2.5;
@@ -54,4 +54,28 @@
     --avatar-icon-border-width-large: 1.5px;
     --avatar-icon-border-width-x-large: 2px;
     --avatar-icon-border-width-xx-large: 2px;
+
+    // --- Status dot ---
+    // Rendered inside the icon badge; its ring uses the badge border width and colour.
+    --avatar-status-dot-size-x-small: 7px;
+    --avatar-status-dot-size-small: 8px;
+    --avatar-status-dot-size-medium: 10px;
+    --avatar-status-dot-size-large: 12px;
+    --avatar-status-dot-size-x-large: 18px;
+    --avatar-status-dot-size-xx-large: 24px;
+
+    // Distance from the icon badge's block-end and inline-start edges. Positive moves the dot inward.
+    --avatar-status-dot-offset-block-x-small: 1px;
+    --avatar-status-dot-offset-block-small: 1px;
+    --avatar-status-dot-offset-block-medium: 1px;
+    --avatar-status-dot-offset-block-large: 1px;
+    --avatar-status-dot-offset-block-x-large: 0px;
+    --avatar-status-dot-offset-block-xx-large: 0px;
+
+    --avatar-status-dot-offset-inline-x-small: -2px;
+    --avatar-status-dot-offset-inline-small: -2px;
+    --avatar-status-dot-offset-inline-medium: -3px;
+    --avatar-status-dot-offset-inline-large: -3px;
+    --avatar-status-dot-offset-inline-x-large: -4px;
+    --avatar-status-dot-offset-inline-xx-large: -8px;
 }

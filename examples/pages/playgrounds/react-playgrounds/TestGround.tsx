@@ -46,7 +46,7 @@ import {
     Tag,
     HeadlessButton,
 } from '../../../../app-typescript/index';
-import {IAvatarInGroup} from '../../../../app-typescript/components/avatar/avatar-group';
+import {IAvatarInGroup} from '../../../../app-typescript/components/Avatar/AvatarGroup';
 import * as Form from '../../../../app-typescript/components/Form';
 import {FormLabel} from '../../../../app-typescript/components/Form/FormLabel';
 import {CalendarWeekDayItem} from '../../../../app-typescript/components//Lists/CalendarWeekDayItem';

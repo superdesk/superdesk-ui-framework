@@ -19,6 +19,7 @@ interface IPropsAvatarWrapper {
         name: string;
         color?: string;
     };
+    /** Rendered inside the `icon` badge; ignored when there is no `icon`. */
     statusDot?: {
         color?: string;
     };
@@ -60,11 +61,10 @@ export class AvatarWrapper extends React.PureComponent<IPropsAvatarWrapper> {
                 {icon != null && (
                     <span style={{backgroundColor: icon.color}} className="sd-avatar__icon">
                         <Icon name={icon.name} />
+                        {statusDot != null && (
+                            <span style={{backgroundColor: statusDot.color}} className="sd-avatar__coverage-state" />
+                        )}
                     </span>
-                )}
-
-                {statusDot != null && (
-                    <span style={{backgroundColor: statusDot.color}} className="sd-avatar__coverage-state"></span>
                 )}
             </span>
         );

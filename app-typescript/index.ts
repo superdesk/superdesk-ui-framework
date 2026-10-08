@@ -15,12 +15,14 @@ export {StateLabel} from './components/StateLabel';
 export {Card} from './components/Card';
 export {Badge} from './components/Badge';
 export {Alert} from './components/Alert';
-export {AvatarWrapper} from './components/avatar/avatar-wrapper';
-export {AvatarContentText} from './components/avatar/avatar-text';
-export {AvatarContentImage} from './components/avatar/avatar-image';
-export {AvatarGroup} from './components/avatar/avatar-group';
-export {Avatar} from './components/avatar/avatar';
-export {AvatarPlaceholder} from './components/avatar/avatar-placeholder';
+export {
+    AvatarWrapper,
+    AvatarContentText,
+    AvatarContentImage,
+    AvatarGroup,
+    Avatar,
+    AvatarPlaceholder,
+} from './components/Avatar';
 export {Rotate} from './components/Rotate';
 export {IconButton} from './components/IconButton';
 export {IconLabel} from './components/IconLabel';

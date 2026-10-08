@@ -1,7 +1,7 @@
 import * as React from 'react';
-import {AvatarWrapper} from './avatar-wrapper';
-import {AvatarContentAdd} from './avatar-action-add';
-import {AvatarContentImage} from './avatar-image';
+import {AvatarWrapper} from './AvatarWrapper';
+import {AvatarContentAdd} from './AvatarContentAdd';
+import {AvatarContentImage} from './AvatarContentImage';
 
 export interface IPropsAvatarPlaceholder {
     // kind is used to it's easy to add

@@ -12,7 +12,7 @@ import {
     Text,
 } from '../../../app-typescript';
 import {ToggleBox} from './../../../app-typescript/components/ToggleBox/index';
-import {IAvatarInGroup} from '../../../app-typescript/components/avatar/avatar-group';
+import {IAvatarInGroup} from '../../../app-typescript/components/Avatar/AvatarGroup';
 
 const avatars: Array<IAvatarInGroup> = [
     {

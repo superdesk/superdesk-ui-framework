@@ -1,5 +1,5 @@
 import React from 'react';
-import type {IAvatarWithInlineText, IPropsAvatar} from './avatar';
+import type {IAvatarWithInlineText, IPropsAvatar} from './Avatar';
 import classNames from 'classnames';
 
 interface IProps {

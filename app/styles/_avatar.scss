@@ -2,6 +2,13 @@
 @use "variables/dimensions";
 
 .sd-avatar {
+    --avatar-icon-size: var(--avatar-icon-size-medium);
+    --avatar-icon-glyph-size: var(--avatar-icon-glyph-size-medium);
+    --avatar-icon-glyph-stroke-width: var(--avatar-icon-glyph-stroke-width-medium);
+    --avatar-icon-border-width: var(--avatar-icon-border-width-medium);
+    --avatar-status-dot-size: var(--avatar-status-dot-size-medium);
+    --avatar-status-dot-offset-block: var(--avatar-status-dot-offset-block-medium);
+    --avatar-status-dot-offset-inline: var(--avatar-status-dot-offset-inline-medium);
     display: block;
     container-type: inline-size;
     position: relative; // required for absolutely positioned indicators
@@ -121,10 +128,6 @@
     }
 
     .sd-avatar__icon {
-        --avatar-icon-size: var(--avatar-icon-size-medium);
-        --avatar-icon-glyph-size: var(--avatar-icon-glyph-size-medium);
-        --avatar-icon-glyph-stroke-width: var(--avatar-icon-glyph-stroke-width-medium);
-        --avatar-icon-border-width: var(--avatar-icon-border-width-medium);
         position: absolute;
         display: flex;
         align-items: center;
@@ -155,63 +158,67 @@
     }
 
     .sd-avatar__coverage-state {
-        --dot-size: 6px;
-        display: flex;
-        height: var(--dot-size);
-        width: var(--dot-size);
         position: absolute;
-        background-color: var(--color-text-subdued);
+        display: flex;
         z-index: 2;
+        inset-block-end: calc(var(--avatar-status-dot-offset-block) - var(--avatar-icon-border-width));
+        inset-inline-start: calc(var(--avatar-status-dot-offset-inline) - var(--avatar-icon-border-width));
+        inline-size: var(--avatar-status-dot-size);
+        block-size: var(--avatar-status-dot-size);
         border-radius: var(--radius-full);
-        inset-block-end: -3px;
-        inset-inline-end: 3px;
-        box-shadow: 0 0 0 1px var(--color-item-bg-default);
+        background-color: var(--color-text-subdued);
+        box-shadow: 0 0 0 var(--avatar-icon-border-width) var(--avatar-icon-color-border);
         pointer-events: none;
     }
 
     &.sd-avatar--x-small {
-        .sd-avatar__icon {
-            --avatar-icon-size: var(--avatar-icon-size-x-small);
-            --avatar-icon-glyph-size: var(--avatar-icon-glyph-size-x-small);
-            --avatar-icon-glyph-stroke-width: var(--avatar-icon-glyph-stroke-width-x-small);
-            --avatar-icon-border-width: var(--avatar-icon-border-width-x-small);
-        }
+        --avatar-icon-size: var(--avatar-icon-size-x-small);
+        --avatar-icon-glyph-size: var(--avatar-icon-glyph-size-x-small);
+        --avatar-icon-glyph-stroke-width: var(--avatar-icon-glyph-stroke-width-x-small);
+        --avatar-icon-border-width: var(--avatar-icon-border-width-x-small);
+        --avatar-status-dot-size: var(--avatar-status-dot-size-x-small);
+        --avatar-status-dot-offset-block: var(--avatar-status-dot-offset-block-x-small);
+        --avatar-status-dot-offset-inline: var(--avatar-status-dot-offset-inline-x-small);
     }
 
     &.sd-avatar--small {
-        .sd-avatar__icon {
-            --avatar-icon-size: var(--avatar-icon-size-small);
-            --avatar-icon-glyph-size: var(--avatar-icon-glyph-size-small);
-            --avatar-icon-glyph-stroke-width: var(--avatar-icon-glyph-stroke-width-small);
-            --avatar-icon-border-width: var(--avatar-icon-border-width-small);
-        }
+        --avatar-icon-size: var(--avatar-icon-size-small);
+        --avatar-icon-glyph-size: var(--avatar-icon-glyph-size-small);
+        --avatar-icon-glyph-stroke-width: var(--avatar-icon-glyph-stroke-width-small);
+        --avatar-icon-border-width: var(--avatar-icon-border-width-small);
+        --avatar-status-dot-size: var(--avatar-status-dot-size-small);
+        --avatar-status-dot-offset-block: var(--avatar-status-dot-offset-block-small);
+        --avatar-status-dot-offset-inline: var(--avatar-status-dot-offset-inline-small);
     }
 
     &.sd-avatar--large {
-        .sd-avatar__icon {
-            --avatar-icon-size: var(--avatar-icon-size-large);
-            --avatar-icon-glyph-size: var(--avatar-icon-glyph-size-large);
-            --avatar-icon-glyph-stroke-width: var(--avatar-icon-glyph-stroke-width-large);
-            --avatar-icon-border-width: var(--avatar-icon-border-width-large);
-        }
+        --avatar-icon-size: var(--avatar-icon-size-large);
+        --avatar-icon-glyph-size: var(--avatar-icon-glyph-size-large);
+        --avatar-icon-glyph-stroke-width: var(--avatar-icon-glyph-stroke-width-large);
+        --avatar-icon-border-width: var(--avatar-icon-border-width-large);
+        --avatar-status-dot-size: var(--avatar-status-dot-size-large);
+        --avatar-status-dot-offset-block: var(--avatar-status-dot-offset-block-large);
+        --avatar-status-dot-offset-inline: var(--avatar-status-dot-offset-inline-large);
     }
 
     &.sd-avatar--x-large {
-        .sd-avatar__icon {
-            --avatar-icon-size: var(--avatar-icon-size-x-large);
-            --avatar-icon-glyph-size: var(--avatar-icon-glyph-size-x-large);
-            --avatar-icon-glyph-stroke-width: var(--avatar-icon-glyph-stroke-width-x-large);
-            --avatar-icon-border-width: var(--avatar-icon-border-width-x-large);
-        }
+        --avatar-icon-size: var(--avatar-icon-size-x-large);
+        --avatar-icon-glyph-size: var(--avatar-icon-glyph-size-x-large);
+        --avatar-icon-glyph-stroke-width: var(--avatar-icon-glyph-stroke-width-x-large);
+        --avatar-icon-border-width: var(--avatar-icon-border-width-x-large);
+        --avatar-status-dot-size: var(--avatar-status-dot-size-x-large);
+        --avatar-status-dot-offset-block: var(--avatar-status-dot-offset-block-x-large);
+        --avatar-status-dot-offset-inline: var(--avatar-status-dot-offset-inline-x-large);
     }
 
     &.sd-avatar--xx-large {
-        .sd-avatar__icon {
-            --avatar-icon-size: var(--avatar-icon-size-xx-large);
-            --avatar-icon-glyph-size: var(--avatar-icon-glyph-size-xx-large);
-            --avatar-icon-glyph-stroke-width: var(--avatar-icon-glyph-stroke-width-xx-large);
-            --avatar-icon-border-width: var(--avatar-icon-border-width-xx-large);
-        }
+        --avatar-icon-size: var(--avatar-icon-size-xx-large);
+        --avatar-icon-glyph-size: var(--avatar-icon-glyph-size-xx-large);
+        --avatar-icon-glyph-stroke-width: var(--avatar-icon-glyph-stroke-width-xx-large);
+        --avatar-icon-border-width: var(--avatar-icon-border-width-xx-large);
+        --avatar-status-dot-size: var(--avatar-status-dot-size-xx-large);
+        --avatar-status-dot-offset-block: var(--avatar-status-dot-offset-block-xx-large);
+        --avatar-status-dot-offset-inline: var(--avatar-status-dot-offset-inline-xx-large);
     }
 }
 
@@ -400,6 +407,25 @@
         flex-wrap: wrap;
         justify-content: flex-start;
         gap: var(--gap-1-5);
+    }
+}
+
+// Button that opens the avatar group popover: the "+n" avatar, or the whole group.
+.avatar-group-trigger {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    cursor: pointer;
+    border-radius: var(--radius-full);
+
+    .sd-avatar-content {
+        cursor: inherit;
+    }
+
+    &:focus-visible {
+        outline: 2px solid var(--color-interactive-default);
+        outline-offset: 2px;
     }
 }
 

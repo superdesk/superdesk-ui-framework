@@ -2,7 +2,7 @@ import * as React from 'react';
 import * as Markup from '../../js/react';
 
 import {Container, Avatar, AvatarGroup, AvatarPlaceholder, Prop, PropsList} from '../../../app-typescript';
-import {IAvatarInGroup} from '../../../app-typescript/components/avatar/avatar-group';
+import {IAvatarInGroup} from '../../../app-typescript/components/Avatar/AvatarGroup';
 
 const avatars: Array<IAvatarInGroup> = [
     {
@@ -1072,11 +1072,25 @@ export default class AvatarDoc extends React.PureComponent {
                         description="Maximum number of avatars to show inline before showing '+N' button."
                     />
                     <Prop
-                        name="onClick"
+                        name="popoverContent"
                         isRequired={false}
-                        type="() => void"
+                        type="(props: {closePopup(): void}) => React.ReactNode"
                         default="/"
-                        description="Custom click handler. If not provided, a popover with all avatars is shown when max is exceeded."
+                        description="Replaces the default popover list. The content is rendered as is, so it brings its own popup surface."
+                    />
+                    <Prop
+                        name="popoverTrigger"
+                        isRequired={false}
+                        type="'plus-button' | 'group'"
+                        default="plus-button"
+                        description="What opens the popover: the '+N' button (shown only when max is exceeded), or the whole group."
+                    />
+                    <Prop
+                        name="popoverPlacement"
+                        isRequired={false}
+                        type="Placement"
+                        default="bottom-end"
+                        description="Popper.js placement of the popover."
                     />
                 </PropsList>
 
