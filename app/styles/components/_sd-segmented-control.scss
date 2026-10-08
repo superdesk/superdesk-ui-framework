@@ -110,6 +110,12 @@
     box-shadow: 0 0 0 2px var(--color-shadow-focus);
 }
 
+// The radio variant's item is a `<label>`, and container rules such as
+// `.dropdown__menu label { display: inline-block }` outrank a single class.
+.sd-segmented-control .sd-segmented-control__item {
+    display: inline-flex;
+}
+
 .sd-segmented-control__item-icon {
     inline-size: var(--segmented-item-icon-size);
     block-size: var(--segmented-item-icon-size);
