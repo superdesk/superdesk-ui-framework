@@ -18,10 +18,16 @@ export interface IPropsTooltipV2 {
  * It will be moved into the components/Tooltip.tsx when legacy support is dropped there.
  */
 export class TooltipV2 extends React.PureComponent<IPropsTooltipV2> {
+    // The popup also closes itself on click, so hover end must not toggle it back open.
+    private open = false;
+
     render() {
         return (
             <WithPopover
                 placement={this.props.placement ?? 'top'}
+                onClose={() => {
+                    this.open = false;
+                }}
                 component={() => {
                     return (
                         <div className="tooltip">
@@ -41,10 +47,15 @@ export class TooltipV2 extends React.PureComponent<IPropsTooltipV2> {
                 {(toggle) => {
                     const attributes: React.HTMLAttributes<HTMLElement> = {
                         onMouseEnter: (event) => {
-                            toggle(event.target as HTMLElement);
+                            if (!this.open) {
+                                this.open = true;
+                                toggle(event.target as HTMLElement);
+                            }
                         },
                         onMouseLeave: (event) => {
-                            toggle(event.target as HTMLElement);
+                            if (this.open) {
+                                toggle(event.target as HTMLElement);
+                            }
                         },
                     };
 
