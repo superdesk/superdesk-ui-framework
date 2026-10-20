@@ -11,6 +11,15 @@
     }
 }
 
+// The library sizes the drop placeholder to the lifted item on both axes. Its cross-axis size is left to the list,
+// otherwise a content-sized container (a flex item with `flex-basis: auto`, for example) grows to fit it while dragging.
+.reorderable-list--vertical > [data-rfd-placeholder-context-id] {
+    inline-size: auto !important;
+}
+.reorderable-list--horizontal > [data-rfd-placeholder-context-id] {
+    block-size: auto !important;
+}
+
 .reorderable-list__item {
     &.reorderable-list__item--dragging {
         box-shadow: var(--sortable-list-item-shadow-dragging);
