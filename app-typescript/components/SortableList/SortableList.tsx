@@ -115,6 +115,23 @@ export function SortableList<T>(props: IProps<T>): React.ReactElement {
     const [dragSpacing, setDragSpacing] = React.useState<React.CSSProperties | null>(null);
     const [settling, setSettling] = React.useState(false);
 
+    // The library cancels a drag on Escape but lets the key event carry on, so a dialog the list sits in would
+    // close too. While dragging, Escape stops at the window. The library listens on the window as well, so it still
+    // gets the key. Registered on mount, so it runs before the library's listener and still sees the drag in progress.
+    const draggingRef = React.useRef(false);
+
+    React.useEffect(() => {
+        const stopEscapeDuringDrag = (event: KeyboardEvent) => {
+            if (draggingRef.current && event.key === 'Escape') {
+                event.stopPropagation();
+            }
+        };
+
+        window.addEventListener('keydown', stopEscapeDuringDrag, true);
+
+        return () => window.removeEventListener('keydown', stopEscapeDuringDrag, true);
+    }, []);
+
     const handleBeforeCapture = () => {
         if (listRef.current == null) {
             return;
@@ -136,6 +153,8 @@ export function SortableList<T>(props: IProps<T>): React.ReactElement {
     const isDragDisabled = (item: T, index: number) => disabled || props.isItemDisabled?.(item, index) === true;
 
     const handleDragStart = (start: DragStart, provided: ResponderProvided) => {
+        draggingRef.current = true;
+
         if (messages.lifted != null) {
             provided.announce(messages.lifted(start.source.index + 1, total));
         }
@@ -154,6 +173,8 @@ export function SortableList<T>(props: IProps<T>): React.ReactElement {
     };
 
     const handleDragEnd = (result: DropResult, provided: ResponderProvided) => {
+        draggingRef.current = false;
+
         if (dragSpacing != null) {
             setDragSpacing(null);
             setSettling(true);
