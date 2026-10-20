@@ -1,0 +1,46 @@
+// SortableList. The block is `reorderable-list` because Planning styles `.sortable-list` globally.
+
+// The drag handle: the item itself, or an element inside it.
+.reorderable-list__item:not(.reorderable-list__item--drag-disabled)[data-rfd-drag-handle-draggable-id],
+.reorderable-list__item:not(.reorderable-list__item--drag-disabled) [data-rfd-drag-handle-draggable-id] {
+    cursor: grab;
+
+    &:focus-visible {
+        outline: var(--sortable-list-handle-outline-focus);
+        outline-offset: var(--sortable-list-handle-outline-offset-focus);
+    }
+}
+
+.reorderable-list__item {
+    &.reorderable-list__item--dragging {
+        box-shadow: var(--sortable-list-item-shadow-dragging);
+        cursor: grabbing;
+        list-style: none;
+    }
+}
+
+// Set while dragging when the list has a gap. The custom properties hold the list's measured gap and end margin.
+// Items transition only their transform meanwhile, and nothing until the margins are back to 0.
+.reorderable-list {
+    &.reorderable-list--gap-as-margin {
+        gap: 0;
+    }
+    &.reorderable-list--gap-as-margin > .reorderable-list__item {
+        transition: var(--sortable-list-item-transition-dragging);
+    }
+    &.reorderable-list--settling > .reorderable-list__item {
+        transition: none;
+    }
+    &.reorderable-list--gap-as-margin.reorderable-list--vertical {
+        margin-block-end: calc(var(--reorderable-list-drag-margin-end) - var(--reorderable-list-drag-gap));
+    }
+    &.reorderable-list--gap-as-margin.reorderable-list--vertical > .reorderable-list__item {
+        margin-block-end: var(--reorderable-list-drag-gap);
+    }
+    &.reorderable-list--gap-as-margin.reorderable-list--horizontal {
+        margin-inline-end: calc(var(--reorderable-list-drag-margin-end) - var(--reorderable-list-drag-gap));
+    }
+    &.reorderable-list--gap-as-margin.reorderable-list--horizontal > .reorderable-list__item {
+        margin-inline-end: var(--reorderable-list-drag-gap);
+    }
+}

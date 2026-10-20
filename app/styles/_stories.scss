@@ -109,3 +109,45 @@
     inline-size: 100%;
     max-inline-size: var(--width-container-lg);
 }
+
+// ── SortableList stories ─────────────────────────────────────────────────────
+
+.sortable-list-story {
+    inline-size: 360px;
+}
+
+.sortable-list-story__scroll-area {
+    block-size: calc(50 * var(--base-increment));
+    padding: var(--space-2);
+}
+
+.sortable-list-story__chips {
+    display: flex;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.sortable-list-story__chip {
+    margin-inline-end: var(--space-1);
+    padding-block: var(--space-0-5);
+    padding-inline: var(--space-1-5);
+    border: 1px solid var(--color-line-medium);
+}
+
+.sortable-list-story__row {
+    display: flex;
+    align-items: center;
+    gap: var(--gap-1);
+    padding: var(--space-1);
+    border-block-end: 1px solid var(--color-line-light);
+}
+
+.sortable-list-story__transformed {
+    transform: translateX(var(--space-2));
+}
+
+.sortable-list-story__log {
+    list-style: none;
+    margin: 0;
+}

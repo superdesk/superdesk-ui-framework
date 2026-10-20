@@ -51,7 +51,8 @@ class BoxedListActions extends React.PureComponent<IPropsActions> {
     }
 }
 
-interface IPropsItem {
+// Unknown props go to the `<li>`, and a ref points at it.
+interface IPropsItem extends Omit<React.HTMLAttributes<HTMLLIElement>, 'onClick'> {
     media?: React.ReactNode;
     footer?: React.ReactNode;
     actions?: React.ReactNode;
@@ -67,10 +68,14 @@ interface IPropsItem {
     onClick?(): void;
 }
 
-class BoxedListItem extends React.PureComponent<IPropsItem> {
+interface IPropsItemBase extends IPropsItem {
+    innerRef: React.Ref<HTMLLIElement>;
+}
+
+class BoxedListItemBase extends React.PureComponent<IPropsItemBase> {
     private actionsRef: BoxedListActions | null;
 
-    constructor(props: IPropsItem) {
+    constructor(props: IPropsItemBase) {
         super(props);
 
         this.actionsRef = null;
@@ -86,32 +91,55 @@ class BoxedListItem extends React.PureComponent<IPropsItem> {
     }
 
     render() {
-        let classes = classNames('boxed-list__item', {
-            'boxed-list__item--comfortable': this.props.density === undefined,
-            [`boxed-list__item--${this.props.density}`]: this.props.density || this.props.density !== undefined,
-            'boxed-list__item--clickable': this.props.clickable === true,
-            'boxed-list__item--selected': this.props.selected,
-            'boxed-list__item--unread': this.props.unread,
-            'boxed-list__item--colored-bg': this.props.coloredBg,
-            [`boxed-list__item--${this.props.type}`]: this.props.type || this.props.type !== undefined,
-            [`boxed-list__item--align-${this.props.alignVertical}`]: this.props.alignVertical,
-        });
+        const {
+            media,
+            footer,
+            actions,
+            children,
+            density,
+            type,
+            clickable,
+            alignVertical,
+            slideInActions,
+            coloredBg,
+            selected,
+            unread,
+            onClick,
+            innerRef,
+            className,
+            ...rest
+        } = this.props;
+
+        let classes = classNames(
+            'boxed-list__item',
+            {
+                'boxed-list__item--comfortable': density === undefined,
+                [`boxed-list__item--${density}`]: density || density !== undefined,
+                'boxed-list__item--clickable': clickable === true,
+                'boxed-list__item--selected': selected,
+                'boxed-list__item--unread': unread,
+                'boxed-list__item--colored-bg': coloredBg,
+                [`boxed-list__item--${type}`]: type || type !== undefined,
+                [`boxed-list__item--align-${alignVertical}`]: alignVertical,
+            },
+            className,
+        );
         return (
-            <li className={classes} onClick={this.handleClick}>
-                {this.props.media && <BoxedListMedia>{this.props.media}</BoxedListMedia>}
+            <li {...rest} ref={innerRef} className={classes} onClick={this.handleClick}>
+                {media && <BoxedListMedia>{media}</BoxedListMedia>}
 
-                <BoxedListContent>{this.props.children}</BoxedListContent>
+                <BoxedListContent>{children}</BoxedListContent>
 
-                {this.props.footer && <BoxedListFooter>{this.props.footer}</BoxedListFooter>}
+                {footer && <BoxedListFooter>{footer}</BoxedListFooter>}
 
-                {this.props.actions && (
+                {actions && (
                     <BoxedListActions
-                        slideIn={this.props.slideInActions}
+                        slideIn={slideInActions}
                         ref={(ref) => {
                             this.actionsRef = ref;
                         }}
                     >
-                        {this.props.actions}
+                        {actions}
                     </BoxedListActions>
                 )}
             </li>
@@ -119,29 +147,36 @@ class BoxedListItem extends React.PureComponent<IPropsItem> {
     }
 }
 
-interface IProps {
+const BoxedListItem = React.forwardRef<HTMLLIElement, IPropsItem>((props, ref) => (
+    <BoxedListItemBase {...props} innerRef={ref} />
+));
+
+BoxedListItem.displayName = 'BoxedListItem';
+
+// Unknown props go to the `<ul>`, and a ref points at it.
+interface IProps extends React.HTMLAttributes<HTMLUListElement> {
     children?: React.ReactNode;
     density?: 'compact' | 'comfortable'; // defaults to 'compact'
     className?: string;
     style?: React.CSSProperties;
 }
 
-class BoxedList extends React.PureComponent<IProps> {
-    render() {
-        let classes = classNames(
-            'boxed-list',
-            {
-                'boxed-list--compact': this.props.density === undefined,
-                [`boxed-list--${this.props.density}`]: this.props.density || this.props.density !== undefined,
-            },
-            this.props.className,
-        );
-        return (
-            <ul className={classes} style={this.props.style}>
-                {this.props.children}
-            </ul>
-        );
-    }
-}
+const BoxedList = React.forwardRef<HTMLUListElement, IProps>(({children, density, className, ...rest}, ref) => {
+    let classes = classNames(
+        'boxed-list',
+        {
+            'boxed-list--compact': density === undefined,
+            [`boxed-list--${density}`]: density || density !== undefined,
+        },
+        className,
+    );
+    return (
+        <ul {...rest} ref={ref} className={classes}>
+            {children}
+        </ul>
+    );
+});
+
+BoxedList.displayName = 'BoxedList';
 
 export {BoxedList, BoxedListItem, BoxedListContentRow, BoxedListActions, BoxedListFooter};

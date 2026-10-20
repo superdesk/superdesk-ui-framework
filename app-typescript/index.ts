@@ -147,6 +147,16 @@ export {Spacer, SpacerBlock} from '@sourcefabric/common';
 export {ResizeObserverComponent} from './components/ResizeObserverComponent';
 export {DragHandleDots} from './components/DragHandleDots';
 export {DragHandle} from './components/DragHandle';
+export {SortableList} from './components/SortableList/SortableList';
+export type {
+    ISortableItemProps,
+    ISortableHandleProps,
+    ISortableItemRenderProps,
+    ISortableListProps,
+    ISortableListRenderProps,
+    ISortableListChange,
+    ISortableListMessages,
+} from './components/SortableList/SortableList';
 export {CalendarWeekDayItem, WeeklyCalendarGrid, WeeklyCalendarGridItem} from './components/Lists/CalendarWeekDayItem';
 export {getTextColor} from './helpers';
 export {setupLocalization} from './localization';

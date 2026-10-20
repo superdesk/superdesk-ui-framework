@@ -1,0 +1,16 @@
+// Sortable list component tokens
+// Source: app/styles/_sortable-list.scss
+
+:root,
+[data-theme="dark-ui"],
+.dark-ui {
+    // Item while it is being dragged.
+    --sortable-list-item-shadow-dragging: var(--shadow-z3);
+
+    // Items making room for the dragged item.
+    --sortable-list-item-transition-dragging: transform var(--duration-medium) var(--easing-standard);
+
+    // Keyboard focus on a drag handle.
+    --sortable-list-handle-outline-focus: 2px solid var(--color-interactive-highlight);
+    --sortable-list-handle-outline-offset-focus: 1px;
+}
