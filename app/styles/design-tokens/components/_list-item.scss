@@ -1,0 +1,9 @@
+// List item component tokens
+// Source: app/styles/components/_list-item.scss
+
+:root,
+[data-theme="dark-ui"],
+.dark-ui {
+    // Item corners. Items in a list group without space between them sit flush and are square.
+    --list-item-radius: var(--radius-sm);
+}

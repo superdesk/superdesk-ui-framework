@@ -16,6 +16,7 @@ $sd-ListItem-column-border: var(--color-line-x-light);
     transition: background-color 0.2s linear;
     flex-shrink: 0;
     color: var(--color-text-default);
+    border-radius: var(--list-item-radius);
 
     &:hover {
         background-color: var(--color-item-bg-hover);
@@ -49,7 +50,7 @@ $sd-ListItem-column-border: var(--color-line-x-light);
             background-position: center center;
             background-size: 45px;
             background-color: var(--color-item-overlay-actioning);
-            border-radius: var(--radius-sm);
+            border-radius: inherit;
         }
     }
 
@@ -129,6 +130,7 @@ $sd-ListItem-column-border: var(--color-line-x-light);
     flex-grow: 0;
     flex-shrink: 0;
     background: transparent;
+    border-radius: var(--list-item-radius) 0 0 var(--list-item-radius);
 }
 
 .sd-list-item__border--locked, .sd-list-item__border--error {
@@ -627,14 +629,8 @@ $sd-ListItem-column-border: var(--color-line-x-light);
     gap: var(--gap--small);
 
     .sd-list-item {
-        border-radius: var(--radius-sm);
-
         + .sd-list-item {
             border-block-start: none;
-        }
-
-        .sd-list-item__border {
-            border-radius: var(--radius-sm) 0 0 var(--radius-sm);
         }
     }
 
@@ -645,12 +641,12 @@ $sd-ListItem-column-border: var(--color-line-x-light);
     }
 }
 
-// A dragged SortableList item is rendered in the body, outside its list group, so it gets the rounded corners here.
-.reorderable-list__item--dragging .sd-list-item {
-    border-radius: var(--radius-sm);
+// Items in a group without space between them sit flush, so they are square.
+.sd-list-item-group:not(.sd-list-item-group--space-between-items) .sd-list-item {
+    border-radius: 0;
 
     .sd-list-item__border {
-        border-radius: var(--radius-sm) 0 0 var(--radius-sm);
+        border-radius: 0;
     }
 }
 
