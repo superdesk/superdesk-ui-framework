@@ -23,6 +23,7 @@
 .reorderable-list__item {
     &.reorderable-list__item--dragging {
         box-shadow: var(--sortable-list-item-shadow-dragging);
+        border-radius: var(--sortable-list-item-radius-dragging);
         cursor: grabbing;
         list-style: none;
     }

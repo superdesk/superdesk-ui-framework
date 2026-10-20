@@ -6,6 +6,7 @@
 .dark-ui {
     // Item while it is being dragged.
     --sortable-list-item-shadow-dragging: var(--shadow-z3);
+    --sortable-list-item-radius-dragging: var(--radius-sm);
 
     // Items making room for the dragged item.
     --sortable-list-item-transition-dragging: transform var(--duration-medium) var(--easing-standard);

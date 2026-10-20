@@ -645,6 +645,15 @@ $sd-ListItem-column-border: var(--color-line-x-light);
     }
 }
 
+// A dragged SortableList item is rendered in the body, outside its list group, so it gets the rounded corners here.
+.reorderable-list__item--dragging .sd-list-item {
+    border-radius: var(--radius-sm);
+
+    .sd-list-item__border {
+        border-radius: var(--radius-sm) 0 0 var(--radius-sm);
+    }
+}
+
 .sd-list-item-group--margin {
     margin: 2rem;
 }
