@@ -2,6 +2,7 @@
 // Source: app/styles/_simple-list.scss
 
 :root,
+[data-theme="light-ui"],
 [data-theme="dark-ui"],
 .dark-ui {
     // Space below the list, removed by `paddingBottom={false}`.

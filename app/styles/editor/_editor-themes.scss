@@ -5,6 +5,7 @@
 // EDITOR Themes
 
 :root,
+[data-theme="light-ui"],
 [data-theme="dark-ui"] {
 	--sd-editor-colour__main-bg: var(--color-surface-base);
 	--sd-editor-colour__main-border: var(--color-line-medium);

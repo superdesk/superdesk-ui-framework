@@ -19,6 +19,7 @@
 // has to be re-declared at each scope for the surface tokens to re-resolve.
 
 :root,
+[data-theme="light-ui"],
 [data-theme="dark-ui"],
 .dark-ui {
     --panel-color-bg-base: var(--color-surface-base);

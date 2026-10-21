@@ -40,6 +40,7 @@
 // themed subtree rather than inheriting the root's resolved value.
 
 :root,
+[data-theme="light-ui"],
 [data-theme="dark-ui"],
 .dark-ui {
     // The two variants carry a full state set each. Nothing is shared between

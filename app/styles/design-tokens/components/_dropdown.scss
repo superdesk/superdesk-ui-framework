@@ -3,6 +3,7 @@
 // toggle opens is tokenised in _menu.scss.
 
 :root,
+[data-theme="light-ui"],
 [data-theme="dark-ui"],
 .dark-ui {
     // --- Caret ---

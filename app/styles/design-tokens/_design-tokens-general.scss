@@ -5,6 +5,18 @@
     // now live in primitives/_dimensions.scss.
     // Form element heights now live in semantic/_semantic-sizing.scss.
 
+    // MOTION
+    --duration-fast: 150ms;
+    --duration-medium: 200ms;
+    --easing-standard: cubic-bezier(0.4, 0, 0.2, 1);
+
+    // TRANSITIONS
+    --transition__menu-item: background-color ease 0.1s
+}
+
+
+:root,
+[data-theme="light-ui"] {
     // SHADOW
     --shadow-z1: 0 0 0 1px var(--sd-shadow-outline), 0 1px 3px hsla(0, 0%, 0%, 0.16), 0 0 1px hsla(0, 0%, 0%, 0.1);
     --shadow-z2: 0 0 0 1px var(--sd-shadow-outline), 0 1px 4px hsla(0, 0%, 0%, 0.16), 0 2px 6px hsla(0, 0%, 0%, 0.12), 0 0 1px hsla(0, 0%, 0%, 0.1);
@@ -18,18 +30,6 @@
     --drop-shadow-z4: drop-shadow(0 0 0 var(--sd-shadow-outline)) drop-shadow(0 2px 10px hsla(0, 0%, 0%, 0.24)) drop-shadow(0 6px 16px hsla(0, 0%, 0%, 0.32)) drop-shadow(0 0 1px hsla(0, 0%, 0%, 0.1));
     --drop-shadow-none: drop-shadow(0 0 0 transparent);
 
-    // MOTION
-    --duration-fast: 150ms;
-    --duration-medium: 200ms;
-    --easing-standard: cubic-bezier(0.4, 0, 0.2, 1);
-
-    // TRANSITIONS
-    --transition__menu-item: background-color ease 0.1s
-}
-
-
-:root,
-[data-theme="light-ui"] {
     --sd-shadow-outline: hsla(0, 0%, 0%, 0);
     --sd-shadow-outline--2: hsl(214, 13%, 0%, 0.06);
     --sd-shadow__dropdown: 0 0 0 1px var(--sd-shadow-outline), 0 2px 10px hsla(0, 0%, 0%, 0.4), 0 3px 1px -2px hsla(0, 0%, 0%, 0.1);

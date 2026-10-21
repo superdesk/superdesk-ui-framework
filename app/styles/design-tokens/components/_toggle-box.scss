@@ -2,6 +2,7 @@
 // Source: app/styles/_toggle-box.scss
 
 :root,
+[data-theme="light-ui"],
 [data-theme="dark-ui"],
 .dark-ui {
     // Chevron of `.toggle-box--circle` (`circledChevron` prop).

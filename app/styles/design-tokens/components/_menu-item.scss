@@ -14,6 +14,7 @@
 // The surface the row sits on is tokenised in _menu.scss.
 
 :root,
+[data-theme="light-ui"],
 [data-theme="dark-ui"],
 .dark-ui {
     // Metrics

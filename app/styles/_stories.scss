@@ -110,6 +110,15 @@
     max-inline-size: var(--width-container-lg);
 }
 
+// ── Theme scopes story ───────────────────────────────────────────────────────
+
+.theme-scopes-story {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(36rem, 1fr));
+    align-items: start;
+    gap: var(--gap-4);
+}
+
 // ── SortableList stories ─────────────────────────────────────────────────────
 
 .sortable-list-story {

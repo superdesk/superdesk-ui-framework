@@ -19,7 +19,10 @@
 
     // Header label
     --top-menu-header-color-text:            var(--buoyant-grey-300);
-    
+}
+
+:root,
+[data-theme="light-ui"] {
     // Desk selector dropdown colors
     --top-menu-workspace-select-color-bg-desk: var(--color-interactive-default);
     --top-menu-workspace-select-color-bg-custom: var(--color-highlight-default);

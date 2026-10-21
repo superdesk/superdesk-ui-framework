@@ -2,6 +2,7 @@
 // Source: app/styles/_sortable-list.scss
 
 :root,
+[data-theme="light-ui"],
 [data-theme="dark-ui"],
 .dark-ui {
     // Item while it is being dragged.

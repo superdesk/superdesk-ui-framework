@@ -1,7 +1,8 @@
-:root {
+:root,
+[data-theme="light-ui"] {
     // SURFACE (backgrounds etc.)
     // ----------------------------------------------------------------------------
-    --color-surface-base: var(--buoyant-grey-000);  
+    --color-surface-base: var(--buoyant-grey-000);
     // sits below base; main content pages
     --color-surface-sunken: var(--buoyant-grey-050);
     --color-surface-muted: var(--buoyant-grey-050);

@@ -2,6 +2,7 @@
 // Source: app/styles/components/_list-item.scss
 
 :root,
+[data-theme="light-ui"],
 [data-theme="dark-ui"],
 .dark-ui {
     // Item corners. Items in a list group without space between them sit flush and are square.

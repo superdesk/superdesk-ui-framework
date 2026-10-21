@@ -15,6 +15,7 @@
 }
 
 :root,
+[data-theme="light-ui"],
 [data-theme="dark-ui"],
 .dark-ui {
     --card-color-bg: var(--color-item-bg-default);
