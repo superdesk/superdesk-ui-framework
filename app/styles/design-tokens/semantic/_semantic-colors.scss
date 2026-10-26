@@ -1,5 +1,8 @@
 :root,
 [data-theme="light-ui"] {
+    // native controls and scrollbars
+    color-scheme: light;
+
     // SURFACE (backgrounds etc.)
     // ----------------------------------------------------------------------------
     --color-surface-base: var(--buoyant-grey-000);
@@ -126,6 +129,9 @@
 }
 
 [data-theme="dark-ui"] {
+    // native controls and scrollbars
+    color-scheme: dark;
+
     // SURFACE (backgrounds etc.)
     // ----------------------------------------------------------------------------
     --color-surface-base: var(--buoyant-grey-900);
