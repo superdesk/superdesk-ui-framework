@@ -1,21 +1,15 @@
 @use "../variables/colors";
 @use "../variables/dimensions";
 
-$sd-toast-height: 4rem !default;
 $sd-toast-min-width: 32rem !default;
 $sd-toast-max-width: 56rem !default;
-$sd-toast-margin: 2rem !default;
 
-$sd-toast-position-top: 5.6rem;
 $sd-toast-z-index: 9999;
 
 $sd-toast-colour-bg:   var(--color-surface-base);
 $sd-toast-colour-text: colors.$sd-text-light;
-$sd-toast-shadow: var(--sd-shadow__toast);
 
 $toast-palette: colors.$sd-basic-palette;
-$sd-toast-position-top: 5.6rem;
-$sd-toast-z-index: 9999;
 
 $toast-sizes: (
     fixed-s: 32rem,
@@ -32,23 +26,23 @@ $toast-sizes: (
     inset-inline-end: 0;
     inset-inline-start: 0;
     z-index: $sd-toast-z-index;
-    overflow: hidden;
-    padding: 0 20px 20px;
+    padding-inline: 20px;
+    padding-block-end: var(--space-1-5);
     pointer-events: none;
 
     &.sd-toast__container--top {
-        inset-block-start: $sd-toast-position-top;
+        inset-block-start: var(--nav-height);
         inset-block-end: auto;
     }
 
     &.sd-toast__container--top-left {
-        inset-block-start: $sd-toast-position-top;
+        inset-block-start: var(--nav-height);
         inset-block-end: auto;
         align-items: flex-start;
     }
 
     &.sd-toast__container--top-right {
-        inset-block-start: $sd-toast-position-top;
+        inset-block-start: var(--nav-height);
         inset-block-end: auto;
         align-items: flex-end;
     }
@@ -74,24 +68,94 @@ $toast-sizes: (
     }
 }
 
+// Holds one toast in the stack. Its row grows from 0 to the toast's height, so the
+// toasts around it slide over instead of jumping.
+.toast-slot {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows var(--duration-medium) var(--easing-standard);
+
+    &.toast-slot--opening,
+    &.toast-slot--open {
+        grid-template-rows: 1fr;
+    }
+
+    // Collapse once the toast has faded out.
+    &.toast-slot--exiting {
+        transition-delay: var(--duration-fast);
+    }
+}
+
+// Hides the toast beyond the edge it slides in behind, and leaves room on the other
+// sides so the shadow moves and fades with the toast.
+.toast-slot__inner {
+    display: flow-root;
+    min-block-size: 0;
+    clip-path: inset(0 calc(-1 * var(--space-3)) calc(-1 * var(--space-3)));
+}
+
+.toast-slot .sd-toast {
+    transition-property: opacity, transform;
+    transition-duration: var(--duration-medium);
+    transition-timing-function: var(--easing-standard);
+}
+
+// Top stacks open downwards. Starting the toast a full slot above its place makes it
+// slide down in step with the opening space.
+.toast-slot--entering .sd-toast {
+    opacity: 0;
+    transform: translateY(calc(-100% - var(--space-1-5)));
+}
+
+.toast-slot--exiting .sd-toast {
+    opacity: 0;
+    transition-duration: var(--duration-fast);
+}
+
+// Bottom stacks open upwards, which already carries the toast up into place. The gap
+// sits below each toast, clear of the clipped bottom edge.
+.sd-toast__container--bottom,
+.sd-toast__container--bottom-left,
+.sd-toast__container--bottom-right {
+    padding-block-end: 0;
+
+    .toast-slot__inner {
+        clip-path: inset(calc(-1 * var(--space-3)) calc(-1 * var(--space-3)) 0);
+    }
+
+    .sd-toast {
+        margin-block: 0 var(--space-1-5);
+    }
+
+    .toast-slot--entering .sd-toast {
+        transform: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .toast-slot,
+    .toast-slot .sd-toast {
+        transition: none;
+    }
+
+    .toast-slot__inner {
+        clip-path: none;
+    }
+}
+
 .sd-toast {
     padding: var(--space-1-5);
 	display: flex;
 	align-items: flex-start;
 	position: relative!important;
-    margin: 2rem 0 0;
+    margin-block-start: var(--space-1-5);
     border-radius: var(--radius-xl);
     overflow: hidden;
-	box-shadow: $sd-toast-shadow;
+	box-shadow: var(--toast-shadow);
 	background-color: $sd-toast-colour-bg;
 	min-width: $sd-toast-min-width;
     max-width: $sd-toast-max-width;
     pointer-events: all;
-
-    &.sd-toast--appear ~ .sd-toast,
-    &.sd-toast--enter ~ .sd-toast {
-        transform: translateY(-40px);
-    }
 
     .sd-toast__icon {
         [class^="icon-"],
@@ -100,18 +164,6 @@ $toast-sizes: (
             display: block;
             margin: 0.6rem 0.4rem 0.6rem 0.6rem;
         }
-    }
-
-    &.sd-toast--exit ~ .sd-toast {
-        transform: translateY(0);
-    }
-
-    &.sd-toast--exit-active ~ .sd-toast {
-        transform: translateY(-40px);
-        transition-property: transform;
-        transition-duration: .1s;
-        transition-timing-function: cubic-bezier(.4, 1, .75, .9);
-        transition-delay: 50ms;
     }
 
     @each $name, $color in $toast-palette {
@@ -136,37 +188,6 @@ $toast-sizes: (
             width: $size;
         }
     }
-}
-
-.sd-toast--appear,
-.sd-toast--enter {
-    transform: translateY(-40px); 
-    height: 0px;  
-}
-
-.sd-toast--appear-active,
-.sd-toast--enter-active {
-    transform: translateY(0);
-    transition-property: transform, height;
-    transition-duration:.3s;
-    transition-timing-function: cubic-bezier(.54, 1.12, .38, 1.11);
-    transition-delay: 0;
-    -webkit-transition-delay: 0;
-}
-
-.sd-toast--exit {
-    opacity: 1;
-    -webkit-filter: blur(0);
-    filter: blur(0);
-}
-
-.sd-toast--exit-active {
-    opacity: 0;
-    filter: blur(10px);
-    transition-property: opacity, filter;
-    transition-duration: .3s;
-    transition-timing-function: cubic-bezier(.4, 1, .75, .9);
-    transition-delay: 0;
 }
 
 .sd-toast__message {
@@ -216,12 +237,4 @@ $toast-sizes: (
 .sd-toast__avatar {
     flex: 0 0 auto;
     margin: 0.6rem 0.4rem 0.6rem 0.6rem;
-}
-
-.sd-toast__container--bottom .sd-toast, .sd-toast__container--bottom-left .sd-toast, .sd-toast__container--bottom-right .sd-toast {
-    &.sd-toast--enter:not(.sd-toast--enter-active),
-    &.sd-toast--enter:not(.sd-toast--enter-active) ~ .sd-toast,
-    &.sd-toast--leave-active ~ .sd-toast {
-        transform: translateY($sd-toast-margin + $sd-toast-height);
-    }
 }
