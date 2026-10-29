@@ -97,15 +97,16 @@ export const Playground: Story = {
 // 2. Default size
 export const Default = {
     render: () => (
-        <div className="d-flex flex-row items-center gap-2">
+        <>
             <IconButton icon="close-small" disabled ariaValue="Close (disabled)" onClick={noop} />
             <IconButton icon="plus-large" ariaValue="Add" onClick={noop} />
             <IconButton icon="dots-vertical" ariaValue="More options" onClick={noop} />
             <IconButton icon="trash" ariaValue="Move to trash" onClick={noop} />
             <IconButton icon="close-small" ariaValue="Close" onClick={noop} />
-        </div>
+        </>
     ),
     parameters: {
+        storyWrapper: 'd-flex flex-row items-center gap-2',
         controls: {disable: true},
         docs: {
             description: {
@@ -119,14 +120,15 @@ export const Default = {
 export const Sizes = {
     name: 'Sizes',
     render: () => (
-        <div className="d-flex flex-row items-center gap-2">
+        <>
             <IconButton style="outline" size="small" icon="plus-large" ariaValue="Add (small)" onClick={noop} />
             <IconButton style="outline" size="medium" icon="plus-large" ariaValue="Add (medium)" onClick={noop} />
             <IconButton style="outline" size="large" icon="plus-large" ariaValue="Add (large)" onClick={noop} />
             <IconButton style="outline" size="x-large" icon="plus-large" ariaValue="Add (x-large)" onClick={noop} />
-        </div>
+        </>
     ),
     parameters: {
+        storyWrapper: 'd-flex flex-row items-center gap-2',
         controls: {disable: true},
         docs: {
             description: {
@@ -140,15 +142,21 @@ export const Sizes = {
 export const XLargeOutline = {
     name: 'X-Large Outline',
     render: () => (
-        <div className="radius-md sd-panel-bg--000 shadow--z2 p-3">
-            <ButtonGroup align="center" spaces="loose">
-                <IconButton style="outline" size="x-large" icon="pencil" ariaValue="Edit" onClick={noop} />
-                <IconButton style="outline" disabled size="x-large" icon="switches" ariaValue="Filters (disabled)" onClick={noop} />
-                <IconButton style="outline" size="x-large" icon="crop" ariaValue="Crop" onClick={noop} />
-            </ButtonGroup>
-        </div>
+        <ButtonGroup align="center" spaces="loose">
+            <IconButton style="outline" size="x-large" icon="pencil" ariaValue="Edit" onClick={noop} />
+            <IconButton
+                style="outline"
+                disabled
+                size="x-large"
+                icon="switches"
+                ariaValue="Filters (disabled)"
+                onClick={noop}
+            />
+            <IconButton style="outline" size="x-large" icon="crop" ariaValue="Crop" onClick={noop} />
+        </ButtonGroup>
     ),
     parameters: {
+        storyWrapper: 'radius-md sd-panel-bg--000 shadow--z2 p-3',
         controls: {disable: true},
         docs: {
             description: {
@@ -162,20 +170,20 @@ export const XLargeOutline = {
 export const WithIconV2 = {
     name: 'With IconV2',
     render: () => (
-        <div className="d-flex items-center gap-2">
+        <>
             <IconButton iconV2="calendar-1" disabled ariaValue="Cancel (disabled)" onClick={noop} />
             <IconButton iconV2="plus" ariaValue="Add" onClick={noop} />
             <IconButton iconV2="ellipsis-vertical" ariaValue="More options" onClick={noop} />
             <IconButton iconV2="trash-2" ariaValue="Move to trash" onClick={noop} />
             <IconButton iconV2="pencil" ariaValue="Edit" onClick={noop} />
-        </div>
+        </>
     ),
     parameters: {
+        storyWrapper: 'd-flex items-center gap-2',
         controls: {disable: true},
         docs: {
             description: {
-                story:
-                    'The same buttons rendered with `iconV2` instead of `icon`. Sizing, colour and states are identical to the legacy icon-font version.',
+                story: 'The same buttons rendered with `iconV2` instead of `icon`. Sizing, colour and states are identical to the legacy icon-font version.',
             },
         },
     },
@@ -185,17 +193,21 @@ export const WithIconV2 = {
 export const XLargeOutlineWhite = {
     name: 'X-Large Outline White',
     render: () => (
-        <div className="radius-md p-3"
-            style={{background: 'var(--color-surface-dark)'}}
-        >
-            <ButtonGroup align="center" spaces="loose">
-                <IconButton style="outlineWhite" size="x-large" icon="pencil" ariaValue="Edit metadata" onClick={noop} />
-                <IconButton style="outlineWhite" disabled size="x-large" icon="switches" ariaValue="Edit image (disabled)" onClick={noop} />
-                <IconButton style="outlineWhite" size="x-large" icon="crop" ariaValue="Edit crops" onClick={noop} />
-            </ButtonGroup>
-        </div>
+        <ButtonGroup align="center" spaces="loose">
+            <IconButton style="outlineWhite" size="x-large" icon="pencil" ariaValue="Edit metadata" onClick={noop} />
+            <IconButton
+                style="outlineWhite"
+                disabled
+                size="x-large"
+                icon="switches"
+                ariaValue="Edit image (disabled)"
+                onClick={noop}
+            />
+            <IconButton style="outlineWhite" size="x-large" icon="crop" ariaValue="Edit crops" onClick={noop} />
+        </ButtonGroup>
     ),
     parameters: {
+        storyWrapper: 'radius-md p-3 sd-stories-backdrop-dark',
         controls: {disable: true},
         docs: {
             description: {

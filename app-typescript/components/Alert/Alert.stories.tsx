@@ -92,7 +92,7 @@ export const Playground: Story = {
 // 2. Hollow
 export const Hollow = {
     render: () => (
-        <div style={{display: 'flex', flexDirection: 'column', width: '560px'}}>
+        <>
             <Alert style="hollow" size="normal" restoreIcon="info">
                 No type — default neutral alert.
             </Alert>
@@ -111,9 +111,10 @@ export const Hollow = {
             <Alert style="hollow" size="normal" type="highlight" restoreIcon="info">
                 Highlight — notable information.
             </Alert>
-        </div>
+        </>
     ),
     parameters: {
+        storyWrapper: 'sd-stories-w-lg d-flex flex-col',
         controls: {disable: true},
         docs: {
             description: {
@@ -126,7 +127,7 @@ export const Hollow = {
 // 3. Filled
 export const Filled = {
     render: () => (
-        <div style={{display: 'flex', flexDirection: 'column', width: '560px'}}>
+        <>
             <Alert icon="exclamation-sign" style="filled" size="normal" restoreIcon="info">
                 No type — default filled.
             </Alert>
@@ -145,9 +146,10 @@ export const Filled = {
             <Alert style="filled" size="normal" type="highlight" restoreIcon="info" margin="none">
                 Highlight filled.
             </Alert>
-        </div>
+        </>
     ),
     parameters: {
+        storyWrapper: 'sd-stories-w-lg d-flex flex-col',
         controls: {disable: true},
         docs: {
             description: {
@@ -160,16 +162,17 @@ export const Filled = {
 // 4. Small
 export const Small = {
     render: () => (
-        <div style={{display: 'flex', flexDirection: 'column', width: '560px'}}>
+        <>
             <Alert icon="info-sign" style="hollow" size="small" type="primary" restoreIcon="info">
                 Small hollow — primary.
             </Alert>
             <Alert style="filled" size="small" type="highlight" restoreIcon="info" margin="none">
                 Small filled — highlight.
             </Alert>
-        </div>
+        </>
     ),
     parameters: {
+        storyWrapper: 'sd-stories-w-lg d-flex flex-col',
         controls: {disable: true},
         docs: {
             description: {

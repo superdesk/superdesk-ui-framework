@@ -32,8 +32,7 @@ const meta = {
         },
         color: {
             control: 'text',
-            description:
-                'Extended colour palette class name (e.g. `red--500`). Cannot be combined with `type`.',
+            description: 'Extended colour palette class name (e.g. `red--500`). Cannot be combined with `type`.',
         },
         hexColor: {
             control: 'color',
@@ -86,18 +85,15 @@ export const Playground: Story = {
 // 2. Sizing
 export const Sizing = {
     render: () => (
-        <div style={{display: 'flex', flexDirection: 'column', gap: '12px'}}>
-            <div style={{display: 'flex', gap: '8px', alignItems: 'center', flexWrap: 'wrap'}}>
-                <Label text="default label" />
-                <Label text="large label" size="large" />
-            </div>
-            <div style={{display: 'flex', gap: '8px', alignItems: 'center', flexWrap: 'wrap'}}>
-                <Label text="No text transform here" size="large" noTransform={true} type="primary" />
-                <Label text="No text transform" size="large" noTransform={true} type="success" />
-            </div>
-        </div>
+        <>
+            <Label text="default label" />
+            <Label text="large label" size="large" />
+            <Label text="No text transform here" size="large" noTransform={true} type="primary" />
+            <Label text="No text transform" size="large" noTransform={true} type="success" />
+        </>
     ),
     parameters: {
+        storyWrapper: 'sd-stories-flow',
         controls: {disable: true},
         docs: {
             description: {
@@ -110,16 +106,17 @@ export const Sizing = {
 // 3. Semantic colour types
 export const Types = {
     render: () => (
-        <div style={{display: 'flex', gap: '8px', flexWrap: 'wrap'}}>
+        <>
             <Label text="default label" />
             <Label text="primary label" type="primary" />
             <Label text="success label" type="success" />
             <Label text="warning label" type="warning" />
             <Label text="alert label" type="alert" />
             <Label text="highlight label" type="highlight" />
-        </div>
+        </>
     ),
     parameters: {
+        storyWrapper: 'sd-stories-flow',
         controls: {disable: true},
         docs: {
             description: {
@@ -132,28 +129,24 @@ export const Types = {
 // 4. Extended colour palette
 export const ExtendedColors = {
     render: () => (
-        <div style={{display: 'flex', flexDirection: 'column', gap: '8px'}}>
-            <div style={{display: 'flex', gap: '8px', flexWrap: 'wrap'}}>
-                <Label text="indigo--700" color="indigo--700" />
-                <Label text="pink--400" color="pink--400" />
-                <Label text="cyan--600" color="cyan--600" />
-                <Label text="light-green--700" color="light-green--700" />
-                <Label text="deep-orange--700" color="deep-orange--700" />
-                <Label text="lime--700" color="lime--700" />
-            </div>
-            <div style={{display: 'flex', gap: '8px', flexWrap: 'wrap'}}>
-                <Label text="Hex: #008773" hexColor="#008773" />
-                <Label text="Hex: #000FB5" hexColor="#000FB5" />
-                <Label text="Hex: #696B00" hexColor="#696B00" />
-            </div>
-        </div>
+        <>
+            <Label text="indigo--700" color="indigo--700" />
+            <Label text="pink--400" color="pink--400" />
+            <Label text="cyan--600" color="cyan--600" />
+            <Label text="light-green--700" color="light-green--700" />
+            <Label text="deep-orange--700" color="deep-orange--700" />
+            <Label text="lime--700" color="lime--700" />
+            <Label text="Hex: #008773" hexColor="#008773" />
+            <Label text="Hex: #000FB5" hexColor="#000FB5" />
+            <Label text="Hex: #696B00" hexColor="#696B00" />
+        </>
     ),
     parameters: {
+        storyWrapper: 'sd-stories-flow',
         controls: {disable: true},
         docs: {
             description: {
-                story:
-                    'Extended colour palette via the `color` prop, and fully custom colours via `hexColor`. `color` and `type` are mutually exclusive.',
+                story: 'Extended colour palette via the `color` prop, and fully custom colours via `hexColor`. `color` and `type` are mutually exclusive.',
             },
         },
     },
@@ -162,39 +155,32 @@ export const ExtendedColors = {
 // 5. Hollow style
 export const Hollow = {
     render: () => (
-        <div style={{display: 'flex', flexDirection: 'column', gap: '8px'}}>
-            <div style={{display: 'flex', gap: '8px', flexWrap: 'wrap'}}>
-                <Label text="default label" style="hollow" />
-                <Label text="primary label" type="primary" style="hollow" />
-                <Label text="success label" type="success" style="hollow" />
-                <Label text="warning label" type="warning" style="hollow" />
-                <Label text="alert label" type="alert" style="hollow" />
-                <Label text="highlight label" type="highlight" style="hollow" />
-            </div>
-            <div style={{display: 'flex', gap: '8px', flexWrap: 'wrap'}}>
-                <Label text="hollow large" size="large" style="hollow" />
-                <Label text="hollow large primary" size="large" type="primary" style="hollow" />
-                <Label
-                    text="Hollow, large & no transform"
-                    type="highlight"
-                    size="large"
-                    style="hollow"
-                    noTransform={true}
-                />
-            </div>
-            <div style={{display: 'flex', gap: '8px', flexWrap: 'wrap'}}>
-                <Label text="blue--800 label" style="hollow" color="blue--800" />
-                <Label text="purple--400 label" style="hollow" color="purple--400" />
-                <Label text="light-green--700 label" style="hollow" color="light-green--700" />
-            </div>
-            <div style={{display: 'flex', gap: '8px', flexWrap: 'wrap'}}>
-                <Label text="Hex: #008773" style="hollow" hexColor="#008773" />
-                <Label text="Hex: #000FB5" style="hollow" hexColor="#000FB5" />
-                <Label text="Hex: #696B00" style="hollow" hexColor="#696B00" />
-            </div>
-        </div>
+        <>
+            <Label text="default label" style="hollow" />
+            <Label text="primary label" type="primary" style="hollow" />
+            <Label text="success label" type="success" style="hollow" />
+            <Label text="warning label" type="warning" style="hollow" />
+            <Label text="alert label" type="alert" style="hollow" />
+            <Label text="highlight label" type="highlight" style="hollow" />
+            <Label text="hollow large" size="large" style="hollow" />
+            <Label text="hollow large primary" size="large" type="primary" style="hollow" />
+            <Label
+                text="Hollow, large & no transform"
+                type="highlight"
+                size="large"
+                style="hollow"
+                noTransform={true}
+            />
+            <Label text="blue--800 label" style="hollow" color="blue--800" />
+            <Label text="purple--400 label" style="hollow" color="purple--400" />
+            <Label text="light-green--700 label" style="hollow" color="light-green--700" />
+            <Label text="Hex: #008773" style="hollow" hexColor="#008773" />
+            <Label text="Hex: #000FB5" style="hollow" hexColor="#000FB5" />
+            <Label text="Hex: #696B00" style="hollow" hexColor="#696B00" />
+        </>
     ),
     parameters: {
+        storyWrapper: 'sd-stories-flow',
         controls: {disable: true},
         docs: {
             description: {
@@ -207,34 +193,29 @@ export const Hollow = {
 // 6. Translucent style
 export const Translucent = {
     render: () => (
-        <div style={{display: 'flex', flexDirection: 'column', gap: '8px'}}>
-            <div style={{display: 'flex', gap: '8px', flexWrap: 'wrap'}}>
-                <Label text="default label" style="translucent" />
-                <Label text="primary label" type="primary" style="translucent" />
-                <Label text="success label" type="success" style="translucent" />
-                <Label text="warning label" type="warning" style="translucent" />
-                <Label text="alert label" type="alert" style="translucent" />
-                <Label text="highlight label" type="highlight" style="translucent" />
-            </div>
-            <div style={{display: 'flex', gap: '8px', flexWrap: 'wrap'}}>
-                <Label text="Translucent large" size="large" style="translucent" />
-                <Label text="Translucent large primary" size="large" type="primary" style="translucent" />
-                <Label
-                    text="Translucent, large & no transform"
-                    type="highlight"
-                    size="large"
-                    style="translucent"
-                    noTransform={true}
-                />
-            </div>
-            <div style={{display: 'flex', gap: '8px', flexWrap: 'wrap'}}>
-                <Label text="Hex: #008773" style="translucent" hexColor="#008773" />
-                <Label text="Hex: #000FB5" style="translucent" hexColor="#000FB5" />
-                <Label text="Hex: #696B00" style="translucent" hexColor="#696B00" />
-            </div>
-        </div>
+        <>
+            <Label text="default label" style="translucent" />
+            <Label text="primary label" type="primary" style="translucent" />
+            <Label text="success label" type="success" style="translucent" />
+            <Label text="warning label" type="warning" style="translucent" />
+            <Label text="alert label" type="alert" style="translucent" />
+            <Label text="highlight label" type="highlight" style="translucent" />
+            <Label text="Translucent large" size="large" style="translucent" />
+            <Label text="Translucent large primary" size="large" type="primary" style="translucent" />
+            <Label
+                text="Translucent, large & no transform"
+                type="highlight"
+                size="large"
+                style="translucent"
+                noTransform={true}
+            />
+            <Label text="Hex: #008773" style="translucent" hexColor="#008773" />
+            <Label text="Hex: #000FB5" style="translucent" hexColor="#000FB5" />
+            <Label text="Hex: #696B00" style="translucent" hexColor="#696B00" />
+        </>
     ),
     parameters: {
+        storyWrapper: 'sd-stories-flow',
         controls: {disable: true},
         docs: {
             description: {
@@ -247,33 +228,27 @@ export const Translucent = {
 // 7. Clickable / link labels
 export const Clickable = {
     render: () => (
-        <div style={{display: 'flex', flexDirection: 'column', gap: '8px'}}>
-            <div style={{display: 'flex', gap: '8px', flexWrap: 'wrap'}}>
-                <Label text="default label" onClick={noop} />
-                <Label text="primary label" type="primary" onClick={noop} />
-                <Label text="success label" type="success" onClick={noop} />
-                <Label text="alert label" type="alert" onClick={noop} />
-            </div>
-            <div style={{display: 'flex', gap: '8px', flexWrap: 'wrap'}}>
-                <Label text="default label" style="hollow" onClick={noop} />
-                <Label text="primary label" type="primary" style="hollow" onClick={noop} />
-                <Label text="success label" type="success" style="hollow" onClick={noop} />
-                <Label text="alert label" type="alert" style="hollow" onClick={noop} />
-            </div>
-            <div style={{display: 'flex', gap: '8px', flexWrap: 'wrap'}}>
-                <Label text="default label" style="translucent" onClick={noop} />
-                <Label text="primary label" type="primary" style="translucent" onClick={noop} />
-                <Label text="success label" type="success" style="translucent" onClick={noop} />
-                <Label text="alert label" type="alert" style="translucent" onClick={noop} />
-            </div>
-        </div>
+        <>
+            <Label text="default label" onClick={noop} />
+            <Label text="primary label" type="primary" onClick={noop} />
+            <Label text="success label" type="success" onClick={noop} />
+            <Label text="alert label" type="alert" onClick={noop} />
+            <Label text="default label" style="hollow" onClick={noop} />
+            <Label text="primary label" type="primary" style="hollow" onClick={noop} />
+            <Label text="success label" type="success" style="hollow" onClick={noop} />
+            <Label text="alert label" type="alert" style="hollow" onClick={noop} />
+            <Label text="default label" style="translucent" onClick={noop} />
+            <Label text="primary label" type="primary" style="translucent" onClick={noop} />
+            <Label text="success label" type="success" style="translucent" onClick={noop} />
+            <Label text="alert label" type="alert" style="translucent" onClick={noop} />
+        </>
     ),
     parameters: {
+        storyWrapper: 'sd-stories-flow',
         controls: {disable: true},
         docs: {
             description: {
-                story:
-                    'Adding `onClick` (or `link`) renders the label as an `<a>` element. Use only in specific cases — prefer `Button` for most interactive scenarios.',
+                story: 'Adding `onClick` (or `link`) renders the label as an `<a>` element. Use only in specific cases — prefer `Button` for most interactive scenarios.',
             },
         },
     },

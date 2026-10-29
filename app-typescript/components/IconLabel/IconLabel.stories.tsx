@@ -68,16 +68,17 @@ export const Playground: Story = {
 // 2. Types
 export const Types = {
     render: () => (
-        <div style={{display: 'flex', flexDirection: 'column', gap: '8px'}}>
+        <>
             <IconLabel text="Default label" icon="photo" />
             <IconLabel text="Label primary" icon="facebook" type="primary" />
             <IconLabel text="Label success" icon="text" type="success" />
             <IconLabel text="Label warning" icon="paywall" type="warning" />
             <IconLabel text="Label alert" icon="trash" type="alert" />
             <IconLabel text="Label highlight" icon="composite" type="highlight" />
-        </div>
+        </>
     ),
     parameters: {
+        storyWrapper: 'sd-stories-flow',
         controls: {disable: true},
         docs: {
             description: {
@@ -90,15 +91,16 @@ export const Types = {
 // 3. Translucent
 export const Translucent = {
     render: () => (
-        <div style={{display: 'flex', flexDirection: 'column', gap: '8px'}}>
+        <>
             <IconLabel innerLabel="Start:" style="translucent" text="00:45" type="success" icon="time" />
             <IconLabel innerLabel="End:" style="translucent" text="00:30" type="warning" icon="time" />
             <IconLabel style="translucent" text="Label alert" type="alert" icon="time" />
             <IconLabel style="translucent" text="Label highlight" type="highlight" icon="calendar" />
             <IconLabel style="translucent" text="Default label" icon="bell" />
-        </div>
+        </>
     ),
     parameters: {
+        storyWrapper: 'sd-stories-flow',
         controls: {disable: true},
         docs: {
             description: {
@@ -111,20 +113,31 @@ export const Translucent = {
 // 4. Sizes
 export const Sizes = {
     render: () => (
-        <div style={{display: 'flex', flexDirection: 'column', gap: '12px'}}>
-            <div style={{display: 'flex', gap: '8px', flexWrap: 'wrap'}}>
-                <IconLabel innerLabel="Start:" size="large" style="translucent" text="18:30" type="success" icon="time" />
-                <IconLabel innerLabel="End:" size="large" style="translucent" text="20:30" type="highlight" icon="time" />
-                <IconLabel innerLabel="Duration:" size="large" style="translucent" text="00:30" type="primary" icon="time" />
-            </div>
-            <div style={{display: 'flex', gap: '8px', flexWrap: 'wrap'}}>
-                <IconLabel innerLabel="Start:" size="small" style="translucent" text="18:30" type="success" icon="time" />
-                <IconLabel innerLabel="End:" size="small" style="translucent" text="20:30" type="highlight" icon="time" />
-                <IconLabel innerLabel="Duration:" size="small" style="translucent" text="00:30" type="primary" icon="time" />
-            </div>
-        </div>
+        <>
+            <IconLabel innerLabel="Start:" size="large" style="translucent" text="18:30" type="success" icon="time" />
+            <IconLabel innerLabel="End:" size="large" style="translucent" text="20:30" type="highlight" icon="time" />
+            <IconLabel
+                innerLabel="Duration:"
+                size="large"
+                style="translucent"
+                text="00:30"
+                type="primary"
+                icon="time"
+            />
+            <IconLabel innerLabel="Start:" size="small" style="translucent" text="18:30" type="success" icon="time" />
+            <IconLabel innerLabel="End:" size="small" style="translucent" text="20:30" type="highlight" icon="time" />
+            <IconLabel
+                innerLabel="Duration:"
+                size="small"
+                style="translucent"
+                text="00:30"
+                type="primary"
+                icon="time"
+            />
+        </>
     ),
     parameters: {
+        storyWrapper: 'sd-stories-flow',
         controls: {disable: true},
         docs: {
             description: {

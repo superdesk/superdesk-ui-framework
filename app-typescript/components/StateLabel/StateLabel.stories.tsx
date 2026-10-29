@@ -21,9 +21,21 @@ const meta = {
         state: {
             control: 'select',
             options: [
-                'draft', 'ingested', 'routed', 'fetched', 'submitted', 'in_progress',
-                'published', 'spiked', 'recalled', 'killed', 'scheduled', 'corrected',
-                'correction', 'being_corrected', 'unpublished',
+                'draft',
+                'ingested',
+                'routed',
+                'fetched',
+                'submitted',
+                'in_progress',
+                'published',
+                'spiked',
+                'recalled',
+                'killed',
+                'scheduled',
+                'corrected',
+                'correction',
+                'being_corrected',
+                'unpublished',
             ],
             description: 'Workflow state value. One of 15 predefined states or any custom string.',
         },
@@ -44,7 +56,8 @@ const meta = {
         },
         color: {
             control: 'text',
-            description: 'Custom colour override from the extended palette (e.g. `red--500`). Overrides the state colour.',
+            description:
+                'Custom colour override from the extended palette (e.g. `red--500`). Overrides the state colour.',
         },
         onClick: {
             control: 'boolean',
@@ -75,7 +88,7 @@ export const Playground: Story = {
 // 2. All states
 export const AllStates = {
     render: () => (
-        <div style={{display: 'flex', gap: '8px', flexWrap: 'wrap', alignItems: 'center'}}>
+        <>
             <StateLabel state="draft" text="Draft" />
             <StateLabel state="ingested" text="Ingested" />
             <StateLabel state="routed" text="Routed" />
@@ -91,9 +104,10 @@ export const AllStates = {
             <StateLabel state="correction" text="Correction" />
             <StateLabel state="being_corrected" text="Being Corrected" />
             <StateLabel state="unpublished" text="Unpublished" />
-        </div>
+        </>
     ),
     parameters: {
+        storyWrapper: 'sd-stories-flow',
         controls: {disable: true},
         docs: {
             description: {
@@ -106,13 +120,14 @@ export const AllStates = {
 // 3. Sizes
 export const Sizes = {
     render: () => (
-        <div style={{display: 'flex', gap: '8px', alignItems: 'center'}}>
+        <>
             <StateLabel state="published" text="Small" size="small" />
             <StateLabel state="published" text="Normal" size="normal" />
             <StateLabel state="published" text="Large" size="large" />
-        </div>
+        </>
     ),
     parameters: {
+        storyWrapper: 'sd-stories-flow',
         controls: {disable: true},
         docs: {
             description: {
@@ -124,13 +139,7 @@ export const Sizes = {
 
 // 4. Clickable
 export const Clickable = {
-    render: () => (
-        <StateLabel
-            state="being_corrected"
-            text="Click me to open article"
-            onClick={noop}
-        />
-    ),
+    render: () => <StateLabel state="being_corrected" text="Click me to open article" onClick={noop} />,
     parameters: {
         controls: {disable: true},
         docs: {
@@ -144,7 +153,7 @@ export const Clickable = {
 // 5. Custom mapping
 export const CustomMapping = {
     render: () => (
-        <div style={{display: 'flex', gap: '8px', flexWrap: 'wrap', alignItems: 'center'}}>
+        <>
             <StateLabel state="draft" text="Draft (default)" />
             <StateLabel
                 state="draft"
@@ -156,13 +165,14 @@ export const CustomMapping = {
                 text="Archived (custom)"
                 mappingOverride={{archived: {color: 'gray--500', style: 'hollow'}}}
             />
-        </div>
+        </>
     ),
     parameters: {
+        storyWrapper: 'sd-stories-flow',
         controls: {disable: true},
         docs: {
             description: {
-                story: 'Use `mappingOverride` to override a predefined state\'s colour or to define entirely new custom states.',
+                story: "Use `mappingOverride` to override a predefined state's colour or to define entirely new custom states.",
             },
         },
     },

@@ -160,3 +160,49 @@
     list-style: none;
     margin: 0;
 }
+
+// ── Shared story wrappers ────────────────────────────────────────────────────
+// Width for form-control stories, used with `parameters.storyWrapper`.
+
+.sd-stories-form {
+    inline-size: var(--width-container-xs);
+}
+
+// Bounded, positioned area for components that fill or overlay their parent.
+
+.sd-stories-frame {
+    position: relative;
+    inline-size: var(--width-container-xs);
+    block-size: calc(20 * var(--base-increment));
+    border: 1px solid var(--color-line-light);
+}
+
+// Wrapping row of examples, used with `parameters.storyWrapper`.
+
+.sd-stories-flow {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--gap-1);
+    max-inline-size: var(--width-container-md);
+}
+
+// Dark backdrop for components meant to sit on a dark surface.
+
+.sd-stories-backdrop-dark {
+    background-color: var(--color-surface-dark);
+}
+
+// Fixed widths for story wrappers.
+
+.sd-stories-w-3xs {
+    inline-size: var(--width-container-3xs);
+}
+
+.sd-stories-w-xs {
+    inline-size: var(--width-container-xs);
+}
+
+.sd-stories-w-lg {
+    inline-size: var(--width-container-lg);
+}
