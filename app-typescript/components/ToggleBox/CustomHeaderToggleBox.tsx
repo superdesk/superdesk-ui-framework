@@ -1,7 +1,7 @@
 import * as React from 'react';
 import classNames from 'classnames';
 import nextId from 'react-id-generator';
-import {IPropsCustomHeader} from '../ToggleBox/index';
+import {IPropsCustomHeader} from './ToggleBox';
 
 interface IState {
     isOpen: boolean;

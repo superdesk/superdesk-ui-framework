@@ -3,7 +3,7 @@ import classNames from 'classnames';
 import {AvatarContentImage} from './AvatarContentImage';
 import {AvatarContentText} from './AvatarContentText';
 import {Icon} from '../Icon';
-import {TooltipV2} from '../TooltipV2';
+import {TooltipV2} from '../Tooltip/TooltipV2';
 import {AvatarWithInlineTextWrapper} from './AvatarWithInlineTextWrapper';
 import {assertNever} from '../../helpers';
 

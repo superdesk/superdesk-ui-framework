@@ -5,7 +5,7 @@ import {InputWrapper} from './Form';
 import nextId from 'react-id-generator';
 import {IInputCommon} from './Form/InputWrapper';
 import {toasted} from './Toast';
-import {Position} from './ToastMessage';
+import {Position} from './Toast/ToastMessage';
 
 interface ICopyableTextBoxProps extends IInputCommon {
     value: string;
