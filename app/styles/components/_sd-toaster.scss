@@ -26,23 +26,23 @@ $toast-sizes: (
     inset-inline-end: 0;
     inset-inline-start: 0;
     z-index: $sd-toast-z-index;
-    padding-inline: 20px;
+    padding-inline: var(--toast-offset-inline);
     padding-block-end: var(--space-1-5);
     pointer-events: none;
 
     &.sd-toast__container--top {
-        inset-block-start: var(--nav-height);
+        inset-block-start: var(--toast-offset-block-start);
         inset-block-end: auto;
     }
 
     &.sd-toast__container--top-left {
-        inset-block-start: var(--nav-height);
+        inset-block-start: var(--toast-offset-block-start);
         inset-block-end: auto;
         align-items: flex-start;
     }
 
     &.sd-toast__container--top-right {
-        inset-block-start: var(--nav-height);
+        inset-block-start: var(--toast-offset-block-start);
         inset-block-end: auto;
         align-items: flex-end;
     }
@@ -50,20 +50,20 @@ $toast-sizes: (
     &.sd-toast__container--bottom {
         flex-direction: column-reverse;
         inset-block-start: auto;
-        inset-block-end: 0;
+        inset-block-end: var(--toast-offset-block-end);
     }
 
     &.sd-toast__container--bottom-left {
         flex-direction: column-reverse;
         inset-block-start: auto;
-        inset-block-end: 0;
+        inset-block-end: var(--toast-offset-block-end);
         align-items: flex-start;
     }
 
     &.sd-toast__container--bottom-right {
         flex-direction: column-reverse;
         inset-block-start: auto;
-        inset-block-end: 0;
+        inset-block-end: var(--toast-offset-block-end);
         align-items: flex-end;
     }
 }
