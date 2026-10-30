@@ -13,6 +13,8 @@ import {Heading} from './Text/Heading';
 import {Text} from './Text/Text';
 import {ContentDivider} from './ContentDivider';
 import {FormLayout, FormGroupV2, FormGroupItem} from './Form';
+import {EDITOR_THEMES, EditorFieldsMock, EditorThemeScope} from './ThemeScopes.mock';
+import classNames from 'classnames';
 
 const noop = () => undefined;
 
@@ -39,11 +41,19 @@ function ScopeSample({theme}: {theme: keyof typeof SCOPES}) {
 
             <ContentDivider margin="none" />
 
+            <CommonElements />
+        </section>
+    );
+}
+
+function CommonElements() {
+    return (
+        <div className="d-flex flex-col gap-3">
             <div className="d-flex flex-col gap-2">
                 <ButtonGroup align="start">
                     <Button text="Primary" type="primary" onClick={noop} />
-                    <Button text="Default" onClick={noop} />
-                    <Button text="Hollow" type="primary" style="hollow" onClick={noop} />
+                    <Button text="Secondary" type="secondary" onClick={noop} />
+                    <Button text="Tertiary" type="tertiary" onClick={noop} />
                 </ButtonGroup>
                 <div className="d-flex flex-row items-center gap-1">
                     <Label text="Draft" type="primary" />
@@ -79,7 +89,7 @@ function ScopeSample({theme}: {theme: keyof typeof SCOPES}) {
             <Alert type="primary" style="hollow" size="small" margin="none">
                 Tokens inside this box resolve against its own theme.
             </Alert>
-        </section>
+        </div>
     );
 }
 
@@ -109,4 +119,79 @@ export const Playground: Story = {
             <ScopeSample theme="dark-ui" />
         </div>
     ),
+};
+
+function EditorThemeSwitcher() {
+    const [themeKey, setThemeKey] = React.useState('default');
+    const theme = EDITOR_THEMES.find(({key}) => key === themeKey) ?? EDITOR_THEMES[0];
+
+    return (
+        <div className="theme-scopes-story__editor d-flex flex-col gap-3">
+            <div className="d-flex flex-col gap-0-5">
+                <Heading type="h4" weight="medium">
+                    Editor theme
+                </Heading>
+                <Text size="small" color="muted" className="m-0">
+                    {theme.dataTheme == null
+                        ? 'sd-editor--theme-default · follows the page theme'
+                        : `sd-editor--theme-${theme.key} · data-theme="${theme.dataTheme}"`}
+                </Text>
+            </div>
+
+            <div className="color-swatch__list" role="radiogroup" aria-label="Editor theme">
+                {EDITOR_THEMES.map((option) => (
+                    <div key={option.key} className="d-flex flex-col items-center gap-0-5">
+                        <div
+                            role="radio"
+                            aria-checked={option.key === theme.key}
+                            aria-label={option.label}
+                            tabIndex={0}
+                            className={classNames('color-swatch', `sd-editor--theme-${option.key}`, {
+                                'color-swatch--selected': option.key === theme.key,
+                            })}
+                            data-theme={option.dataTheme}
+                            onClick={() => setThemeKey(option.key)}
+                            onKeyDown={(event) => {
+                                if (event.key === 'Enter' || event.key === ' ') {
+                                    event.preventDefault();
+                                    setThemeKey(option.key);
+                                }
+                            }}
+                        >
+                            <span className="color-swatch__inner">a</span>
+                        </div>
+                        <span className="text-xs text-color-muted text-center">{option.label}</span>
+                    </div>
+                ))}
+            </div>
+
+            <EditorThemeScope theme={theme} className="d-flex flex-col gap-4 p-4 radius-lg">
+                <EditorFieldsMock />
+
+                <ContentDivider margin="none" />
+
+                <div className="d-flex flex-col gap-3">
+                    <Heading type="h5" weight="medium">
+                        Common elements
+                    </Heading>
+                    <CommonElements />
+                </div>
+            </EditorThemeScope>
+        </div>
+    );
+}
+
+export const EditorThemes: Story = {
+    name: 'Editor themes',
+    render: () => <EditorThemeSwitcher />,
+    parameters: {
+        docs: {
+            description: {
+                story:
+                    'Authoring editor themes, picked as in the editor theme dialog. `Default` follows the page ' +
+                    'theme; every other theme sets its `sd-editor--theme-*` class and the matching `data-theme`, ' +
+                    'so framework components inside the editor follow its light or dark background.',
+            },
+        },
+    },
 };

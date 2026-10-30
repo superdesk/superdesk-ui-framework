@@ -1,0 +1,324 @@
+// Editor3 (Draft.js rich text editor) colours, borders and radii.
+// Layout and typography stay with the component in superdesk-client-core.
+// Colours come from the editor theme tokens in _editor-themes.scss.
+
+// ------ EDITOR ------ //
+
+.Editor3-root {
+	border: 1px solid var(--sd-editor-colour__controls-border);
+	border-radius: var(--radius-md);
+	transition: box-shadow 0.3s ease, border-color 0.3s ease;
+
+	&:not(.read-only):focus-within {
+		border-color: var(--color-interactive-default);
+		box-shadow: 0 0 0 3px var(--color-interactive-translucent-strong);
+	}
+
+	.DraftEditor-root a {
+		color: var(--sd-editor-colour__txt--accent);
+	}
+}
+
+.Editor3-editor-single-line {
+	border-block-end: 1px solid var(--color-line-light);
+}
+
+.Editor3-editor.unstyled__block--invisibles {
+	[data-block]::after {
+		color: var(--color-interactive-default);
+	}
+}
+
+// Drop indicators while dragging a block
+.Editor3-editor .public-DraftEditor-content {
+	[data-block="true"].unstyled__block--over {
+		border-block-end-color: var(--color-interactive-translucent-strong);
+	}
+
+	.unstyled--over {
+		border-block-start-color: var(--color-interactive-translucent-strong);
+	}
+}
+
+.Editor3-root .DraftEditor-editorContainer blockquote {
+	margin-block: 0;
+	margin-inline: var(--space-0-5) 0;
+	padding-block: 0.5em 0;
+	padding-inline: 1em 0;
+	font-style: italic;
+	font-weight: 400;
+	box-shadow: calc(-1 * var(--space-0-5)) 0 0 var(--sd-editor-colour__quote-border);
+}
+
+.Editor3-editor .Editor3-blockquote {
+	border-inline-start: 5px solid var(--sd-editor-colour__quote-border);
+}
+
+.Editor3-editor .public-DraftStyleDefault-pre {
+	background-color: var(--sd-editor-colour__main-bg--alt);
+
+	pre.showCharacterLimit::after {
+		border-inline-end: 1px dotted var(--sd-editor-colour__hard-limit);
+	}
+}
+
+.Editor3-root .spelling-error {
+	border-block-end: 1px dotted var(--color-alert-default);
+}
+
+.Editor3-root .grammar-error {
+	border-block-end: 1px dotted var(--color-info-default);
+}
+
+// ------ TOOLBAR ------ //
+
+.Editor3-controls {
+	background-color: var(--sd-editor-colour__controls-bg);
+	color: var(--sd-editor-colour__txt);
+	border-block-end: 1px solid var(--sd-editor-colour__controls-border);
+	border-start-start-radius: var(--radius-md);
+	border-start-end-radius: var(--radius-md);
+}
+
+.Editor3-controls.floating-toolbar,
+.Editor3-controls.table-controls {
+	box-shadow: var(--shadow-z1);
+}
+
+.Editor3-root .link-toolbar {
+	border-block-start: 1px solid var(--sd-editor-colour__controls-border);
+
+	a {
+		color: var(--sd-editor-colour__txt);
+
+		&:hover {
+			color: var(--color-interactive-default);
+			border-block-end: 1px dotted var(--color-interactive-default);
+		}
+	}
+}
+
+.Editor3-root .floating-char-count {
+	background-color: var(--sd-editor-colour__controls-bg);
+	border-block-start: 1px solid var(--sd-editor-colour__controls-border);
+	box-shadow: var(--shadow-z1);
+}
+
+// Embed and link dialogs that open over the toolbar
+.Editor3-controls .embed-dialog {
+	background-color: var(--sd-editor-colour__main-bg);
+	color: var(--sd-editor-colour__txt);
+	border: 1px solid var(--sd-editor-colour__controls-border);
+	box-shadow: var(--shadow-z2);
+
+	.embed-dialog__error {
+		color: var(--color-alert-text);
+	}
+}
+
+.dropdown--link-input {
+	.nav-tabs__tab button.nav-tabs__link {
+		color: var(--color-text-muted) !important;
+	}
+
+	.nav-tabs__tab.nav-tabs__tab--active button.nav-tabs__link {
+		color: var(--color-text-default) !important;
+	}
+}
+
+// ------ BLOCKS ------ //
+
+.Editor3-root {
+	.image-block,
+	.embed-block {
+		border-radius: var(--radius-sm);
+		box-shadow: var(--shadow-z1) !important;
+		transition: box-shadow 0.3s linear;
+
+		&:hover {
+			box-shadow: var(--shadow-z2) !important;
+		}
+	}
+
+	&.read-only .embed-block:hover {
+		box-shadow: var(--shadow-z1) !important;
+	}
+
+	.image-block__remove,
+	.embed-block__remove,
+	.embed-block__edit {
+		background-color: var(--sd-editor-colour__controls-bg) !important;
+		color: var(--sd-editor-colour__txt);
+		box-shadow: var(--shadow-z2) !important;
+	}
+
+	.image-block__image {
+		background-color: var(--color-surface-dark);
+	}
+
+	.image-block__title,
+	.image-block__description {
+		background-color: transparent;
+		color: inherit;
+		border: 1px solid transparent;
+		border-block-end-color: var(--sd-editor-colour__controls-border);
+		border-radius: 0;
+		box-shadow: none !important;
+
+		&:hover {
+			border-block-end-color: var(--sd-editor-colour__main-border);
+		}
+
+		&:focus {
+			border-color: var(--color-interactive-translucent-strong) !important;
+			border-block-end-color: var(--color-interactive-default) !important;
+			box-shadow: 0 1px 0 var(--color-interactive-default) !important;
+		}
+	}
+
+	.media-block .media-block__title,
+	.media-block .media-block__description {
+		background-color: transparent;
+		border: none;
+	}
+
+	.media-block .media-block__description {
+		color: var(--sd-editor-colour__txt);
+	}
+
+	.multi-line-quote {
+		border-inline-start: 5px solid var(--sd-editor-colour__quote-border);
+	}
+
+	.table-block table {
+		border-block: 1px solid var(--sd-editor-colour__controls-border);
+
+		td {
+			border: 1px solid var(--sd-editor-colour__controls-border);
+		}
+	}
+
+	.table-block .table-block__controls span {
+		background-color: var(--color-surface-inverted-strong);
+		color: var(--color-text-inverse);
+
+		&:hover {
+			background-color: var(--color-surface-inverted-medium);
+		}
+
+		&:first-child {
+			border-start-start-radius: var(--radius-md);
+			border-end-start-radius: var(--radius-md);
+			border-inline-end: 1px solid var(--color-line-medium);
+		}
+
+		&:last-child {
+			border-start-end-radius: var(--radius-md);
+			border-end-end-radius: var(--radius-md);
+		}
+	}
+}
+
+.editor3-custom-block {
+	.table-block table td {
+		border: 1px solid var(--sd-editor-colour__controls-border) !important;
+		border-radius: 0 var(--radius-lg) var(--radius-lg);
+	}
+
+	.table-inside table {
+		border: 0;
+	}
+}
+
+.editor3-custom-block--drag-handle {
+	background-color: var(--sd-editor-colour__controls-border);
+	color: currentColor;
+	border-start-start-radius: var(--radius-md);
+	border-start-end-radius: var(--radius-md);
+	opacity: 0.8;
+	transition: opacity 0.2s ease;
+
+	&:hover {
+		opacity: 1;
+	}
+
+	&:active {
+		background-color: var(--color-interactive-default);
+		color: var(--color-text-ondark);
+	}
+}
+
+// Inputs inside media and embed blocks
+.main-article .sd-editor__default-input {
+	background-color: transparent;
+	color: inherit;
+	border: 1px solid var(--sd-editor-colour__controls-border);
+	border-radius: 0;
+	box-shadow: none !important;
+	outline: none;
+
+	&:hover {
+		border-block-end-color: var(--sd-editor-colour__main-border);
+	}
+
+	&:focus {
+		border-color: var(--color-interactive-translucent-strong) !important;
+		border-block-end-color: var(--color-interactive-default) !important;
+		box-shadow: 0 1px 0 var(--color-interactive-default) !important;
+	}
+}
+
+// ------ POPUPS ------ //
+
+.editor3-autocomplete {
+	background-color: var(--menu-color-bg);
+	border-radius: var(--menu-radius);
+	box-shadow: var(--menu-shadow);
+
+	.item {
+		border: 2px solid transparent;
+
+		&:hover,
+		&.selected {
+			background-color: var(--menu-item-color-bg-hover);
+		}
+
+		&.selected {
+			border-color: var(--color-interactive-default);
+		}
+	}
+}
+
+// ------ AS AN INPUT ------ //
+
+// Editor3 used as a form input outside the article editor
+.sd-input-style .Editor3-root {
+	background-color: var(--input-color-bg-default);
+	color: var(--color-text-default);
+	border: var(--input-border-width) solid var(--input-color-border-default);
+	border-radius: var(--input-radius);
+	transition: var(--input-transition);
+
+	&.read-only {
+		opacity: 0.5;
+	}
+
+	.public-DraftEditor-content {
+		transition: var(--input-transition);
+	}
+
+	&:focus-within {
+		background-color: var(--input-color-bg-focus);
+		border-color: var(--input-color-border-focus);
+		box-shadow: none;
+
+		.public-DraftEditor-content {
+			box-shadow: var(--input-shadow-focus);
+		}
+	}
+
+	.Editor3-controls {
+		background-color: var(--color-surface-faded);
+		border-block-end-color: var(--color-line-x-light);
+	}
+}

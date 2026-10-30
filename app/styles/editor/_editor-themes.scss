@@ -8,6 +8,7 @@
 [data-theme="light-ui"],
 [data-theme="dark-ui"] {
 	--sd-editor-colour__main-bg: var(--color-surface-base);
+	--sd-editor-colour__main-bg--alt: var(--color-surface-muted);
 	--sd-editor-colour__main-border: var(--color-line-medium);
 	--sd-editor-colour__txt: var(--color-text-default);
 	--sd-editor-colour__txt--accent: var(--color-interactive-default);
@@ -35,7 +36,9 @@
 	--sd-editor-colour__hard-limit:     var(--morocco-red-500);
 	
 
-	.sd-editor--theme-default {
+	// `default` has no override: it uses the tokens above and follows the global theme.
+
+	.sd-editor--theme-light {
 		--theme-color-base: hsl(0 0% 100%);
 		--sd-editor-colour__main-bg: var(--theme-color-base);
 		--sd-editor-colour__main-bg--alt: hsl(214 13% 96%);
@@ -194,21 +197,6 @@ $theme-font-list: (
 	mono: $font-monospace-1,
 );
 
-$themes: (
-	'default': ('bg-color': colors.$white,
-		'text-color': colors.$sd-text ),
-	'dark': ('bg-color': colors.$grayDarker,
-		'text-color': #AACCD1),
-	'blue': ('bg-color': #06356A,
-		'text-color': colors.$white ),
-	'turquoise': ('bg-color': #5AC7C3,
-		'text-color': #122235),
-	'military': ('bg-color': #949E5F,
-		'text-color': #252818),
-	'natural': ('bg-color': #EFE9C5,
-		'text-color': #1D1414)
-);
-
 $headline-font-size: (
 	small: 2.3rem,
 	medium: 2.8rem,
@@ -274,11 +262,11 @@ $body-font-size: (
 	font-size: 2rem;
 	line-height: $color-swatch-inner-size;
 	text-transform: uppercase;
-	box-shadow: 0 1px 3px rgba(0, 0, 0, .16), 0 0 1px rgba(0, 0, 0, .1);
+	box-shadow: var(--shadow-z1);
 	cursor: pointer;
 
 	&:hover {
-		box-shadow: 0 1px 3px rgba(0, 0, 0, .26), 0 0 1px rgba(0, 0, 0, .2);
+		box-shadow: var(--shadow-z2);
 	}
 }
 
@@ -439,18 +427,6 @@ $body-font-size: (
 .main-article {
 	background-color: var(--sd-editor-colour__main-bg);
 	color: var(--sd-editor-colour__txt);
-
-	.Editor3-root {
-		.DraftEditor-editorContainer {
-			blockquote {
-				margin: 0 0 0 4px;
-				box-shadow: -4px 0 0 var(--sd-editor-colour__quote-border);
-				font-style: italic;
-				font-weight: 400;
-				padding: 0.5em 0 0 1em;
-			}
-		}
-	}
 }
 
 .main-article {

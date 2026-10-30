@@ -119,6 +119,10 @@
     gap: var(--gap-4);
 }
 
+.theme-scopes-story__editor {
+    max-inline-size: var(--width-container-xl);
+}
+
 // ── SortableList stories ─────────────────────────────────────────────────────
 
 .sortable-list-story {
