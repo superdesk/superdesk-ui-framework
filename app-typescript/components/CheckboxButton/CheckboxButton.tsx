@@ -22,6 +22,7 @@ interface IProps {
     disabled?: boolean;
     required?: boolean;
     tabindex?: number;
+    'data-test-id'?: string;
     onChange(nextValue: boolean): void;
 }
 
@@ -48,6 +49,7 @@ export class CheckboxButton extends React.Component<IProps> {
         const button = (
             <span
                 className="sd-check-button sd-check-button--native"
+                data-test-id={this.props['data-test-id']}
                 tabIndex={this.props.tabindex === undefined ? undefined : -1}
             >
                 <input
@@ -59,13 +61,10 @@ export class CheckboxButton extends React.Component<IProps> {
                     onChange={this.handleChange}
                     disabled={this.props.disabled}
                     required={this.props.required}
+                    aria-label={iconOnly ? label.text : undefined}
                 />
 
-                <label
-                    className="sd-check-button__text-label"
-                    htmlFor={this.htmlId}
-                    aria-label={this.props.label.hidden ? this.props.label.text : undefined}
-                >
+                <label className="sd-check-button__text-label" htmlFor={this.htmlId}>
                     {this.props.label.icon ? <Icon name={this.props.label.icon} ariaHidden={true} /> : null}
                     {!this.props.label.hidden || !this.props.label.icon ? (
                         <span className="sd-check-button__text-label-inner">{this.props.label.text}</span>
