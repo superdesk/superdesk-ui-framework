@@ -17,3 +17,4 @@ package-lock.json
 storybook-static
 .claude/worktrees/
 app/img/icons/sprite.svg
+actionlint

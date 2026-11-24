@@ -792,10 +792,12 @@ $planningEditor-width: 53rem;
 
         &.side-panel__container--xx-large {
             width: var(--width-container-2xl);
+            max-width: 50vw;
         }
 
         &.side-panel__container--xxx-large {
             width: var(--width-container-3xl);
+            max-width: 60vw;
         }
 
         &.side-panel__container--full {

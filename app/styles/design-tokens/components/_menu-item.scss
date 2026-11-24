@@ -25,6 +25,12 @@
     --menu-item-margin-block-end:        0.2rem;
     --menu-item-font-size:               1.3rem;
     --menu-item-line-height:             1.2;
+    --menu-item-adornment-gap:           2rem;
+    --menu-item-shortcut-font-size:      var(--text-size-xs);
+
+    // Group label row
+    --menu-group-label-padding-block:    var(--space-0-5);
+    --menu-group-label-font-size:        1.1rem;
 
     --menu-item-transition:              background-color ease 0.1s;
 
@@ -41,6 +47,7 @@
     --menu-item-color-text-default:      var(--color-text-default);
     --menu-item-color-text-disabled:     var(--color-text-subdued);
     --menu-item-color-text-selected:     var(--color-text-ondark);
+    --menu-item-color-text-secondary:    var(--color-text-subdued);
 
     // Focus ring
     --menu-item-shadow-focus:            inset 0 0 0 1px var(--color-interactive-highlight);

@@ -739,6 +739,15 @@ input[type="color" i].sd-input__color-input::-webkit-color-swatch {
         &.sd-input__input {
             height: auto;
             min-height: var(--input-height-md);
+            padding-block: var(--input-textarea-padding-block);
+            line-height: var(--input-textarea-line-height);
+            resize: vertical;
+            // Height changes come from the resize handle or autoHeight and must follow instantly.
+            transition-property: background-color, border-color, box-shadow;
+        }
+
+        &.sd-input__input--auto-height {
+            resize: none;
         }
     }
 

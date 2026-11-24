@@ -10,10 +10,61 @@
         width: 100%;
         max-width: 36ch;
     }
+    .p-menuitem--group-label {
+        .p-menuitem-link {
+            padding-block: var(--menu-group-label-padding-block);
+            cursor: default;
+            opacity: 1;
+
+            &:hover, &:focus-visible {
+                background: transparent;
+            }
+        }
+
+        .p-menuitem-text {
+            text-transform: uppercase;
+            font-size: var(--menu-group-label-font-size);
+            color: var(--menu-item-color-text-secondary);
+            font-weight: 500;
+        }
+    }
+
+    .p-menuitem--switch {
+        .p-menuitem-link {
+            cursor: pointer;
+        }
+    }
+
+    .sd-menuitem__content {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--menu-item-adornment-gap);
+        width: 100%;
+    }
+
+    .sd-menuitem__label {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .sd-menuitem__end-adornment {
+        flex-shrink: 0;
+        margin-inline-start: auto;
+    }
+
+    .sd-menuitem__shortcut {
+        color: var(--menu-item-color-text-secondary);
+        font-size: var(--menu-item-shortcut-font-size);
+        font-style: italic;
+    }
+
     .p-menuitem-text {
         overflow: hidden;
         text-overflow: ellipsis;
         white-space: nowrap;
+        width: 100%;
     }
     .p-submenu-list {
         .p-menuitem-text {

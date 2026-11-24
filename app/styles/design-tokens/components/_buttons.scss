@@ -20,7 +20,7 @@
     // Button tokens
     --button-margin: 0;
     --button-opacity-disabled: 0.60;    
-    --button-transition: all 0.2s ease-out, color 0.1s ease-out;
+    --button-transition: all 0.2s ease, color 0.1s ease;
     --button-shadow-focus: 0 0 0 3px var(--color-shadow-focus);
     --button-color-bg-hover: var(--color-line-strong);
     --button-color-bg-active: var(--color-line-strong);

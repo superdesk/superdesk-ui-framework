@@ -12,6 +12,8 @@
     display: block;
     container-type: inline-size;
     position: relative; // required for absolutely positioned indicators
+    flex-shrink: 0;
+    flex-grow: 0;
 
     &.sd-avatar--indicator-status--offline {
         .sd-avatar-content {

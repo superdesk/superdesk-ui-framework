@@ -1,62 +1,128 @@
 name: Publish to npm and Create Release
 
 on:
-    push:
-        branches:
-            - 'develop'
-            - 'v3'
-            - 'v4'
-            - 'v5.1'
-            - 'v5'
+    workflow_dispatch:
+        inputs:
+            bump:
+                description: 'Version bump before publishing (none = publish current package.json version)'
+                required: true
+                type: choice
+                default: 'none'
+                options:
+                    - none
+                    - patch
+                    - minor
+                    - major
+                    - prepatch
+                    - preminor
+                    - premajor
+                    - prerelease
+            preid:
+                description: 'Prerelease id for the pre* bumps, e.g. alpha, beta, rc (6.1.6 + preminor + beta = 6.2.0-beta.0)'
+                required: false
+                type: string
+                default: ''
+            version:
+                description: 'Exact version to publish instead of a bump, e.g. 7.0.0-dev4'
+                required: false
+                type: string
+                default: ''
 
 jobs:
     publish:
         runs-on: ubuntu-latest
         permissions:
             contents: write
+            id-token: write
+        env:
+            BUMP: ${{ inputs.bump }}
+            PREID: ${{ inputs.preid }}
+            EXACT_VERSION: ${{ inputs.version }}
         steps:
             - uses: actions/checkout@v6
               with:
                   fetch-depth: 0
+                  ssh-key: ${{ secrets.PUBLISH_KEY }}
+                  persist-credentials: true
             - uses: actions/setup-node@v6
               with:
                   node-version: '22'
             - run: npm ci
-            - run: npm run lint
-            - run: npm run build
-            - uses: JS-DevTools/npm-publish@v4
-              id: publish
-              continue-on-error: true
-              with:
-                  token: ${{ secrets.NPM_TOKEN }}
 
-            - name: Check publish result
-              if: steps.publish.outcome == 'failure'
+            - name: Bump version
+              id: bump
               run: |
-                  echo "::notice::Package was not published. Version may already exist on npm."
-                  exit 0
+                  if [ -n "$EXACT_VERSION" ] && [ "$BUMP" != "none" ]; then
+                      echo "::error::Set either a bump or an exact version, not both."
+                      exit 1
+                  fi
 
-            - name: Get package version
-              if: steps.publish.outputs.type != 'none' && steps.publish.outcome == 'success'
-              id: package-version
-              run: echo "version=$(node -p "require('./package.json').version")" >> $GITHUB_OUTPUT
+                  if [ -n "$EXACT_VERSION" ]; then
+                      NEW_VERSION="$EXACT_VERSION"
+                  elif [ "$BUMP" != "none" ]; then
+                      NEW_VERSION="$BUMP"
+                  else
+                      echo "bumped=false" >> $GITHUB_OUTPUT
+                      exit 0
+                  fi
 
-            - name: Create Git tag
-              if: steps.publish.outputs.type != 'none' && steps.publish.outcome == 'success'
-              run: |
                   git config user.name "github-actions[bot]"
                   git config user.email "github-actions[bot]@users.noreply.github.com"
-                  git tag -a "v${{ steps.package-version.outputs.version }}" -m "Release v${{ steps.package-version.outputs.version }}"
+                  npm version "$NEW_VERSION" ${PREID:+--preid "$PREID"} -m "Bump version to %s and release"
+                  echo "bumped=true" >> $GITHUB_OUTPUT
+
+            # A prerelease goes out under its id without the trailing number (7.0.0-dev4 under "dev",
+            # 6.2.0-beta.0 under "beta"), so `npm install superdesk-ui-framework` keeps the stable one.
+            - name: Resolve target version and dist-tag
+              id: package-version
+              run: |
+                  node -e '
+                      const version = require("./package.json").version;
+                      const prerelease = version.split("+")[0].split("-").slice(1).join("-");
+                      const tag = prerelease === "" ? "latest" : prerelease.split(".")[0].replace(/\d+$/, "") || "next";
+                      require("fs").appendFileSync(process.env.GITHUB_OUTPUT, [
+                          `version=${version}`,
+                          `tag=${tag}`,
+                          `prerelease=${prerelease !== ""}`,
+                      ].join("\n") + "\n");
+                  '
+
+            - name: Ensure version is not already published
+              run: |
+                  VERSION="${{ steps.package-version.outputs.version }}"
+                  if [ -n "$(npm view superdesk-ui-framework@"$VERSION" version 2>/dev/null)" ]; then
+                      echo "::error::superdesk-ui-framework@$VERSION is already published to npm. Choose a version bump or an exact version and re-run."
+                      exit 1
+                  fi
+                  echo "::notice::superdesk-ui-framework@$VERSION is available; publishing under the '${{ steps.package-version.outputs.tag }}' dist-tag."
+
+            - run: npm run lint
+            - run: npm run build
+
+            # Push the bump commit and tag BEFORE publishing, so a push failure
+            # aborts the run before the irreversible npm publish.
+            - name: Push version bump and tag
+              if: steps.bump.outputs.bumped == 'true'
+              run: |
+                  git push origin "HEAD:${{ github.ref_name }}"
                   git push origin "v${{ steps.package-version.outputs.version }}"
 
+            - name: Upgrade npm for OIDC trusted publishing
+              run: npm install -g npm@11
+
+            - uses: JS-DevTools/npm-publish@v4
+              id: publish
+              with:
+                  provenance: true
+                  tag: ${{ steps.package-version.outputs.tag }}
+
             - name: Create GitHub Release
-              if: steps.publish.outputs.type != 'none' && steps.publish.outcome == 'success'
-              uses: softprops/action-gh-release@v1
+              uses: softprops/action-gh-release@v3
               with:
                   tag_name: v${{ steps.package-version.outputs.version }}
                   name: v${{ steps.package-version.outputs.version }}
                   generate_release_notes: true
                   body: |
-                      Published to npm: https://www.npmjs.com/package/superdesk-ui-framework/v/${{ steps.package-version.outputs.version }}
+                      Published to npm under the `${{ steps.package-version.outputs.tag }}` tag: https://www.npmjs.com/package/superdesk-ui-framework/v/${{ steps.package-version.outputs.version }}
                   draft: false
-                  prerelease: false
+                  prerelease: ${{ steps.package-version.outputs.prerelease == 'true' }}

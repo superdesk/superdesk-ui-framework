@@ -17,6 +17,10 @@
     --input-padding-inline-lg: var(--space-2);
     --input-padding-inline-xl: var(--space-2);
 
+    // One textarea row is as tall as a single-line input.
+    --input-textarea-line-height: calc(2.5 * var(--base-increment));
+    --input-textarea-padding-block: calc((var(--input-height-md) - var(--input-textarea-line-height)) / 2);
+
     // --- Typography ---
     --input-font-size-md: var(--text-size-sm);
     --input-font-size-lg: var(--text-size-xl);
