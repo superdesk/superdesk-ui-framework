@@ -28,6 +28,8 @@ export interface IDropZoneProps {
 
     disabled?: boolean;
 
+    'data-test-id'?: string;
+
     /** @deprecated Has no effect. */
     width?: 'auto' | 'full';
     /** @deprecated Has no effect. */
@@ -159,7 +161,7 @@ export class DropZone extends React.PureComponent<IDropZoneProps, IState> {
         );
 
         return (
-            <div className={classes} ref={this.elem}>
+            <div className={classes} ref={this.elem} data-test-id={this.props['data-test-id']}>
                 <div className="sd-dropzone__target-border" />
                 {canPickFiles && (
                     <input

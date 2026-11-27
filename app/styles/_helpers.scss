@@ -41,25 +41,24 @@
 }
 
 // WEBKIT SCROLL
+// The one scrollbar look; containers that need a thinner one set only its size to
+// `--scrollbar-size-compact`.
 ::-webkit-scrollbar {
-    width: 8px;
-    height: 8px;
-    margin: -1px 0;
-    position: fixed;
-    inset-inline-end: 10px;
+    width: var(--scrollbar-size);
+    height: var(--scrollbar-size);
 }
 
 ::-webkit-scrollbar:hover {
-    background-color: var(--color-surface-faded-translucent);
+    background-color: var(--scrollbar-color-track-hover);
     cursor: pointer;
 }
 
 ::-webkit-scrollbar-thumb {
-    background: var(--color-surface-faded-translucent);
+    background: var(--scrollbar-color-thumb-default);
 }
 
 ::-webkit-scrollbar-thumb:hover {
-    background: var(--color-line-light);
+    background: var(--scrollbar-color-thumb-hover);
     cursor: pointer;
 }
 

@@ -9,23 +9,8 @@
     height: 100%;
 
     ::-webkit-scrollbar {
-        border-inline-start: 4px solid transparent !important;
-        border-inline-end: 1px solid transparent !important;
-        width: 6px !important;
-        background: transparent !important;
-    }
-
-    ::-webkit-scrollbar-track {
-        background: transparent !important;
-        border-inline-start: 3px solid transparent !important;
-
-        &:hover {
-            background: rgba(0,0,0,.05) !important;
-        }
-    }
-
-    ::-webkit-scrollbar-thumb {
-        border-inline-start: 3px solid transparent !important;
+        width: var(--scrollbar-size-compact);
+        height: var(--scrollbar-size-compact);
     }
 }
 .sd-kanban-list__board {

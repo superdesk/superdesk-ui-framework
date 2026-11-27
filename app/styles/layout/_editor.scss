@@ -26,7 +26,7 @@
 .sd-editor-grid__editor-content {
     grid-column: editorContent;
     grid-row: editorContent;
-    background-color: #D4CED0;
+    background-color: var(--color-surface-base);
     position: relative;
     overflow-y: auto;
 }
@@ -366,26 +366,13 @@
     position: relative;
 
     ::-webkit-scrollbar {
-        width: 4px;
-        height: 4px;
-        margin: -1px 0;
-        position: absolute;
-        inset-block-end: 0;
+        width: var(--scrollbar-size-compact);
+        height: var(--scrollbar-size-compact);
     }
 
+    // too narrow for a track highlight to read as one
     ::-webkit-scrollbar:hover {
-        background-color: var(--color-surface-faded-translucent);
         background-color: transparent;
-        cursor: pointer;
-    }
-
-    ::-webkit-scrollbar-thumb {
-        background: var(--color-surface-faded-translucent);
-    }
-
-    ::-webkit-scrollbar-thumb:hover {
-        background: var(--color-line-light);
-        cursor: pointer;
     }
 }
 

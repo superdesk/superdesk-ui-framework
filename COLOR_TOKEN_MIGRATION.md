@@ -118,9 +118,9 @@ A dash means there is no direct successor; the note says what to use instead. Wh
 | `--sd-colour__tag-label-remove-Bg`           | `--tag-label-remove-color-bg-default`    | Outside the tag label: `hsl(from var(--color-surface-base) h s l / 0.35)`               |
 | `--sd-colour__tag-label-remove-Bg--hover`    | `--tag-label-remove-color-bg-hover`      | Outside the tag label: `hsl(from var(--color-surface-base) h s l / 0.85)`               |
 | `--sd-colour__tag-label-Txt--inverse`        | `--tag-label-color-text-inverse`         |                                                                                         |
-| `--sd-colour__webkit-scrollbar--hover`       | `--color-surface-faded-translucent`      |                                                                                         |
-| `--sd-colour__webkit-scrollbar-thumb`        | `--color-surface-faded-translucent`      |                                                                                         |
-| `--sd-colour__webkit-scrollbar-thumb--hover` | `--color-line-light`                     |                                                                                         |
+| `--sd-colour__webkit-scrollbar--hover`       | `--scrollbar-color-track-hover`          |                                                                                         |
+| `--sd-colour__webkit-scrollbar-thumb`        | `--scrollbar-color-thumb-default`        |                                                                                         |
+| `--sd-colour__webkit-scrollbar-thumb--hover` | `--scrollbar-color-thumb-hover`          |                                                                                         |
 | `--sd-colour--shadow-line`                   | `--color-line-shadow`                    | Same value                                                                              |
 | `--sd-colour--shadow-line--m`                | `--color-line-shadow-strong`             | Same value                                                                              |
 | `--sd-colour-alert`                          | `--color-alert-default`                  | For text use `--color-alert-text`                                                       |
