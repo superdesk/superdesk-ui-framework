@@ -1,6 +1,7 @@
 import * as React from 'react';
 import classNames from 'classnames';
 import {Icon} from '../Icon';
+import {IconV2} from '../IconV2';
 
 interface IPropsAvatarWrapper {
     size?: 'x-small' | 'small' | 'medium' | 'large' | 'x-large' | 'xx-large'; // defaults to medium
@@ -52,10 +53,9 @@ export class AvatarWrapper extends React.PureComponent<IPropsAvatarWrapper> {
                 {this.props.children}
 
                 {this.props.administratorIndicator?.enabled === true ? (
-                    <i
-                        className="icon-settings sd-avatar--indicator-admin"
-                        title={this.props.administratorIndicator.tooltipText}
-                    />
+                    <span className="sd-avatar--indicator-admin" title={this.props.administratorIndicator.tooltipText}>
+                        <IconV2 name="settings" />
+                    </span>
                 ) : null}
 
                 {icon != null && (

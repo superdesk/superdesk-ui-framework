@@ -310,10 +310,6 @@ tags-input,
         justify-content: center;
         flex-shrink: 0;
 
-        i {
-            color: inherit;
-        }
-
         &:not(.tags-input__add-button--disabled):hover {
             opacity: 1;
         }
@@ -717,7 +713,8 @@ tags-input,
     width: 100%;
     justify-content: stretch;
     padding-inline-start: var(--space-1);
-    padding-inline-end: var(--space-3);
+    // Clears the caret (size + its inline-end margin) plus a gap.
+    padding-inline-end: calc(var(--input-caret-size) + var(--space-1) + var(--space-0-5));
     line-height: var(--l-height-none);
 
     .tags-input__helper-box {

@@ -231,8 +231,8 @@ input[type="search"].sd-searchbar__input {
     opacity: var(--searchbar-cancel-opacity-default);
     transition: var(--searchbar-transition);
 
-    // The legacy icon-font markup still used by Autocomplete and the Angular
-    // playground pages; the sprite icon inherits the button's own colour.
+    // The legacy icon-font markup still used by the Angular playground pages;
+    // the sprite icon inherits the button's own colour.
     i {
         color: var(--color-text-default);
     }

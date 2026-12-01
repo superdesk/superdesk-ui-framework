@@ -2,6 +2,7 @@ import * as React from 'react';
 import classNames from 'classnames';
 import nextId from 'react-id-generator';
 import {IPropsSimple} from './ToggleBox';
+import {IconV2} from '../IconV2';
 
 interface IState {
     isOpen: boolean;
@@ -123,7 +124,7 @@ export class SimpleToggleBox extends React.PureComponent<IPropsSimple, IState> {
         const {isOpen} = this.state;
 
         return (
-            <div className={classes} ref={this.rootRef}>
+            <div className={classes} ref={this.rootRef} data-test-id={this.props['data-test-id']}>
                 <a
                     className="toggle-box__header"
                     onClick={this.toggle}
@@ -134,7 +135,7 @@ export class SimpleToggleBox extends React.PureComponent<IPropsSimple, IState> {
                     aria-controls={this.htmlId}
                 >
                     <div className="toggle-box__chevron">
-                        <i className="icon-chevron-right-thin" />
+                        <IconV2 name="chevron-right" />
                     </div>
                     <div className="toggle-box__label">{title}</div>
                     <div className="toggle-box__line" />

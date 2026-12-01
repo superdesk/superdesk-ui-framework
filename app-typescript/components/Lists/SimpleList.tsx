@@ -13,17 +13,17 @@ interface IProps {
     id?: string;
 }
 
-interface IPropsItem {
+// Unknown props, such as `data-test-id`, go to the `<li>`.
+interface IPropsItem extends React.HTMLAttributes<HTMLLIElement> {
     children?: React.ReactNode;
     stacked?: boolean;
     justify?: 'flex-start' | 'flex-end' | 'center' | 'space-between'; // defaults to 'flex-start'
     gap?: 'none' | 'small' | 'medium' | 'large'; // defaults to 'medium'
-    className?: string;
-    id?: string;
 }
 
-const SimpleListItem = ({children, stacked, justify = 'flex-start', gap, className, id}: IPropsItem) => (
+const SimpleListItem = ({children, stacked, justify = 'flex-start', gap, className, ...rest}: IPropsItem) => (
     <li
+        {...rest}
         className={classNames(
             'simple-list__item',
             `simple-list__item--justify-${justify}`,
@@ -33,7 +33,6 @@ const SimpleListItem = ({children, stacked, justify = 'flex-start', gap, classNa
             },
             className,
         )}
-        id={id}
     >
         {children}
     </li>

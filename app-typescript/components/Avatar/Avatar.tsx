@@ -6,6 +6,7 @@ import {Icon} from '../Icon';
 import {TooltipV2} from '../Tooltip/TooltipV2';
 import {AvatarWithInlineTextWrapper} from './AvatarWithInlineTextWrapper';
 import {assertNever} from '../../helpers';
+import {IconV2} from '../IconV2';
 
 export type IAvatarWithTooltip = {
     kind: 'tooltip';
@@ -112,7 +113,11 @@ export const Avatar = React.memo<IPropsAvatar>((props) => {
         <span className={avatarClassName}>
             {avatarContent}
 
-            {administratorIndicator === true && <i className="icon-settings sd-avatar--indicator-admin" />}
+            {administratorIndicator === true && (
+                <span className="sd-avatar--indicator-admin">
+                    <IconV2 name="settings" />
+                </span>
+            )}
 
             {icon != null && (
                 <span style={{backgroundColor: icon.color}} className="sd-avatar__icon">

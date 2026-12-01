@@ -225,6 +225,7 @@
 }
 
 .sd-avatar--indicator-admin {
+    display: flex; // a span around the sprite gear; without it the line box adds height
     border-radius: var(--radius-full);
     position: absolute;
     inset-block-start: -4px;

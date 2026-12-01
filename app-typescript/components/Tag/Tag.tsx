@@ -1,6 +1,7 @@
 import * as React from 'react';
 import classNames from 'classnames';
 import {DragHandle} from '../DragHandle';
+import {IconV2} from '../IconV2';
 
 interface IProps {
     text: string;
@@ -25,7 +26,7 @@ export const Tag = ({text, keyValue, shade, shape, readOnly, onClick, label, dra
     const removeButton =
         onClick == null || readOnly === true ? null : (
             <button className="tag-label__remove" onClick={onClick}>
-                <i className="icon-close-small"></i>
+                <IconV2 name="x" />
             </button>
         );
 

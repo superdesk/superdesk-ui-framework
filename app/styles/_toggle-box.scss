@@ -12,13 +12,13 @@
         grid-template-rows: auto 0fr auto;
         transition: grid-template-rows 0.2s ease;
         .toggle-box__chevron {
-            i {
+            svg {
                 transform: rotate(0);
             }
         }
         .toggle-box__chevron--circle {
             background-color: var(--toggle-box-color-bg-chevron);
-            i {
+            svg {
                 color: var(--color-text-muted);
             }
         }
@@ -43,7 +43,7 @@
         .toggle-box__chevron {
             background-color: var(--toggle-box-color-bg-chevron);
 
-            i {
+            svg {
                 color: var(--toggle-box-color-text-chevron);
             }
         }
@@ -101,7 +101,7 @@ a.toggle-box__header {
     text-decoration: none !important;
     align-self: flex-start;
     .toggle-box__chevron {
-        i {
+        svg {
             transition: all .3s;
             transform: rotate(90deg);
         }

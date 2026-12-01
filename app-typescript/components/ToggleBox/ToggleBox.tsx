@@ -17,6 +17,7 @@ export interface IPropsSimple {
     onOpen?(): void;
     onClose?(): void;
     toggleBoxRef?: React.RefObject<SimpleToggleBox>;
+    'data-test-id'?: string;
 }
 
 export interface IPropsCustomHeader {

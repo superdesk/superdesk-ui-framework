@@ -57,6 +57,12 @@
         width: auto;
         max-height: 100%;
     }
+
+    // Only while open: closed, the box is 0 wide and would still draw a line.
+    &.sidetab-content-pinned--pinned,
+    &.sidetab-content-pinned--open {
+        border-inline-start: 1px solid var(--color-line-x-light);
+    }
 }
 
 .sd-editor-grid__sidetabs-content-overlay {
@@ -81,7 +87,12 @@
         inset-block-end: 0;
         inset-inline-end: -320px;
         transition: width 0.2s ease-in-out, opacity 0.2s ease;
-        box-shadow: -2px 0 12px hsla(0, 0%, 0%, 0), -3px 0 0 0px hsla(214, 13%, 60%, 0);
+        box-shadow: none;
+
+        // The shadow is drawn here, so this box takes the panel's start corners, or the shadow
+        // outlines square corners around the rounded panel.
+        border-start-start-radius: var(--panel-floating-radius);
+        border-end-start-radius: var(--panel-floating-radius);
         display: grid;
         grid-template-columns: 1fr;
         grid-template-rows: 1fr;
@@ -97,9 +108,31 @@
             position: absolute;
             overflow: hidden;
             inset-inline-end: 0;
-            box-shadow: -2px 0 12px hsla(0, 0%, 0%, 0.4), -3px 0 0 0px hsla(214, 13%, 60%, 1);
+
+            // Includes `--sd-shadow-outline`, a line that only shows in dark mode.
+            box-shadow: var(--shadow-z3);
         }
     }
+}
+
+// A side panel opened from the side tabs sits flush against the tabs bar, so it drops the
+// floating inset.
+.sd-editor-grid__sidetabs-content-pinned,
+.sd-editor-grid__sidetabs-content-overlay .sidetabs-content-overlay__inner {
+    > .side-panel__container {
+        padding: 0;
+    }
+}
+
+// Pinned, the panel is a column of the editor, so it is square. Its edge is the border above.
+.sd-editor-grid__sidetabs-content-pinned > .side-panel__container > .side-panel {
+    border-radius: 0;
+}
+
+// The overlay floats over the editor, so it keeps its rounded corners on the start side only.
+.sd-editor-grid__sidetabs-content-overlay .sidetabs-content-overlay__inner > .side-panel__container > .side-panel {
+    border-start-end-radius: 0;
+    border-end-end-radius: 0;
 }
 
 .sd-editor-grid__sidetabs-bar {

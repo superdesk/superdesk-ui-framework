@@ -1,5 +1,7 @@
 import * as React from 'react';
 import classNames from 'classnames';
+import {SegmentedTabList} from './Segmented/SegmentedTabList';
+
 interface ITabs {
     size?: 'normal' | 'large' | 'small'; // defaults to 'normal'
     theme?: 'light' | 'dark'; // defaults to 'light'
@@ -48,10 +50,23 @@ export const Tabs = (props: ITabs) => {
         onClick(i);
     };
 
+    if (style === 'segmented') {
+        return (
+            <SegmentedTabList
+                tabs={children.map((item) => ({label: item.props.label}))}
+                activeIndex={index}
+                size={size}
+                theme={theme}
+                ariaLabel={ariaLabel}
+                data-test-id={props['data-test-id']}
+                onSelect={handleSelected}
+            />
+        );
+    }
+
     let classes = classNames('sd-nav-tabs', {
         [`sd-nav-tabs--${size}`]: size && size !== undefined,
         'sd-nav-tabs--ui-dark': theme === 'dark',
-        'sd-nav-tabs--segmented': style === 'segmented',
     });
 
     return (

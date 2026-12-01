@@ -1,4 +1,5 @@
 import * as React from 'react';
+import {IconV2} from '../IconV2';
 
 interface IProps {
     header: string;
@@ -14,7 +15,7 @@ export const Layout = ({header, children, theme}: IProps) => {
             </div>
             <header className="sd-top-menu">
                 <a className="sd-top-menu__collapse-nav">
-                    <i className="icon-collapse icon--white"></i>
+                    <IconV2 name="menu" className="icon--white" />
                 </a>
                 <p className="sd-top-menu__header">{header}</p>
             </header>

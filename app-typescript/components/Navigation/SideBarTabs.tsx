@@ -3,6 +3,7 @@ import {Icon, IIconProps} from '../Icon';
 import {IconV2, getSpriteIcon, getSpriteIconSize} from '../IconV2';
 import type {ILegacyIconSize} from '../IconV2';
 import {Badge} from '../Badge';
+import {Tooltip} from '../Tooltip';
 import classNames from 'classnames';
 
 // `Icon` scopes its `color--*` classes under the icon-font class names, so they never match an
@@ -73,40 +74,52 @@ export class SideBarTabs extends React.PureComponent<IProps> {
                         } else {
                             const spriteName = getSpriteIcon(item.icon);
 
+                            const button = (
+                                <button
+                                    disabled={this.props.disabled}
+                                    role="button"
+                                    aria-label={item.tooltip}
+                                    className={classNames('sd-sidetab-menu__btn', {
+                                        'sd-sidetab-menu__btn--active':
+                                            item.id === this.props.activeTab && this.props.disabled !== true,
+                                    })}
+                                    onClick={() => this.handleClick(item)}
+                                    data-test-id="widget-icon"
+                                    data-test-value={item.id}
+                                >
+                                    {item.badgeValue != null && <Badge text={item['badgeValue']} type="primary" />}
+
+                                    <span className="sd-sidetab-menu__main-icon">
+                                        {spriteName != null ? (
+                                            <IconV2
+                                                name={spriteName}
+                                                size={getSpriteIconSize(item.size)}
+                                                className={
+                                                    item.type != null ? SPRITE_ICON_COLORS[item.type] : undefined
+                                                }
+                                                ariaLabel={item.tooltip}
+                                            />
+                                        ) : (
+                                            // LEGACY_ICON_FONT_FALLBACK
+                                            <Icon size={item.size} name={item.icon} type={item.type} />
+                                        )}
+                                    </span>
+
+                                    <IconV2 name="x" size="medium" className="sd-sidetab-menu__helper-icon" />
+                                </button>
+                            );
+
+                            // The popper tooltip renders in the body. A CSS `data-sd-tooltip` one
+                            // is clipped by any scrolling ancestor, such as the authoring tabs bar.
                             return (
-                                <li key={index} data-sd-tooltip={item.tooltip} data-flow="left">
-                                    <button
-                                        disabled={this.props.disabled}
-                                        role="button"
-                                        aria-label={item.tooltip}
-                                        className={classNames('sd-sidetab-menu__btn', {
-                                            'sd-sidetab-menu__btn--active':
-                                                item.id === this.props.activeTab && this.props.disabled !== true,
-                                        })}
-                                        onClick={() => this.handleClick(item)}
-                                        data-test-id="widget-icon"
-                                        data-test-value={item.id}
-                                    >
-                                        {item.badgeValue != null && <Badge text={item['badgeValue']} type="primary" />}
-
-                                        <span className="sd-sidetab-menu__main-icon">
-                                            {spriteName != null ? (
-                                                <IconV2
-                                                    name={spriteName}
-                                                    size={getSpriteIconSize(item.size)}
-                                                    className={
-                                                        item.type != null ? SPRITE_ICON_COLORS[item.type] : undefined
-                                                    }
-                                                    ariaLabel={item.tooltip}
-                                                />
-                                            ) : (
-                                                // LEGACY_ICON_FONT_FALLBACK
-                                                <Icon size={item.size} name={item.icon} type={item.type} />
-                                            )}
-                                        </span>
-
-                                        <IconV2 name="x" size="medium" className="sd-sidetab-menu__helper-icon" />
-                                    </button>
+                                <li key={index}>
+                                    {item.tooltip ? (
+                                        <Tooltip text={item.tooltip} flow="left">
+                                            {button}
+                                        </Tooltip>
+                                    ) : (
+                                        button
+                                    )}
                                 </li>
                             );
                         }

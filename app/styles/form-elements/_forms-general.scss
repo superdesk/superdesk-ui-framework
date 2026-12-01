@@ -92,14 +92,14 @@
 .form__row-item {
 	label {
 		vertical-align: middle;
-		line-height: 1;
-		margin-inline-end: 0.6rem;
-		@include mixins.transition(color, 0.15s, ease-in);
+		line-height: var(--l-height-none);
+		margin-inline-end: var(--space-1);
+		transition: color 0.15s ease;
 
 		&.form__row-label.form-label {
 			display: block;
 			width: 100%;
-			margin-block-end: 1rem;
+			margin-block-end: var(--space-1);
 			margin-inline-end: 0;
 		}
 	}
@@ -111,16 +111,16 @@
 
 .form__block {
 	display: block;
-	margin-block-end: 1rem;
-	padding: 2rem;
-	border-radius: var(--radius-xs);
-	box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.1), 0 1px 4px 0 rgba(0, 0, 0, 0.2);
+	margin-block-end: var(--space-1);
+	padding: var(--space-2);
+	border-radius: var(--radius-md);
+	box-shadow: var(--shadow-z1);
 }
 
 .form__heading {
-	font-size: 1.6rem;
-	padding-block-end: 1.2rem;
-	line-height: 120%;
+	font-size: var(--text-size-md);
+	padding-block-end: var(--space-1-5);
+	line-height: var(--l-height-sm);
 }
 
 

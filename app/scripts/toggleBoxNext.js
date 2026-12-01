@@ -2,6 +2,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import {reactToAngular1} from './helpers/react-to-angular-1';
+import {IconV2} from '../../app-typescript/components/IconV2';
 
 export class ToggleBoxNext extends React.Component {
     constructor(props) {
@@ -34,7 +35,7 @@ export class ToggleBoxNext extends React.Component {
         return (
             <div className={classNames.join(' ')}>
                 <div className="toggle-box__header" onClick={this.toggle}>
-                    <div className="toggle-box__chevron"><i className="icon-chevron-right-thin" /></div>
+                    <div className="toggle-box__chevron"><IconV2 name="chevron-right" /></div>
                     <div className="toggle-box__label">{title}</div>
                     <div className="toggle-box__line" />
                 </div>
