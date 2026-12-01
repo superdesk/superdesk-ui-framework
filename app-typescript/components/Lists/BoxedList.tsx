@@ -66,6 +66,8 @@ interface IPropsItem extends Omit<React.HTMLAttributes<HTMLLIElement>, 'onClick'
     selected?: boolean;
     unread?: boolean;
     onClick?(): void;
+    'data-test-id'?: string;
+    'data-test-value'?: string;
 }
 
 interface IPropsItemBase extends IPropsItem {
@@ -159,6 +161,8 @@ interface IProps extends React.HTMLAttributes<HTMLUListElement> {
     density?: 'compact' | 'comfortable'; // defaults to 'compact'
     className?: string;
     style?: React.CSSProperties;
+    'data-test-id'?: string;
+    'data-test-value'?: string;
 }
 
 const BoxedList = React.forwardRef<HTMLUListElement, IProps>(({children, density, className, ...rest}, ref) => {
