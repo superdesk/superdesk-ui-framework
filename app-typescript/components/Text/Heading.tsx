@@ -21,7 +21,7 @@ export class Heading extends React.PureComponent<IProps> {
         let classes = classNames(
             'sd-heading',
             {
-                'italic': this.props.style === 'italic',
+                italic: this.props.style === 'italic',
                 [weightClass[this.props.weight!] ?? '']: !!this.props.weight,
                 'text-start': this.props.align === undefined,
                 [alignClass[this.props.align!] ?? '']: this.props.align && this.props.align !== 'start',

@@ -56,10 +56,7 @@ export default class ContentListDoc extends React.Component {
                                                                 text="00:45"
                                                                 size="small"
                                                             />
-                                                            <time
-                                                                className="ms-auto"
-                                                                title="June 01, 2022 11:08 AM"
-                                                            >
+                                                            <time className="ms-auto" title="June 01, 2022 11:08 AM">
                                                                 11:08, 01.06.2022
                                                             </time>
                                                         </>
@@ -133,10 +130,7 @@ export default class ContentListDoc extends React.Component {
                                                                 text="00:45"
                                                                 size="small"
                                                             />
-                                                            <time
-                                                                className="ms-auto"
-                                                                title="June 01, 2022 11:08 AM"
-                                                            >
+                                                            <time className="ms-auto" title="June 01, 2022 11:08 AM">
                                                                 11:08, 01.06.2022
                                                             </time>
                                                         </>
@@ -210,10 +204,7 @@ export default class ContentListDoc extends React.Component {
                                                                 text="00:45"
                                                                 size="small"
                                                             />
-                                                            <time
-                                                                className="ms-auto"
-                                                                title="June 01, 2022 11:08 AM"
-                                                            >
+                                                            <time className="ms-auto" title="June 01, 2022 11:08 AM">
                                                                 11:08, 01.06.2022
                                                             </time>
                                                         </>
@@ -295,10 +286,7 @@ export default class ContentListDoc extends React.Component {
                                                                 text="00:45"
                                                                 size="small"
                                                             />
-                                                            <time
-                                                                className="ms-auto"
-                                                                title="June 01, 2022 11:08 AM"
-                                                            >
+                                                            <time className="ms-auto" title="June 01, 2022 11:08 AM">
                                                                 11:08, 01.06.2022
                                                             </time>
                                                         </>
@@ -381,10 +369,7 @@ export default class ContentListDoc extends React.Component {
                                                                 text="00:45"
                                                                 size="small"
                                                             />
-                                                            <time
-                                                                className="ms-auto"
-                                                                title="June 01, 2022 11:08 AM"
-                                                            >
+                                                            <time className="ms-auto" title="June 01, 2022 11:08 AM">
                                                                 11:08, 01.06.2022
                                                             </time>
                                                         </>
@@ -467,10 +452,7 @@ export default class ContentListDoc extends React.Component {
                                                                 text="00:45"
                                                                 size="small"
                                                             />
-                                                            <time
-                                                                className="ms-auto"
-                                                                title="June 01, 2022 11:08 AM"
-                                                            >
+                                                            <time className="ms-auto" title="June 01, 2022 11:08 AM">
                                                                 11:08, 01.06.2022
                                                             </time>
                                                         </>

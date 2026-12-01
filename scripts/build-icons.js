@@ -53,11 +53,8 @@ const symbols = svgFiles.map((file) => {
     return `  <symbol id="${id}"${viewBox}${inherited}>\n    ${inner}\n  </symbol>`;
 });
 
-const spriteString = [
-    '<svg xmlns="http://www.w3.org/2000/svg" style="display:none">',
-    ...symbols,
-    '</svg>',
-].join('\n') + '\n';
+const spriteString =
+    ['<svg xmlns="http://www.w3.org/2000/svg" style="display:none">', ...symbols, '</svg>'].join('\n') + '\n';
 
 writeOutputs(spriteString, svgFiles);
 writeMaskImages();
@@ -67,14 +64,12 @@ function writeOutputs(sprite, files) {
     fs.writeFileSync(
         tsOutPath,
         `// AUTO-GENERATED — do not edit manually.\n` +
-        `// Source: app/img/icons/*.svg\n` +
-        `// Regenerate with npm run build:icons whenever SVG source files change, then commit the result.\n` +
-        `export const spriteContent: string = ${JSON.stringify(sprite)};\n`,
+            `// Source: app/img/icons/*.svg\n` +
+            `// Regenerate with npm run build:icons whenever SVG source files change, then commit the result.\n` +
+            `export const spriteContent: string = ${JSON.stringify(sprite)};\n`,
     );
     if (files.length > 0) {
-        console.log(
-            `Generated ${files.length} icon${files.length === 1 ? '' : 's'} → sprite.svg + sprite.ts`,
-        );
+        console.log(`Generated ${files.length} icon${files.length === 1 ? '' : 's'} → sprite.svg + sprite.ts`);
     } else {
         console.log('Generated empty sprite → sprite.svg + sprite.ts');
     }

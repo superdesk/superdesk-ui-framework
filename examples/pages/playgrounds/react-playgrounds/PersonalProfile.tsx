@@ -209,32 +209,17 @@ export class PersonalProfile extends React.Component<IProps, IState> {
                                                     onChange={(value) => this.setState(() => ({value1: value}))}
                                                 />
                                             </Container>
-                                            <Container
-                                                direction="column"
-                                                className="items-center mx-auto"
-                                            >
+                                            <Container direction="column" className="items-center mx-auto">
                                                 <AvatarWrapper size="xx-large">
                                                     <AvatarContentImage imageUrl="/avatar.jpg" tooltipText="John Doe" />
                                                 </AvatarWrapper>
-                                                <Heading
-                                                    className="mb-0-5 mt-2"
-                                                    align="center"
-                                                    type="h2"
-                                                >
+                                                <Heading className="mb-0-5 mt-2" align="center" type="h2">
                                                     Jeffrey Lebowski
                                                 </Heading>
-                                                <Text
-                                                    className="mb-1 text-md"
-                                                    align="center"
-                                                    color="muted"
-                                                >
+                                                <Text className="mb-1 text-md" align="center" color="muted">
                                                     the_dude
                                                 </Text>
-                                                <Text
-                                                    className="mb-1-5 text-xs"
-                                                    align="center"
-                                                    color="subdued"
-                                                >
+                                                <Text className="mb-1-5 text-xs" align="center" color="subdued">
                                                     Member since 24.04.2011
                                                 </Text>
                                                 <ButtonGroup spaces="compact" align="center">
@@ -566,11 +551,7 @@ export class PersonalProfile extends React.Component<IProps, IState> {
                                                 but can be always changed using the view option dropdown in each
                                                 section.
                                             </Text>
-                                            <SimpleList
-                                                density="compact"
-                                                border={true}
-                                                className="mt-3 mb-0 pb-0"
-                                            >
+                                            <SimpleList density="compact" border={true} className="mt-3 mb-0 pb-0">
                                                 <SimpleListItem stacked={true}>
                                                     <Heading type="h4">Archive</Heading>
                                                     <RadioButtonGroup
@@ -779,12 +760,7 @@ export class PersonalProfile extends React.Component<IProps, IState> {
                                             direction="column"
                                             className="radius-md p-2 border-medium border-dashed"
                                         >
-                                            <Text
-                                                color="subdued"
-                                                size="medium"
-                                                className="m-auto"
-                                                align="center"
-                                            >
+                                            <Text color="subdued" size="medium" className="m-auto" align="center">
                                                 There are no vocabularies configured.
                                             </Text>
                                         </Container>

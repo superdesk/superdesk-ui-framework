@@ -42,5 +42,9 @@ export const FormGroupV2: React.FC<IProps> = React.memo((props) => {
         );
     }
 
-    return <div className={classes} data-test-id={testId}>{children}</div>;
+    return (
+        <div className={classes} data-test-id={testId}>
+            {children}
+        </div>
+    );
 });

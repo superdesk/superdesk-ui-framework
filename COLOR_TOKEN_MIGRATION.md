@@ -113,7 +113,7 @@ A dash means there is no direct successor; the note says what to use instead. Wh
 | `--sd-colour__tag-label-Bg--1`               | `--tag-label-color-bg-default`           | Outside the tag label: `--color-surface-faded-translucent`                              |
 | `--sd-colour__tag-label-Bg--2`               | `--tag-label-color-bg-strong`            | Outside the tag label: `--color-surface-deep`                                           |
 | `--sd-colour__tag-label-Bg--highlight-1`     | `--tag-label-color-bg-highlight-subtle`  |                                                                                         |
-| `--sd-colour__tag-label-Bg--highlight-2`     | `--tag-label-color-bg-highlight-strong`  | Outside the tag label: `--color-interactive-translucent-strong`                          |
+| `--sd-colour__tag-label-Bg--highlight-2`     | `--tag-label-color-bg-highlight-strong`  | Outside the tag label: `--color-interactive-translucent-strong`                         |
 | `--sd-colour__tag-label-Bg--inverse`         | `--tag-label-color-bg-inverse`           |                                                                                         |
 | `--sd-colour__tag-label-remove-Bg`           | `--tag-label-remove-color-bg-default`    | Outside the tag label: `hsl(from var(--color-surface-base) h s l / 0.35)`               |
 | `--sd-colour__tag-label-remove-Bg--hover`    | `--tag-label-remove-color-bg-hover`      | Outside the tag label: `hsl(from var(--color-surface-base) h s l / 0.85)`               |

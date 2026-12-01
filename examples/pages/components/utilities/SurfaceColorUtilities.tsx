@@ -5,13 +5,13 @@ class SurfaceColorUtilitiesDoc extends React.Component {
         return (
             <section className="docs-page__container">
                 <h2 className="docs-page__h2">Surface Color</h2>
-                <p className="docs-page__paragraph">Utility classes for controlling the background color of an element.</p>
+                <p className="docs-page__paragraph">
+                    Utility classes for controlling the background color of an element.
+                </p>
 
                 <div className="docs-page__container-block--surface-color-neutral">
                     <h3 className="docs-page__h3">Neutral</h3>
-                    <p className="docs-page__paragraph">
-                        Base surface colors for general UI backgrounds.
-                    </p>
+                    <p className="docs-page__paragraph">Base surface colors for general UI backgrounds.</p>
                     <div className="utilities-table__container">
                         <table className="table utilities-table">
                             <thead>

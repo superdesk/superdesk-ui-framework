@@ -41,9 +41,7 @@ const config: StorybookConfig = {
             const r = rule as Record<string, unknown>;
             if (r['test'] instanceof RegExp && (r['test'] as RegExp).test('file.svg')) {
                 const existing = r['exclude'];
-                r['exclude'] = existing == null
-                    ? sandboxPattern
-                    : [existing, sandboxPattern].flat();
+                r['exclude'] = existing == null ? sandboxPattern : [existing, sandboxPattern].flat();
             }
         });
 

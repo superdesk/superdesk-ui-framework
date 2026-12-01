@@ -187,9 +187,11 @@ class PanelHeaderSlidingToolbar extends React.PureComponent<IPropsSlidingToolbar
     render() {
         return (
             <div className="sliding-toolbar">
-                {this.props.right === true
-                    ? <div className="sliding-toolbar__right">{this.props.children}</div>
-                    : this.props.children}
+                {this.props.right === true ? (
+                    <div className="sliding-toolbar__right">{this.props.children}</div>
+                ) : (
+                    this.props.children
+                )}
             </div>
         );
     }

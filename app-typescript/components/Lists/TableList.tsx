@@ -205,9 +205,7 @@ class TableList extends React.PureComponent<IProps, IState> {
                     {this.props.addItem && !this.props.readOnly && (
                         <div className={`table-list__add-item table-list__item--margin`}>
                             <Tooltip text="Add item" flow="top">
-                                <div className="table-list__add-item--container mx-auto">
-                                    {this.dropDown()}
-                                </div>
+                                <div className="table-list__add-item--container mx-auto">{this.dropDown()}</div>
                             </Tooltip>
                         </div>
                     )}

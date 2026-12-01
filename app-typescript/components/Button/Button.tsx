@@ -32,15 +32,7 @@ interface IPropsButton {
     tooltip?: string;
     id?: string;
     theme?: 'light' | 'dark'; // defaults to 'light'
-    type?:
-        | 'primary'
-        | 'secondary'
-        | 'tertiary'
-        | 'default'
-        | 'success'
-        | 'warning'
-        | 'alert'
-        | 'highlight';
+    type?: 'primary' | 'secondary' | 'tertiary' | 'default' | 'success' | 'warning' | 'alert' | 'highlight';
     size?: TButtonSizeProp; // defaults to 'medium'; 24px / 32px / 40px
     textAlign?: 'start' | 'center' | 'end'; // defaults to 'center'
     children?: never;
@@ -55,9 +47,7 @@ interface IPropsButton {
  * The icon is optional, but the two versions are mutually exclusive:
  * 'icon' is the legacy icon font, 'iconV2' the sprite.
  */
-type TButtonIconProps =
-    | {icon?: string; iconV2?: never}
-    | {iconV2?: string; icon?: never};
+type TButtonIconProps = {icon?: string; iconV2?: never} | {iconV2?: string; icon?: never};
 
 type IProps = IPropsButton & TButtonIconProps;
 
@@ -66,9 +56,9 @@ type IProps = IPropsButton & TButtonIconProps;
  * by the .icon-* classes themselves, so it does not follow this scale.
  */
 const iconV2SizeMap: {[key in TButtonSize]: 'small' | 'medium'} = {
-    'small': 'small',
-    'medium': 'small',
-    'large': 'medium',
+    small: 'small',
+    medium: 'small',
+    large: 'medium',
 };
 
 export class Button extends React.PureComponent<IProps> {

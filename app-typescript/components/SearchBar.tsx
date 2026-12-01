@@ -99,10 +99,7 @@ export const SearchBar = forwardRef<ISearchBarHandle, IProps>((props, ref) => {
     }, [props.onSubmit]);
 
     const submitDebounced = useMemo(
-        () => debounce(
-            (nextValue: string) => onSubmitRef.current(nextValue),
-            props.searchOptions?.searchDelay ?? 300,
-        ),
+        () => debounce((nextValue: string) => onSubmitRef.current(nextValue), props.searchOptions?.searchDelay ?? 300),
         [props.searchOptions?.searchDelay],
     );
 
@@ -112,10 +109,13 @@ export const SearchBar = forwardRef<ISearchBarHandle, IProps>((props, ref) => {
      * An explicit search: pressing Enter, the search button, or `search()` on
      * the ref. It supersedes anything the debounce still has pending.
      */
-    const submit = useCallback((nextValue: string) => {
-        submitDebounced.cancel();
-        props.onSubmit(nextValue);
-    }, [submitDebounced, props.onSubmit]);
+    const submit = useCallback(
+        (nextValue: string) => {
+            submitDebounced.cancel();
+            props.onSubmit(nextValue);
+        },
+        [submitDebounced, props.onSubmit],
+    );
 
     useImperativeHandle(ref, () => ({
         focus: () => {

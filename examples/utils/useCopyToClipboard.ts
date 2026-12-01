@@ -21,23 +21,26 @@ export function useCopyToClipboard(resetDelay = 1200): [string | null, (text: st
         };
     }, []);
 
-    const copy = React.useCallback(async (text: string) => {
-        try {
-            await navigator.clipboard.writeText(text);
-            setCopiedValue(text);
+    const copy = React.useCallback(
+        async (text: string) => {
+            try {
+                await navigator.clipboard.writeText(text);
+                setCopiedValue(text);
 
-            if (timeoutRef.current != null) {
-                window.clearTimeout(timeoutRef.current);
-            }
+                if (timeoutRef.current != null) {
+                    window.clearTimeout(timeoutRef.current);
+                }
 
-            timeoutRef.current = window.setTimeout(() => {
+                timeoutRef.current = window.setTimeout(() => {
+                    setCopiedValue(null);
+                    timeoutRef.current = null;
+                }, resetDelay);
+            } catch {
                 setCopiedValue(null);
-                timeoutRef.current = null;
-            }, resetDelay);
-        } catch {
-            setCopiedValue(null);
-        }
-    }, [resetDelay]);
+            }
+        },
+        [resetDelay],
+    );
 
     return [copiedValue, copy];
 }

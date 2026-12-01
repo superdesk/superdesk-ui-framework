@@ -7,6 +7,10 @@ interface IProps {
 
 export class AuthoringFrameContainer extends React.PureComponent<IProps> {
     render() {
-        return <div className="sd-editor-grid" data-theme={this.props.theme}>{this.props.children}</div>;
+        return (
+            <div className="sd-editor-grid" data-theme={this.props.theme}>
+                {this.props.children}
+            </div>
+        );
     }
 }

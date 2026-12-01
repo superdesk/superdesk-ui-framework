@@ -51,9 +51,9 @@ export type {IProps as IIconButtonProps};
  * sprite symbol is drawn at the same size as the equivalent `iconV2`.
  */
 const iconV2SizeMap: {[key in TIconButtonSize]: NonNullable<IIconV2Props['size']>} = {
-    'small': 'small',
-    'medium': 'small-medium',
-    'large': 'medium',
+    small: 'small',
+    medium: 'small-medium',
+    large: 'medium',
     'x-large': 'medium',
 };
 

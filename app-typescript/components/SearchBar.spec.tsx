@@ -101,13 +101,7 @@ describe('SearchBar', () => {
     it('searches through the ref regardless of term length', () => {
         const submitted: Array<string> = [];
         const ref = React.createRef<ISearchBarHandle>();
-        const wrapper = mount(
-            <SearchBar
-                ref={ref}
-                placeholder="Search"
-                onSubmit={(value) => submitted.push(value)}
-            />,
-        );
+        const wrapper = mount(<SearchBar ref={ref} placeholder="Search" onSubmit={(value) => submitted.push(value)} />);
 
         type(wrapper, 'ap');
         ref.current?.search();

@@ -64,7 +64,12 @@ export default class SearchBarDoc extends React.Component<IProps, IState> {
                         <div className="docs-page__content-row mb-1">
                             <SubNav boxed={true} color="faded" className="ps-1">
                                 <ButtonGroup align="start" className="me-1">
-                                    <IconButton size="medium" iconV2="funnel" onClick={() => false} ariaValue="Filter" />
+                                    <IconButton
+                                        size="medium"
+                                        iconV2="funnel"
+                                        onClick={() => false}
+                                        ariaValue="Filter"
+                                    />
                                 </ButtonGroup>
                                 <SearchBar
                                     placeholder="Search for something..."

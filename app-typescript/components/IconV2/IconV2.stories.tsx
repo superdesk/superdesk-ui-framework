@@ -19,7 +19,11 @@ const meta = {
         },
     },
     argTypes: {
-        name: {control: 'select', options: iconNames, description: 'Icon name (matches filename without .svg extension)'},
+        name: {
+            control: 'select',
+            options: iconNames,
+            description: 'Icon name (matches filename without .svg extension)',
+        },
         size: {
             control: 'select',
             options: SIZES,
@@ -112,14 +116,14 @@ export const IconWorkflow = {
             <section className="d-flex flex-col gap-2">
                 <h3 className="text-base font-semibold">Sandbox</h3>
                 <p className="text-sm text-color-default">
-                    The sandbox is a staging area for inspecting new SVG files <strong>before</strong> they
-                    are cleaned up and moved into the production icon set. Drop raw <code>.svg</code> files —
-                    straight from a design tool or icon library — into <code>app/img/icons-sandbox/</code>.
-                    They appear immediately in the <strong>IconV2 / Sandbox</strong> story without any manual imports.
+                    The sandbox is a staging area for inspecting new SVG files <strong>before</strong> they are cleaned
+                    up and moved into the production icon set. Drop raw <code>.svg</code> files — straight from a design
+                    tool or icon library — into <code>app/img/icons-sandbox/</code>. They appear immediately in the{' '}
+                    <strong>IconV2 / Sandbox</strong> story without any manual imports.
                 </p>
                 <p className="text-sm text-color-default">
-                    The sandbox story renders each icon at all five sizes and exposes a <strong>color control</strong> so
-                    you can verify that strokes and fills correctly inherit <code>currentColor</code>. If any shape
+                    The sandbox story renders each icon at all five sizes and exposes a <strong>color control</strong>{' '}
+                    so you can verify that strokes and fills correctly inherit <code>currentColor</code>. If any shape
                     stays a hardcoded colour when you change the control, the icon needs cleaning.
                 </p>
             </section>
@@ -135,12 +139,18 @@ export const IconWorkflow = {
                     </thead>
                     <tbody>
                         <tr>
-                            <td className="pe-6 py-0-5"><code>app/img/icons-sandbox/</code></td>
+                            <td className="pe-6 py-0-5">
+                                <code>app/img/icons-sandbox/</code>
+                            </td>
                             <td className="py-0-5 text-color-muted">Drop raw SVGs here for inspection and cleaning</td>
                         </tr>
                         <tr>
-                            <td className="pe-6 py-0-5"><code>app/img/icons/</code></td>
-                            <td className="py-0-5 text-color-muted">Production-ready SVGs — source of truth for the built sprite</td>
+                            <td className="pe-6 py-0-5">
+                                <code>app/img/icons/</code>
+                            </td>
+                            <td className="py-0-5 text-color-muted">
+                                Production-ready SVGs — source of truth for the built sprite
+                            </td>
                         </tr>
                     </tbody>
                 </table>
@@ -156,9 +166,16 @@ export const IconWorkflow = {
                         <code>app/img/icons-sandbox/</code> in place:
                     </p>
                     <ul className="text-sm text-color-default ms-4 d-flex flex-col gap-0-5">
-                        <li>Removes <code>&lt;style&gt;</code> blocks, inline <code>style=""</code> and <code>class=""</code> attributes</li>
-                        <li>Normalises hardcoded stroke and fill colours to <code>currentColor</code></li>
-                        <li>Normalises <code>stroke-width</code> to <code>1.5</code></li>
+                        <li>
+                            Removes <code>&lt;style&gt;</code> blocks, inline <code>style=""</code> and{' '}
+                            <code>class=""</code> attributes
+                        </li>
+                        <li>
+                            Normalises hardcoded stroke and fill colours to <code>currentColor</code>
+                        </li>
+                        <li>
+                            Normalises <code>stroke-width</code> to <code>1.5</code>
+                        </li>
                     </ul>
                     <pre className="text-sm mt-1">npm run clean:icons-sandbox</pre>
                     <p className="text-sm text-color-muted">
@@ -170,9 +187,10 @@ export const IconWorkflow = {
                     <h4 className="text-sm font-semibold">Build the sprite</h4>
                     <p className="text-sm text-color-default">
                         Reads every <code>.svg</code> in <code>app/img/icons/</code>, compiles them into a{' '}
-                        <code>&lt;symbol&gt;</code>-based sprite, and writes two outputs: <code>app/img/icons/sprite.svg</code> and{' '}
-                        <code>app-typescript/components/IconV2/sprite.ts</code>. Run whenever you add, remove,
-                        or change a file in <code>app/img/icons/</code>, then commit both generated files.
+                        <code>&lt;symbol&gt;</code>-based sprite, and writes two outputs:{' '}
+                        <code>app/img/icons/sprite.svg</code> and{' '}
+                        <code>app-typescript/components/IconV2/sprite.ts</code>. Run whenever you add, remove, or change
+                        a file in <code>app/img/icons/</code>, then commit both generated files.
                     </p>
                     <pre className="text-sm mt-1">npm run build:icons</pre>
                 </div>
@@ -181,13 +199,13 @@ export const IconWorkflow = {
             <section className="d-flex flex-col gap-2">
                 <h3 className="text-base font-semibold">How the SVG sprite works</h3>
                 <p className="text-sm text-color-default">
-                    Each source SVG is converted into a <code>&lt;symbol&gt;</code> element keyed by filename
-                    (e.g. <code>id="icon-arrow-right"</code>) and collected into a single hidden <code>&lt;svg&gt;</code>.
-                    The sprite is inlined as a TypeScript string in <code>sprite.ts</code> and bundled with the component.
+                    Each source SVG is converted into a <code>&lt;symbol&gt;</code> element keyed by filename (e.g.{' '}
+                    <code>id="icon-arrow-right"</code>) and collected into a single hidden <code>&lt;svg&gt;</code>. The
+                    sprite is inlined as a TypeScript string in <code>sprite.ts</code> and bundled with the component.
                 </p>
                 <p className="text-sm text-color-default">
-                    On the first render of any <code>IconV2</code> instance the sprite is injected once into the top
-                    of <code>&lt;body&gt;</code>. Each icon references its symbol via{' '}
+                    On the first render of any <code>IconV2</code> instance the sprite is injected once into the top of{' '}
+                    <code>&lt;body&gt;</code>. Each icon references its symbol via{' '}
                     <code>{'<use href="#icon-{name}" />'}</code>. A consuming application needs no extra setup —
                     importing and rendering <code>IconV2</code> is all that is required.
                 </p>
@@ -196,12 +214,11 @@ export const IconWorkflow = {
             <section className="d-flex flex-col gap-2">
                 <h3 className="text-base font-semibold">Changing stroke width globally</h3>
                 <p className="text-sm text-color-default">
-                    All icons inherit their stroke width from the CSS custom property{' '}
-                    <code>--icon-stroke-width</code> (default: <code>1.5</code>). Override it on any ancestor
-                    element to change all icons within that scope:
+                    All icons inherit their stroke width from the CSS custom property <code>--icon-stroke-width</code>{' '}
+                    (default: <code>1.5</code>). Override it on any ancestor element to change all icons within that
+                    scope:
                 </p>
-                <pre className="text-sm">{
-`/* application-wide */
+                <pre className="text-sm">{`/* application-wide */
 :root {
     --icon-stroke-width: 1;
 }
@@ -209,8 +226,7 @@ export const IconWorkflow = {
 /* scoped */
 .my-toolbar {
     --icon-stroke-width: 2;
-}`
-                }</pre>
+}`}</pre>
             </section>
         </div>
     ),

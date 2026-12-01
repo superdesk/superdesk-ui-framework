@@ -77,11 +77,7 @@ export function SegmentedRadioGroup(props: IProps) {
                             {item.iconV2 != null ? (
                                 <IconV2 name={item.iconV2} className="sd-segmented-control__item-icon" />
                             ) : item.icon != null ? (
-                                <Icon
-                                    name={item.icon}
-                                    className="sd-segmented-control__item-icon"
-                                    ariaHidden={true}
-                                />
+                                <Icon name={item.icon} className="sd-segmented-control__item-icon" ariaHidden={true} />
                             ) : null}
                             {showLabel ? <span className="sd-segmented-control__item-label">{item.label}</span> : null}
                         </label>
@@ -89,7 +85,13 @@ export function SegmentedRadioGroup(props: IProps) {
                 );
 
                 // The text is there for screen readers only, so sighted users need it on hover instead.
-                return showLabel ? option : <Tooltip text={item.label} key={index}>{option}</Tooltip>;
+                return showLabel ? (
+                    option
+                ) : (
+                    <Tooltip text={item.label} key={index}>
+                        {option}
+                    </Tooltip>
+                );
             })}
         </div>
     );

@@ -67,8 +67,8 @@ const meta = {
             description: {
                 component:
                     'Round representation of a user: a picture, up to three initials, or a placeholder silhouette. ' +
-                    'Can carry an online/offline outline, an administrator indicator, an icon badge and a status dot, ' +
-                    'and shows the name as a tooltip (default), inline, or not at all. ' +
+                    'Can carry an online/offline outline, an administrator indicator, an icon badge ' +
+                    'and a status dot, and shows the name as a tooltip (default), inline, or not at all. ' +
                     'Use `AvatarGroup` for several avatars and `AvatarPlaceholder` for empty or "add" slots.',
             },
         },
@@ -365,7 +365,8 @@ export const StatusDot = {
             description: {
                 story:
                     '`statusDot` marks a state inside the icon badge, e.g. the coverage status in Planning, and is only rendered with an `icon`. ' +
-                    'Its size and position follow the badge: `--avatar-status-dot-size-{size}` sets the diameter, and ' +
+                    'Its size and position follow the badge: ' +
+                    '`--avatar-status-dot-size-{size}` sets the diameter, and ' +
                     '`--avatar-status-dot-offset-block-{size}` / `--avatar-status-dot-offset-inline-{size}` move it from the ' +
                     "badge's block-end and inline-start edges (positive moves inward). The ring uses the badge border width.",
             },
@@ -446,7 +447,8 @@ export const NameDisplay = {
         docs: {
             description: {
                 story:
-                    '`tooltip` (default) shows `displayName`, or `content` when given, on hover. `none` shows nothing. ' +
+                    '`tooltip` (default) shows `displayName`, or `content` when given, on hover. ' +
+                    '`none` shows nothing. ' +
                     '`inline` renders the name next to the avatar like a chip.',
             },
         },

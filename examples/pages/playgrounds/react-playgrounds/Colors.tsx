@@ -1155,7 +1155,6 @@ export class Colors extends React.Component<IProps, IState> {
                             </div>
                         </div>
                         <hr />
-
                     </Components.MainPanel>
                     {/* MAIN CONTENT (Monitoring) */}
                 </Components.LayoutContainer>

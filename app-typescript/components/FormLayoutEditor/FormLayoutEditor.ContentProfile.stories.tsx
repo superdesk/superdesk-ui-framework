@@ -13,39 +13,39 @@ import {Button} from '../Button';
 import {Checkbox} from '../Checkbox';
 import {Input} from '../Input';
 import {Select, Option} from '../Select';
-import { ButtonGroup } from '../ButtonGroup';
-import { ContentDivider } from '../ContentDivider';
+import {ButtonGroup} from '../ButtonGroup';
+import {ContentDivider} from '../ContentDivider';
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
-interface FieldDefinition {
+interface IFieldDefinition {
     id: string;
     label: string;
     type: 'text' | 'select' | 'tree-select';
     required: boolean;
 }
 
-interface LayoutRow {
+interface ILayoutRow {
     id: string;
     items: Array<{fieldId: string; width: IItemWidth}>;
 }
 
-interface LayoutState {
-    fieldDefinitions: FieldDefinition[];
-    layout: LayoutRow[];
+interface ILayoutState {
+    fieldDefinitions: Array<IFieldDefinition>;
+    layout: Array<ILayoutRow>;
 }
 
 interface IState {
     isModalOpen: boolean;
     activeFieldId: string | null;
     pendingRequired: boolean;
-    savedState: LayoutState;
-    workingState: LayoutState;
+    savedState: ILayoutState;
+    workingState: ILayoutState;
 }
 
 // ─── Field definitions ────────────────────────────────────────────────────────
 
-const ALL_FIELDS: FieldDefinition[] = [
+const ALL_FIELDS: Array<IFieldDefinition> = [
     {id: 'headline', label: 'Headline', type: 'text', required: false},
     {id: 'slugline', label: 'Slugline', type: 'text', required: false},
     {id: 'byline', label: 'Byline', type: 'text', required: false},
@@ -59,7 +59,7 @@ const ALL_FIELDS: FieldDefinition[] = [
     {id: 'genre', label: 'Genre', type: 'tree-select', required: false},
 ];
 
-const INITIAL_LAYOUT_STATE: LayoutState = {
+const INITIAL_LAYOUT_STATE: ILayoutState = {
     fieldDefinitions: ALL_FIELDS,
     layout: [
         {id: 'row-1', items: [{fieldId: 'headline', width: 'full'}]},
@@ -82,21 +82,21 @@ const INITIAL_LAYOUT_STATE: LayoutState = {
 
 // ─── Conversion helpers ───────────────────────────────────────────────────────
 
-function toEditorValue(layout: LayoutRow[]): ILayoutValue {
+function toEditorValue(layout: Array<ILayoutRow>): ILayoutValue {
     return layout.map((row) => ({
         id: row.id,
         items: row.items.map((item) => ({id: item.fieldId, width: item.width})),
     }));
 }
 
-function fromEditorValue(value: ILayoutValue): LayoutRow[] {
+function fromEditorValue(value: ILayoutValue): Array<ILayoutRow> {
     return value.map((row) => ({
         id: row.id,
         items: row.items.map((item) => ({fieldId: item.id, width: item.width})),
     }));
 }
 
-function deepCopyLayoutState(state: LayoutState): LayoutState {
+function deepCopyLayoutState(state: ILayoutState): ILayoutState {
     return {
         fieldDefinitions: state.fieldDefinitions.map((f) => ({...f})),
         layout: state.layout.map((row) => ({
@@ -108,7 +108,7 @@ function deepCopyLayoutState(state: LayoutState): LayoutState {
 
 /**
  * Redistribute widths evenly when a new item is added to a row.
- * Mirrors the logic in FormLayoutEditor.distributeWidths for LayoutRow items.
+ * Mirrors the logic in FormLayoutEditor.distributeWidths for ILayoutRow items.
  */
 function distributeRowWidths(
     items: Array<{fieldId: string; width: IItemWidth}>,
@@ -144,13 +144,13 @@ function widthToColSpan(width: IItemWidth): 1 | 2 | 3 | 4 {
     }
 }
 
-function areLayoutStatesEqual(a: LayoutState, b: LayoutState): boolean {
+function areLayoutStatesEqual(a: ILayoutState, b: ILayoutState): boolean {
     return JSON.stringify(a) === JSON.stringify(b);
 }
 
 // ─── Mock field renderer ──────────────────────────────────────────────────────
 
-function renderMockField(fieldId: string, state: LayoutState): React.ReactNode {
+function renderMockField(fieldId: string, state: ILayoutState): React.ReactNode {
     const fieldDef = state.fieldDefinitions.find((f) => f.id === fieldId);
     if (!fieldDef) {
         return null;
@@ -181,18 +181,10 @@ function renderMockField(fieldId: string, state: LayoutState): React.ReactNode {
     }
 
     // text
-    return (
-        <Input
-            type="text"
-            label={label}
-            required={required}
-            value=""
-            onChange={() => undefined}
-        />
-    );
+    return <Input type="text" label={label} required={required} value="" onChange={() => undefined} />;
 }
 
-function renderSavedLayout(state: LayoutState): React.ReactNode {
+function renderSavedLayout(state: ILayoutState): React.ReactNode {
     return (
         <FormLayout spaces="compact" legend="Article header example">
             {state.layout.map((row) => {
@@ -202,9 +194,7 @@ function renderSavedLayout(state: LayoutState): React.ReactNode {
                     return (
                         <FormGroupV2 key={row.id}>
                             {row.items.map((i) => (
-                                <FormGroupItem key={i.fieldId}>
-                                    {renderMockField(i.fieldId, state)}
-                                </FormGroupItem>
+                                <FormGroupItem key={i.fieldId}>{renderMockField(i.fieldId, state)}</FormGroupItem>
                             ))}
                         </FormGroupV2>
                     );
@@ -323,7 +313,7 @@ class ContentProfileStory extends React.PureComponent<{}, IState> {
         this.setState((state) => {
             const {layout} = state.workingState;
             const newItem = {fieldId, width: 'full' as IItemWidth};
-            let newLayout: LayoutRow[];
+            let newLayout: Array<ILayoutRow>;
 
             if (rowId === FLE_PHANTOM_ROW_ID) {
                 newLayout = [...layout, {id: `row-${Date.now()}`, items: [newItem]}];
@@ -371,9 +361,7 @@ class ContentProfileStory extends React.PureComponent<{}, IState> {
 
     getUsedFieldIds(): Set<string> {
         const ids = new Set<string>();
-        this.state.workingState.layout.forEach((row) =>
-            row.items.forEach((item) => ids.add(item.fieldId)),
-        );
+        this.state.workingState.layout.forEach((row) => row.items.forEach((item) => ids.add(item.fieldId)));
         return ids;
     }
 
@@ -401,9 +389,8 @@ class ContentProfileStory extends React.PureComponent<{}, IState> {
 
     render() {
         const {isModalOpen, activeFieldId, pendingRequired, savedState, workingState} = this.state;
-        const activeField = activeFieldId != null
-            ? workingState.fieldDefinitions.find((f) => f.id === activeFieldId)
-            : null;
+        const activeField =
+            activeFieldId != null ? workingState.fieldDefinitions.find((f) => f.id === activeFieldId) : null;
 
         const hasUnsavedChanges = !areLayoutStatesEqual(savedState, workingState);
         const isApplyDisabled = activeField == null || pendingRequired === activeField.required;
@@ -426,8 +413,6 @@ class ContentProfileStory extends React.PureComponent<{}, IState> {
                 <div className="mb-2 mx-auto" style={{maxWidth: '900px'}}>
                     {renderSavedLayout(savedState)}
                 </div>
-
-                
 
                 <Modal
                     visible={isModalOpen}
@@ -458,10 +443,7 @@ class ContentProfileStory extends React.PureComponent<{}, IState> {
                         }
                         rightPanel={
                             <Panel side="right" size="x-small" open={activeFieldId != null}>
-                                <PanelHeader
-                                    title={activeField?.label ?? ''}
-                                    onClose={this.handlePanelCancel}
-                                />
+                                <PanelHeader title={activeField?.label ?? ''} onClose={this.handlePanelCancel} />
                                 <PanelContent>
                                     <PanelContentBlock>
                                         <Checkbox

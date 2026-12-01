@@ -18,7 +18,8 @@ interface IProps {
 
 export class FormLayoutItem extends React.PureComponent<IProps> {
     render() {
-        const {item, isDragging, isDraggingAny, isActive, dragHandleProps, renderItem, onEditItem, onRemoveItem} = this.props;
+        const {item, isDragging, isDraggingAny, isActive, dragHandleProps, renderItem, onEditItem, onRemoveItem} =
+            this.props;
 
         // Width is on the slot wrapper (form-layout-editor__item-slot--width-*), not on this element.
         const classes = classNames('form-layout-editor__item', {
@@ -34,9 +35,7 @@ export class FormLayoutItem extends React.PureComponent<IProps> {
                 </div>
                 <div className="form-layout-editor__item-content">
                     <div className="form-layout-editor__field">
-                        <span className="form-layout-editor__field-label">
-                            {renderItem(item)}
-                        </span>
+                        <span className="form-layout-editor__field-label">{renderItem(item)}</span>
                         <span className="form-layout-editor__field-width label label--translucent">{item.width}</span>
                     </div>
                 </div>

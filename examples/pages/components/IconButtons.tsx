@@ -38,10 +38,7 @@ export default class IconButtonDoc extends React.Component {
                         </div>
 
                         <p className="docs-page__paragraph">// Xtra large, 'outline' style</p>
-                        <Container
-                            gap="large"
-                            className="radius-md sd-panel-bg--000 shadow--z2 p-3 mb-3"
-                        >
+                        <Container gap="large" className="radius-md sd-panel-bg--000 shadow--z2 p-3 mb-3">
                             <ButtonGroup align="center" spaces="loose">
                                 <IconButton
                                     style="outline"

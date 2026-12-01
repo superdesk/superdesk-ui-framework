@@ -37,7 +37,8 @@ export const AllSandboxIcons = {
         if (sandboxIcons.length === 0) {
             return (
                 <p className="font-mono text-color-muted">
-                    No SVG files found in <code>app/img/icons-sandbox/</code>. Drop some .svg files there to get started.
+                    No SVG files found in <code>app/img/icons-sandbox/</code>. Drop some .svg files there to get
+                    started.
                 </p>
             );
         }
@@ -46,9 +47,7 @@ export const AllSandboxIcons = {
             <div className="p-3" style={{background}}>
                 {sandboxIcons.map(({name, svgContent}) => (
                     <div key={name} className="mb-4">
-                        <div className="font-mono text-xs text-color-muted mb-1">
-                            {name}.svg
-                        </div>
+                        <div className="font-mono text-xs text-color-muted mb-1">{name}.svg</div>
                         <div className="d-flex items-center gap-2" style={{color}}>
                             {SIZES.map((px) => (
                                 <div key={px} className="d-flex flex-col items-center gap-0-5">

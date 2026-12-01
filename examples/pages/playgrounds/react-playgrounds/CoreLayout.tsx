@@ -304,22 +304,22 @@ export class CoreLayout extends React.Component<IProps, IState> {
                 }
                 topMenu={
                     <>
-                    <ButtonGroup align="end" spaces="no-space" className="me-0-5">
-                        <NavButton
-                            badgeValue="6"
-                            icon="bell"
-                            text="Show notifications"
-                            onClick={this.handleNotifications}
-                        />
-                        <IconButton
-                            iconV2={this.state.assistantPanelOpen ? 'panel-right-close' : 'panel-right'}
-                            ariaValue={this.state.assistantPanelOpen ? 'Close assistant panel' : 'Open assistant panel'}
-                            toolTipFlow="left"
-                            onClick={this.handleAssistantPanel}
-                        />
-
-                    </ButtonGroup>
-
+                        <ButtonGroup align="end" spaces="no-space" className="me-0-5">
+                            <NavButton
+                                badgeValue="6"
+                                icon="bell"
+                                text="Show notifications"
+                                onClick={this.handleNotifications}
+                            />
+                            <IconButton
+                                iconV2={this.state.assistantPanelOpen ? 'panel-right-close' : 'panel-right'}
+                                ariaValue={
+                                    this.state.assistantPanelOpen ? 'Close assistant panel' : 'Open assistant panel'
+                                }
+                                toolTipFlow="left"
+                                onClick={this.handleAssistantPanel}
+                            />
+                        </ButtonGroup>
                     </>
                 }
                 assistantPanelId="assistant-panel"

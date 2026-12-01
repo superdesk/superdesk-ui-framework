@@ -12,9 +12,11 @@ export class SlidingToolbar extends React.PureComponent<IProps> {
     render() {
         return (
             <div className="sliding-toolbar">
-                {this.props.side === 'start'
-                    ? this.props.children
-                    : <div className="sliding-toolbar__right">{this.props.children}</div>}
+                {this.props.side === 'start' ? (
+                    this.props.children
+                ) : (
+                    <div className="sliding-toolbar__right">{this.props.children}</div>
+                )}
             </div>
         );
     }

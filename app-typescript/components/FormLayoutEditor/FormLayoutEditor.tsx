@@ -165,9 +165,7 @@ function applyThreeItemResizeRule(
     if (closerItem == null) {
         const primaryIndex = items.findIndex((item) => item.id === primaryItemId);
         const adjacentItem = items[primaryIndex - 1] ?? items[primaryIndex + 1] ?? null;
-        closerItem = adjacentItem != null && adjacentItem.id !== primaryItemId
-            ? adjacentItem
-            : otherItems[0];
+        closerItem = adjacentItem != null && adjacentItem.id !== primaryItemId ? adjacentItem : otherItems[0];
     }
 
     if (primaryWidth === 'half') {
@@ -423,12 +421,7 @@ export class FormLayoutEditor extends React.PureComponent<IFormLayoutEditorProps
             const snappedWidth = fractionToWidth(snapped);
 
             if (activeRow.items.length === 3) {
-                const specialItems = applyThreeItemResizeRule(
-                    activeRow.items,
-                    drag.leftItemId,
-                    null,
-                    snappedWidth,
-                );
+                const specialItems = applyThreeItemResizeRule(activeRow.items, drag.leftItemId, null, snappedWidth);
 
                 if (specialItems != null) {
                     this.setState((state) => ({
@@ -552,21 +545,23 @@ export class FormLayoutEditor extends React.PureComponent<IFormLayoutEditorProps
 
     render() {
         const {renderItem, onEditItem, onRemoveItem, onAddItem, activeItemId, renderAddItemContent} = this.props;
-        const {
-            rows,
-            isDraggingAny,
-            activeItemDragSourceRowId,
-            phantomIsDraggingOver,
-            resizeDrag,
-        } = this.state;
+        const {rows, isDraggingAny, activeItemDragSourceRowId, phantomIsDraggingOver, resizeDrag} = this.state;
         const allRows = [...rows, PHANTOM_ROW];
 
         return (
             <div className={classNames('form-layout-editor', {'form-layout-editor--is-inert': activeItemId != null})}>
-                <DragDropContext onDragStart={this.onDragStart} onDragUpdate={this.onDragUpdate} onDragEnd={this.onDragEnd}>
+                <DragDropContext
+                    onDragStart={this.onDragStart}
+                    onDragUpdate={this.onDragUpdate}
+                    onDragEnd={this.onDragEnd}
+                >
                     <Droppable droppableId="fle-rows" type="ROW">
                         {(provided) => (
-                            <div className="form-layout-editor__rows" ref={provided.innerRef} {...provided.droppableProps}>
+                            <div
+                                className="form-layout-editor__rows"
+                                ref={provided.innerRef}
+                                {...provided.droppableProps}
+                            >
                                 {allRows.map((row, index) => {
                                     const isPhantom = row.id === PHANTOM_ROW.id;
                                     const rowRef = this.getRowRef(row.id);
@@ -602,7 +597,9 @@ export class FormLayoutEditor extends React.PureComponent<IFormLayoutEditorProps
                                                             activeResizeLeftId={resizeDrag?.leftItemId ?? null}
                                                             activeItemId={activeItemId ?? null}
                                                             renderAddItemContent={renderAddItemContent}
-                                                            phantomIsDraggingOver={isPhantom ? phantomIsDraggingOver : false}
+                                                            phantomIsDraggingOver={
+                                                                isPhantom ? phantomIsDraggingOver : false
+                                                            }
                                                         />
                                                     </div>
                                                 );

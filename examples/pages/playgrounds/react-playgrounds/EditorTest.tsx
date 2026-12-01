@@ -409,10 +409,7 @@ export class EditorTest extends React.Component<IProps, IState> {
                                     ligula, eget lacinia odio sem nec elit. Cras mattis consectetur purus sit amet
                                     fermentum.
                                 </p>
-                                <Layout.Container
-                                    gap="large"
-                                    className="border-medium text-md p-2 radius-lg"
-                                >
+                                <Layout.Container gap="large" className="border-medium text-md p-2 radius-lg">
                                     <span>Curabitur blandit tempus porttitor.</span>
                                     <Button text="Test button" type="primary" onClick={() => false} />
                                     <Button text="Test button" type="highlight" onClick={() => false} />
@@ -459,10 +456,7 @@ export class EditorTest extends React.Component<IProps, IState> {
                                     ligula, eget lacinia odio sem nec elit. Cras mattis consectetur purus sit amet
                                     fermentum.
                                 </p>
-                                <Layout.Container
-                                    gap="large"
-                                    className="border-medium text-md p-2 radius-lg"
-                                >
+                                <Layout.Container gap="large" className="border-medium text-md p-2 radius-lg">
                                     <span>Curabitur blandit tempus porttitor.</span>
                                     <Button text="Test button" type="primary" onClick={() => false} />
                                     <Button text="Test button" type="highlight" onClick={() => false} />
@@ -509,10 +503,7 @@ export class EditorTest extends React.Component<IProps, IState> {
                                     ligula, eget lacinia odio sem nec elit. Cras mattis consectetur purus sit amet
                                     fermentum.
                                 </p>
-                                <Layout.Container
-                                    gap="large"
-                                    className="border-medium text-md p-2 radius-lg"
-                                >
+                                <Layout.Container gap="large" className="border-medium text-md p-2 radius-lg">
                                     <span>Curabitur blandit tempus porttitor.</span>
                                     <Button text="Test button" type="primary" onClick={() => false} />
                                     <Button text="Test button" type="highlight" onClick={() => false} />
@@ -559,10 +550,7 @@ export class EditorTest extends React.Component<IProps, IState> {
                                     ligula, eget lacinia odio sem nec elit. Cras mattis consectetur purus sit amet
                                     fermentum.
                                 </p>
-                                <Layout.Container
-                                    gap="large"
-                                    className="border-medium text-md p-2 radius-lg"
-                                >
+                                <Layout.Container gap="large" className="border-medium text-md p-2 radius-lg">
                                     <span>Curabitur blandit tempus porttitor.</span>
                                     <Button text="Test button" type="primary" onClick={() => false} />
                                     <Button text="Test button" type="highlight" onClick={() => false} />

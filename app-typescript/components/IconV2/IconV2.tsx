@@ -4,10 +4,10 @@ import {isSpriteSymbol} from './legacy-icon-compat';
 
 const iconSizes = {
     'x-small': 12,
-    'small': 16,
+    small: 16,
     'small-medium': 20,
-    'medium': 24,
-    'large': 32,
+    medium: 24,
+    large: 32,
     'x-large': 40,
     '2x-large': 48,
 } as const;
@@ -72,8 +72,8 @@ function warnMissingSymbol(name: string): void {
     warnedNames[name] = true;
 
     console.warn(
-        `IconV2: the sprite has no "icon-${name}" symbol, so nothing will render. `
-        + 'Resolve the name with getSpriteIcon() and fall back to the icon font when it returns null.',
+        `IconV2: the sprite has no "icon-${name}" symbol, so nothing will render. ` +
+            'Resolve the name with getSpriteIcon() and fall back to the icon font when it returns null.',
     );
 }
 
@@ -85,9 +85,7 @@ export function IconV2({name, size = 'small', className, ariaLabel, color}: IIco
     }
 
     const px = iconSizes[size];
-    const ariaProps = ariaLabel != null
-        ? {'aria-label': ariaLabel}
-        : {'aria-hidden': true as const};
+    const ariaProps = ariaLabel != null ? {'aria-label': ariaLabel} : {'aria-hidden': true as const};
 
     const classes = ['sd-icon-v2', className].filter(Boolean).join(' ');
 

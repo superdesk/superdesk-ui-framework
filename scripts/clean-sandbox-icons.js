@@ -30,7 +30,7 @@ const transforms = [
 
 // Attributes every icon's root <svg> should carry. Added only when absent.
 const rootAttributes = {
-    'fill': 'none',
+    fill: 'none',
     'stroke-linecap': 'round',
     'stroke-linejoin': 'round',
 };
@@ -53,10 +53,7 @@ function removeClassAttributes(svg) {
 // stroke="<hardcoded color>" → stroke="currentColor"
 // Leaves stroke="none", stroke="currentColor", stroke="inherit", stroke="transparent", stroke="url(...)" as-is
 function normalizeStrokeColor(svg) {
-    return svg.replace(
-        /stroke="(?!(none|currentColor|inherit|transparent|url\())[^"]+"/g,
-        'stroke="currentColor"',
-    );
+    return svg.replace(/stroke="(?!(none|currentColor|inherit|transparent|url\())[^"]+"/g, 'stroke="currentColor"');
 }
 
 // fill="<any>" → fill="none"  (icons are stroke-only)
@@ -82,9 +79,7 @@ function ensureRootAttributes(svg) {
         Object.entries(rootAttributes).reduce((result, [name, value]) => {
             const alreadySet = new RegExp(`\\s${name}\\s*=`, 'i').test(result);
 
-            return alreadySet
-                ? result
-                : result.replace(/\s*(\/?)>$/, ` ${name}="${value}"$1>`);
+            return alreadySet ? result : result.replace(/\s*(\/?)>$/, ` ${name}="${value}"$1>`);
         }, tag),
     );
 }

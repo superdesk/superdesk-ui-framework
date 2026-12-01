@@ -1680,7 +1680,9 @@ doc-react-playground {
     color: var(--color-text-muted);
     cursor: pointer;
     /* gap: var(--space-0-5); */
-    transition: color 0.15s ease, background-color 0.15s ease;
+    transition:
+        color 0.15s ease,
+        background-color 0.15s ease;
 }
 
 .color-palette-scale__copy-button:hover,

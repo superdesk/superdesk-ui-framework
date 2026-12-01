@@ -20,9 +20,7 @@ export const IconBrowser = {
         const [query, setQuery] = React.useState('');
         const [copied, setCopied] = React.useState<Copied>(null);
 
-        const filtered = query
-            ? iconNames.filter((n) => n.includes(query.toLowerCase()))
-            : iconNames;
+        const filtered = query ? iconNames.filter((n) => n.includes(query.toLowerCase())) : iconNames;
 
         function copy(text: string, iconName: string, field: 'name' | 'jsx') {
             navigator.clipboard.writeText(text).then(() => {
@@ -48,7 +46,9 @@ export const IconBrowser = {
                             <IconV2 name={name} size="medium" ariaLabel={name} />
                             <span className="sd-stories-icon-browser__name">{name}</span>
                             <div className="sd-stories-icon-browser__actions">
-                            <span className="text-2xs text-color-muted text-uppercase text-center font-semibold">Copy:</span>
+                                <span className="text-2xs text-color-muted text-uppercase text-center font-semibold">
+                                    Copy:
+                                </span>
                                 <button
                                     className={[
                                         'btn btn--hollow btn--tertiary btn--small',

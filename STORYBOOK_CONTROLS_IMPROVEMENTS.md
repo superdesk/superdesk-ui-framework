@@ -14,10 +14,9 @@ All icon names are defined in the `$sd-icon-font` SCSS map in `app/styles/_icon-
 
 ```scss
 $sd-icon-font: (
-    photo: "\e600",
-    video: "\e601",
-    pencil: "\e612",
-    // ...201 entries total
+    photo: '\e600',
+    video: '\e601',
+    pencil: '\e612', // ...201 entries total
 );
 ```
 
@@ -27,7 +26,7 @@ This map is the canonical source. Everything else is derived from it.
 
 ### Changes made
 
-#### `scripts/generate-icon-names.js` *(new)*
+#### `scripts/generate-icon-names.js` _(new)_
 
 A Node.js script that reads `_icon-font.scss`, extracts all keys from `$sd-icon-font` using a regex, and writes `app-typescript/components/iconNames.ts`.
 
@@ -41,7 +40,7 @@ Run manually at any time:
 npm run generate-icon-names
 ```
 
-#### `app-typescript/components/iconNames.ts` *(auto-generated)*
+#### `app-typescript/components/iconNames.ts` _(auto-generated)_
 
 The output of the script. Exports a single `const` array of all icon name strings:
 
@@ -50,9 +49,9 @@ The output of the script. Exports a single `const` array of all icon name string
 // Source: app/styles/_icon-font.scss ($sd-icon-font map)
 // Regenerate: npm run generate-icon-names
 export const ICON_NAMES = [
-    "photo",
-    "video",
-    "pencil",
+    'photo',
+    'video',
+    'pencil',
     // ...
 ] as const;
 ```
@@ -102,12 +101,12 @@ Any future story with an icon prop should follow the same pattern.
 
 ### Keeping things in sync
 
-| Trigger | What happens |
-|---|---|
-| `npm run storybook` | `generate-icon-names` runs automatically before startup |
-| `npm run generate-icon-names` | Regenerates `iconNames.ts` from SCSS on demand |
-| Adding an icon to `$sd-icon-font` | Restart Storybook (or run the script manually) |
-| Removing an icon from `$sd-icon-font` | Same — restart Storybook |
+| Trigger                               | What happens                                            |
+| ------------------------------------- | ------------------------------------------------------- |
+| `npm run storybook`                   | `generate-icon-names` runs automatically before startup |
+| `npm run generate-icon-names`         | Regenerates `iconNames.ts` from SCSS on demand          |
+| Adding an icon to `$sd-icon-font`     | Restart Storybook (or run the script manually)          |
+| Removing an icon from `$sd-icon-font` | Same — restart Storybook                                |
 
 ---
 

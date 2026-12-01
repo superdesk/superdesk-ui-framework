@@ -43,10 +43,7 @@ export default class ContainerDoc extends React.Component<IProps> {
                         <p className="docs-page__paragraph">// Usage examples</p>
 
                         <div className="docs-page__content-row">
-                            <Container
-                                gap="large"
-                                className="border-medium text-md p-2 radius-lg"
-                            >
+                            <Container gap="large" className="border-medium text-md p-2 radius-lg">
                                 <span>Curabitur blandit tempus porttitor.</span>
                                 <Button text="Test button" type="primary" onClick={() => false} />
                                 <Button text="Test button" type="highlight" onClick={() => false} />

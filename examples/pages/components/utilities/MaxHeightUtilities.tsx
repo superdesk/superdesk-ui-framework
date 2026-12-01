@@ -5,7 +5,9 @@ class MaxHeightUtilitiesDoc extends React.Component {
         return (
             <section className="docs-page__container">
                 <h2 className="docs-page__h2">Max Height</h2>
-                <p className="docs-page__paragraph">Utility classes for controlling the maximum height of an element.</p>
+                <p className="docs-page__paragraph">
+                    Utility classes for controlling the maximum height of an element.
+                </p>
 
                 <div className="docs-page__container-block--max-height">
                     <div className="utilities-table__container utilities-table__container--no-height">

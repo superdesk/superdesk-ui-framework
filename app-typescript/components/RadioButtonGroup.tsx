@@ -104,7 +104,11 @@ export class RadioButtonGroup extends React.Component<IProps> {
         );
 
         if (iconOnly) {
-            return <Tooltip text={item.label} key={index}>{option}</Tooltip>;
+            return (
+                <Tooltip text={item.label} key={index}>
+                    {option}
+                </Tooltip>
+            );
         }
 
         return option;
@@ -162,9 +166,7 @@ export class RadioButtonGroup extends React.Component<IProps> {
                     >
                         <FormLabel forId={this.htmlId + 'group'} text={this.props.group.groupLabel} />
                         <div role="radiogroup" id={this.htmlId + 'group'} className={classes}>
-                            {this.props.options.map((item, index) =>
-                                this.renderOption(item, index, 0, false),
-                            )}
+                            {this.props.options.map((item, index) => this.renderOption(item, index, 0, false))}
                         </div>
                     </div>
                 ) : null}
