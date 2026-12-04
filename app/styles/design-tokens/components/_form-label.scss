@@ -1,4 +1,3 @@
-// Form label component tokens
 // The label element used with inputs, applied both inside the input block and
 // standalone via .form-label. The input control itself is tokenised in _input.scss.
 
@@ -7,25 +6,20 @@
 [data-theme="dark-ui"],
 .dark-ui {
 
-    // --- Sizing ---
     --form-label-height: var(--space-2);
     --form-label-margin-inline-end: var(--space-0-5);
 
-    // --- Typography ---
     --form-label-font-size: var(--text-size-xs);
     --form-label-font-weight: 500;
     --form-label-letter-spacing: 0.08em;
 
-    // --- Text ---
     --form-label-color-text-default: var(--color-text-muted);
     --form-label-color-text-light: var(--color-text-subdued);
     --form-label-color-text-focus: var(--color-interactive-default);
     --form-label-color-text-invalid: var(--color-alert-text);
 
-    // --- Required marker ---
     --form-label-color-marker: var(--color-warning-default);
 
-    // --- Boxed variant ---
     --form-label-height-boxed: var(--space-3);
     --form-label-padding-inline-boxed: var(--space-1);
     --form-label-radius-boxed: var(--radius-sm);

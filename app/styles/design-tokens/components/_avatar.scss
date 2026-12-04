@@ -1,11 +1,7 @@
-// Avatar component tokens
-// Source: app/styles/_avatar.scss
-
 :root,
 [data-theme="light-ui"],
 [data-theme="dark-ui"],
 .dark-ui {
-    // --- Avatar ---
     --avatar-color-bg: var(--color-primary-highlight);
     // Placeholder with no image or initials.
     --avatar-color-bg-empty: var(--color-surface-deep);
@@ -20,7 +16,6 @@
     --avatar-color-outline-offline: var(--color-line-medium);
     --avatar-color-outline-online: var(--color-success-default);
 
-    // --- Icon badge ---
     // Background is the fallback when the `icon.color` prop is not set.
     --avatar-icon-color-bg: var(--color-text-subdued);
     --avatar-icon-color-text: var(--color-text-ondark);
@@ -56,7 +51,6 @@
     --avatar-icon-border-width-x-large: 2px;
     --avatar-icon-border-width-xx-large: 2px;
 
-    // --- Status dot ---
     // Rendered inside the icon badge; its ring uses the badge border width and colour.
     --avatar-status-dot-size-x-small: 7px;
     --avatar-status-dot-size-small: 8px;

@@ -6,7 +6,7 @@ type TVariant = 'prompt' | 'response' | 'notice';
 interface IProps {
     variant: TVariant;
     children?: React.ReactNode;
-    /** Model name, timestamp — anything that belongs on the line under the message. */
+    /** The line under the message: model name, timestamp and the like. */
     meta?: React.ReactNode;
     /** Copy, retry, rate. Revealed on hover and on keyboard focus. */
     actions?: React.ReactNode;

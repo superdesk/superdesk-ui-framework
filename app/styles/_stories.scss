@@ -1,5 +1,4 @@
-// Styles used only in Storybook stories. This file is imported in
-// .storybook/preview.ts and is NOT included in the production bundle.
+// Storybook only: imported in .storybook/preview.ts, not part of the production bundle.
 :root {
     background-color: var(--color-surface-base);
     color: var(--color-text-default);
@@ -20,8 +19,6 @@
         background-color: var(--color-surface-dark);
     }
 }
-
-// ── IconV2 browser story ─────────────────────────────────────────────────────
 
 .sd-stories-icon-browser {
     max-width: 1200px;
@@ -89,12 +86,9 @@
     }
 }
 
-// ── IconWorkflow story ───────────────────────────────────────────────────────
-
 .sd-stories-icon-workflow {
     max-inline-size: 720px;
 }
-// ── AI assistant story ───────────────────────────────────────────────────────
 // Stands in for the assistant panel: a fixed-width, full-height column.
 
 .sd-stories-ai-assistant {
@@ -110,8 +104,6 @@
     max-inline-size: var(--width-container-lg);
 }
 
-// ── Theme scopes story ───────────────────────────────────────────────────────
-
 .theme-scopes-story {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(36rem, 1fr));
@@ -122,8 +114,6 @@
 .theme-scopes-story__editor {
     max-inline-size: var(--width-container-xl);
 }
-
-// ── SortableList stories ─────────────────────────────────────────────────────
 
 .sortable-list-story {
     inline-size: 360px;
@@ -165,7 +155,6 @@
     margin: 0;
 }
 
-// ── Shared story wrappers ────────────────────────────────────────────────────
 // Width for form-control stories, used with `parameters.storyWrapper`.
 
 .sd-stories-form {
@@ -191,13 +180,9 @@
     max-inline-size: var(--width-container-md);
 }
 
-// Dark backdrop for components meant to sit on a dark surface.
-
 .sd-stories-backdrop-dark {
     background-color: var(--color-surface-dark);
 }
-
-// Fixed widths for story wrappers.
 
 .sd-stories-w-3xs {
     inline-size: var(--width-container-3xs);

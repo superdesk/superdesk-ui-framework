@@ -1,6 +1,3 @@
-// Sidebar-menu component tokens.
-// Source: app/styles/menus/_sd-sidebar-menu.scss
-//
 // A three-step background ramp for the app's vertical navigation rails. Each
 // step recedes further from the page surface than the one before it, in both
 // light and dark themes.
@@ -11,12 +8,9 @@
 //
 // The steps map onto the bottom three rungs of the semantic surface ladder.
 //
-// The identical block is repeated under every theme selector on purpose. A
-// `var()` inside a custom property is substituted on the element that declares
-// it, so a `:root`-only alias would resolve against `<html>` once and inherit
-// that fixed colour into every subtree. Theme scoping in this app is applied on
-// descendants (`<div data-theme="dark-ui">`, not just the root), so the alias
-// has to be re-declared at each scope for the surface tokens to re-resolve.
+// Repeated under every theme selector on purpose: a `var()` in a custom property
+// resolves on the element that declares it, and themes are also set on
+// descendants, so a `:root`-only alias would keep the root theme's colour.
 
 :root,
 [data-theme="light-ui"],

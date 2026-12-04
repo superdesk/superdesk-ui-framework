@@ -33,7 +33,7 @@ const SPRITE_ID = 'sd-icon-v2-sprite';
  *
  * The sprite ships as a string rather than a fetchable file, so nothing is in the DOM until
  * this runs and a <use href="#icon-*"> resolves to nothing. `IconV2` calls it on render, but
- * markup that writes its own <svg><use> — Angular templates, plain HTML — must have it called
+ * markup that writes its own <svg><use> (Angular templates, plain HTML) must have it called
  * at bootstrap instead.
  */
 export function injectIconSprite(): void {

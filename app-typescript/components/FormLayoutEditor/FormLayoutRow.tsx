@@ -169,7 +169,6 @@ export class FormLayoutRow extends React.PureComponent<IProps, IState> {
         const hasRightEdgeHandle = row.items.length >= 2;
         const rightEdgePct = row.items.reduce((sum, item) => sum + widthToFraction(item.width) * 100, 0);
 
-        // Render the add-item button, optionally wrapped in WithPopover.
         const renderAddButton = (rowId: string) => {
             if (renderAddItemContent != null) {
                 return (
@@ -215,9 +214,8 @@ export class FormLayoutRow extends React.PureComponent<IProps, IState> {
 
                 <div className="form-layout-editor__row-body">
                     {/*
-                     * form-layout-editor__droppable-area is position:relative so the Droppable fills it
-                     * and absolutely-positioned resize handles key off the same coordinate
-                     * space as the item flex-basis percentages.
+                     * Relatively positioned, so the absolutely positioned resize handles share a
+                     * coordinate space with the items' flex-basis percentages.
                      */}
                     <div className="form-layout-editor__droppable-area" ref={rowRef}>
                         <Droppable
@@ -280,13 +278,10 @@ export class FormLayoutRow extends React.PureComponent<IProps, IState> {
                         </Droppable>
 
                         {/*
-                         * phantom-inner lives OUTSIDE the Droppable's innerRef so DnD
-                         * never sees it as a non-Draggable child.  position:absolute
-                         * (inset:0) means it visually covers the droppable area without
-                         * affecting the flex layout DnD measures.
-                         * Visibility is driven by phantomIsDraggingOver (from onDragUpdate
-                         * in FormLayoutEditor) rather than snapshot.isDraggingOver to avoid
-                         * keeping non-Draggable content inside the innerRef subtree.
+                         * Outside the Droppable's innerRef, so DnD never sees a non-Draggable child.
+                         * Absolutely positioned to cover the area without affecting the layout DnD
+                         * measures. That is also why it uses phantomIsDraggingOver rather than
+                         * snapshot.isDraggingOver.
                          */}
                         {isPhantom && (
                             <div
@@ -302,11 +297,8 @@ export class FormLayoutRow extends React.PureComponent<IProps, IState> {
                         )}
 
                         {/*
-                         * Resize handles live OUTSIDE the Droppable DOM subtree.
-                         * In-flow siblings (even non-Draggable ones) inflate the measured
-                         * container size and shift item positions, causing the ghost to
-                         * appear far from the cursor.  Absolutely-positioned overlays
-                         * avoid this completely.
+                         * Outside the Droppable and absolutely positioned: any in-flow sibling inflates
+                         * the size DnD measures and the drag ghost lands far from the cursor.
                          */}
                         {!isPhantom && canAddMore && (resizeHandlePositions.length > 0 || hasRightEdgeHandle) && (
                             <div className="form-layout-editor__resize-overlays">
@@ -374,7 +366,7 @@ export class FormLayoutRow extends React.PureComponent<IProps, IState> {
                         )}
                     </div>
 
-                    {/* Add button slot — always rendered to keep row width consistent across item counts */}
+                    {/* Always rendered, so the row width stays the same whatever the item count. */}
                     {!isPhantom && (
                         <div className="form-layout-editor__add-button-slot">
                             {canAddMore ? renderAddButton(row.id) : null}

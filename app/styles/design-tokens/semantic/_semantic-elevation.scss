@@ -1,14 +1,10 @@
-// SEMANTIC TOKENS — ELEVATION
-// Stacking order. A value is only meaningful relative to the others — read the
-// whole ladder before changing one rung.
-//
+// Stacking order. Values only mean something relative to each other, so read
+// the whole ladder before changing one.
 // Overlays sit below the modal; the `.modal-open` block in _modals.scss lifts
 // them above it while a modal is open.
-//
-// Theme-invariant by design — do not redeclare these under [data-theme].
+// Theme-invariant: do not redeclare these under [data-theme].
 
 :root {
-    // STACKING ORDER
     --z-index-slide-pane: 100;
     --z-index-dropdown: 1000;
     --z-index-popover: 1010;

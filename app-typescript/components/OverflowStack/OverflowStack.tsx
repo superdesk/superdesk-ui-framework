@@ -26,8 +26,8 @@ interface IPropsOverflowStackBase {
     gap?: 'compact' | 'loose' | 'none';
 
     /**
-     * Where the items sit when the stack is wider than they are — which `auto` overflow always
-     * is, since it fills its container in order to measure it. Defaults to `start`.
+     * Where the items sit when the stack is wider than they are, which `auto` overflow always
+     * is since it fills its container to measure it. Defaults to `start`.
      */
     align?: 'start' | 'end' | 'center';
 
@@ -282,7 +282,7 @@ export class OverflowStack<T> extends React.PureComponent<IPropsOverflowStack<T>
         const containerWidth = this.containerRef.current.offsetWidth;
         const itemWidths = this.getItemWidths();
 
-        // Not measurable right now — a container collapsed mid-resize, or items not yet laid out.
+        // Not measurable right now: a container collapsed mid-resize, or items not yet laid out.
         // Hold the last answer rather than deciding from a zero: a resize can report the collapse
         // and the new size as separate observations, and writing "show everything" on the first
         // one sticks if the second never comes.
@@ -294,9 +294,8 @@ export class OverflowStack<T> extends React.PureComponent<IPropsOverflowStack<T>
         const widthOfFirst = (count: number) =>
             itemWidths.slice(0, count).reduce((total, width, i) => total + width + (i > 0 ? gap : 0), 0);
 
-        // Whether everything fits has to be asked first, against the undiminished width.
-        // Reserving room for an indicator before knowing one is needed is what made a stack
-        // that exactly fits give up items it had space for.
+        // Check whether everything fits against the full width first. Reserving room for an
+        // indicator up front would make a stack that exactly fits give up items.
         if (widthOfFirst(itemWidths.length) <= containerWidth) {
             this.setVisibleCount(itemWidths.length);
 

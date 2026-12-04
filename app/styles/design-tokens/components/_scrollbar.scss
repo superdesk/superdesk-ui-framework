@@ -1,6 +1,3 @@
-// Scrollbar component tokens.
-// Source: app/styles/_helpers.scss (the global WebKit scrollbar)
-//
 // The track is transparent until hovered. In light theme the thumb is translucent, so it takes its
 // contrast from the surface behind it; in dark theme it is opaque so it stays visible over the
 // darker hover track. Scroll containers inherit the global look; dense panes switch to the compact

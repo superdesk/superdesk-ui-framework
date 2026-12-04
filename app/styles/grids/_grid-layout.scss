@@ -35,9 +35,8 @@
     .sd-content {
         grid-column: 2/3;
         grid-row: 2/3;
-        // No z-index: it ordered nothing (this row does not overlap the toolbar row above or the
-        // bottom bar below), but as a grid item any z-index makes it a stacking context, which
-        // trapped overlays rendered inside the page - they could not rise above the chrome.
+        // No z-index: on a grid item it creates a stacking context, which traps overlays
+        // rendered inside the page below the top and bottom bars.
         background-color: var(--page-color-bg);
         overflow: auto;
     }
@@ -947,7 +946,7 @@ $planningEditor-width: 53rem;
     border-inline-end: 1px solid var(--color-line-x-light);
 
     // The sliding wrapper. The cell is sized by it, so the content column reflows as the menu
-    // opens, and its grid column stays a fixed width while the box animates — the menu is
+    // opens, and its grid column stays a fixed width while the box animates, so the menu is
     // revealed rather than reflowed.
     .sd-main-menu__inner {
         display: grid;

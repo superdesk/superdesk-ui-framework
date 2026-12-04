@@ -121,13 +121,13 @@
 }
 
 .label--annotation {
-    // TODO: no semantic token for annotation/comment colors — these are domain-specific legacy values
+    // TODO: no semantic token for annotation/comment colors (domain-specific legacy values)
     background-color: colors.$annotation-color;
     color: colors.$grayMedium;
 }
 
 .label--comment {
-    // TODO: no semantic token for annotation/comment colors — these are domain-specific legacy values
+    // TODO: no semantic token for annotation/comment colors (domain-specific legacy values)
     background-color: colors.$comment-color;
     color: colors.$grayMedium;
 }

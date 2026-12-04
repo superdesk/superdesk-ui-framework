@@ -1,4 +1,3 @@
-// AI assistant chat block.
 // Layout-agnostic: sizes itself to its container, so it works inside the
 // assistant panel, an authoring side panel or a modal.
 
@@ -61,8 +60,6 @@
         margin-inline: auto;
     }
 }
-
-// MESSAGES ---------------------------------------------------------------------------------------
 
 .ai-assistant__message {
     display: flex;
@@ -158,7 +155,7 @@
     }
 }
 
-// The response: full measure, no bubble and no avatar — at panel width every
+// The response: full measure, no bubble and no avatar, since at panel width every
 // pixel of line length counts.
 .ai-assistant__message.ai-assistant__message--response {
     align-items: stretch;
@@ -175,8 +172,6 @@
     font-size: var(--ai-assistant-meta-font-size);
     color: var(--ai-assistant-meta-color-text);
 }
-
-// EMPTY STATE ------------------------------------------------------------------------------------
 
 .ai-assistant__empty {
     display: flex;
@@ -228,8 +223,6 @@
     }
 }
 
-// COMPOSER ---------------------------------------------------------------------------------------
-
 .ai-assistant__composer {
     position: relative;
     grid-row: composer;
@@ -258,7 +251,7 @@
         pointer-events: none;
     }
 
-    // The whole card is the focus target — the field itself carries no chrome.
+    // The whole card shows focus; the field itself has no border or outline.
     &:focus-within {
         border-color: var(--ai-assistant-composer-color-border-focus);
         box-shadow: var(--ai-assistant-composer-shadow-focus);
@@ -358,8 +351,6 @@
     }
 }
 
-// MODEL PICKER -----------------------------------------------------------------------------------
-
 .ai-assistant__model-picker {
     display: inline-flex;
     align-items: center;
@@ -397,7 +388,6 @@
     color: var(--ai-assistant-meta-color-text);
 }
 
-// CONTAINER QUERIES ------------------------------------------------------------------------------
 // The panel width is a token and a splitter target, so the block responds to its
 // own container rather than to the viewport.
 

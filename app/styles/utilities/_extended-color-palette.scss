@@ -1,7 +1,5 @@
-// Extended Color Palette Utilities
 // Class names match CSS variable names (without --)
 
-// Red
 .red-050 { background-color: var(--red-050); }
 .red-100 { background-color: var(--red-100); }
 .red-200 { background-color: var(--red-200); }
@@ -14,7 +12,6 @@
 .red-900 { background-color: var(--red-900); }
 .red-950 { background-color: var(--red-950); }
 
-// Orange
 .orange-050 { background-color: var(--orange-050); }
 .orange-100 { background-color: var(--orange-100); }
 .orange-200 { background-color: var(--orange-200); }
@@ -27,7 +24,6 @@
 .orange-900 { background-color: var(--orange-900); }
 .orange-950 { background-color: var(--orange-950); }
 
-// Amber
 .amber-050 { background-color: var(--amber-050); }
 .amber-100 { background-color: var(--amber-100); }
 .amber-200 { background-color: var(--amber-200); }
@@ -40,7 +36,6 @@
 .amber-900 { background-color: var(--amber-900); }
 .amber-950 { background-color: var(--amber-950); }
 
-// Yellow
 .yellow-050 { background-color: var(--yellow-050); }
 .yellow-100 { background-color: var(--yellow-100); }
 .yellow-200 { background-color: var(--yellow-200); }
@@ -53,7 +48,6 @@
 .yellow-900 { background-color: var(--yellow-900); }
 .yellow-950 { background-color: var(--yellow-950); }
 
-// Lime
 .lime-050 { background-color: var(--lime-050); }
 .lime-100 { background-color: var(--lime-100); }
 .lime-200 { background-color: var(--lime-200); }
@@ -66,7 +60,6 @@
 .lime-900 { background-color: var(--lime-900); }
 .lime-950 { background-color: var(--lime-950); }
 
-// Green
 .green-050 { background-color: var(--green-050); }
 .green-100 { background-color: var(--green-100); }
 .green-200 { background-color: var(--green-200); }
@@ -79,7 +72,6 @@
 .green-900 { background-color: var(--green-900); }
 .green-950 { background-color: var(--green-950); }
 
-// Emerald
 .emerald-050 { background-color: var(--emerald-050); }
 .emerald-100 { background-color: var(--emerald-100); }
 .emerald-200 { background-color: var(--emerald-200); }
@@ -92,7 +84,6 @@
 .emerald-900 { background-color: var(--emerald-900); }
 .emerald-950 { background-color: var(--emerald-950); }
 
-// Teal
 .teal-050 { background-color: var(--teal-050); }
 .teal-100 { background-color: var(--teal-100); }
 .teal-200 { background-color: var(--teal-200); }
@@ -105,7 +96,6 @@
 .teal-900 { background-color: var(--teal-900); }
 .teal-950 { background-color: var(--teal-950); }
 
-// Cyan
 .cyan-050 { background-color: var(--cyan-050); }
 .cyan-100 { background-color: var(--cyan-100); }
 .cyan-200 { background-color: var(--cyan-200); }
@@ -118,7 +108,6 @@
 .cyan-900 { background-color: var(--cyan-900); }
 .cyan-950 { background-color: var(--cyan-950); }
 
-// Sky
 .sky-050 { background-color: var(--sky-050); }
 .sky-100 { background-color: var(--sky-100); }
 .sky-200 { background-color: var(--sky-200); }
@@ -131,7 +120,6 @@
 .sky-900 { background-color: var(--sky-900); }
 .sky-950 { background-color: var(--sky-950); }
 
-// Blue
 .blue-050 { background-color: var(--blue-050); }
 .blue-100 { background-color: var(--blue-100); }
 .blue-200 { background-color: var(--blue-200); }
@@ -144,7 +132,6 @@
 .blue-900 { background-color: var(--blue-900); }
 .blue-950 { background-color: var(--blue-950); }
 
-// Indigo
 .indigo-050 { background-color: var(--indigo-050); }
 .indigo-100 { background-color: var(--indigo-100); }
 .indigo-200 { background-color: var(--indigo-200); }
@@ -157,7 +144,6 @@
 .indigo-900 { background-color: var(--indigo-900); }
 .indigo-950 { background-color: var(--indigo-950); }
 
-// Violet
 .violet-050 { background-color: var(--violet-050); }
 .violet-100 { background-color: var(--violet-100); }
 .violet-200 { background-color: var(--violet-200); }
@@ -170,7 +156,6 @@
 .violet-900 { background-color: var(--violet-900); }
 .violet-950 { background-color: var(--violet-950); }
 
-// Purple
 .purple-050 { background-color: var(--purple-050); }
 .purple-100 { background-color: var(--purple-100); }
 .purple-200 { background-color: var(--purple-200); }
@@ -183,7 +168,6 @@
 .purple-900 { background-color: var(--purple-900); }
 .purple-950 { background-color: var(--purple-950); }
 
-// Fuchsia
 .fuchsia-050 { background-color: var(--fuchsia-050); }
 .fuchsia-100 { background-color: var(--fuchsia-100); }
 .fuchsia-200 { background-color: var(--fuchsia-200); }
@@ -196,7 +180,6 @@
 .fuchsia-900 { background-color: var(--fuchsia-900); }
 .fuchsia-950 { background-color: var(--fuchsia-950); }
 
-// Pink
 .pink-050 { background-color: var(--pink-050); }
 .pink-100 { background-color: var(--pink-100); }
 .pink-200 { background-color: var(--pink-200); }
@@ -209,7 +192,6 @@
 .pink-900 { background-color: var(--pink-900); }
 .pink-950 { background-color: var(--pink-950); }
 
-// Rose
 .rose-050 { background-color: var(--rose-050); }
 .rose-100 { background-color: var(--rose-100); }
 .rose-200 { background-color: var(--rose-200); }
@@ -222,7 +204,6 @@
 .rose-900 { background-color: var(--rose-900); }
 .rose-950 { background-color: var(--rose-950); }
 
-// Slate
 .slate-050 { background-color: var(--slate-050); }
 .slate-100 { background-color: var(--slate-100); }
 .slate-200 { background-color: var(--slate-200); }
@@ -235,7 +216,6 @@
 .slate-900 { background-color: var(--slate-900); }
 .slate-950 { background-color: var(--slate-950); }
 
-// Gray
 .gray-050 { background-color: var(--gray-050); }
 .gray-100 { background-color: var(--gray-100); }
 .gray-200 { background-color: var(--gray-200); }
@@ -248,7 +228,6 @@
 .gray-900 { background-color: var(--gray-900); }
 .gray-950 { background-color: var(--gray-950); }
 
-// Zinc
 .zinc-050 { background-color: var(--zinc-050); }
 .zinc-100 { background-color: var(--zinc-100); }
 .zinc-200 { background-color: var(--zinc-200); }
@@ -261,7 +240,6 @@
 .zinc-900 { background-color: var(--zinc-900); }
 .zinc-950 { background-color: var(--zinc-950); }
 
-// Neutral
 .neutral-050 { background-color: var(--neutral-050); }
 .neutral-100 { background-color: var(--neutral-100); }
 .neutral-200 { background-color: var(--neutral-200); }
@@ -274,7 +252,6 @@
 .neutral-900 { background-color: var(--neutral-900); }
 .neutral-950 { background-color: var(--neutral-950); }
 
-// Stone
 .stone-050 { background-color: var(--stone-050); }
 .stone-100 { background-color: var(--stone-100); }
 .stone-200 { background-color: var(--stone-200); }

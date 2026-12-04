@@ -12,9 +12,9 @@ interface IProps {
     busy?: boolean;
     onStop?(): void;
     hint?: string;
-    /** Leading toolbar slot — the model picker goes here. */
+    /** Leading toolbar slot, for the model picker. */
     children?: React.ReactNode;
-    /** Trailing toolbar slot, before the submit button — attachments and the like. */
+    /** Trailing toolbar slot before the submit button, e.g. for attachments. */
     tools?: React.ReactNode;
     ariaLabel?: string;
     'data-test-id'?: string;

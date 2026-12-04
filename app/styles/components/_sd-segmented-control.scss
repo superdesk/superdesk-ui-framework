@@ -1,14 +1,6 @@
-// SEGMENTED CONTROL
-//
-// Shared styling for the `variant="segmented"` option of RadioButtonGroup and
-// TabList. Both consume the shared `--segmented-*` pattern tokens from
-// design-tokens/components/_segmented.scss directly; the two components render
-// identically apart from size (see the size variants below).
-//
-// Sizing model: the container and its items share one height (--segmented-height,
-// from the form-element scale). The container has no padding — the pill surround
-// is painted outside the layout box via a box-shadow spread, so the control's
-// footprint equals its item height and lines up with adjacent form elements.
+// `variant="segmented"` of RadioButtonGroup and TabList.
+// The container has no padding and shares its items' height, so it lines up with
+// adjacent form elements; the pill surround is a box-shadow spread outside the box.
 
 .sd-segmented-control {
     display: inline-flex;
@@ -22,16 +14,13 @@
     gap: var(--segmented-gap);
     border-radius: var(--segmented-radius);
     background-color: var(--segmented-color-bg);
-    // The pill surround, painted outside the layout box. Keeps the control's
-    // height equal to its item height. Note: an ancestor with `overflow: hidden`
-    // will clip this.
+    // Painted outside the box; an ancestor with `overflow: hidden` clips it.
     box-shadow: 0 0 0 var(--segmented-bleed) var(--segmented-color-bg);
     inline-size: fit-content;
 }
 
-// The sliding active surface. Position and size are injected at runtime as CSS
-// custom properties by useSegmentedIndicator (physical geometry from
-// getBoundingClientRect, so a physical translate is correct in LTR and RTL).
+// Position and size come from useSegmentedIndicator at runtime. They are physical
+// (getBoundingClientRect), so a physical translate is correct in both LTR and RTL.
 .sd-segmented-control__indicator {
     position: absolute;
     inset-block-start: 0;
@@ -51,7 +40,6 @@
     z-index: 0;
 }
 
-// Visually-hidden native radio input (radio variant only).
 .sd-segmented-control__input {
     position: absolute;
     inline-size: 1px;
@@ -122,15 +110,8 @@
     flex-shrink: 0;
 }
 
-// Size variants.
-// The structural rules above consume the size-dependent `--segmented-*` tokens,
-// which resolve to the medium step by default (set in _segmented.scss). These
-// modifiers override that step on their own element, winning over the inherited
-// default without any specificity juggling.
-//
-// RadioButtonGroup emits no size class, so its segmented variant stays at the
-// medium (32px) default. TabList maps its `size` prop onto these:
-// small -> 24px, normal -> medium (32px), large -> 40px.
+// The default is the medium step from _segmented.scss. RadioButtonGroup emits no
+// size class; TabList maps size small and large onto these.
 .sd-segmented-control--small {
     --segmented-height: var(--segmented-height-sm);
     --segmented-item-font-size: var(--segmented-item-font-size-sm);
@@ -145,7 +126,6 @@
     --segmented-item-padding-inline: var(--segmented-item-padding-inline-lg);
 }
 
-// Respect the user's reduced-motion preference.
 @media (prefers-reduced-motion: reduce) {
     .sd-segmented-control__indicator,
     .sd-segmented-control__item {

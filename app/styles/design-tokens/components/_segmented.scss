@@ -1,15 +1,10 @@
-// Shared "segmented" pattern tokens.
-//
-// This set is the single source of truth for the pill / segmented-control look,
-// owned by neither RadioButtonGroup nor TabList. Both components' segmented
-// variants consume these directly (via components/_sd-segmented-control.scss) and
-// render identically apart from size. If one component ever needs to diverge,
-// add a scoped override on its `--radio-button-group` / `--tablist` modifier
-// class rather than reintroducing a per-component token tier.
+// Shared by the segmented variants of RadioButtonGroup and TabList (via
+// _sd-segmented-control.scss), which render identically apart from size. If one
+// needs to diverge, override on its `--radio-button-group` / `--tablist`
+// modifier class instead of adding per-component tokens.
 
 :root,
 [data-theme="light-ui"] {
-    // Size scale.
     // The container and its items share a single height, taken from the
     // form-element scale, so a segmented control lines up with adjacent inputs.
     --segmented-height-sm: var(--form-element-height-sm); // 24px
@@ -34,27 +29,22 @@
     // keeps the pill and the active item concentric.
     --segmented-bleed: var(--space-0-5); // 4px
 
-    // Container
     --segmented-color-bg: var(--color-surface-subdued);
     --segmented-radius: var(--radius-md);
     --segmented-gap: var(--space-0-5);
 
-    // Item
     --segmented-item-radius: var(--radius-md);
     --segmented-item-color-text: var(--color-text-muted);
     --segmented-item-color-text-active: var(--color-interactive-text);
 
-    // Active item / indicator surface
     --segmented-item-color-bg-active: var(--color-surface-base);
     --segmented-item-shadow-active: var(--shadow-z1);
 
-    // Motion
     --segmented-transition-duration: var(--duration-medium);
     --segmented-transition-easing: var(--easing-standard);
 
-    // Resolved defaults for the size-dependent values the stylesheet consumes.
-    // The medium step; the size modifier classes in _sd-segmented-control.scss
-    // override these for small/large.
+    // Medium-size defaults; the size modifiers in _sd-segmented-control.scss
+    // override them.
     --segmented-height: var(--segmented-height-md);
     --segmented-item-font-size: var(--segmented-item-font-size-md);
     --segmented-item-icon-size: var(--segmented-item-icon-size-md);

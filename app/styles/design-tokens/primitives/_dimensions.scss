@@ -1,6 +1,4 @@
-// PRIMITIVE TOKENS — DIMENSIONS
-// Raw scales. Never use these directly in components — go through a semantic
-// or component token instead.
+// Raw scales. Components should use a semantic or component token, not these.
 
 :root {
     // BASE

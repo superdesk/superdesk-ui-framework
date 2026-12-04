@@ -16,8 +16,7 @@ export interface IIconProps {
 
 /**
  * The icon font scales through font-size, so any value works; the sprite has fixed steps, so each
- * scale takes the nearest. `4x` is the one that loses something — the font reaches 64px and the
- * sprite stops at 48.
+ * scale takes the nearest. `4x` loses something: the font reaches 64px and the sprite stops at 48.
  */
 const SCALE_TO_SPRITE_SIZE: {[scale: string]: NonNullable<IIconV2Props['size']>} = {
     '1.5x': 'medium',
@@ -28,8 +27,8 @@ const SCALE_TO_SPRITE_SIZE: {[scale: string]: NonNullable<IIconV2Props['size']>}
 
 /**
  * Renders `name` from the SVG sprite, falling back to the icon font where the sprite has no
- * equivalent. Every name in the font maps today, so the fallback is reached only by names from
- * outside it — extensions, and icons persisted before a rename.
+ * equivalent. Every name in the font maps, so the fallback is reached only by names from outside
+ * it, such as extension icons and icons persisted before a rename.
  *
  * `name` may carry the `icon-` class prefix, and may be a class list such as `icon-event icon--blue`,
  * the form superdesk-planning stores: the first class names the icon and the rest are added to it.

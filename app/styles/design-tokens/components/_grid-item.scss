@@ -1,11 +1,8 @@
-// Grid item component tokens.
-//
-// The card in a grid list — photo desk, contacts, media pickers.
-// `activated` marks the item open in the preview and the pressed state;
-// `selected` marks an item picked for a multi-action.
+// The card in a grid list (photo desk, contacts, media pickers). `activated` is
+// the item open in the preview and the pressed state; `selected` is an item
+// picked for a multi-action.
 
 :root {
-    // Structure
     --grid-item-radius:                  var(--radius-lg);
 }
 
@@ -13,12 +10,10 @@
 [data-theme="light-ui"],
 [data-theme="dark-ui"],
 .dark-ui {
-    // Background
     --grid-item-color-bg-default:        var(--color-item-bg-default);
     --grid-item-color-bg-selected:       var(--color-item-bg-selected);
     --grid-item-thumb-color-bg:          var(--color-surface-dark);
 
-    // Elevation
     --grid-item-shadow-default:          var(--shadow-z1);
     --grid-item-shadow-hover:            var(--shadow-z3);
     --grid-item-shadow-activated:        0 0 0 2px var(--color-interactive-translucent-strong);

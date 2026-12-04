@@ -1,5 +1,3 @@
-// FormLayoutEditor — BEM block: fle
-
 .form-layout-editor {
     width: 100%;
 
@@ -30,8 +28,6 @@
     flex-direction: column;
 }
 
-// ─── Row ────────────────────────────────────────────────────────────────────
-
 .form-layout-editor__row {
     display: flex;
     align-items: stretch;
@@ -56,15 +52,12 @@
     align-items: center;
     justify-content: center;
     width: 2rem;
-    // min-width: var(--space-3);
     flex-shrink: 0;
     background-color: var(--color-line-medium);
     border-radius: var(--radius-md) 0 0 var(--radius-md);
 }
 
-// .form-layout-editor__row-body holds the droppable area and the (+) add-item button.
-// The button sits OUTSIDE .form-layout-editor__droppable-area so DnD never measures it
-// as part of the item container.
+// The add-item button sits here, outside the droppable area, so DnD never measures it as an item.
 .form-layout-editor__row-body {
     display: flex;
     align-items: center;
@@ -78,9 +71,7 @@
     overflow: hidden;
 }
 
-// ─── Droppable area ─────────────────────────────────────────────────────────
-
-// position:relative anchors the resize-handle overlays.
+// Anchors the resize-handle overlays.
 .form-layout-editor__droppable-area {
     flex: 1;
     position: relative;
@@ -89,17 +80,15 @@
     overflow: clip;
 }
 
-// The div that @hello-pangea/dnd manages.
-// MUST contain only Draggable wrappers + DnD placeholder — no other in-flow
-// siblings (resize handles, buttons) or DnD's position measurements break.
+// Managed by @hello-pangea/dnd. Must hold only Draggables and the placeholder,
+// any other in-flow sibling breaks DnD's position measurements.
 .form-layout-editor__row-items {
     display: flex;
     gap: var(--space-0-5);
     min-height: var(--space-4);
-    // min-width ensures clip() always sees a positive width for the horizontal
-    // droppable, as recommended in the hello-pangea/dnd docs for empty droppables.
+    // An empty horizontal droppable needs a positive width (hello-pangea/dnd docs).
     min-width: 100%;
-    // Small right-padding creates a drop zone after the last item for end-of-row drops.
+    // Drop zone after the last item.
     padding-right: 8px;
 
     &--count-0 { --fle-row-gap-count: 0; }
@@ -118,11 +107,9 @@
     }
 }
 
-// Style the DnD placeholder as a narrow insertion line rather than a full block.
-// This keeps row height stable during cross-row drags (issue 6).
-// Scoped to non-phantom rows only — the phantom row's placeholder must render at
-// its natural DnD-computed width so that clip() can reconcile the subject area
-// with the cursor position (scoping it to all rows caused the phantom-row flicker).
+// A narrow insertion line instead of a full placeholder, so row height stays stable in
+// cross-row drags. Not on the phantom row: its placeholder needs its natural width or
+// the drop target flickers.
 .form-layout-editor__row:not(.form-layout-editor__row--phantom) .form-layout-editor__row-items {
     > [data-rbd-placeholder-context-id] {
         border-left: 3px solid var(--color-interactive-default) !important;
@@ -134,15 +121,9 @@
     }
 }
 
-// ─── Phantom row ────────────────────────────────────────────────────────────
-
-// hello-pangea/dnd's collision detection (getDroppableOver) checks whether the
-// dragged item's center falls inside the Droppable's *physical* bounding rect.
-// For horizontal droppables wider than the dragged item the library never
-// grows the rect vertically, so the phantom's min-height IS the entire
-// vertical hit zone.  32px (--space-4) is too narrow — the cursor passes
-// through it in a few frames and the drop highlight vanishes.  56px gives a
-// comfortable target without over-sizing the row.
+// hello-pangea/dnd never grows a horizontal droppable's rect vertically, so this
+// min-height is the whole vertical hit zone. Any smaller and the cursor passes
+// through it too fast for the drop highlight to show.
 .form-layout-editor__row--phantom .form-layout-editor__row-items {
     min-height: var(--space-5); // 40px
 }
@@ -167,12 +148,8 @@
     font-style: italic;
 }
 
-// ─── Item slot (Draggable wrapper) ──────────────────────────────────────────
-
-// Width lives here, NOT on .form-layout-editor__item.
-// When not dragging: flex-basis sizes the slot in the row.
-// When dragging: @hello-pangea/dnd applies position:fixed + explicit px width
-// (from DraggingStyle), so flex-basis has no effect and there is no conflict.
+// Width goes on the Draggable wrapper, not on __item: while dragging, DnD sets a fixed
+// px width here and flex-basis no longer applies.
 .form-layout-editor__item-slot {
     display: flex;
     min-width: 0;
@@ -189,8 +166,6 @@
     justify-content: center;
     flex: 0 0 var(--space-3);
 }
-
-// ─── Item card ──────────────────────────────────────────────────────────────
 
 .form-layout-editor__item {
     display: flex;
@@ -260,7 +235,6 @@
     min-height: var(--space-4);
 }
 
-// Content layout inside an item: field label + current width.
 .form-layout-editor__field {
     display: flex;
     align-items: center;
@@ -296,10 +270,7 @@
     transition: opacity 0.2s ease, max-width 0.2s ease, padding-inline-end 0.2s ease, gap 0.2s ease, visibility 0.2s;
 }
 
-// ─── Add-item popover ────────────────────────────────────────────────────────
-
-// Applied by renderAddItemContent implementations to give the popup the correct
-// background, shadow and shape (matching overflow-stack__popover).
+// For renderAddItemContent implementations. Matches overflow-stack__popover.
 .form-layout-editor__add-item-popup {
     background-color: var(--color-surface-floating-default);
     border-radius: var(--radius-lg);
@@ -310,9 +281,6 @@
     min-width: max-content;
     overflow-y: auto;
 }
-
-// ─── Add-item popup contents ─────────────────────────────────────────────────
-// Used by renderAddItemContent implementations in stories / consumers.
 
 .form-layout-editor__add-item-popup__title {
     display: block;
@@ -351,10 +319,7 @@
     }
 }
 
-// ─── Resize handles ─────────────────────────────────────────────────────────
-
-// Overlay container covers .form-layout-editor__droppable-area exactly.
-// pointer-events:none lets clicks reach items; individual handles re-enable it.
+// Lets clicks through to the items; the handles re-enable pointer events.
 .form-layout-editor__resize-overlays {
     position: absolute;
     top: 0;
@@ -365,9 +330,8 @@
     z-index: 5;
 }
 
-// 12 px wide (6 px either side of boundary) so it's easy to grab.
-// Centred on the boundary with left:X% + margin-left:-6px.
-// Visual stripe shown via ::after to keep the clickable area wider than the stripe.
+// Centred on the boundary (left: X% plus the negative margin). The visible stripe is
+// ::after, so the grab area stays wider than the stripe.
 .form-layout-editor__resize-handle {
     position: absolute;
     top: 0;

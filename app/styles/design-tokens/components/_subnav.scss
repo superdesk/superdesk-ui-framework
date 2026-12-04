@@ -1,6 +1,3 @@
-// Subnav component tokens.
-// Source: app/styles/components/_subnav.scss
-//
 // The bar's own height is a layout singleton and lives in
 // semantic/_semantic-layout.scss as `--subnav-height`.
 
@@ -9,19 +6,16 @@
 // shadow tokens on the element itself.
 
 :root {
-    // --- Structure ---
     --subnav-margin-inline: 0;
     --subnav-margin-block: 0;
     --subnav-padding-inline: 0;
     --subnav-radius: 0;
     --subnav-transition: all 0.3s ease;
 
-    // --- Stacking ---
     // Local to the bar; a second stacked subnav drops to the lower value.
     --subnav-z-index: 3;
     --subnav-z-index-stacked: 2;
 
-    // --- Divider ---
     // Widths for the SubNavDivider spacer element.
     --subnav-divider-width-sm: var(--space-1-5);
     --subnav-divider-width-md: var(--space-2);
@@ -29,36 +23,22 @@
     --subnav-divider-width-xl: var(--space-4);
 }
 
-// The identical block is repeated under every theme selector on purpose. A
-// `var()` inside a custom property is substituted on the element that declares
-// it, so a `:root`-only alias would resolve against `<html>` once and inherit
-// that fixed colour into every subtree. Theme scoping in this app is applied on
-// descendants (`<div data-theme="dark-ui">`, not just the root), so the alias
-// has to be re-declared at each scope for the surface tokens to re-resolve.
+// Repeated under every theme selector on purpose: a `var()` in a custom property
+// resolves on the element that declares it, and themes are also set on
+// descendants, so a `:root`-only alias would keep the root theme's colour.
 
 :root,
 [data-theme="light-ui"],
 [data-theme="dark-ui"],
 .dark-ui {
-    // --- Background ---
-    // One per value of the `color` prop. `default` is what the bar paints with
-    // no prop, and matches the page background so the bar blends into it; the rest take their name from the shared surface scale — base,
-    // muted, subdued, faded, dimmed, deep — which fixes the vocabulary and the
-    // ordering, not the value. Each step here happens to resolve to the surface
-    // token of the same name today, but that is a component-level choice: a step
-    // may point somewhere else when the bar needs it to, and the name still
-    // reads correctly.
+    // One per value of the `color` prop. `default` matches the page background so
+    // the bar blends in. The rest borrow their names and order from the surface
+    // scale, not their values: a step may point at a different surface token if
+    // the bar needs it. In dark theme each step is the lighter one.
     //
-    // Named for the position, not the direction it moves: the scale recedes from
-    // the page surface under either theme, but in dark theme each step is the
-    // *lighter* one.
-    //
-    // `emphasis` and `emphasis-strong` back the two standout variants, which
-    // also flip the subtree to `dark-ui`. They sit outside the scale and read
-    // the shared `--color-surface-emphasis-*` pair, which stays dark and carries
-    // light text under both themes.
-    //
-    // `transparent` lets the bar inherit whatever surface it is placed on.
+    // `emphasis` and `emphasis-strong` back the standout variants, which also
+    // switch the subtree to `dark-ui`; they stay dark with light text in both
+    // themes. `transparent` shows the surface the bar sits on.
     --subnav-color-bg-default: var(--color-surface-sunken);
     --subnav-color-bg-base: var(--color-surface-base);
     --subnav-color-bg-muted: var(--color-surface-muted);
@@ -70,13 +50,11 @@
 
     --subnav-color-bg-transparent: transparent;
 
-    // --- Text ---
     // `emphasis` covers both standout backgrounds, which are dark under either
     // theme.
     --subnav-color-text-default: var(--color-text-default);
     --subnav-color-text-emphasis: var(--color-text-ondark);
 
-    // --- Shadow ---
     // The bottom edge line under a flush bar. `.subnav--boxed` clears it.
     --subnav-shadow: 0 1px 0 var(--color-line-shadow), 0 1px 0 0 hsla(0, 0%, 0%, 0.1);
 }

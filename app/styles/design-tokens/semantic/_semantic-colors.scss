@@ -4,7 +4,6 @@
     color-scheme: light;
 
     // SURFACE (backgrounds etc.)
-    // ----------------------------------------------------------------------------
     --color-surface-base: var(--buoyant-grey-000);
     // sits below base; main content pages
     --color-surface-sunken: var(--buoyant-grey-050);
@@ -21,16 +20,15 @@
     --color-surface-subdued-translucent: var(--buoyant-grey-200-a24);
     --color-surface-faded-translucent: var(--buoyant-grey-200-a40);
 
-    // backgrond for floating elements (dropdowns, selects, popovers, etc.)
+    // background for floating elements (dropdowns, selects, popovers, etc.)
     --color-surface-floating-default: var(--buoyant-grey-000);
     --color-surface-floating-dark: var(--buoyant-grey-950);
 
-    // background for standout chrome (emphasis panel headers and subnavs); pair with --color-text-ondark
+    // background for standout surfaces (emphasis panel headers and subnavs); pair with --color-text-ondark
     --color-surface-emphasis-default: hsla(200, 34%, 30%, 1);
     --color-surface-emphasis-strong: hsla(200, 34%, 24%, 1);
 
     // TEXT
-    // ----------------------------------------------------------------------------
     --color-text-default: var(--buoyant-grey-900);
     --color-text-muted: var(--buoyant-grey-600);
     --color-text-subdued: var(--buoyant-grey-500);
@@ -41,7 +39,6 @@
     --color-text-slugline: var(--sorcerer-blue-700);
 
     // Line
-    // ----------------------------------------------------------------------------
     --color-line-x-light: var(--buoyant-grey-500-a16);
     --color-line-light: var(--buoyant-grey-500-a24);
     --color-line-medium: var(--buoyant-grey-500-a32);
@@ -51,56 +48,48 @@
     --color-line-shadow: hsla(214, 13%, 70%, 0);
     --color-line-shadow-strong: hsla(214, 13%, 80%, 0);
     // PRIMARY
-    // ----------------------------------------------------------------------------
     --color-primary-default: var(--sorcerer-blue-600);
     --color-primary-highlight: var(--sorcerer-blue-500);
     --color-primary-text: var(--sorcerer-blue-700);
     --color-primary-translucent-subtle: var(--sorcerer-blue-500-a16);
     --color-primary-translucent-strong: var(--sorcerer-blue-500-a32);
     // SUCCESS
-    // ----------------------------------------------------------------------------
     --color-success-default: var(--green-brier-400);
     --color-success-highlight: var(--green-brier-300);
     --color-success-text: var(--green-brier-600);
     --color-success-translucent-subtle: var(--green-brier-400-a12);
     --color-success-translucent-strong: var(--green-brier-400-a32);
     // WARNING
-    // ----------------------------------------------------------------------------
     --color-warning-default: var(--syrah-soil-300);
     --color-warning-highlight: var(--syrah-soil-200);
     --color-warning-text: var(--syrah-soil-400);
     --color-warning-translucent-subtle: var(--syrah-soil-500-a12);
     --color-warning-translucent-strong: var(--syrah-soil-500-a32);
     // ALERT
-    // ----------------------------------------------------------------------------
     --color-alert-default: var(--morocco-red-500);
     --color-alert-highlight: var(--morocco-red-400);
     --color-alert-text: var(--morocco-red-600);
     --color-alert-translucent-subtle: var(--morocco-red-500-a16);
     --color-alert-translucent-strong: var(--morocco-red-500-a32);
     // HIGHLIGHT
-    // ----------------------------------------------------------------------------
     --color-highlight-default: var(--blissful-berry-400);
     --color-highlight-highlight: var(--blissful-berry-300);
     --color-highlight-text: var(--blissful-berry-600);
     --color-highlight-translucent-subtle: var(--blissful-berry-500-a12);
     --color-highlight-translucent-strong: var(--blissful-berry-500-a32);
     // INFO
-    // ----------------------------------------------------------------------------
     --color-info-default: var(--palatinate-blue-500);
     --color-info-highlight: var(--palatinate-blue-300);
     --color-info-text: var(--sorcerer-blue-700);
     --color-info-translucent-subtle: var(--palatinate-blue-500-a12);
     --color-info-translucent-strong: var(--palatinate-blue-500-a32);
     // NEUTRAL
-    // ----------------------------------------------------------------------------
     --color-neutral-light-default: var(--buoyant-grey-300-a24);
     --color-neutral-light-text: var(--buoyant-grey-700);
     --color-neutral-medium-default: var(--buoyant-grey-200);
     --color-neutral-strong-default: var(--buoyant-grey-600);
     --color-neutral-strong-text: var(--buoyant-grey-100);
     // INTERACTIVE
-    // ----------------------------------------------------------------------------
     --color-interactive-default: var(--brand-primary-600);
     --color-interactive-highlight: var(--brand-primary);
     --color-interactive-text: var(--brand-primary-800);
@@ -109,7 +98,6 @@
     --color-interactive-surface-selected: var(--brand-primary-100);
     --color-interactive-surface-activated: var(--brand-primary-050);
     // GENERAL CLICKABLE CONTENT ITEMS (LIST ITEM, GRID ITEM)
-    // ----------------------------------------------------------------------------
     --color-item-bg-default: var(--color-surface-base);
     --color-item-bg-hover: var(--color-surface-muted);
     --color-item-bg-selected: var(--color-interactive-surface-selected);
@@ -119,7 +107,7 @@
     --shadow-item-selected: 0 0 0 2px var(--color-interactive-default), 0 0 0 5px var(--color-interactive-translucent-strong);
     --shadow-item-selected-thin: 0 0 0 1px var(--color-interactive-default), inset 0 0 0 2px var(--color-interactive-translucent-strong);
     --shadow-item-unread: 0 0 0 1px var(--color-interactive-translucent-strong), inset 0 0 0 3px var(--color-interactive-translucent-strong);
-    // Deprecated aliases — delete once every call site reads the names above
+    // Deprecated aliases: delete once every call site reads the names above
     --color-item-bg-normal: var(--color-item-bg-default);
     --color-item-bg-active: var(--color-item-bg-selected);
     --color-item-border-active: var(--color-item-border-selected);
@@ -133,7 +121,6 @@
     color-scheme: dark;
 
     // SURFACE (backgrounds etc.)
-    // ----------------------------------------------------------------------------
     --color-surface-base: var(--buoyant-grey-900);
     --color-surface-sunken: var(--buoyant-grey-925);
     --color-surface-muted: var(--buoyant-grey-875);
@@ -149,12 +136,11 @@
     --color-surface-subdued-translucent: var(--buoyant-grey-600-a24);
     --color-surface-faded-translucent: var(--buoyant-grey-500-a24);
 
-    // backgrond for floating elements (dropdowns, selects, popovers, etc.)
+    // background for floating elements (dropdowns, selects, popovers, etc.)
     --color-surface-floating-default: var(--buoyant-grey-900);
     --color-surface-floating-dark: var(--buoyant-grey-950);
     
     // TEXT
-    // ----------------------------------------------------------------------------
     --color-text-default: var(--buoyant-grey-050);
     --color-text-muted: var(--buoyant-grey-200);
     --color-text-subdued: var(--buoyant-grey-300);
@@ -164,7 +150,6 @@
 
     --color-text-slugline: var(--sorcerer-blue-200);
     // LINE
-    // ----------------------------------------------------------------------------
     --color-line-x-light: var(--buoyant-grey-300-a16);
     --color-line-light: var(--buoyant-grey-300-a24);
     --color-line-medium: var(--buoyant-grey-300-a32);
@@ -173,56 +158,48 @@
     --color-line-shadow: hsla(214, 13%, 70%, 0.12);
     --color-line-shadow-strong: hsla(214, 13%, 80%, 0.2);
     // PRIMARY
-    // ----------------------------------------------------------------------------
     --color-primary-default: var(--sorcerer-blue-700);
     --color-primary-highlight: var(--sorcerer-blue-600);
     --color-primary-text: var(--sorcerer-blue-400);
     --color-primary-translucent-subtle: var(--sorcerer-blue-500-a16);
     --color-primary-translucent-strong: var(--sorcerer-blue-500-a32);
     // SUCCESS
-    // ----------------------------------------------------------------------------
     --color-success-default: var(--green-brier-500);
     --color-success-highlight: var(--green-brier-400);
     --color-success-text: var(--green-brier-200);
     --color-success-translucent-subtle: var(--green-brier-400-a16);
     --color-success-translucent-strong: var(--green-brier-400-a32);
     // WARNING
-    // ----------------------------------------------------------------------------
     --color-warning-default: var(--syrah-soil-400);
     --color-warning-highlight: var(--syrah-soil-300);
     --color-warning-text: var(--syrah-soil-300);
     --color-warning-translucent-subtle: var(--syrah-soil-500-a16);
     --color-warning-translucent-strong: var(--syrah-soil-500-a32);
     // ALERT
-    // ----------------------------------------------------------------------------
     --color-alert-default: var(--morocco-red-600);
     --color-alert-highlight: var(--morocco-red-500);
     --color-alert-text: var(--morocco-red-400);
     --color-alert-translucent-subtle: var(--morocco-red-500-a16);
     --color-alert-translucent-strong: var(--morocco-red-500-a32);
     // HIGHLIGHT
-    // ----------------------------------------------------------------------------
     --color-highlight-default: var(--blissful-berry-500);
     --color-highlight-highlight: var(--blissful-berry-400);
     --color-highlight-text: var(--blissful-berry-300);
     --color-highlight-translucent-subtle: var(--blissful-berry-500-a16);
     --color-highlight-translucent-strong: var(--blissful-berry-500-a32);
     // INFO
-    // ----------------------------------------------------------------------------
     --color-info-default: var(--palatinate-blue-600);
     --color-info-highlight: var(--palatinate-blue-500);
     --color-info-text: var(--palatinate-blue-300);
     --color-info-translucent-subtle: var(--palatinate-blue-500-a16);
     --color-info-translucent-strong: var(--palatinate-blue-500-a32);
     // NEUTRAL
-    // ----------------------------------------------------------------------------
     --color-neutral-light-default: var(--buoyant-grey-500-a24);
     --color-neutral-light-text: var(--buoyant-grey-200);
     --color-neutral-medium-default: var(--buoyant-grey-300);
     --color-neutral-strong-default: var(--buoyant-grey-600);
     --color-neutral-strong-text: var(--buoyant-grey-100);
     // INTERACTIVE
-    // ----------------------------------------------------------------------------
     --color-interactive-default: var(--brand-primary-700);
     --color-interactive-highlight: var(--brand-primary);
     --color-interactive-text: var(--brand-primary-400);
@@ -231,7 +208,6 @@
     --color-interactive-surface-selected: var(--brand-primary-950);
     --color-interactive-surface-activated: var(--brand-primary-975);
     // GENERAL CLICKABLE CONTENT ITEMS (LIST ITEM, GRID ITEM)
-    // ----------------------------------------------------------------------------
     --color-item-bg-default: var(--color-surface-base);
     --color-item-bg-hover: var(--color-surface-muted);
     --color-item-bg-selected: var(--color-interactive-surface-selected);
@@ -241,7 +217,7 @@
     --shadow-item-selected: 0 0 0 2px var(--color-interactive-default), 0 0 0 5px var(--color-interactive-translucent-strong);
     --shadow-item-selected-thin: 0 0 0 1px var(--color-interactive-default), inset 0 0 0 2px var(--color-interactive-translucent-strong);
     --shadow-item-unread: 0 0 0 1px var(--color-interactive-translucent-strong), inset 0 0 0 3px var(--color-interactive-translucent-subtle);
-    // Deprecated aliases — delete once every call site reads the names above
+    // Deprecated aliases: delete once every call site reads the names above
     --color-item-bg-normal: var(--color-item-bg-default);
     --color-item-bg-active: var(--color-item-bg-selected);
     --color-item-border-active: var(--color-item-border-selected);

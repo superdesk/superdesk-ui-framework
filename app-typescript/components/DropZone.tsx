@@ -5,8 +5,8 @@ import {IconV2} from './IconV2';
 export interface IDropZoneProps {
     /**
      * `panel` draws the dashed drop target with the icon, heading and text, followed by `children`.
-     * `plain` draws no chrome and wraps `children`, showing the drop target only while something is
-     * dragged over it. Defaults to `panel`.
+     * `plain` draws no frame of its own and wraps `children`, showing the drop target only while
+     * something is dragged over it. Defaults to `panel`.
      */
     appearance?: 'panel' | 'plain';
 

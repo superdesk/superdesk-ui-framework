@@ -1,21 +1,11 @@
 import * as React from 'react';
 
 /**
- * Shared measurement logic for the "segmented" variant used by both
- * RadioButtonGroup and TabList.
+ * Measures the active item of a segmented RadioButtonGroup or TabList and writes its rectangle to
+ * CSS custom properties on the indicator, so the sliding animation is a CSS transition.
  *
- * The active item's rectangle is measured relative to the list container and
- * exposed as CSS custom properties on the indicator element, so the sliding
- * animation is pure CSS (a `transition` in SCSS) rather than JS-driven.
- *
- * Physical geometry is used deliberately here: `getBoundingClientRect()` returns
- * physical coordinates, and the offset from the container's physical left/top
- * edge is already correct in both LTR and RTL, so a physical `translate()` in
- * SCSS positions the indicator correctly regardless of writing direction.
- *
- * The CSS variables are set imperatively on a ref (never as a static JSX `style`
- * object) so no design values live in the markup — SCSS consumes these
- * runtime-measured values.
+ * Physical coordinates are deliberate: the offset from the container's left/top edge is already
+ * correct in both LTR and RTL.
  */
 export function useSegmentedIndicator(activeKey: string | number, itemCount: number) {
     const listRef = React.useRef<HTMLDivElement>(null);
@@ -38,11 +28,8 @@ export function useSegmentedIndicator(activeKey: string | number, itemCount: num
             return;
         }
 
-        // On the first measurement the indicator has no meaningful previous
-        // geometry, so the transition is suppressed — otherwise it animates in
-        // from 0x0 on mount. Reading the rects below forces a style flush, which
-        // is what gives the transition a zero "before-change" style to animate
-        // from, so useLayoutEffect alone does not prevent this.
+        // Suppress the transition on the first measurement, or the indicator animates in from 0x0.
+        // Reading the rects below forces a style flush, so useLayoutEffect alone does not prevent it.
         const suppressTransition = isFirstMeasure.current;
 
         if (suppressTransition) {
@@ -71,14 +58,12 @@ export function useSegmentedIndicator(activeKey: string | number, itemCount: num
         }
     }, []);
 
-    // Re-measure synchronously before paint whenever the selection or the number
-    // of items changes, so the indicator never lags the active segment.
+    // Before paint, so the indicator never lags the active segment.
     React.useLayoutEffect(() => {
         measure();
     }, [measure, activeKey, itemCount]);
 
-    // Keep the indicator in sync with async layout changes (font load, container
-    // resize, label length changes from i18n) for as long as the variant is used.
+    // Catches async layout changes: font load, container resize, translated label lengths.
     React.useEffect(() => {
         const list = listRef.current;
 
@@ -97,10 +82,7 @@ export function useSegmentedIndicator(activeKey: string | number, itemCount: num
     return {listRef, indicatorRef};
 }
 
-/**
- * Presentational indicator element (the raised/white active segment surface).
- * Rendered only by the segmented variants; purely decorative.
- */
+/** The raised surface behind the active segment. Decorative. */
 export const SegmentedIndicator = React.forwardRef<HTMLSpanElement>((_props, ref) => (
     <span ref={ref} className="sd-segmented-control__indicator" aria-hidden="true" />
 ));

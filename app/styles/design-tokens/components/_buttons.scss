@@ -17,7 +17,6 @@
 [data-theme="dark-ui"],
 .dark-ui {
 
-    // Button tokens
     --button-margin: 0;
     --button-opacity-disabled: 0.60;    
     --button-transition: all 0.2s ease, color 0.1s ease;
@@ -41,7 +40,6 @@
     --button-font-size-large: var(--text-size-md);
 
 
-    // Icon button tokens
     --icn-button-opacity-disabled: 0.40;
     --icn-button-focus-shadow: 0 0 0 2px var(--color-shadow-focus);
 

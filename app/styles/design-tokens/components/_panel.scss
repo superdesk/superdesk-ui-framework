@@ -1,22 +1,11 @@
-// Panel component tokens.
-// Source: app/styles/interface-elements/_side-panel.scss
+// `base` is the plain `.side-panel`; `muted` and `subdued` back the
+// panel-background modifier classes and the header's `darker` colour.
+// `emphasis-*` back the header's standout colours (`strong` also the top-tools
+// variant) and stay dark with light text in both themes.
 //
-// The background ramp for the side panel: three steps down the semantic surface
-// ladder. `base` is what `.side-panel` paints on its own; `muted` and `subdued`
-// are selected by the panel-background modifier classes at the foot of the
-// source file and by the header's `darker` colour.
-//
-// `emphasis-default` and `emphasis-strong` back the header's two standout
-// colours (`strong` also backs the top-tools variant). They read the shared
-// `--color-surface-emphasis-*` pair, which the subnav uses too, and stay dark
-// with light text under both themes.
-//
-// The identical block is repeated under every theme selector on purpose. A
-// `var()` inside a custom property is substituted on the element that declares
-// it, so a `:root`-only alias would resolve against `<html>` once and inherit
-// that fixed colour into every subtree. Theme scoping in this app is applied on
-// descendants (`<div data-theme="dark-ui">`, not just the root), so the alias
-// has to be re-declared at each scope for the surface tokens to re-resolve.
+// Repeated under every theme selector on purpose: a `var()` in a custom property
+// resolves on the element that declares it, and themes are also set on
+// descendants, so a `:root`-only alias would keep the root theme's colour.
 
 :root,
 [data-theme="light-ui"],
@@ -32,8 +21,7 @@
     --panel-color-text-emphasis: var(--color-text-ondark);
 }
 
-// The floating panel: the gap it keeps from the edges of its container, and the
-// radius of its corners. Theme-invariant, so a single :root block is enough.
+// Floating panel gap from its container edges and corner radius. Theme-invariant.
 
 :root {
     --panel-floating-inset: var(--space-1);

@@ -120,9 +120,8 @@ function normalizeRows(rows: ILayoutValue): ILayoutValue {
             return row;
         }
         const totalFraction = row.items.reduce((sum, item) => sum + widthToFraction(item.width), 0);
-        // Only redistribute on overflow (> 100%) — allow underflow so that
-        // resize-snapped rows with slack (< 100%) are not immediately reset.
-        // distributeWidths is still called explicitly on add/remove operations.
+        // Only on overflow: a resized row may keep slack under 100%. Add and remove call
+        // distributeWidths themselves.
         if (totalFraction > 1.01) {
             return {...row, items: distributeWidths(row.items)};
         }
@@ -318,7 +317,7 @@ export class FormLayoutEditor extends React.PureComponent<IFormLayoutEditorProps
             const srcRowId = source.droppableId;
             const dstRowId = destination.droppableId;
 
-            // Handle drop onto phantom row — create new row
+            // A drop onto the phantom row creates a new row.
             if (dstRowId === PHANTOM_ROW.id) {
                 const srcRow = this.state.rows.find((r) => r.id === srcRowId)!;
                 const item = srcRow.items[source.index];
@@ -336,7 +335,6 @@ export class FormLayoutEditor extends React.PureComponent<IFormLayoutEditorProps
                     return row;
                 });
 
-                // Remove empty source rows
                 phantomRows = phantomRows.filter((r) => r.items.length > 0);
                 phantomRows = [...phantomRows, newRow];
 
@@ -347,7 +345,6 @@ export class FormLayoutEditor extends React.PureComponent<IFormLayoutEditorProps
 
             let newRows = moveItem(this.state.rows, srcRowId, source.index, dstRowId, destination.index);
 
-            // Remove empty rows
             newRows = newRows.filter((r) => r.items.length > 0);
 
             this.setState({rows: newRows});
@@ -496,7 +493,6 @@ export class FormLayoutEditor extends React.PureComponent<IFormLayoutEditorProps
 
         let newLeftFraction = leftStartFraction + delta;
 
-        // Clamp
         const minFraction = 0.25;
         newLeftFraction = Math.max(minFraction, Math.min(combinedFraction - minFraction, newLeftFraction));
 

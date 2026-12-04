@@ -1,36 +1,26 @@
-// Alert component tokens
-// Source: app/styles/_alerts.scss
-
 :root,
 [data-theme="light-ui"],
 [data-theme="dark-ui"],
 .dark-ui {
     
-    // --- Border radius ---
     --alert-radius: var(--radius-lg);
 
-    // --- Shadows ---
     --alert-shadow: none;
     --alert-shadow-small: none;
 
-    // --- Spacing: default size ---
     --alert-padding-block: var(--space-2);
     --alert-padding-inline-start: var(--space-3);
     --alert-padding-inline-end: var(--space-4);
 
-    // --- Spacing: small size ---
     --alert-padding-block-small: var(--space-1);
     --alert-padding-inline-start-small: var(--space-1-5);
     --alert-padding-inline-end-small: var(--space-3);
 
-    // --- Icon size ---
     --alert-icon-size: var(--space-4);
     --alert-icon-size-small: var(--space-3);
 
-    // --- Solid variants: text ---
     --alert-color-text-solid: var(--color-text-ondark);
 
-    // --- Solid variants: backgrounds ---
     --alert-color-bg-neutral: var(--color-neutral-light-default);
     --alert-color-bg-info: var(--color-info-default);
     --alert-color-bg-success: var(--color-success-default);
@@ -39,7 +29,6 @@
     --alert-color-bg-highlight: var(--color-highlight-default);
     --alert-color-bg-primary: var(--color-primary-default);
 
-    // --- Hollow variants: backgrounds ---
     --alert-color-bg-hollow-neutral: var(--color-surface-subdued);
     --alert-color-bg-hollow-info: var(--color-info-translucent-subtle);
     --alert-color-bg-hollow-success: var(--color-success-translucent-subtle);
@@ -48,7 +37,6 @@
     --alert-color-bg-hollow-highlight: var(--color-highlight-translucent-subtle);
     --alert-color-bg-hollow-primary: var(--color-primary-translucent-subtle);
 
-    // --- Hollow variants: borders ---
     --alert-color-border-hollow-neutral: var(--color-line-medium);
     --alert-color-border-hollow-info: var(--color-info-translucent-strong);
     --alert-color-border-hollow-success: var(--color-success-translucent-strong);
@@ -57,7 +45,6 @@
     --alert-color-border-hollow-highlight: var(--color-highlight-translucent-strong);
     --alert-color-border-hollow-primary: var(--color-primary-translucent-strong);
 
-    // --- Hollow variants: text / icon color ---
     --alert-color-text-hollow-neutral: var(--color-text-muted);
     --alert-color-text-hollow-info: var(--color-info-text);
     --alert-color-text-hollow-success: var(--color-success-text);
@@ -66,7 +53,6 @@
     --alert-color-text-hollow-highlight: var(--color-highlight-text);
     --alert-color-text-hollow-primary: var(--color-primary-text);
 
-    // --- Info-btn: hover backgrounds (per variant) ---
     --alert-color-bg-info-btn-info-hover: var(--color-info-highlight);
     --alert-color-bg-info-btn-success-hover: var(--color-success-highlight);
     --alert-color-bg-info-btn-warning-hover: var(--color-warning-highlight);

@@ -6,7 +6,7 @@ import {IconV2} from '../IconV2';
 export interface IAssistantModel {
     id: string;
     label: string;
-    /** One line on what the model is good for — that is what people pick on. */
+    /** One line on what the model is good for. */
     hint?: string;
 }
 
@@ -40,8 +40,8 @@ function findModel(providers: Array<IAssistantProvider>, modelId: string): IAssi
 }
 
 /**
- * Provider and model in a single grouped menu rather than two dependent selects — at panel
- * width, repopulating a second control after every provider change costs more than it buys.
+ * Provider and model in a single grouped menu rather than two dependent selects, which take too
+ * much room at panel width.
  */
 export function AiAssistantModelPicker(props: IProps) {
     const provider = findProvider(props.providers, props.value);

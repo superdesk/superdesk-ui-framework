@@ -1,8 +1,6 @@
-// Editor3 (Draft.js rich text editor) colours, borders and radii.
-// Layout and typography stay with the component in superdesk-client-core.
+// Colours, borders and radii only. Layout and typography stay with the component in
+// superdesk-client-core.
 // Colours come from the editor theme tokens in _editor-themes.scss.
-
-// ------ EDITOR ------ //
 
 .Editor3-root {
 	border: 1px solid var(--sd-editor-colour__controls-border);
@@ -70,8 +68,6 @@
 	border-block-end: 1px dotted var(--color-info-default);
 }
 
-// ------ TOOLBAR ------ //
-
 .Editor3-controls {
 	background-color: var(--sd-editor-colour__controls-bg);
 	color: var(--sd-editor-colour__txt);
@@ -125,8 +121,6 @@
 		color: var(--color-text-default) !important;
 	}
 }
-
-// ------ BLOCKS ------ //
 
 .Editor3-root {
 	.image-block,
@@ -268,8 +262,6 @@
 	}
 }
 
-// ------ POPUPS ------ //
-
 .editor3-autocomplete {
 	background-color: var(--menu-color-bg);
 	border-radius: var(--menu-radius);
@@ -288,8 +280,6 @@
 		}
 	}
 }
-
-// ------ AS AN INPUT ------ //
 
 // Editor3 used as a form input outside the article editor
 .sd-input-style .Editor3-root {

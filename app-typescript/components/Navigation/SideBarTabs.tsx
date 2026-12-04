@@ -31,8 +31,7 @@ export interface ISideBarTab {
     id: string;
     /**
      * A sprite symbol name, or a legacy icon-font name that maps onto one. Names with no sprite
-     * equivalent — third-party extension icons, families left out of the sprite — fall back to
-     * the icon font.
+     * equivalent (extension icons, families left out of the sprite) fall back to the icon font.
      */
     icon: string;
     type?: IIconProps['type'];

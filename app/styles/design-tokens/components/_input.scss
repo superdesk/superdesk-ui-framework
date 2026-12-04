@@ -1,4 +1,3 @@
-// Input component tokens
 // Shared by the control box of every input type: text input, textarea, select,
 // tree select, multiselect, autocomplete, date/time pickers and tag input.
 // The field label is tokenised separately in _form-label.scss.
@@ -8,7 +7,6 @@
 [data-theme="dark-ui"],
 .dark-ui {
 
-    // --- Sizing ---
     --input-height-md: var(--form-element-height-md);
     --input-height-lg: var(--space-6);
     --input-height-xl: var(--space-7);
@@ -21,59 +19,48 @@
     --input-textarea-line-height: calc(2.5 * var(--base-increment));
     --input-textarea-padding-block: calc((var(--input-height-md) - var(--input-textarea-line-height)) / 2);
 
-    // --- Typography ---
     --input-font-size-md: var(--text-size-sm);
     --input-font-size-lg: var(--text-size-xl);
     --input-font-size-xl: var(--text-size-2xl);
 
-    // --- Structure ---
     --input-border-width: 1px;
     --input-radius: var(--radius-md);
     --input-transition: all 0.3s cubic-bezier(0.55, 0, 0.55, 0.2);
     --input-opacity-disabled: 0.5;
 
-    // --- Background ---
     --input-color-bg-default: var(--color-surface-muted-translucent);
     --input-color-bg-hover: var(--color-surface-subdued-translucent);
     --input-color-bg-focus: var(--color-surface-base);
     --input-color-bg-disabled: var(--input-color-bg-default);
 
-    // --- Border ---
     --input-color-border-default: var(--color-line-light);
     --input-color-border-hover: var(--color-line-strong);
     --input-color-border-focus: var(--color-interactive-default);
     --input-color-border-disabled: var(--color-line-light);
 
-    // --- Text ---
     --input-color-text-default: var(--color-text-default);
     --input-color-text-placeholder: var(--color-text-subdued);
 
-    // --- Focus ring ---
     --input-shadow-focus: inset 0 0 0 3px var(--color-shadow-focus);
 
-    // --- Invalid ---
     --input-color-bg-invalid: hsl(from var(--color-alert-default) h s l / 0.08);
     --input-color-bg-invalid-hover: hsl(from var(--color-alert-default) h s l / 0.12);
     --input-color-bg-invalid-focus: hsl(from var(--color-alert-default) h s l / 0.16);
     --input-color-border-invalid: var(--color-alert-default);
     --input-shadow-focus-invalid: inset 0 0 0 3px hsl(from var(--color-alert-default) h s l / 0.32);
 
-    // --- Hint, message and character count ---
     --input-message-font-size: var(--text-size-xs);
     --input-message-color-text-default: var(--color-text-muted);
     --input-message-color-text-invalid: var(--color-alert-text);
     --input-char-count-color-text-error: var(--color-alert-text);
 
-    // --- Select caret ---
     --input-caret-size: 20px;
     --input-caret-color: var(--color-text-default);
     --input-caret-opacity-default: 0.6;
     --input-caret-opacity-hover: 1;
 
-    // --- Date and time picker icon ---
     --input-picker-icon-size: 16px;
 
-    // --- Prefix, suffix and inline unit text ---
     --input-affix-font-size: var(--text-size-sm);
     --input-affix-color-text: var(--color-text-muted);
 }

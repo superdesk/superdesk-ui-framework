@@ -1,14 +1,10 @@
-// SEMANTIC TOKENS — LAYOUT
-// App-shell chrome dimensions. These are a public contract: Superdesk and
-// Planning consume them and may override them on :root.
-//
-// Naming: these are singletons (there is exactly one nav), so they carry no
-// category prefix. Sets with variants keep one — see _semantic-sizing.scss.
-//
-// Theme-invariant by design — do not redeclare these under [data-theme].
+// App-shell dimensions. Public contract: Superdesk and Planning consume them and
+// may override them on :root.
+// Singletons, so no category prefix (sets with variants keep one, see
+// _semantic-sizing.scss).
+// Theme-invariant: do not redeclare these under [data-theme].
 
 :root {
-    // APP SHELL
     --nav-height: calc(var(--base-increment) * 6); // 48px
     --subnav-height: calc(var(--base-increment) * 6); // 48px
     --sidebar-menu-width: calc(var(--base-increment) * 6); // 48px
@@ -16,6 +12,6 @@
     // by this much, so the two must not drift apart.
     --bottom-bar-height: calc(var(--base-increment) * 4); // 32px
     --main-menu-width: calc(var(--base-increment) * 37.5); // 300px
-    // Override on .sd-app-shell to resize a single instance — that is the hook a splitter drives.
+    // Override on .sd-app-shell to resize one instance (the hook a splitter drives).
     --assistant-panel-width: calc(var(--base-increment) * 50); // 400px
 }

@@ -11,12 +11,6 @@ const path = require('path');
 
 const sandboxDir = path.join(__dirname, '../app/img/icons-sandbox');
 
-// ---------------------------------------------------------------------------
-// Transform pipeline
-// Each function receives an SVG string and returns a transformed SVG string.
-// Add, remove, or reorder steps here.
-// ---------------------------------------------------------------------------
-
 const transforms = [
     removeStyleElements,
     removeStyleAttributes,
@@ -35,17 +29,14 @@ const rootAttributes = {
     'stroke-linejoin': 'round',
 };
 
-// Remove <style>...</style> blocks
 function removeStyleElements(svg) {
     return svg.replace(/<style[^>]*>[\s\S]*?<\/style>/gi, '');
 }
 
-// Remove inline style="..." attributes
 function removeStyleAttributes(svg) {
     return svg.replace(/\s+style="[^"]*"/g, '');
 }
 
-// Remove class="..." attributes
 function removeClassAttributes(svg) {
     return svg.replace(/\s+class="[^"]*"/g, '');
 }
@@ -83,10 +74,6 @@ function ensureRootAttributes(svg) {
         }, tag),
     );
 }
-
-// ---------------------------------------------------------------------------
-// Runner
-// ---------------------------------------------------------------------------
 
 const svgFiles = fs.readdirSync(sandboxDir).filter((f) => f.endsWith('.svg'));
 

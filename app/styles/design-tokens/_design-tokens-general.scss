@@ -1,10 +1,6 @@
 // DESIGN TOKENS
 
 :root {
-    // NOTE: raw scales (space, gap, radius, width, text-size, line-height)
-    // now live in primitives/_dimensions.scss.
-    // Form element heights now live in semantic/_semantic-sizing.scss.
-
     // MOTION
     --duration-fast: 150ms;
     --duration-medium: 200ms;

@@ -1,13 +1,10 @@
-// AI assistant component tokens
-// Consumed by the `.ai-assistant` chat block. The block ships inside the
-// always-dark assistant panel, but the names resolve through semantic roles so
-// it renders correctly wherever it is mounted.
+// Shipped in the always-dark assistant panel, but resolved through semantic roles
+// so `.ai-assistant` also renders correctly when mounted elsewhere.
 
 :root,
 [data-theme="light-ui"],
 [data-theme="dark-ui"] {
 
-    // --- Structure ---
     --ai-assistant-header-height: calc(var(--base-increment) * 5); // 40px
     --ai-assistant-thread-padding-inline: var(--space-2);
     --ai-assistant-thread-padding-block: var(--space-2);
@@ -17,24 +14,20 @@
     --ai-assistant-radius: var(--radius-2xl);
     --ai-assistant-composer-max-block-size: calc(var(--base-increment) * 24); // 192px
 
-    // --- Typography ---
     --ai-assistant-font-size: var(--text-size-sm);
     --ai-assistant-line-height: var(--l-height-lg);
     --ai-assistant-meta-font-size: var(--text-size-xs);
 
-    // --- Surfaces ---
     --ai-assistant-color-bg: var(--color-surface-muted);
     --ai-assistant-header-color-bg: var(--color-surface-subdued);
     --ai-assistant-header-color-text: var(--color-text-muted);
     --ai-assistant-code-color-bg: var(--color-surface-subdued);
 
-    // --- Messages ---
     --ai-assistant-prompt-color-bg: var(--color-surface-base);
     --ai-assistant-prompt-color-text: var(--color-text-default);
     --ai-assistant-response-color-text: var(--color-text-default);
     --ai-assistant-meta-color-text: var(--color-text-subdued);
 
-    // --- Composer ---
     --ai-assistant-composer-color-bg: var(--color-surface-base);
     --ai-assistant-composer-color-text-placeholder: var(--color-text-subdued);
     --ai-assistant-composer-color-border-default: var(--color-line-light);
@@ -42,17 +35,14 @@
     --ai-assistant-composer-shadow: var(--shadow-z2);
     --ai-assistant-composer-shadow-focus: 0 0 0 3px var(--color-shadow-focus);
 
-    // --- Send / stop button ---
     --ai-assistant-submit-color-bg: var(--color-interactive-default);
     --ai-assistant-submit-color-bg-hover: var(--color-interactive-highlight);
     --ai-assistant-submit-color-bg-stop: var(--color-neutral-strong-default);
     --ai-assistant-submit-color-text: var(--color-text-ondark);
 
-    // --- Model picker ---
     --ai-assistant-model-picker-color-text: var(--color-text-muted);
     --ai-assistant-model-picker-color-bg-hover: var(--color-surface-muted-translucent);
 
-    // --- Motion ---
     --ai-assistant-transition-duration: var(--duration-fast);
     --ai-assistant-transition-easing: var(--easing-standard);
 }

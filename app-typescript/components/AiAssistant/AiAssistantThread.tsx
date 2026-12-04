@@ -9,8 +9,8 @@ interface IProps {
 /**
  * Scrolling conversation region.
  *
- * Follows new content only while the reader is already at the end — scrolling up to re-read
- * an earlier answer must not be undone by the next token arriving.
+ * Follows new content only while the reader is already at the end, so scrolling up to re-read
+ * an earlier answer is not undone by the next token arriving.
  */
 export function AiAssistantThread(props: IProps) {
     const scrollRef = React.useRef<HTMLDivElement | null>(null);

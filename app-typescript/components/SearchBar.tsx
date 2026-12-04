@@ -5,8 +5,8 @@ import uniqueId from 'lodash/uniqueId';
 import {IconV2} from './IconV2';
 
 /**
- * The imperative handle a `ref` on SearchBar receives — not a component
- * instance or a DOM node.
+ * The imperative handle a `ref` on SearchBar receives (not a component
+ * instance or a DOM node).
  */
 export interface ISearchBarHandle {
     focus: () => void;
@@ -67,10 +67,8 @@ export const SearchBar = forwardRef<ISearchBarHandle, IProps>((props, ref) => {
     const [value, setValue] = useState(props.value ?? '');
 
     /**
-     * Adopt `value` when the parent changes it, but stay out of the way when
-     * the parent merely re-renders with the value it already had — otherwise
-     * every echo of a submitted search would overwrite what has been typed
-     * since.
+     * Adopt `value` only when the parent changes it. Otherwise every echo of a
+     * submitted search would overwrite what has been typed since.
      */
     const [previousValueProp, setPreviousValueProp] = useState(props.value);
 
@@ -89,8 +87,8 @@ export const SearchBar = forwardRef<ISearchBarHandle, IProps>((props, ref) => {
     const inputId = useMemo(() => uniqueId('sd-searchbar-input-'), []);
 
     /**
-     * Lets the debounced search reach the latest `onSubmit` without rebuilding
-     * — and so resetting — the debounce whenever the parent passes a new one.
+     * Lets the debounced search reach the latest `onSubmit` without rebuilding,
+     * and so resetting, the debounce whenever the parent passes a new one.
      */
     const onSubmitRef = useRef(props.onSubmit);
 

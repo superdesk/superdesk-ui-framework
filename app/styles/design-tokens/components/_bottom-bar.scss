@@ -1,15 +1,10 @@
-// Bottom bar component tokens.
-//
-// The always-dark footer bar and the open-item tabs inside it. It renders the
-// same in both themes except for a darker bar in dark theme, which is keyed to
-// the app-level theme so dark-ui descendants in light theme keep the light value.
-// `active` marks the item currently open.
+// Always dark and the same in both themes, except for a darker bar in dark theme.
+// That value is keyed to the app-level theme so dark-ui descendants in light
+// theme keep the light value. `active` marks the item currently open.
 
 :root {
-    // Bar
     --bottom-bar-color-bg:              var(--buoyant-grey-900);
 
-    // Item
     --bottom-bar-item-color-bg-default: transparent;
     --bottom-bar-item-color-bg-active:  var(--color-interactive-translucent-subtle);
 }
