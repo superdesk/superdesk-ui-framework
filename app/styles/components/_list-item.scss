@@ -1,29 +1,25 @@
 @use "sass:color";
 @use "../variables/colors";
-@use "../variables/dimensions";
+@use "../icon-mask";
 
 // LIST ITEMS : components/list-items.scss
 
-//background color
-$sd-ListItem-background: var(--sd-item__main-Bg);
-$sd-ListItem-background-hover: var(--sd-item__main-Bg--hover);
-$sd-ListItem-background-selected: var(--sd-item__main-Bg--selected);
-$sd-ListItem-background-activated: var(--sd-item__main-Bg--activated);
 //column border color
-$sd-ListItem-column-border: var(--sd-colour-line--x-light);
+$sd-ListItem-column-border: var(--color-line-x-light);
 
 .sd-list-item {
     display: flex;
     position: relative;
-    min-height: dimensions.$sd-base-increment * 5;
+    min-height: calc(var(--base-increment) * 5);
     flex-direction: row;
-    background-color: $sd-ListItem-background;
+    background-color: var(--color-item-bg-default);
     transition: background-color 0.2s linear;
     flex-shrink: 0;
-    color: var(--color-text);
+    color: var(--color-text-default);
+    border-radius: var(--list-item-radius);
 
     &:hover {
-        background-color: $sd-ListItem-background-hover;
+        background-color: var(--color-item-bg-hover);
         cursor: pointer;
     }
 
@@ -53,8 +49,8 @@ $sd-ListItem-column-border: var(--sd-colour-line--x-light);
             background-repeat: no-repeat;
             background-position: center center;
             background-size: 45px;
-            background-color: var(--sd-colour-overlay-actioning);
-            border-radius: var(--b-radius--small);
+            background-color: var(--color-item-overlay-actioning);
+            border-radius: inherit;
         }
     }
 
@@ -87,20 +83,20 @@ $sd-ListItem-column-border: var(--sd-colour-line--x-light);
 
 .sd-list-item--active,
 .sd-list-item.active {
-    background-color: $sd-ListItem-background-activated;
+    background-color: var(--color-item-bg-activated);
 }
 
 .sd-list-item--selected,
 .sd-list-item--selected:hover,
 .sd-list-item.selected,
 .sd-list-item.selected:hover  {
-    background-color: $sd-ListItem-background-selected;
-    outline: 1px solid var(--sd-colour-interactive--alpha-50);
+    background-color: var(--color-item-bg-selected);
+    outline: 1px solid var(--color-interactive-translucent-strong);
 }
 
 .sd-list-item--activated,
 .sd-list-item--activated:hover {
-    background-color: $sd-ListItem-background-activated;
+    background-color: var(--color-item-bg-activated);
 }
 
 .sd-list-item--no-bg {
@@ -121,7 +117,7 @@ $sd-ListItem-column-border: var(--sd-colour-line--x-light);
 
 .sd-list-item--inactive {
     background-color: transparent;
-    color: rgba(123, 123, 123, 0.75);
+    color: var(--color-text-subdued);
 }
 
 .sd-list-item--draggable {
@@ -144,6 +140,7 @@ $sd-ListItem-column-border: var(--sd-colour-line--x-light);
     flex-grow: 0;
     flex-shrink: 0;
     background: transparent;
+    border-radius: var(--list-item-radius) 0 0 var(--list-item-radius);
 }
 
 .sd-list-item__border--locked,
@@ -171,7 +168,7 @@ $sd-ListItem-column-border: var(--sd-colour-line--x-light);
     inset-inline-start: 6px;
     width: 6px;
     height: 6px;
-    border-radius: dimensions.$border-radius__base--full;
+    border-radius: var(--radius-full);
     background-color: transparent;
 }
 
@@ -196,7 +193,7 @@ $sd-ListItem-column-border: var(--sd-colour-line--x-light);
     flex-direction: column;
     justify-content: center;
     border-inline-end: 1px solid $sd-ListItem-column-border;
-    padding: 0 dimensions.$sd-base-increment * 1.5;
+    padding: 0 var(--space-1-5);
     overflow: hidden;
     flex-shrink: 0;
 
@@ -335,6 +332,14 @@ $sd-ListItem-column-border: var(--sd-colour-line--x-light);
     flex-direction: row;
 }
 
+// Shown at all times instead of on row hover.
+.sd-list-item__action-menu.sd-list-item__action-menu--always-visible {
+    padding-inline: calc(0.75 * var(--base-increment));
+    width: auto;
+    overflow: visible;
+    opacity: 1;
+}
+
 .sd-list-item__thumbnail, figure.sd-list-item__thumbnail {
     width: 6.4rem;
     height: 4.2rem;
@@ -377,7 +382,8 @@ $sd-ListItem-column-border: var(--sd-colour-line--x-light);
 .sd-list-item {
     time {
         [class^="icon-"],
-        [class*=" icon-"] {
+        [class*=" icon-"],
+        .sd-icon-v2 {
             vertical-align: top;
             margin-inline-end: 0.2rem;
         }
@@ -468,20 +474,13 @@ $sd-ListItem-column-border: var(--sd-colour-line--x-light);
         position: relative;
 
         &::before {
+            @include icon-mask.icon-mask(map-pin);
             position: absolute;
             inset-inline-start: 0;
             inset-block-start:0.1rem;
-            font-family: 'sd_icons';
-            content: "\e602";
             display: inline-block;
             width: 1.4rem;
             height: 1.4rem;
-            line-height: 1.4rem;
-            font-size: 1.4rem;
-            font-style: normal;
-            font-weight: normal;
-            font-variant: normal;
-            text-transform: none;
             color: color.scale(colors.$grayLight, $alpha: -20%);
         }
     }
@@ -493,7 +492,7 @@ $sd-ListItem-column-border: var(--sd-colour-line--x-light);
     height: 3rem;
     width: 3rem;
     background-color: colors.$avatarBG;
-    border-radius: dimensions.$border-radius__base--full;
+    border-radius: var(--radius-full);
     margin-inline-end: 0.6rem;
     color: colors.$white;
     text-align: center;
@@ -545,7 +544,7 @@ $sd-ListItem-column-border: var(--sd-colour-line--x-light);
         [class^="icon-"],
         [class*=" icon-"] {
             opacity: 1;
-            color: colors.$sd-colour-interactive;
+            color: var(--color-interactive-default);
         }
     }
 }
@@ -555,7 +554,7 @@ $sd-ListItem-column-border: var(--sd-colour-line--x-light);
         [class^="icon-"],
         [class*=" icon-"] {
             opacity: 1;
-            color: colors.$sd-colour-interactive;
+            color: var(--color-interactive-default);
         }
     }
 }
@@ -587,7 +586,7 @@ $sd-ListItem-column-border: var(--sd-colour-line--x-light);
 
     .sd-list-item {
         margin-block-start: 0;
-        border-block-start: 1px solid var(--sd-colour-line--x-light);
+        border-block-start: 1px solid var(--color-line-x-light);
         overflow: hidden;
     }
     .sd-list-item-nested__childs-inner {
@@ -623,16 +622,17 @@ $sd-ListItem-column-border: var(--sd-colour-line--x-light);
 .sd-list-item-group {
     display: flex;
     flex-direction: column;
+    border-radius: var(--radius-md);
 
     .sd-list-item {
         + .sd-list-item {
-            border-block-start: 1px solid var(--sd-colour-line--x-light);
+            border-block-start: 1px solid var(--color-line-x-light);
         }
     }
 
     .sd-list-item-nested {
         + .sd-list-item {
-            border-block-start: 1px solid var(--sd-colour-line--x-light);
+            border-block-start: 1px solid var(--color-line-x-light);
         }
     }
 }
@@ -641,14 +641,8 @@ $sd-ListItem-column-border: var(--sd-colour-line--x-light);
     gap: var(--gap--small);
 
     .sd-list-item {
-        border-radius: var(--b-radius--small);
-
         + .sd-list-item {
             border-block-start: none;
-        }
-
-        .sd-list-item__border {
-            border-radius: var(--b-radius--small) 0 0 var(--b-radius--small);
         }
     }
 
@@ -656,6 +650,15 @@ $sd-ListItem-column-border: var(--sd-colour-line--x-light);
         + .sd-list-item {
             border-block-start: none;
         }
+    }
+}
+
+// Items in a group without space between them sit flush, so they are square.
+.sd-list-item-group:not(.sd-list-item-group--space-between-items) .sd-list-item {
+    border-radius: 0;
+
+    .sd-list-item__border {
+        border-radius: 0;
     }
 }
 
@@ -666,7 +669,7 @@ $sd-ListItem-column-border: var(--sd-colour-line--x-light);
 .sd-list-header {
     display: flex;
     height: 2.4rem;
-    margin-block-end: dimensions.$sd-base-increment;
+    margin-block-end: var(--space-1);
     align-items: center;
 
     .sd-list-header__name {
@@ -677,13 +680,13 @@ $sd-ListItem-column-border: var(--sd-colour-line--x-light);
         color: var(--color-text-muted);
 
         a {
-            color: colors.$sd-colour-interactive;
+            color: var(--color-interactive-default);
             text-decoration: none;
             display: inline-block;
             line-height: 1;
 
             &:hover {
-                color: var(--sd-colour-interactive--darken-20);
+                color: var(--color-interactive-text);
                 border-block-end: 1px dotted currentColor;
             }
         }

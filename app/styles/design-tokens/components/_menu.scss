@@ -1,0 +1,23 @@
+// The floating surface that carries menu items (dropdowns, tiered menus,
+// select and autocomplete panels, suggestion lists, overflow popovers). The
+// rows are in _menu-item.scss.
+//
+// `max-height` caps the scrolling area, not the whole overlay: a menu with a
+// header or footer applies it to the body it scrolls.
+
+:root,
+[data-theme="light-ui"],
+[data-theme="dark-ui"],
+.dark-ui {
+    --menu-color-bg:               var(--color-surface-floating-default);
+    --menu-shadow:                 var(--sd-shadow__dropdown);
+    --menu-radius:                 var(--radius-lg);
+
+    --menu-padding-block:          var(--space-1);
+    --menu-min-width:              20rem;
+    --menu-max-height:             32rem;
+
+    // Separator between item groups
+    --menu-separator-color:        var(--color-line-light);
+    --menu-separator-margin-block: var(--space-1);
+}

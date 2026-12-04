@@ -5,7 +5,7 @@ import {InputWrapper} from './Form';
 import nextId from 'react-id-generator';
 import {IInputCommon} from './Form/InputWrapper';
 import {toasted} from './Toast';
-import {Position} from './ToastMessage';
+import {Position} from './Toast/ToastMessage';
 
 interface ICopyableTextBoxProps extends IInputCommon {
     value: string;
@@ -82,8 +82,8 @@ export const CopyableTextBox: React.FC<ICopyableTextBoxProps> = (props) => {
                     type="text"
                     className="sd-input__input"
                     style={{
-                        border: '1px solid var(--color-input-border)',
-                        borderRadius: 'var(--b-radius--medium)',
+                        border: '1px solid var(--color-line-light)',
+                        borderRadius: 'var(--radius-md)',
                     }}
                     value={props.value}
                     disabled

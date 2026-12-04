@@ -2,6 +2,7 @@
 @use "../mixins";
 @use "../variables/colors";
 @use "../variables/dimensions";
+@use "../icon-mask";
 
 $photo-nav-transition: all 0.2s ease-out;
 
@@ -53,7 +54,7 @@ $photo-nav-transition: all 0.2s ease-out;
     grid-column: 1/2;
     grid-row: 1/2;
     text-align: center;
-    background-color: var(--sd-colour-bg__photo-preview);
+    background-color: var(--color-surface-floating-dark);
     max-height: 100%; // needed for firefox
 
     &.actioning {
@@ -69,7 +70,7 @@ $photo-nav-transition: all 0.2s ease-out;
             background-repeat: no-repeat;
             background-position: center center;
             background-size: 60px;
-            background-color: var(--sd-colour-overlay-actioning);
+            background-color: var(--color-item-overlay-actioning);
         }
     }
 }
@@ -140,7 +141,7 @@ $photo-nav-transition: all 0.2s ease-out;
     padding: 0.8rem 2rem;
     margin: 1rem auto;
     line-height: 100%;
-    border-radius: dimensions.$border-radius__base--x-small;
+    border-radius: var(--radius-xs);
     font-weight: 300;
     min-width: 16rem;
 }
@@ -240,7 +241,7 @@ $photo-nav-transition: all 0.2s ease-out;
     width: 4.8rem;
     height: 4.8rem;
     border: 2px solid rgba(255, 255, 255, 0.6);
-    border-radius: dimensions.$border-radius__base--full;
+    border-radius: var(--radius-full);
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -268,11 +269,11 @@ $photo-nav-transition: all 0.2s ease-out;
     }
 
     &:active {
-        border-color: colors.$sd-colour-interactive;
+        border-color: var(--color-interactive-default);
         background-color: rgba(0, 0, 0, 0.8);
 
         i {
-            color: colors.$sd-colour-interactive;
+            color: var(--color-interactive-default);
         }
     }
 }
@@ -330,9 +331,9 @@ $photo-nav-transition: all 0.2s ease-out;
     $background: rgba(0,0,0,1),
     $background-normal: color.scale($background, $alpha: -20%),
     $background-hover: color.scale($background, $alpha: -10%),
-    $background-active: colors.$sd-colour-interactive) 
+    $background-active: var(--color-interactive-default)) 
 {
-    border-radius: dimensions.$border-radius__base--full;
+    border-radius: var(--radius-full);
     cursor: pointer;
     height: 5.6rem;
     line-height: 5.6rem;
@@ -356,18 +357,11 @@ $photo-nav-transition: all 0.2s ease-out;
     }
 
     &::after {
-        content: " ";
-        font-family: 'sd_icons';
-        -webkit-font-smoothing: antialiased;
-        -moz-osx-font-smoothing: grayscale;
+        @include icon-mask.icon-mask-base(3.2rem);
         position: absolute;
-        inset-block-start:0;
-        inset-inline-start:0;
-        text-align: center;
+        inset: 0;
         z-index: 2;
         color: colors.$white;
-        width: 5.6rem;
-        font-size: 3.2rem;
     }
 }
 
@@ -391,7 +385,8 @@ $photo-nav-transition: all 0.2s ease-out;
     transition: $photo-nav-transition;
 
     [class^="icon-"],
-    [class*=" icon-"] {
+    [class*=" icon-"],
+    .sd-icon-v2 {
         color: colors.$white; 
         flex-shrink: 0;
     }
@@ -401,7 +396,7 @@ $photo-nav-transition: all 0.2s ease-out;
     }
 
     &:active {
-        background-color: colors.$sd-colour-interactive;
+        background-color: var(--color-interactive-default);
         opacity: 1;
     }
 }
@@ -415,7 +410,7 @@ $photo-nav-transition: all 0.2s ease-out;
     color: inherit;
 
     &::after {
-        content: "\e643";
+        @include icon-mask.icon-mask-image(chevron-right);
     }
 }
 .sd-photo-preview__nav-button--prev {
@@ -423,7 +418,7 @@ $photo-nav-transition: all 0.2s ease-out;
     color: inherit;
 
     &::after {
-        content: "\e642";
+        @include icon-mask.icon-mask-image(chevron-left);
     }
 }
 
@@ -434,8 +429,8 @@ $photo-nav-transition: all 0.2s ease-out;
     inset-block-end: 0; 
     inset-inline-start:0;
     z-index: 0;
-    border: 2px dashed colors.$sd-colour-interactive;
-    background-color: var(--sd-colour-interactive--alpha-10);
+    border: 2px dashed var(--color-interactive-default);
+    background-color: var(--color-interactive-translucent-subtle);
 }
 
 .upload__info {

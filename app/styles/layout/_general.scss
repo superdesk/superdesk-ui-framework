@@ -1,9 +1,7 @@
-@use "../variables/dimensions";
-
 // LAYOUT : General : layout/general.scss
 
 .button-stack {
-	height: dimensions.$subnav-height !important;
+	height: var(--subnav-height) !important;
 	position: relative;
 	margin: 0 20px 0 0;
 	float: inline-start;
@@ -20,7 +18,7 @@
 	margin: 0 0 0 5px;
 
 	.navbtn {
-		border-inline-start: 1px solid var(--sd-colour-line--x-light) !important;
+		border-inline-start: 1px solid var(--color-line-x-light) !important;
 		border-inline-end: 0 !important;
 	}
 
@@ -32,7 +30,7 @@
 
 a.text-link {
 	text-decoration: none;
-	color: var(--sd-colour-interactive--darken-10);
+	color: var(--color-interactive-text);
 	transition: all 0.1s ease-in;
 	display: inline-block;
 	cursor: pointer;
@@ -42,7 +40,8 @@ a.text-link {
 	}
 
 	[class^="icon-"],
-	[class*=" icon-"] {
+	[class*=" icon-"],
+	.sd-icon-v2 {
 		color: currentColor;
 		vertical-align: middle;
 		margin-inline-end: 0.3rem;
@@ -69,7 +68,7 @@ a.text-link {
 		margin: 0.4rem 0.4rem 0.4rem 0;
 		font-size: 1.4rem;
 		padding: 0 .6rem 0 0;
-		border-inline-end: 1px dotted var(--sd-colour-line--medium);
+		border-inline-end: 1px dotted var(--color-line-medium);
 
 		&:last-child {
 			padding-inline-end: 0;
@@ -82,7 +81,7 @@ a.text-link {
 		padding: 0 .8rem 0 0;
 		margin: 0.6rem 0.8rem 0.6rem 0;
 		font-size: 1.4rem;
-		border-inline-end: 1px dotted var(--sd-colour-line--medium);
+		border-inline-end: 1px dotted var(--color-line-medium);
 
 		&:last-child {
 			padding-inline-end: 0;

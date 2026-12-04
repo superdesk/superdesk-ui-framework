@@ -19,7 +19,7 @@
         padding: 0 0.8rem 0 1.6rem;
         gap: 0.8rem;
         border-inline-end: 1px solid hsla(214, 13%, 90%, 0.14);
-        background-color: var(--sd-colour-bottom-bar__item);
+        background-color: var(--bottom-bar-item-color-bg-default);
         overflow: hidden;
 
         .sd-bottom-nav-list__item-title {
@@ -36,12 +36,13 @@
             gap: 8px;
 
             &:hover {
-                color: var(--sd-colour-interactive);
+                color: var(--color-interactive-default);
                 cursor: pointer;
             }
 
             [class^="icon-"],
-            [class*=" icon-"] {
+            [class*=" icon-"],
+            .sd-icon-v2 {
                 flex-shrink: 0;
                 color: inherit !important;
                 opacity: 0.75;
@@ -60,7 +61,7 @@
     }
 
     .sd-bottom-nav-list__item--active {
-        background-color: var(--sd-colour-bottom-bar__item--active);
+        background-color: var(--bottom-bar-item-color-bg-active);
 
         .sd-bottom-nav-list__item-title,
         .sd-bottom-nav-list__item-title:hover {

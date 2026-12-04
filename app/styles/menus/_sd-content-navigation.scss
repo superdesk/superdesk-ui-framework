@@ -16,26 +16,26 @@ $sd-contentNavBtn-transition: background-color 0.2s ease-out, color 0.1s ease-ou
     font-size: 1.4rem;
     line-height: 100%;
     text-decoration: none;
-    color: var(--color-text);
+    color: var(--color-text-default);
     padding: 1.6rem 2rem;
     border-inline-end: 4px solid transparent;
     transition: $sd-contentNavBtn-transition;
 
     &:hover {
-        background-color: var(--sd-colour-interactive--alpha-20);
-        color: var(--color-text);
+        background-color: var(--color-interactive-translucent-subtle);
+        color: var(--color-text-default);
         text-decoration: none;
     }
 }
 
 .sd-content-nav__btn:active,
 .sd-content-nav__btn--active {
-    background-color: var(--sd-colour-interactive--alpha-10);
-    color: var(--sd-colour-interactive);
+    background-color: var(--color-interactive-translucent-subtle);
+    color: var(--color-interactive-default);
 }
 
 .sd-content-nav__btn--active {
-    border-color: var(--sd-colour-interactive--active);
+    border-color: var(--color-interactive-text);
 }
 
 .sd-content-nav-title {

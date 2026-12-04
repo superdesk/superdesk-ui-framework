@@ -1,0 +1,15 @@
+// Stacking order. Values only mean something relative to each other, so read
+// the whole ladder before changing one.
+// Overlays sit below the modal; the `.modal-open` block in _modals.scss lifts
+// them above it while a modal is open.
+// Theme-invariant: do not redeclare these under [data-theme].
+
+:root {
+    --z-index-slide-pane: 100;
+    --z-index-dropdown: 1000;
+    --z-index-popover: 1010;
+    --z-index-fixed-navbar: 1030;
+    --z-index-tooltip: 1040;
+    --z-index-modal-backdrop: 1045;
+    --z-index-modal: 1050;
+}

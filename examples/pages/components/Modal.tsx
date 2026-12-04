@@ -167,7 +167,7 @@ export default class ModalDoc extends React.Component<{}, IState> {
                                 this.setState({modalXLarge: false});
                             }}
                         >
-                            <p className="sd-margin-b--3">
+                            <p className="mb-3">
                                 Aenean lacinia bibendum nulla sed consectetur. Vivamus sagittis lacus vel augue laoreet
                                 rutrum faucibus dolor auctor. Nullam id dolor id nibh ultricies vehicula ut id elit.
                                 Morbi leo risus, porta ac consectetur ac, vestibulum at eros. Nullam quis risus eget
@@ -236,7 +236,7 @@ export default class ModalDoc extends React.Component<{}, IState> {
                                visible={this.state.modalXLarge}
                                footerTemplate={modalXLargeFooter}
                                size='x-large' onHide={() => {this.setState({modalXLarge: false})}}>
-                            <p className="sd-margin-b--3">Content...</p>
+                            <p className="mb-3">Content...</p>
                             <p>...</p>
                         </Modal>
                     `}
@@ -259,14 +259,14 @@ export default class ModalDoc extends React.Component<{}, IState> {
                                 this.setState({modalFull: false});
                             }}
                         >
-                            <p className="sd-margin-b--3">
+                            <p className="mb-3">
                                 Aenean eu leo quam. Pellentesque ornare sem lacinia quam venenatis vestibulum. Cum
                                 sociis natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus. Morbi
                                 leo risus, porta ac consectetur ac, vestibulum at eros. Nullam quis risus eget urna
                                 mollis ornare vel eu leo. Vestibulum id ligula porta felis euismod semper.
                             </p>
 
-                            <p className="sd-margin-b--3">
+                            <p className="mb-3">
                                 Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec sed odio dui. Duis
                                 mollis, est non commodo luctus, nisi erat porttitor ligula, eget lacinia odio sem nec
                                 elit. Nullam quis risus eget urna mollis ornare vel eu leo. Donec id elit non mi porta
@@ -297,8 +297,8 @@ export default class ModalDoc extends React.Component<{}, IState> {
                                theme='dark'
                                maximized={true}
                                onHide={() => {this.setState({modalFull: false})}}>
-                            <p className="sd-margin-b--3">...</p>
-                            <p className="sd-margin-b--3">...</p>
+                            <p className="mb-3">...</p>
+                            <p className="mb-3">...</p>
                             <p>...</p>
                         </Modal>
                     `}
@@ -318,14 +318,14 @@ export default class ModalDoc extends React.Component<{}, IState> {
                                 this.setState({maximizableModal: false});
                             }}
                         >
-                            <p className="sd-margin-b--3">
+                            <p className="mb-3">
                                 Aenean eu leo quam. Pellentesque ornare sem lacinia quam venenatis vestibulum. Cum
                                 sociis natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus. Morbi
                                 leo risus, porta ac consectetur ac, vestibulum at eros. Nullam quis risus eget urna
                                 mollis ornare vel eu leo. Vestibulum id ligula porta felis euismod semper.
                             </p>
 
-                            <p className="sd-margin-b--3">
+                            <p className="mb-3">
                                 Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec sed odio dui. Duis
                                 mollis, est non commodo luctus, nisi erat porttitor ligula, eget lacinia odio sem nec
                                 elit. Nullam quis risus eget urna mollis ornare vel eu leo. Donec id elit non mi porta

@@ -268,17 +268,17 @@
                     <div class="side-panel__content-block side-panel__content-block--right">
                         <div sd-toggle-box data-title="Web publishing" data-style="circle" data-open="true">
                             <!-- website 1 -->
-                            <div class="sd-collapse-box sd-shadow--z2" ng-class="{'sd-collapse-box--open' : isOpen0}">
+                            <div class="sd-collapse-box shadow--z2" ng-class="{'sd-collapse-box--open' : isOpen0}">
                                 <div class="sd-collapse-box__header" ng-click="isOpen0 = !isOpen0">
                                     <!-- list item  -->
                                     <div class="sd-list-item">
                                         <div class="sd-list-item__border"></div>
                                         <div class="sd-list-item__column sd-list-item__column--grow sd-list-item__column--no-border">
                                             <div class="sd-list-item__row">
-                                                <span class="sd-overflow-ellipsis sd-list-item--element-grow"><span class="sd-list-item__text-strong">www.sourcefabric.org</span></span>
+                                                <span class="text-ellipsis sd-list-item--element-grow"><span class="sd-list-item__text-strong">www.sourcefabric.org</span></span>
                                             </div>
                                             <div class="sd-list-item__row">
-                                                <span class="sd-list-item__text-label">Publish to:</span><span class="sd-overflow-ellipsis">news</span>
+                                                <span class="sd-list-item__text-label">Publish to:</span><span class="text-ellipsis">news</span>
                                             </div>
                                         </div>
                                     </div>
@@ -288,9 +288,10 @@
                                     <div class="sd-collapse-box__content">
                                         <div class="sd-collapse-box__sliding-toolbar-wrapper" ng-show="!contentChanged0">
                                             <div class="sd-collapse-box__sliding-toolbar">
-                                                <div class="sliding-toolbar__inner"></div>
-                                                <a class="btn btn--hollow btn--ui-dark" ng-click="contentChanged0 = true; isOpen0 = false">Cancel</a>
-                                                <a class="btn btn--primary" ng-click="contentChanged0 = true; isOpen0 = false">Save</a>
+                                                <div class="sliding-toolbar__right">
+                                                    <a class="btn btn--hollow btn--ui-dark" ng-click="contentChanged0 = true; isOpen0 = false">Cancel</a>
+                                                    <a class="btn btn--primary" ng-click="contentChanged0 = true; isOpen0 = false">Save</a>
+                                                </div>
                                             </div>
                                         </div>
                                         <div class="sd-collapse-box__tools sd-collapse-box__tools--flex">
@@ -303,11 +304,11 @@
                                             <div class="sd-list-item sd-list-item--no-bg sd-list-item--no-hover">
                                                 <div class="sd-list-item__column sd-list-item__column--grow sd-list-item__column--no-border">
                                                     <div class="sd-list-item__row">
-                                                        <span class="sd-overflow-ellipsis sd-list-item--element-grow sd-list-item__text-strong">www.sourcefabric.org</span>
+                                                        <span class="text-ellipsis sd-list-item--element-grow sd-list-item__text-strong">www.sourcefabric.org</span>
                                                         <a class="icn-btn" sd-tooltip="Preview" flow="left"><i class="icon-external"></i></a>
                                                     </div>
                                                     <div class="sd-list-item__row">
-                                                        <span class="sd-list-item__text-label sd-overflow-ellipsis">Automatically:</span><span class="sd-overflow-ellipsis">news</span>
+                                                        <span class="sd-list-item__text-label text-ellipsis">Automatically:</span><span class="text-ellipsis">news</span>
                                                     </div>
                                                 </div>
                                             </div>
@@ -333,17 +334,17 @@
                                 </div>
                             </div>
                             <!-- website 2 -->
-                            <div class="sd-collapse-box sd-shadow--z2" ng-class="{'sd-collapse-box--open' : isOpen1}">
+                            <div class="sd-collapse-box shadow--z2" ng-class="{'sd-collapse-box--open' : isOpen1}">
                                 <div class="sd-collapse-box__header" ng-click="isOpen1 = !isOpen1">
                                     <!-- list item  -->
                                     <div class="sd-list-item">
                                         <div class="sd-list-item__border"></div>
                                         <div class="sd-list-item__column sd-list-item__column--grow sd-list-item__column--no-border">
                                             <div class="sd-list-item__row">
-                                                <span class="sd-overflow-ellipsis sd-list-item--element-grow"><span class="sd-list-item__text-strong">www.superdesk.org</span></span>
+                                                <span class="text-ellipsis sd-list-item--element-grow"><span class="sd-list-item__text-strong">www.superdesk.org</span></span>
                                             </div>
                                             <div class="sd-list-item__row">
-                                                <span class="sd-list-item__text-label">Publish to:</span><span class="sd-overflow-ellipsis">news, facebook</span>
+                                                <span class="sd-list-item__text-label">Publish to:</span><span class="text-ellipsis">news, facebook</span>
                                             </div>
                                         </div>
                                     </div>
@@ -353,9 +354,10 @@
                                     <div class="sd-collapse-box__content">
                                         <div class="sd-collapse-box__sliding-toolbar-wrapper" ng-show="!contentChanged1">
                                             <div class="sd-collapse-box__sliding-toolbar">
-                                                <div class="sliding-toolbar__inner"></div>
-                                                <a class="btn btn--hollow btn--ui-dark" ng-click="contentChanged1 = true; isOpen1 = false">Cancel</a>
-                                                <a class="btn btn--primary" ng-click="contentChanged1 = true; isOpen1 = false">Save</a>
+                                                <div class="sliding-toolbar__right">
+                                                    <a class="btn btn--hollow btn--ui-dark" ng-click="contentChanged1 = true; isOpen1 = false">Cancel</a>
+                                                    <a class="btn btn--primary" ng-click="contentChanged1 = true; isOpen1 = false">Save</a>
+                                                </div>
                                             </div>
                                         </div>
                                         <div class="sd-collapse-box__tools sd-collapse-box__tools--flex">
@@ -368,11 +370,11 @@
                                             <div class="sd-list-item sd-list-item--no-bg sd-list-item--no-hover">
                                                 <div class="sd-list-item__column sd-list-item__column--grow sd-list-item__column--no-border">
                                                     <div class="sd-list-item__row">
-                                                        <span class="sd-overflow-ellipsis sd-list-item--element-grow sd-list-item__text-strong">www.superdesk.org</span>
+                                                        <span class="text-ellipsis sd-list-item--element-grow sd-list-item__text-strong">www.superdesk.org</span>
                                                         <a class="icn-btn" sd-tooltip="Preview" flow="left"><i class="icon-external"></i></a>
                                                     </div>
                                                     <div class="sd-list-item__row">
-                                                        <span class="sd-list-item__text-label sd-overflow-ellipsis">Automatically:</span><span class="sd-overflow-ellipsis">news, facebook</span>
+                                                        <span class="sd-list-item__text-label text-ellipsis">Automatically:</span><span class="text-ellipsis">news, facebook</span>
                                                     </div>
                                                 </div>
                                             </div>

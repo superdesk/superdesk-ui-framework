@@ -50,10 +50,33 @@ export class Colors extends React.Component<IProps, IState> {
                             </ButtonGroup>
                         </Container>
 
-                        <Heading type="h2" fontStyle="serif" color="light" weight="strong" className="mb-2">
+                        <Heading type="h2" fontStyle="serif" color="muted" weight="strong" className="mb-2">
                             Semantic
                         </Heading>
                         <div className="d-flex flex-col">
+                            <div className="color-swatch_grid mb-1">
+                                <div className="color-swatch_item swatch-interactive-default">
+                                    <span className="text-color-on-dark">interactive</span>
+                                </div>
+                                <div className="color-swatch_item swatch-interactive-highlight">
+                                    <span className="text-color-on-dark">interactive</span>
+                                </div>
+                                <div className="color-swatch_item swatch-interactive-translucent-strong">
+                                    <span className="swatch-text-interactive">interactive</span>
+                                </div>
+                                <div className="color-swatch_item swatch-interactive-translucent-subtle">
+                                    <span className="swatch-text-interactive">interactive</span>
+                                </div>
+                                <div className="color-swatch_item">
+                                    <span className="swatch-text-interactive">interactive</span>
+                                </div>
+                                <div className="color-swatch_item swatch-interactive-surface-selected">
+                                    <span className="swatch-text-interactive">selected</span>
+                                </div>
+                                <div className="color-swatch_item swatch-interactive-surface-activated">
+                                    <span className="swatch-text-interactive">activated</span>
+                                </div>
+                            </div>
                             <div className="color-swatch_grid mb-1">
                                 <div className="color-swatch_item surface-color-primary">
                                     <span className="text-color-on-dark">primary</span>
@@ -72,7 +95,7 @@ export class Colors extends React.Component<IProps, IState> {
                                 </div>
                                 <div
                                     className="color-swatch_item"
-                                    style={{backgroundColor: 'var(--color-primary-translucent)'}}
+                                    style={{backgroundColor: 'var(--color-primary-translucent-subtle)'}}
                                 >
                                     <span className="text-color-primary">primary</span>
                                 </div>
@@ -90,7 +113,16 @@ export class Colors extends React.Component<IProps, IState> {
                                 >
                                     <span className="text-color-on-dark">success</span>
                                 </div>
-                                <div className="color-swatch_item surface-color-success-translucent">
+                                <div
+                                    className="color-swatch_item"
+                                    style={{backgroundColor: 'var(--color-success-translucent-strong)'}}
+                                >
+                                    <span className="text-color-success">success</span>
+                                </div>
+                                <div
+                                    className="color-swatch_item"
+                                    style={{backgroundColor: 'var(--color-success-translucent-subtle)'}}
+                                >
                                     <span className="text-color-success">success</span>
                                 </div>
                                 <div className="color-swatch_item">
@@ -107,7 +139,16 @@ export class Colors extends React.Component<IProps, IState> {
                                 >
                                     <span className="text-color-on-dark">warning</span>
                                 </div>
-                                <div className="color-swatch_item surface-color-warning-translucent">
+                                <div
+                                    className="color-swatch_item"
+                                    style={{backgroundColor: 'var(--color-warning-translucent-strong)'}}
+                                >
+                                    <span className="text-color-warning">warning</span>
+                                </div>
+                                <div
+                                    className="color-swatch_item"
+                                    style={{backgroundColor: 'var(--color-warning-translucent-subtle)'}}
+                                >
                                     <span className="text-color-warning">warning</span>
                                 </div>
                                 <div className="color-swatch_item">
@@ -124,7 +165,16 @@ export class Colors extends React.Component<IProps, IState> {
                                 >
                                     <span className="text-color-on-dark">alert</span>
                                 </div>
-                                <div className="color-swatch_item surface-color-alert-translucent">
+                                <div
+                                    className="color-swatch_item"
+                                    style={{backgroundColor: 'var(--color-alert-translucent-strong)'}}
+                                >
+                                    <span className="text-color-alert">alert</span>
+                                </div>
+                                <div
+                                    className="color-swatch_item"
+                                    style={{backgroundColor: 'var(--color-alert-translucent-subtle)'}}
+                                >
                                     <span className="text-color-alert">alert</span>
                                 </div>
                                 <div className="color-swatch_item">
@@ -141,7 +191,16 @@ export class Colors extends React.Component<IProps, IState> {
                                 >
                                     <span className="text-color-on-dark">highlight</span>
                                 </div>
-                                <div className="color-swatch_item surface-color-highlight-translucent">
+                                <div
+                                    className="color-swatch_item"
+                                    style={{backgroundColor: 'var(--color-highlight-translucent-strong)'}}
+                                >
+                                    <span className="text-color-highlight">highlight</span>
+                                </div>
+                                <div
+                                    className="color-swatch_item"
+                                    style={{backgroundColor: 'var(--color-highlight-translucent-subtle)'}}
+                                >
                                     <span className="text-color-highlight">highlight</span>
                                 </div>
                                 <div className="color-swatch_item">
@@ -158,7 +217,16 @@ export class Colors extends React.Component<IProps, IState> {
                                 >
                                     <span className="text-color-on-dark">info</span>
                                 </div>
-                                <div className="color-swatch_item surface-color-info-translucent">
+                                <div
+                                    className="color-swatch_item"
+                                    style={{backgroundColor: 'var(--color-info-translucent-strong)'}}
+                                >
+                                    <span className="text-color-info">info</span>
+                                </div>
+                                <div
+                                    className="color-swatch_item"
+                                    style={{backgroundColor: 'var(--color-info-translucent-subtle)'}}
+                                >
                                     <span className="text-color-info">info</span>
                                 </div>
                                 <div className="color-swatch_item">
@@ -167,7 +235,7 @@ export class Colors extends React.Component<IProps, IState> {
                             </div>
                         </div>
 
-                        <Heading type="h4" color="light" className="mt-3 mb-1-5">
+                        <Heading type="h4" color="muted" className="mt-3 mb-1-5">
                             Surface
                         </Heading>
 
@@ -238,13 +306,13 @@ export class Colors extends React.Component<IProps, IState> {
                             </div>
                         </div>
 
-                        <Heading type="h4" color="light" className="mt-3 mb-1-5">
+                        <Heading type="h4" color="muted" className="mt-3 mb-1-5">
                             Text
                         </Heading>
 
                         <div className="surface-color-swatch_grid mb-1">
                             <div className="surface-color-swatch_item surface-color-muted">
-                                <span className="text-color-normal">Text normal</span>
+                                <span className="text-color-default">Text normal</span>
                             </div>
                             <div className="surface-color-swatch_item surface-color-muted">
                                 <span className="text-color-muted">Text muted</span>
@@ -257,7 +325,7 @@ export class Colors extends React.Component<IProps, IState> {
                             </div> */}
                         </div>
 
-                        <Heading type="h4" color="light" className="mt-3 mb-1-5">
+                        <Heading type="h4" color="muted" className="mt-3 mb-1-5">
                             Line / Border
                         </Heading>
 
@@ -280,31 +348,31 @@ export class Colors extends React.Component<IProps, IState> {
                             ></div>
                         </div>
 
-                        <Heading type="h4" color="light" className="mt-3 mb-1-5">
+                        <Heading type="h4" color="muted" className="mt-3 mb-1-5">
                             Shadows
                         </Heading>
                         <div className="d-flex flex-row gap-2 mb-5">
                             <div
                                 style={{height: '80px', width: '80px'}}
-                                className="d-flex items-center justify-center surface-color-base sd-shadow--z1 radius-lg"
+                                className="d-flex items-center justify-center surface-color-base shadow--z1 radius-lg"
                             >
                                 z1
                             </div>
                             <div
                                 style={{height: '80px', width: '80px'}}
-                                className="d-flex items-center justify-center surface-color-base sd-shadow--z2 radius-lg"
+                                className="d-flex items-center justify-center surface-color-base shadow--z2 radius-lg"
                             >
                                 z2
                             </div>
                             <div
                                 style={{height: '80px', width: '80px'}}
-                                className="d-flex items-center justify-center surface-color-base sd-shadow--z3 radius-lg"
+                                className="d-flex items-center justify-center surface-color-base shadow--z3 radius-lg"
                             >
                                 z3
                             </div>
                             <div
                                 style={{height: '80px', width: '80px'}}
-                                className="d-flex items-center justify-center surface-color-base sd-shadow--z4 radius-lg"
+                                className="d-flex items-center justify-center surface-color-base shadow--z4 radius-lg"
                             >
                                 z4
                             </div>
@@ -312,10 +380,10 @@ export class Colors extends React.Component<IProps, IState> {
 
                         <hr />
 
-                        <Heading type="h2" fontStyle="serif" color="light" weight="strong" className="mb-2 mt-5">
+                        <Heading type="h2" fontStyle="serif" color="muted" weight="strong" className="mb-2 mt-5">
                             Brand Colors
                         </Heading>
-                        <Heading type="h4" color="light" className="mb-1">
+                        <Heading type="h4" color="muted" className="mb-1">
                             Brand primary
                         </Heading>
                         <div className="color-swatch_grid">
@@ -359,7 +427,7 @@ export class Colors extends React.Component<IProps, IState> {
                             </div>
                         </div>
 
-                        <Heading type="h4" color="light" className="mt-2 mb-1">
+                        <Heading type="h4" color="muted" className="mt-2 mb-1">
                             Brand secondary
                         </Heading>
                         <div className="color-swatch_grid">
@@ -405,10 +473,10 @@ export class Colors extends React.Component<IProps, IState> {
 
                         <hr />
 
-                        <Heading type="h2" fontStyle="serif" color="light" weight="strong" className="mb-2 mt-5">
+                        <Heading type="h2" fontStyle="serif" color="muted" weight="strong" className="mb-2 mt-5">
                             Primitives
                         </Heading>
-                        <Heading type="h4" color="light" className="mb-2">
+                        <Heading type="h4" color="muted" className="mb-2">
                             Neutral color
                         </Heading>
                         <div className="color-swatch_grid">
@@ -497,10 +565,22 @@ export class Colors extends React.Component<IProps, IState> {
                                 850
                             </div>
                             <div
+                                style={{backgroundColor: 'var(--buoyant-grey-875)'}}
+                                className="color-swatch_item text-color-on-dark"
+                            >
+                                875
+                            </div>
+                            <div
                                 style={{backgroundColor: 'var(--buoyant-grey-900)'}}
                                 className="color-swatch_item text-color-on-dark"
                             >
                                 900
+                            </div>
+                            <div
+                                style={{backgroundColor: 'var(--buoyant-grey-925)'}}
+                                className="color-swatch_item text-color-on-dark"
+                            >
+                                925
                             </div>
                             <div
                                 style={{backgroundColor: 'var(--buoyant-grey-950)'}}
@@ -515,7 +595,7 @@ export class Colors extends React.Component<IProps, IState> {
                                 999
                             </div>
                         </div>
-                        <Heading type="h4" color="light" className="mt-3 mb-1-5">
+                        <Heading type="h4" color="muted" className="mt-3 mb-1-5">
                             Neutral with alpha
                         </Heading>
                         <div className="d-flex flex-col">
@@ -681,7 +761,7 @@ export class Colors extends React.Component<IProps, IState> {
                             </div>
                         </div>
 
-                        <Heading type="h4" color="light" className="mt-2">
+                        <Heading type="h4" color="muted" className="mt-2">
                             Core colors
                         </Heading>
 
@@ -936,7 +1016,7 @@ export class Colors extends React.Component<IProps, IState> {
                             </div>
                         </div>
 
-                        <Heading type="h4" color="light" className="mt-3">
+                        <Heading type="h4" color="muted" className="mt-3">
                             Core colors with alpha
                         </Heading>
 

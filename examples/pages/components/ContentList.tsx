@@ -56,10 +56,7 @@ export default class ContentListDoc extends React.Component {
                                                                 text="00:45"
                                                                 size="small"
                                                             />
-                                                            <time
-                                                                className="sd-margin-s--auto"
-                                                                title="June 01, 2022 11:08 AM"
-                                                            >
+                                                            <time className="ms-auto" title="June 01, 2022 11:08 AM">
                                                                 11:08, 01.06.2022
                                                             </time>
                                                         </>
@@ -75,7 +72,7 @@ export default class ContentListDoc extends React.Component {
                                                                 </span>
                                                                 <span>Marker Daily</span>
                                                             </span>
-                                                            <span className="sd-overflow-ellipsis sd-list-item--element-grow sd-list-item__headline">
+                                                            <span className="text-ellipsis sd-list-item--element-grow sd-list-item__headline">
                                                                 Marker // 01.06.2022
                                                             </span>
                                                             <Label
@@ -133,10 +130,7 @@ export default class ContentListDoc extends React.Component {
                                                                 text="00:45"
                                                                 size="small"
                                                             />
-                                                            <time
-                                                                className="sd-margin-s--auto"
-                                                                title="June 01, 2022 11:08 AM"
-                                                            >
+                                                            <time className="ms-auto" title="June 01, 2022 11:08 AM">
                                                                 11:08, 01.06.2022
                                                             </time>
                                                         </>
@@ -152,7 +146,7 @@ export default class ContentListDoc extends React.Component {
                                                                 </span>
                                                                 <span>Marker Daily</span>
                                                             </span>
-                                                            <span className="sd-overflow-ellipsis sd-list-item--element-grow sd-list-item__headline">
+                                                            <span className="text-ellipsis sd-list-item--element-grow sd-list-item__headline">
                                                                 Marker // 01.06.2022
                                                             </span>
                                                             <Label
@@ -210,10 +204,7 @@ export default class ContentListDoc extends React.Component {
                                                                 text="00:45"
                                                                 size="small"
                                                             />
-                                                            <time
-                                                                className="sd-margin-s--auto"
-                                                                title="June 01, 2022 11:08 AM"
-                                                            >
+                                                            <time className="ms-auto" title="June 01, 2022 11:08 AM">
                                                                 11:08, 01.06.2022
                                                             </time>
                                                         </>
@@ -229,7 +220,7 @@ export default class ContentListDoc extends React.Component {
                                                                 </span>
                                                                 <span>Marker Daily</span>
                                                             </span>
-                                                            <span className="sd-overflow-ellipsis sd-list-item--element-grow sd-list-item__headline">
+                                                            <span className="text-ellipsis sd-list-item--element-grow sd-list-item__headline">
                                                                 Marker // 01.06.2022
                                                             </span>
                                                             <Label
@@ -295,10 +286,7 @@ export default class ContentListDoc extends React.Component {
                                                                 text="00:45"
                                                                 size="small"
                                                             />
-                                                            <time
-                                                                className="sd-margin-s--auto"
-                                                                title="June 01, 2022 11:08 AM"
-                                                            >
+                                                            <time className="ms-auto" title="June 01, 2022 11:08 AM">
                                                                 11:08, 01.06.2022
                                                             </time>
                                                         </>
@@ -314,7 +302,7 @@ export default class ContentListDoc extends React.Component {
                                                                 </span>
                                                                 <span>Marker Daily</span>
                                                             </span>
-                                                            <span className="sd-overflow-ellipsis sd-list-item--element-grow sd-list-item__headline">
+                                                            <span className="text-ellipsis sd-list-item--element-grow sd-list-item__headline">
                                                                 Marker // 01.06.2022
                                                             </span>
                                                             <Label
@@ -381,10 +369,7 @@ export default class ContentListDoc extends React.Component {
                                                                 text="00:45"
                                                                 size="small"
                                                             />
-                                                            <time
-                                                                className="sd-margin-s--auto"
-                                                                title="June 01, 2022 11:08 AM"
-                                                            >
+                                                            <time className="ms-auto" title="June 01, 2022 11:08 AM">
                                                                 11:08, 01.06.2022
                                                             </time>
                                                         </>
@@ -400,7 +385,7 @@ export default class ContentListDoc extends React.Component {
                                                                 </span>
                                                                 <span>Marker Daily</span>
                                                             </span>
-                                                            <span className="sd-overflow-ellipsis sd-list-item--element-grow sd-list-item__headline">
+                                                            <span className="text-ellipsis sd-list-item--element-grow sd-list-item__headline">
                                                                 Marker // 01.06.2022
                                                             </span>
                                                             <Label
@@ -467,10 +452,7 @@ export default class ContentListDoc extends React.Component {
                                                                 text="00:45"
                                                                 size="small"
                                                             />
-                                                            <time
-                                                                className="sd-margin-s--auto"
-                                                                title="June 01, 2022 11:08 AM"
-                                                            >
+                                                            <time className="ms-auto" title="June 01, 2022 11:08 AM">
                                                                 11:08, 01.06.2022
                                                             </time>
                                                         </>
@@ -486,7 +468,7 @@ export default class ContentListDoc extends React.Component {
                                                                 </span>
                                                                 <span>Marker Daily</span>
                                                             </span>
-                                                            <span className="sd-overflow-ellipsis sd-list-item--element-grow sd-list-item__headline">
+                                                            <span className="text-ellipsis sd-list-item--element-grow sd-list-item__headline">
                                                                 Marker // 01.06.2022
                                                             </span>
                                                             <Label
@@ -533,7 +515,7 @@ export default class ContentListDoc extends React.Component {
                                                     <span className="sd-list-item__slugline">19:00 – 19:45</span>
                                                     <IconLabel style='translucent' innerLabel='Duration:' text='00:38' size='small' type='warning' />
                                                     <IconLabel style='translucent' innerLabel='Planned Duration:'text='00:45' size='small' />
-                                                    <time className='sd-margin-s--auto' title="June 01, 2022 11:08 AM">11:08, 01.06.2022</time>
+                                                    <time className='ms-auto' title="June 01, 2022 11:08 AM">11:08, 01.06.2022</time>
                                                 </>
                                             },
                                             {
@@ -544,7 +526,7 @@ export default class ContentListDoc extends React.Component {
                                                             <span className='sd-list-item__text-label'>Template:</span>
                                                             <span>Marker Daily</span>
                                                         </span>
-                                                        <span className="sd-overflow-ellipsis sd-list-item--element-grow sd-list-item__headline">Marker // 01.06.2022</span>    
+                                                        <span className="text-ellipsis sd-list-item--element-grow sd-list-item__headline">Marker // 01.06.2022</span>    
                                                     <Label style='translucent' text='In Progress' type='warning' />
                                                 </>
                                             },
@@ -570,7 +552,7 @@ export default class ContentListDoc extends React.Component {
                                                     <span className="sd-list-item__slugline">19:00 – 19:45</span>
                                                     <IconLabel style='translucent' innerLabel='Duration:' text='00:38' size='small' type='warning' />
                                                     <IconLabel style='translucent' innerLabel='Planned Duration:'text='00:45' size='small' />
-                                                    <time className='sd-margin-s--auto' title="June 01, 2022 11:08 AM">11:08, 01.06.2022</time>
+                                                    <time className='ms-auto' title="June 01, 2022 11:08 AM">11:08, 01.06.2022</time>
                                                 </>
                                             },
                                             {
@@ -581,7 +563,7 @@ export default class ContentListDoc extends React.Component {
                                                             <span className='sd-list-item__text-label'>Template:</span>
                                                             <span>Marker Daily</span>
                                                         </span>
-                                                        <span className="sd-overflow-ellipsis sd-list-item--element-grow sd-list-item__headline">Marker // 01.06.2022</span>    
+                                                        <span className="text-ellipsis sd-list-item--element-grow sd-list-item__headline">Marker // 01.06.2022</span>    
                                                     <Label style='translucent' text='In Progress' type='warning' />
                                                 </>
                                             },
@@ -608,7 +590,7 @@ export default class ContentListDoc extends React.Component {
                                                     <span className="sd-list-item__slugline">19:00 – 19:45</span>
                                                     <IconLabel style='translucent' innerLabel='Duration:' text='00:38' size='small' type='warning' />
                                                     <IconLabel style='translucent' innerLabel='Planned Duration:'text='00:45' size='small' />
-                                                    <time className='sd-margin-s--auto' title="June 01, 2022 11:08 AM">11:08, 01.06.2022</time>
+                                                    <time className='ms-auto' title="June 01, 2022 11:08 AM">11:08, 01.06.2022</time>
                                                 </>
                                             },
                                             {
@@ -619,7 +601,7 @@ export default class ContentListDoc extends React.Component {
                                                             <span className='sd-list-item__text-label'>Template:</span>
                                                             <span>Marker Daily</span>
                                                         </span>
-                                                        <span className="sd-overflow-ellipsis sd-list-item--element-grow sd-list-item__headline">Marker // 01.06.2022</span>    
+                                                        <span className="text-ellipsis sd-list-item--element-grow sd-list-item__headline">Marker // 01.06.2022</span>    
                                                     <Label style='translucent' text='In Progress' type='warning' />
                                                 </>
                                             },
@@ -651,7 +633,7 @@ export default class ContentListDoc extends React.Component {
                                                     <span className="sd-list-item__slugline">19:00 – 19:45</span>
                                                     <IconLabel style='translucent' innerLabel='Duration:' text='00:38' size='small' type='warning' />
                                                     <IconLabel style='translucent' innerLabel='Planned Duration:'text='00:45' size='small' />
-                                                    <time className='sd-margin-s--auto' title="June 01, 2022 11:08 AM">11:08, 01.06.2022</time>
+                                                    <time className='ms-auto' title="June 01, 2022 11:08 AM">11:08, 01.06.2022</time>
                                                 </>
                                             },
                                             {
@@ -662,7 +644,7 @@ export default class ContentListDoc extends React.Component {
                                                             <span className='sd-list-item__text-label'>Template:</span>
                                                             <span>Marker Daily</span>
                                                         </span>
-                                                        <span className="sd-overflow-ellipsis sd-list-item--element-grow sd-list-item__headline">Marker // 01.06.2022</span>    
+                                                        <span className="text-ellipsis sd-list-item--element-grow sd-list-item__headline">Marker // 01.06.2022</span>    
                                                     <Label style='translucent' text='In Progress' type='warning' />
                                                 </>
                                             },

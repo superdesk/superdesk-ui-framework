@@ -61,13 +61,13 @@ export default class PanelDoc extends React.Component<IProps, IState> {
                         <div
                             className="d-flex"
                             style={{
-                                border: '1px solid var(--sd-colour-line--medium)',
-                                backgroundColor: 'var(--sd-colour-panel-bg--100)',
+                                border: '1px solid var(--color-line-medium)',
+                                backgroundColor: 'var(--color-surface-muted)',
                                 maxHeight: '400px',
                             }}
                         >
                             {this.state.openPanel1 ? null : (
-                                <div className="d-flex items-center justify-center sd-flex--grow">
+                                <div className="d-flex items-center justify-center flex-grow">
                                     <Button
                                         text="Open Panel"
                                         style="filled"
@@ -77,7 +77,7 @@ export default class PanelDoc extends React.Component<IProps, IState> {
                             )}
                             <PanelElements.Panel
                                 side="left"
-                                background="light"
+                                background="base"
                                 open={this.state.openPanel1}
                                 size="x-small"
                             >
@@ -96,7 +96,7 @@ export default class PanelDoc extends React.Component<IProps, IState> {
                                 ></PanelElements.PanelHeader>
                                 <PanelElements.PanelContent>
                                     <PanelElements.PanelContentBlock>
-                                        <p className="sd-margin-b--2">
+                                        <p className="mb-2">
                                             Maecenas sed diam eget risus varius blandit sit amet non magna. Lorem ipsum
                                             dolor sit amet, consectetur adipiscing elit. Maecenas faucibus mollis
                                             interdum. Cras justo odio, dapibus ac facilisis in, egestas eget quam.
@@ -123,7 +123,7 @@ export default class PanelDoc extends React.Component<IProps, IState> {
                         {`
                         // Left
                         {this.state.openPanel1 ? null : 
-                            <div className='d-flex items-center justify-center sd-flex--grow'>
+                            <div className='d-flex items-center justify-center flex-grow'>
                                 <Button text="Open Panel" style="filled" onClick={() => this.setState({'openPanel1': true})} />
                             </div> 
                         }
@@ -142,7 +142,7 @@ export default class PanelDoc extends React.Component<IProps, IState> {
 
                             <PanelElements.PanelContent>
                                 <PanelElements.PanelContentBlock>
-                                    <p className='sd-margin-b--2'>Maecenas sed diam eget risus varius blandit sit amet non magna. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Maecenas faucibus mollis interdum.
+                                    <p className='mb-2'>Maecenas sed diam eget risus varius blandit sit amet non magna. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Maecenas faucibus mollis interdum.
                                         Cras justo odio, dapibus ac facilisis in, egestas eget quam. Aenean lacinia bibendum nulla sed consectetur. Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
                                     <p>Aenean lacinia bibendum nulla sed consectetur. Etiam porta sem malesuada magna mollis euismod. Aenean eu leo quam. Pellentesque ornare sem lacinia quam venenatis
                                         vestibulum. Nullam quis risus eget urna mollis ornare vel eu leo. Curabitur blandit tempus porttitor. Aenean lacinia bibendum nulla sed consectetur.</p>
@@ -166,13 +166,13 @@ export default class PanelDoc extends React.Component<IProps, IState> {
                         <div
                             className="d-flex"
                             style={{
-                                border: '1px solid var(--sd-colour-line--medium)',
-                                backgroundColor: 'var(--sd-colour-panel-bg--100)',
+                                border: '1px solid var(--color-line-medium)',
+                                backgroundColor: 'var(--color-surface-muted)',
                                 maxHeight: '400px',
                             }}
                         >
                             {this.state.openPanel2 ? null : (
-                                <div className="d-flex items-center justify-center sd-flex--grow">
+                                <div className="d-flex items-center justify-center flex-grow">
                                     <Button
                                         text="Open Panel"
                                         style="filled"
@@ -182,7 +182,7 @@ export default class PanelDoc extends React.Component<IProps, IState> {
                             )}
                             <PanelElements.Panel
                                 side="right"
-                                background="light"
+                                background="base"
                                 open={this.state.openPanel2}
                                 size="small"
                                 theme="dark"
@@ -190,16 +190,16 @@ export default class PanelDoc extends React.Component<IProps, IState> {
                                 <PanelElements.PanelHeader
                                     title="Right panel title"
                                     onClose={() => this.setState({openPanel2: false})}
-                                    color="blueGreyDarker"
+                                    color="emphasis-strong"
                                 ></PanelElements.PanelHeader>
                                 <PanelElements.PanelContent>
                                     <PanelElements.PanelContentBlock>
-                                        <p className="sd-margin-b--2">
+                                        <p className="mb-2">
                                             Curabitur blandit tempus porttitor. Lorem ipsum dolor sit amet, consectetur
                                             adipiscing elit. Donec sed odio dui. Aenean eu leo quam. Pellentesque ornare
                                             sem lacinia quam venenatis vestibulum.
                                         </p>
-                                        <p className="sd-margin-b--2">
+                                        <p className="mb-2">
                                             Donec ullamcorper nulla non metus auctor fringilla. Cras mattis consectetur
                                             purus sit amet fermentum. Donec id elit non mi porta gravida at eget metus.
                                             Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cras justo odio,
@@ -239,17 +239,17 @@ export default class PanelDoc extends React.Component<IProps, IState> {
                         // Right, custom elements inside the footer + dark theme.
 
                         {this.state.openPanel2 ? null :
-                            <div className='d-flex items-center justify-center sd-flex--grow'>
+                            <div className='d-flex items-center justify-center flex-grow'>
                                 <Button text="Open Panel" style="filled" onClick={() => this.setState({'openPanel2': true})} />
                             </div>
                         }
                         <PanelElements.Panel side='right' background='light' open={this.state.openPanel2} size='small' theme="dark-ui">
-                            <PanelElements.PanelHeader title='Right panel title' onClose={()=> this.setState({openPanel2: false})} color='blueGreyDarker'>
+                            <PanelElements.PanelHeader title='Right panel title' onClose={()=> this.setState({openPanel2: false})} color='emphasis-strong'>
                             </PanelElements.PanelHeader>
                             <PanelElements.PanelContent>
                                 <PanelElements.PanelContentBlock>
-                                    <p className='sd-margin-b--2'>Curabitur blandit tempus porttitor. Lorem ipsum dolor sit amet, consectetur adipiscing elit...</p>
-                                    <p className='sd-margin-b--2'>Donec ullamcorper nulla non metus auctor fringilla. Cras mattis consectetur purus sit amet fermentum...</p>
+                                    <p className='mb-2'>Curabitur blandit tempus porttitor. Lorem ipsum dolor sit amet, consectetur adipiscing elit...</p>
+                                    <p className='mb-2'>Donec ullamcorper nulla non metus auctor fringilla. Cras mattis consectetur purus sit amet fermentum...</p>
                                     <p>Aenean lacinia bibendum nulla sed consectetur. Cum sociis natoque penatibus et magnis dis parturient...</p>
                                 </PanelElements.PanelContentBlock>
                             </PanelElements.PanelContent>
@@ -277,13 +277,13 @@ export default class PanelDoc extends React.Component<IProps, IState> {
                         <div
                             className="d-flex"
                             style={{
-                                border: '1px solid var(--sd-colour-line--medium)',
-                                backgroundColor: 'var(--sd-colour-panel-bg--100)',
+                                border: '1px solid var(--color-line-medium)',
+                                backgroundColor: 'var(--color-surface-muted)',
                                 maxHeight: '400px',
                             }}
                         >
                             {this.state.openPanel3 ? null : (
-                                <div className="d-flex items-center justify-center sd-flex--grow">
+                                <div className="d-flex items-center justify-center flex-grow">
                                     <Button
                                         text="Open Panel"
                                         style="filled"
@@ -293,7 +293,7 @@ export default class PanelDoc extends React.Component<IProps, IState> {
                             )}
                             <PanelElements.Panel
                                 side="left"
-                                background="light"
+                                background="base"
                                 open={this.state.openPanel3}
                                 size="small"
                             >
@@ -321,7 +321,7 @@ export default class PanelDoc extends React.Component<IProps, IState> {
                                 </PanelElements.PanelHeader>
                                 <PanelElements.PanelContent>
                                     <PanelElements.PanelContentBlock>
-                                        <p className="sd-margin-b--2">
+                                        <p className="mb-2">
                                             Fusce dapibus, tellus ac cursus commodo, tortor mauris condimentum nibh, ut
                                             fermentum massa justo sit amet risus. Donec id elit non mi porta gravida at
                                             eget metus. Nulla vitae elit libero, a pharetra augue. Maecenas faucibus
@@ -364,7 +364,7 @@ export default class PanelDoc extends React.Component<IProps, IState> {
                         // With PanelHeaderSlidingToolbar element inside the PanelHeader
 
                         {this.state.openPanel3 ? null :
-                            <div className='d-flex items-center justify-center sd-flex--grow'>
+                            <div className='d-flex items-center justify-center flex-grow'>
                                 <Button text="Open Panel" style="filled" onClick={() => this.setState({'openPanel3': true})} />
                             </div>
                         }
@@ -381,7 +381,7 @@ export default class PanelDoc extends React.Component<IProps, IState> {
                             </PanelElements.PanelHeader>
                             <PanelElements.PanelContent>
                                 <PanelElements.PanelContentBlock>
-                                    <p className='sd-margin-b--2'>Fusce dapibus, tellus ac cursus commodo...</p>
+                                    <p className='mb-2'>Fusce dapibus, tellus ac cursus commodo...</p>
                                     <p>Donec ullamcorper nulla non metus auctor fringilla. Cras mattis consectetur purus...</p>
                                 </PanelElements.PanelContentBlock>
                             </PanelElements.PanelContent>
@@ -408,13 +408,13 @@ export default class PanelDoc extends React.Component<IProps, IState> {
                         <div
                             className="d-flex"
                             style={{
-                                border: '1px solid var(--sd-colour-line--medium)',
-                                backgroundColor: 'var(--sd-colour-panel-bg--100)',
+                                border: '1px solid var(--color-line-medium)',
+                                backgroundColor: 'var(--color-surface-muted)',
                                 maxHeight: '400px',
                             }}
                         >
                             {this.state.openPanel4 ? null : (
-                                <div className="d-flex items-center justify-center sd-flex--grow">
+                                <div className="d-flex items-center justify-center flex-grow">
                                     <Button
                                         text="Open Panel"
                                         style="filled"
@@ -424,7 +424,7 @@ export default class PanelDoc extends React.Component<IProps, IState> {
                             )}
                             <PanelElements.Panel
                                 side="left"
-                                background="light"
+                                background="base"
                                 open={this.state.openPanel4}
                                 size="x-small"
                                 theme="dark"
@@ -445,7 +445,7 @@ export default class PanelDoc extends React.Component<IProps, IState> {
                                 </PanelElements.PanelHeader>
                                 <PanelElements.PanelContent>
                                     <PanelElements.PanelContentBlock>
-                                        <p className="sd-margin-b--2">
+                                        <p className="mb-2">
                                             Fusce dapibus, tellus ac cursus commodo, tortor mauris condimentum nibh, ut
                                             fermentum massa justo sit amet risus. Donec id elit non mi porta gravida at
                                             eget metus. Nulla vitae elit libero, a pharetra augue.
@@ -469,7 +469,7 @@ export default class PanelDoc extends React.Component<IProps, IState> {
                         // With PanelTools (allowing custom actions) + dark theme
 
                         {this.state.openPanel4 ? null :
-                            <div className='d-flex items-center justify-center sd-flex--grow'>
+                            <div className='d-flex items-center justify-center flex-grow'>
                                 <Button text="Open Panel" style="filled" onClick={() => this.setState({'openPanel4': true})} />
                             </div>
                         }
@@ -483,7 +483,7 @@ export default class PanelDoc extends React.Component<IProps, IState> {
                             </PanelElements.PanelHeader>
                             <PanelElements.PanelContent>
                                 <PanelElements.PanelContentBlock>
-                                    <p className='sd-margin-b--2'>Fusce dapibus, tellus ac cursus commodo, tortor mauris...</p>
+                                    <p className='mb-2'>Fusce dapibus, tellus ac cursus commodo, tortor mauris...</p>
                                     <p>Donec ullamcorper nulla non metus auctor fringilla. Cras mattis consectetur purus sit amet...</p>
                                 </PanelElements.PanelContentBlock>
                             </PanelElements.PanelContent>
@@ -562,9 +562,9 @@ export default class PanelDoc extends React.Component<IProps, IState> {
                     <Prop
                         name="color"
                         isRequired={false}
-                        type="light | darker | blueGrey | blueGreyDarker"
-                        default="light"
-                        description="Background colour of the Panel Header. blueGrey and blueGreyDarker will also change the text colour to white."
+                        type="base | muted | emphasis | emphasis-strong"
+                        default="base"
+                        description="Background colour of the Panel Header. emphasis and emphasis-strong stay dark in every theme and switch the header to the dark theme."
                     />
                     <Prop
                         name="ClassName"

@@ -64,7 +64,7 @@ export class IconPicker extends React.PureComponent<IProps, IState> {
         item && (
             <>
                 <Icon name={item.value} />
-                <span className="sd-text--normal sd-padding-t--1">{item.label}</span>
+                <span className="font-normal pt-1">{item.label}</span>
             </>
         );
 

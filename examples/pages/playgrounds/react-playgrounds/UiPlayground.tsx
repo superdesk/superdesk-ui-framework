@@ -18,6 +18,7 @@ import {
     Badge,
 } from '../../../../app-typescript/index';
 import * as GridElements from '../../../../app-typescript/components/GridItem';
+import * as Layout from '../../../../app-typescript/components/Layouts';
 
 import dummy_items from '../dummy-data/items';
 
@@ -87,13 +88,13 @@ export class UiPlayground extends React.Component<IProps, IState> {
             <Components.Layout header="UI Playground" theme={this.state.theme}>
                 <Components.SidebarMenu
                     items={[
-                        {icon: 'dashboard', size: 'big'},
-                        {icon: 'view', size: 'big'},
-                        {icon: 'marked-star', size: 'big'},
-                        {icon: 'spike', size: 'big'},
-                        {icon: 'personal', size: 'big'},
-                        {icon: 'global-search', size: 'big'},
-                        {icon: 'picture', size: 'big', active: true},
+                        {icon: 'layout-dashboard'},
+                        {icon: 'eye'},
+                        {icon: 'star'},
+                        {icon: 'trash-2'},
+                        {icon: 'user-lock'},
+                        {icon: 'search-list'},
+                        {icon: 'image', active: true},
                     ]}
                 />
 
@@ -190,7 +191,7 @@ export class UiPlayground extends React.Component<IProps, IState> {
                     {/* TOOLBAR HEADER */}
 
                     <Components.LeftPanel open={this.state.openFilter}>
-                        <Components.Panel side="left" background="grey">
+                        <Components.Panel side="left" background="subdued">
                             <Components.PanelHeader handleFilterParent={this.handleFilter} title="Advanced filters" />
                             <Components.PanelContent>
                                 <Components.PanelContentBlock>
@@ -387,7 +388,7 @@ export class UiPlayground extends React.Component<IProps, IState> {
                                     </div>
                                     <div className="form__row">
                                         <label className="form-label form-label--light">Description</label>
-                                        <p className="sd-text sd-text--medium">
+                                        <p className="sd-text font-medium">
                                             Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi leo risus,
                                             porta ac consectetur, vestibulum eros.
                                         </p>
@@ -401,7 +402,7 @@ export class UiPlayground extends React.Component<IProps, IState> {
                     </Components.RightPanel>
                     {/* PREVIEW PANEL*/}
 
-                    <Components.OverlayPanel />
+                    <Layout.OverlayPanel />
                     {/* OVERLAY PANEL (Send To) */}
                 </Components.LayoutContainer>
             </Components.Layout>

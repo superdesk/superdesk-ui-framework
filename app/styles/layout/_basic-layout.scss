@@ -1,5 +1,4 @@
 @use "../variables/colors";
-@use "../variables/dimensions";
 
 // LAYOUT : Basic Layouts : layout/basic-layout.scss
 
@@ -9,14 +8,12 @@
     inset-block-end: 0;
     inset-inline-start: 0;
     inset-inline-end: 0;
-    background: #fff;
     overflow: hidden;
 }
 
 .sd-page__sidebar {
     position: absolute;
     inset-block-start: 0;
-    inset-block-end: 0;
     inset-inline-start: 0;
 }
 
@@ -26,7 +23,7 @@
     inset-block-end: 0;
     inset-inline-start: 0;
     inset-inline-end: 0;
-    background-color: var(--sd-colour-panel-bg--100);
+    background-color: var(--page-color-bg);
     display: flex;
     flex-direction: column;
 }
@@ -37,11 +34,11 @@
 
 .sd-page__sidebar {
     & + .sd-page__main-content {
-        inset-inline-start: 240px;
+        inset-inline-start: calc(var(--left-nav-width-md) + var(--left-nav-margin-inline-start) + var(--left-nav-margin-inline-end));
     }
 
     & + .sd-content-navigation-panel {
-        inset-inline-start: 240px;
+        inset-inline-start: calc(var(--left-nav-width-md) + var(--left-nav-margin-inline-start) + var(--left-nav-margin-inline-end));
         inset-block-start: 0;
         inset-block-end: 0;
         position: absolute;
@@ -51,7 +48,6 @@
 .sd-page__header {
     height:48px;
     flex-shrink: 0;
-    border-block-end: 1px solid var(--sd-colour-line--light);
     display: flex;
     flex-direction: row;
     align-items: center;
@@ -80,9 +76,9 @@
 
 .sd-page__content {
     flex-grow: 1;
-    padding: 20px;
+    padding: var(--space-2);
     overflow: auto;
-    background-color: colors.$mainListBackGround;
+    background-color: var(--page-color-bg);
 }
 
 .sd-page__content--centered-dashboard {
@@ -108,15 +104,17 @@
 .sd-overlay-panel {
     z-index: 2;
     position: absolute;
-    inset-block-start: dimensions.$subnav-height;
+    inset-block-start: 0;
     inset-inline-end: 0;
-    inset-block-end: 3rem;
+    inset-block-end: 0;
     width: 0;
-    background-color: colors.$white;
-    color: colors.$sd-text;
-    box-shadow: -2px 0 12px 0 rgba(0,0,0,0.3);
+    background-color: var(--color-surface-base);
+    color: var(--color-text-default);
+    box-shadow: -2px 0 12px 0 lch(0% 0 0 / 0.3);
     overflow: hidden;
     transition: all 0.1s ease-out;
+    border-start-start-radius: var(--radius-xl);
+    border-end-start-radius: var(--radius-xl);
 
     .side-panel {
         opacity: 0;
@@ -142,7 +140,7 @@
     .sd-overlay-panel {
         .side-panel {
             .side-panel__header {
-                background-color: var(--sd-colour-bg--01);
+                background-color: var(--color-surface-dark);
             }
         }
     }

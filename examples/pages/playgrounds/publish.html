@@ -54,13 +54,13 @@
             <!-- left content -->
             <div class="subnav">
 
-                <div class="subnav__sliding-toolbar" ng-show="editMode">
-                    <div class="sliding-toolbar__inner">
-                        <a class="btn" ng-click="editMode = false">Cancel</a>
-                        <span class="sliding-toolbar__info-text">1 item selected</span>
+                <div class="sliding-toolbar" ng-show="editMode">
+                    <a class="btn" ng-click="editMode = false">Cancel</a>
+                    <span class="sliding-toolbar__info-text">1 item selected</span>
+                    <div class="sliding-toolbar__right">
+                        <a class="btn btn--primary">Create Planning item</a>
+                        <a class="btn btn--alert"><i class="icon-trash"></i>Spike</a>
                     </div>
-                    <a class="btn btn--primary">Create Planning item</a>
-                    <a class="btn btn--alert"><i class="icon-trash"></i>Spike</a>
                 </div>
                 <div class="dropdown" dropdown="">
                     <button class="dropdown__toggle navbtn navbtn--text-only dropdown-toggle" dropdown-toggle="" aria-haspopup="true" aria-expanded="false">Monitoring<span class="dropdown__caret"></span></button>
@@ -169,7 +169,7 @@
                     </div>
                     <div class="sd-list-item-group sd-list-item-group--space-between-items" >
                         <!-- list item  -->
-                        <div class="sd-list-item sd-shadow--z1" ng-class="{'sd-list-item--selected' : select1}">
+                        <div class="sd-list-item shadow--z1" ng-class="{'sd-list-item--selected' : select1}">
                             <div class="sd-list-item__border"></div>
                             <div class="sd-list-item__column sd-list-item__column--has-check" ng-class="{'sd-list-item__column--checked' : select1}">
                                 <div class="sd-list-item__checkbox-container">
@@ -185,12 +185,12 @@
                             </div>
                             <div class="sd-list-item__column sd-list-item__column--grow sd-list-item__column--no-border">
                                 <div class="sd-list-item__row">
-                                    <span class="sd-overflow-ellipsis sd-list-item--element-grow"><span class="sd-list-item__slugline">Lorem Ipsum</span>Vulputate velit esse molestie consequatvel illum dolore.</span>
+                                    <span class="text-ellipsis sd-list-item--element-grow"><span class="sd-list-item__slugline">Lorem Ipsum</span>Vulputate velit esse molestie consequatvel illum dolore.</span>
                                     <time title="28 February 2018 17:04">Wednesday, 17:04</time>
                                 </div>
                                 <div class="sd-list-item__row">
                                     <span class="label">Article</span> <span class="label label--yellow2 label--hollow">In Progress</span> 
-                                    <span class="sd-overflow-ellipsis sd-list-item__inline-text">Reuters</span><span class="sd-list-item__text-label">desk:</span><span class="sd-overflow-ellipsis sd-list-item__text-strong sd-list-item--element-grow">Politics</span>
+                                    <span class="text-ellipsis sd-list-item__inline-text">Reuters</span><span class="sd-list-item__text-label">desk:</span><span class="text-ellipsis sd-list-item__text-strong sd-list-item--element-grow">Politics</span>
                                 </div>
                             </div>
                             <div class="sd-list-item__action-menu sd-list-item__action-menu--direction-row">
@@ -200,7 +200,7 @@
                             </div>
                         </div>
                         <!-- list item  -->
-                        <div class="sd-list-item sd-shadow--z1" ng-class="{'sd-list-item--selected' : select2}">
+                        <div class="sd-list-item shadow--z1" ng-class="{'sd-list-item--selected' : select2}">
                             <div class="sd-list-item__border sd-list-item__border--locked"></div>
                             <div class="sd-list-item__column sd-list-item__column--has-check" ng-class="{'sd-list-item__column--checked' : select2}">
                                 <div class="sd-list-item__checkbox-container">
@@ -216,12 +216,12 @@
                             </div>
                             <div class="sd-list-item__column sd-list-item__column--grow sd-list-item__column--no-border">
                                 <div class="sd-list-item__row">
-                                    <span class="sd-overflow-ellipsis sd-list-item--element-grow"><span class="sd-list-item__slugline">Ipsum lorem</span>Iriure dolor in hendrerit in vulputate velit esse molestie consequatvel illum dolore eu feugiat nulla facilisis at vero eros et accumsan et iusto odio dignissim.</span>
+                                    <span class="text-ellipsis sd-list-item--element-grow"><span class="sd-list-item__slugline">Ipsum lorem</span>Iriure dolor in hendrerit in vulputate velit esse molestie consequatvel illum dolore eu feugiat nulla facilisis at vero eros et accumsan et iusto odio dignissim.</span>
                                     <time title="28 February 2018 17:00">Wednesday, 17:00</time>
                                 </div>
                                 <div class="sd-list-item__row">
                                     <span class="label label--yellow2 label--hollow">In Progress</span> 
-                                    <span class="sd-overflow-ellipsis sd-list-item__inline-text">Reuters</span><span class="sd-list-item__text-label">desk:</span><span class="sd-overflow-ellipsis sd-list-item__text-strong sd-list-item--element-grow">Politics</span>
+                                    <span class="text-ellipsis sd-list-item__inline-text">Reuters</span><span class="sd-list-item__text-label">desk:</span><span class="text-ellipsis sd-list-item__text-strong sd-list-item--element-grow">Politics</span>
                                 </div>
                             </div>
                             <div class="sd-list-item__action-menu">
@@ -261,7 +261,7 @@
                             </div>
                         </div>
                         <!-- list item  -->
-                        <div class="sd-list-item sd-shadow--z1" ng-class="{'sd-list-item--selected' : select3}">
+                        <div class="sd-list-item shadow--z1" ng-class="{'sd-list-item--selected' : select3}">
                             <div class="sd-list-item__border"></div>
                             <div class="sd-list-item__column sd-list-item__column--has-check" ng-class="{'sd-list-item__column--checked' : select3}">
                                 <div class="sd-list-item__checkbox-container">
@@ -277,12 +277,12 @@
                             </div>
                             <div class="sd-list-item__column sd-list-item__column--grow sd-list-item__column--no-border">
                                 <div class="sd-list-item__row">
-                                    <span class="sd-overflow-ellipsis sd-list-item--element-grow"><span class="sd-list-item__slugline">facilisis-eros</span>Dolore eu feugiat nulla facilisis at vero eros.</span>
+                                    <span class="text-ellipsis sd-list-item--element-grow"><span class="sd-list-item__slugline">facilisis-eros</span>Dolore eu feugiat nulla facilisis at vero eros.</span>
                                     <time title="28 February 2018 16:55">Wednesday, 16:55</time>
                                 </div>
                                 <div class="sd-list-item__row">
                                     <span class="label label--hollow">Draft</span> 
-                                    <span class="sd-overflow-ellipsis sd-list-item__inline-text">Reuters</span><span class="sd-list-item__text-label">desk:</span><span class="sd-overflow-ellipsis sd-list-item__text-strong sd-list-item--element-grow">Politics</span>
+                                    <span class="text-ellipsis sd-list-item__inline-text">Reuters</span><span class="sd-list-item__text-label">desk:</span><span class="text-ellipsis sd-list-item__text-strong sd-list-item--element-grow">Politics</span>
                                 </div>
                             </div>
                             <div class="sd-list-item__action-menu sd-list-item__action-menu--direction-row">
@@ -297,7 +297,7 @@
                     </div>
                     <div class="sd-list-item-group sd-list-item-group--space-between-items">
                         <!-- list item  -->
-                        <div class="sd-list-item sd-shadow--z1" ng-class="{'sd-list-item--selected' : select4}">
+                        <div class="sd-list-item shadow--z1" ng-class="{'sd-list-item--selected' : select4}">
                             <div class="sd-list-item__border"></div>
                             <div class="sd-list-item__column sd-list-item__column--has-check" ng-class="{'sd-list-item__column--checked' : select4}">
                                 <div class="sd-list-item__checkbox-container">
@@ -313,12 +313,12 @@
                             </div>
                             <div class="sd-list-item__column sd-list-item__column--grow sd-list-item__column--no-border">
                                 <div class="sd-list-item__row">
-                                    <span class="sd-overflow-ellipsis sd-list-item--element-grow"><span class="sd-list-item__slugline">Lipsum ipsum</span>Dolor illum dolore eu feugiat nulla facilisis at vero eros et accumsan et iusto odio dignissim.</span>
+                                    <span class="text-ellipsis sd-list-item--element-grow"><span class="sd-list-item__slugline">Lipsum ipsum</span>Dolor illum dolore eu feugiat nulla facilisis at vero eros et accumsan et iusto odio dignissim.</span>
                                     <time title="28 February 2018 17:05">Wednesday, 17:05</time>
                                 </div>
                                 <div class="sd-list-item__row">
                                     <span class="label">Article</span> <span class="label label--yellow2 label--hollow">In Progress</span> 
-                                    <span class="sd-overflow-ellipsis sd-list-item__inline-text">Reuters</span><span class="sd-list-item__text-label">desk:</span><span class="sd-overflow-ellipsis sd-list-item__text-strong sd-list-item--element-grow">Politics</span>
+                                    <span class="text-ellipsis sd-list-item__inline-text">Reuters</span><span class="sd-list-item__text-label">desk:</span><span class="text-ellipsis sd-list-item__text-strong sd-list-item--element-grow">Politics</span>
                                 </div>
                             </div>
                             <div class="sd-list-item__action-menu">
@@ -328,7 +328,7 @@
                             </div>
                         </div>
                         <!-- list item  -->
-                        <div class="sd-list-item sd-shadow--z1" ng-class="{'sd-list-item--selected' : select5}">
+                        <div class="sd-list-item shadow--z1" ng-class="{'sd-list-item--selected' : select5}">
                             <div class="sd-list-item__border"></div>
                             <div class="sd-list-item__column sd-list-item__column--has-check" ng-class="{'sd-list-item__column--checked' : select5}">
                                 <div class="sd-list-item__checkbox-container">
@@ -344,12 +344,12 @@
                             </div>
                             <div class="sd-list-item__column sd-list-item__column--grow sd-list-item__column--no-border">
                                 <div class="sd-list-item__row">
-                                    <span class="sd-overflow-ellipsis sd-list-item--element-grow"><span class="sd-list-item__slugline">Tempor Nobis</span>Nam liber tempor cum soluta nobis eleifend option.</span>
+                                    <span class="text-ellipsis sd-list-item--element-grow"><span class="sd-list-item__slugline">Tempor Nobis</span>Nam liber tempor cum soluta nobis eleifend option.</span>
                                     <time title="28 February 2018 17:01">Wednesday, 17:01</time>
                                 </div>
                                 <div class="sd-list-item__row">
                                     <span class="label">Article</span> <span class="label label--yellow2 label--hollow">In Progress</span> 
-                                    <span class="sd-overflow-ellipsis sd-list-item__inline-text">Reuters</span><span class="sd-list-item__text-label">desk:</span><span class="sd-overflow-ellipsis sd-list-item__text-strong sd-list-item--element-grow">Politics</span>
+                                    <span class="text-ellipsis sd-list-item__inline-text">Reuters</span><span class="sd-list-item__text-label">desk:</span><span class="text-ellipsis sd-list-item__text-strong sd-list-item--element-grow">Politics</span>
                                 </div>
                             </div>
                             <div class="sd-list-item__action-menu">
@@ -359,7 +359,7 @@
                             </div>
                         </div>
                         <!-- list item  -->
-                        <div class="sd-list-item sd-shadow--z1" ng-class="{'sd-list-item--selected' : select6}">
+                        <div class="sd-list-item shadow--z1" ng-class="{'sd-list-item--selected' : select6}">
                             <div class="sd-list-item__border sd-list-item__border--locked"></div>
                             <div class="sd-list-item__column sd-list-item__column--has-check" ng-class="{'sd-list-item__column--checked' : select6}">
                                 <div class="sd-list-item__checkbox-container">
@@ -375,12 +375,12 @@
                             </div>
                             <div class="sd-list-item__column sd-list-item__column--grow sd-list-item__column--no-border">
                                 <div class="sd-list-item__row">
-                                    <span class="sd-overflow-ellipsis sd-list-item--element-grow"><span class="sd-list-item__slugline">Dolore illum</span>Consequatvel molestie illum dolore eu feugiat nulla facilisis.</span>
+                                    <span class="text-ellipsis sd-list-item--element-grow"><span class="sd-list-item__slugline">Dolore illum</span>Consequatvel molestie illum dolore eu feugiat nulla facilisis.</span>
                                     <time title="28 February 2018 16:52">Wednesday, 16:52</time>
                                 </div>
                                 <div class="sd-list-item__row">
                                     <span class="label label--yellow2 label--hollow">In Progress</span> 
-                                    <span class="sd-overflow-ellipsis sd-list-item__inline-text">Reuters</span><span class="sd-list-item__text-label">desk:</span><span class="sd-overflow-ellipsis sd-list-item__text-strong sd-list-item--element-grow">Politics</span>
+                                    <span class="text-ellipsis sd-list-item__inline-text">Reuters</span><span class="sd-list-item__text-label">desk:</span><span class="text-ellipsis sd-list-item__text-strong sd-list-item--element-grow">Politics</span>
                                 </div>
                             </div>
                             <div class="sd-list-item__action-menu sd-list-item__action-menu--direction-row">
@@ -390,7 +390,7 @@
                             </div>
                         </div>
                         <!-- list item  -->
-                        <div class="sd-list-item sd-shadow--z1" ng-class="{'sd-list-item--selected' : select7}">
+                        <div class="sd-list-item shadow--z1" ng-class="{'sd-list-item--selected' : select7}">
                             <div class="sd-list-item__border"></div>
                             <div class="sd-list-item__column sd-list-item__column--has-check" ng-class="{'sd-list-item__column--checked' : select7}">
                                 <div class="sd-list-item__checkbox-container">
@@ -406,12 +406,12 @@
                             </div>
                             <div class="sd-list-item__column sd-list-item__column--grow sd-list-item__column--no-border">
                                 <div class="sd-list-item__row">
-                                    <span class="sd-overflow-ellipsis sd-list-item--element-grow"><span class="sd-list-item__slugline">Ipsum lorem</span>Nam liber tempor cum soluta nobis eleifend option.</span>
+                                    <span class="text-ellipsis sd-list-item--element-grow"><span class="sd-list-item__slugline">Ipsum lorem</span>Nam liber tempor cum soluta nobis eleifend option.</span>
                                     <time title="28 February 2018 15:23">Wednesday, 15:23</time>
                                 </div>
                                 <div class="sd-list-item__row">
                                     <span class="label">Article</span> <span class="label label--yellow2 label--hollow">In Progress</span>
-                                    <span class="sd-overflow-ellipsis sd-list-item__inline-text">Reuters</span><span class="sd-list-item__text-label">desk:</span><span class="sd-overflow-ellipsis sd-list-item__text-strong sd-list-item--element-grow">Politics</span>
+                                    <span class="text-ellipsis sd-list-item__inline-text">Reuters</span><span class="sd-list-item__text-label">desk:</span><span class="text-ellipsis sd-list-item__text-strong sd-list-item--element-grow">Politics</span>
                                 </div>
                             </div>
                             <div class="sd-list-item__action-menu">
@@ -421,7 +421,7 @@
                             </div>
                         </div>
                         <!-- list item  -->
-                        <div class="sd-list-item sd-shadow--z1" ng-class="{'sd-list-item--selected' : select8}">
+                        <div class="sd-list-item shadow--z1" ng-class="{'sd-list-item--selected' : select8}">
                             <div class="sd-list-item__border"></div>
                             <div class="sd-list-item__column sd-list-item__column--has-check" ng-class="{'sd-list-item__column--checked' : select8}">
                                 <div class="sd-list-item__checkbox-container">
@@ -437,12 +437,12 @@
                             </div>
                             <div class="sd-list-item__column sd-list-item__column--grow sd-list-item__column--no-border">
                                 <div class="sd-list-item__row">
-                                    <span class="sd-overflow-ellipsis sd-list-item--element-grow"><span class="sd-list-item__slugline">Feugiat nulla vero</span>Illum dolore eu feugiat nulla facilisis at vero eros.</span>
+                                    <span class="text-ellipsis sd-list-item--element-grow"><span class="sd-list-item__slugline">Feugiat nulla vero</span>Illum dolore eu feugiat nulla facilisis at vero eros.</span>
                                     <time title="28 February 2018 14:48">Wednesday, 14:48</time>
                                 </div>
                                 <div class="sd-list-item__row">
                                     <span class="label label--yellow2 label--hollow">In Progress</span> 
-                                    <span class="sd-overflow-ellipsis sd-list-item__inline-text">Reuters</span><span class="sd-list-item__text-label">desk:</span><span class="sd-overflow-ellipsis sd-list-item__text-strong sd-list-item--element-grow">Politics</span>
+                                    <span class="text-ellipsis sd-list-item__inline-text">Reuters</span><span class="sd-list-item__text-label">desk:</span><span class="text-ellipsis sd-list-item__text-strong sd-list-item--element-grow">Politics</span>
                                 </div>
                             </div>
                             <div class="sd-list-item__action-menu sd-list-item__action-menu--direction-row">
@@ -452,7 +452,7 @@
                             </div>
                         </div>
                         <!-- list item  -->
-                        <div class="sd-list-item sd-shadow--z1" ng-class="{'sd-list-item--selected' : select9}">
+                        <div class="sd-list-item shadow--z1" ng-class="{'sd-list-item--selected' : select9}">
                             <div class="sd-list-item__border sd-list-item__border--locked"></div>
                             <div class="sd-list-item__column sd-list-item__column--has-check" ng-class="{'sd-list-item__column--checked' : select9}">
                                 <div class="sd-list-item__checkbox-container">
@@ -468,12 +468,12 @@
                             </div>
                             <div class="sd-list-item__column sd-list-item__column--grow sd-list-item__column--no-border">
                                 <div class="sd-list-item__row">
-                                    <span class="sd-overflow-ellipsis sd-list-item--element-grow"><span class="sd-list-item__slugline">facilisis-eros</span>Feugiat nulla facilisis at vero eros et accumsan et iusto odio dignissim.</span>
+                                    <span class="text-ellipsis sd-list-item--element-grow"><span class="sd-list-item__slugline">facilisis-eros</span>Feugiat nulla facilisis at vero eros et accumsan et iusto odio dignissim.</span>
                                     <time title="28 February 2018 13:34">Wednesday, 13:34</time>
                                 </div>
                                 <div class="sd-list-item__row">
                                     <span class="label label--yellow2 label--hollow">In Progress</span> 
-                                    <span class="sd-overflow-ellipsis sd-list-item__inline-text">Reuters</span><span class="sd-list-item__text-label">desk:</span><span class="sd-overflow-ellipsis sd-list-item__text-strong sd-list-item--element-grow">Politics</span>
+                                    <span class="text-ellipsis sd-list-item__inline-text">Reuters</span><span class="sd-list-item__text-label">desk:</span><span class="text-ellipsis sd-list-item__text-strong sd-list-item--element-grow">Politics</span>
                                 </div>
                             </div>
                             <div class="sd-list-item__action-menu sd-list-item__action-menu--direction-row">
@@ -666,17 +666,17 @@
                     <span>
                         <div sd-toggle-box data-title="Web publishing" data-style="circle" data-open="true">
                             <!-- website 1 -->
-                            <div class="sd-collapse-box sd-shadow--z2" ng-class="{'sd-collapse-box--open' : isOpen0}">
+                            <div class="sd-collapse-box shadow--z2" ng-class="{'sd-collapse-box--open' : isOpen0}">
                                 <div class="sd-collapse-box__header" ng-click="isOpen0 = !isOpen0">
                                     <!-- list item  -->
                                     <div class="sd-list-item">
                                         <div class="sd-list-item__border"></div>
                                         <div class="sd-list-item__column sd-list-item__column--grow sd-list-item__column--no-border">
                                             <div class="sd-list-item__row">
-                                                <span class="sd-overflow-ellipsis sd-list-item--element-grow"><span class="sd-list-item__text-strong">www.sourcefabric.org</span></span>
+                                                <span class="text-ellipsis sd-list-item--element-grow"><span class="sd-list-item__text-strong">www.sourcefabric.org</span></span>
                                             </div>
                                             <div class="sd-list-item__row">
-                                                <span class="sd-list-item__text-label">Publish to:</span><span class="sd-overflow-ellipsis">news</span>
+                                                <span class="sd-list-item__text-label">Publish to:</span><span class="text-ellipsis">news</span>
                                             </div>
                                         </div>
                                     </div>
@@ -686,9 +686,10 @@
                                     <div class="sd-collapse-box__content">
                                         <div class="sd-collapse-box__sliding-toolbar-wrapper" ng-show="!contentChanged0">
                                             <div class="sd-collapse-box__sliding-toolbar">
-                                                <div class="sliding-toolbar__inner"></div>
-                                                <a class="btn btn--hollow btn--ui-dark" ng-click="contentChanged0 = true; isOpen0 = false">Cancel</a>
-                                                <a class="btn btn--primary" ng-click="contentChanged0 = true; isOpen0 = false">Save</a>
+                                                <div class="sliding-toolbar__right">
+                                                    <a class="btn btn--hollow btn--ui-dark" ng-click="contentChanged0 = true; isOpen0 = false">Cancel</a>
+                                                    <a class="btn btn--primary" ng-click="contentChanged0 = true; isOpen0 = false">Save</a>
+                                                </div>
                                             </div>
                                         </div>
                                         <div class="sd-collapse-box__tools sd-collapse-box__tools--flex">
@@ -701,11 +702,11 @@
                                             <div class="sd-list-item sd-list-item--no-bg sd-list-item--no-hover">
                                                 <div class="sd-list-item__column sd-list-item__column--grow sd-list-item__column--no-border">
                                                     <div class="sd-list-item__row">
-                                                        <span class="sd-overflow-ellipsis sd-list-item--element-grow sd-list-item__text-strong">www.sourcefabric.org</span>
+                                                        <span class="text-ellipsis sd-list-item--element-grow sd-list-item__text-strong">www.sourcefabric.org</span>
                                                         <a class="icn-btn" sd-tooltip="Preview" flow="left"><i class="icon-external"></i></a>
                                                     </div>
                                                     <div class="sd-list-item__row">
-                                                        <span class="sd-list-item__text-label sd-overflow-ellipsis">Automatically:</span><span class="sd-overflow-ellipsis">news</span>
+                                                        <span class="sd-list-item__text-label text-ellipsis">Automatically:</span><span class="text-ellipsis">news</span>
                                                     </div>
                                                 </div>
                                             </div>
@@ -731,20 +732,20 @@
                                 </div>
                             </div>
                             <!-- website 2 -->
-                            <div class="sd-collapse-box sd-shadow--z2" ng-class="{'sd-collapse-box--open' : isOpen1}">
+                            <div class="sd-collapse-box shadow--z2" ng-class="{'sd-collapse-box--open' : isOpen1}">
                                 <div class="sd-collapse-box__header" ng-click="isOpen1 = !isOpen1">
                                     <!-- list item  -->
                                     <div class="sd-list-item">
                                         <div class="sd-list-item__border"></div>
                                         <div class="sd-list-item__column sd-list-item__column--grow sd-list-item__column--no-border">
                                             <div class="sd-list-item__row">
-                                                <span class="sd-overflow-ellipsis sd-list-item--element-grow"><span class="sd-list-item__text-strong">www.superdesk.org</span></span>
+                                                <span class="text-ellipsis sd-list-item--element-grow"><span class="sd-list-item__text-strong">www.superdesk.org</span></span>
                                             </div>
                                             <div class="sd-list-item__row">
-                                                <span class="sd-list-item__text-label">Publish to:</span><span class="sd-overflow-ellipsis">news, facebook</span>
+                                                <span class="sd-list-item__text-label">Publish to:</span><span class="text-ellipsis">news, facebook</span>
                                             </div>
                                             <div class="sd-list-item__row">
-                                                <span class="sd-list-item__text-label">Content lists:</span><span class="sd-overflow-ellipsis">Home page, Economy</span>
+                                                <span class="sd-list-item__text-label">Content lists:</span><span class="text-ellipsis">Home page, Economy</span>
                                             </div>
                                         </div>
                                     </div>
@@ -754,9 +755,10 @@
                                     <div class="sd-collapse-box__content">
                                         <div class="sd-collapse-box__sliding-toolbar-wrapper" ng-show="!contentChanged1">
                                             <div class="sd-collapse-box__sliding-toolbar">
-                                                <div class="sliding-toolbar__inner"></div>
-                                                <a class="btn btn--hollow btn--ui-dark" ng-click="contentChanged1 = true; isOpen1 = false">Cancel</a>
-                                                <a class="btn btn--primary" ng-click="contentChanged1 = true; isOpen1 = false">Save</a>
+                                                <div class="sliding-toolbar__right">
+                                                    <a class="btn btn--hollow btn--ui-dark" ng-click="contentChanged1 = true; isOpen1 = false">Cancel</a>
+                                                    <a class="btn btn--primary" ng-click="contentChanged1 = true; isOpen1 = false">Save</a>
+                                                </div>
                                             </div>
                                         </div>
                                         <div class="sd-collapse-box__tools sd-collapse-box__tools--flex">
@@ -769,14 +771,14 @@
                                             <div class="sd-list-item sd-list-item--no-bg sd-list-item--no-hover">
                                                 <div class="sd-list-item__column sd-list-item__column--grow sd-list-item__column--no-border">
                                                     <div class="sd-list-item__row">
-                                                        <span class="sd-overflow-ellipsis sd-list-item--element-grow sd-list-item__text-strong">www.superdesk.org</span>
+                                                        <span class="text-ellipsis sd-list-item--element-grow sd-list-item__text-strong">www.superdesk.org</span>
                                                         <a class="icn-btn" sd-tooltip="Preview" flow="left"><i class="icon-external"></i></a>
                                                     </div>
                                                     <div class="sd-list-item__row">
-                                                        <span class="sd-list-item__text-label sd-overflow-ellipsis">Automatically:</span><span class="sd-overflow-ellipsis">news, facebook</span>
+                                                        <span class="sd-list-item__text-label text-ellipsis">Automatically:</span><span class="text-ellipsis">news, facebook</span>
                                                     </div>
                                                     <div class="sd-list-item__row">
-                                                        <span class="sd-list-item__text-label">Content lists:</span><span class="sd-overflow-ellipsis">Home page, Economy</span>
+                                                        <span class="sd-list-item__text-label">Content lists:</span><span class="text-ellipsis">Home page, Economy</span>
                                                     </div>
                                                 </div>
                                             </div>
@@ -800,9 +802,9 @@
                                         </div>
                                         <!-- content lists -->
                                         <label class="form-label">Content lists</label>
-                                        <div class="sd-list-item sd-list-item--no-hover sd-margin-b--1" ng-show="contentListItem">
+                                        <div class="sd-list-item sd-list-item--no-hover mb-1" ng-show="contentListItem">
                                             <div class="sd-list-item__column sd-list-item__column--large-padding sd-list-item__column--grow">
-                                                <div class="sd-list-item__row no-margin sd-flex-justify-end">
+                                                <div class="sd-list-item__row no-margin justify-end">
                                                     <a class="icn-btn disabled" sd-tooltip="Remove list" flow="left" ng-click="contentListItem = false;"><i class="icon-trash"></i></a>
                                                 </div>
                                                 <div class="sd-list-item__row">
@@ -864,12 +866,12 @@
                             </ul>
                         </div>
                         <div sd-toggle-box data-title="Meta data" data-open="true" data-style="circle">
-                            <div class="sd-list-item-group sd-shadow--z1">
+                            <div class="sd-list-item-group shadow--z1">
                                 <div class="sd-list-item" ng-click="$root.overlayPaneOpen = !$root.overlayPaneOpen">
                                     <div class="sd-list-item__border"></div>
                                     <div class="sd-list-item__column sd-list-item__column--grow sd-list-item__column--no-border">
                                         <div class="sd-list-item__row">
-                                            <span class="sd-overflow-ellipsis">Facebook</span>
+                                            <span class="text-ellipsis">Facebook</span>
                                         </div>
                                     </div>
                                     <div class="sd-list-item__action-menu">
@@ -880,7 +882,7 @@
                                     <div class="sd-list-item__border"></div>
                                     <div class="sd-list-item__column sd-list-item__column--grow sd-list-item__column--no-border">
                                         <div class="sd-list-item__row">
-                                            <span class="sd-overflow-ellipsis">Twitter</span>
+                                            <span class="text-ellipsis">Twitter</span>
                                         </div>
                                     </div>
                                     <div class="sd-list-item__action-menu">
@@ -892,7 +894,7 @@
                                     <div class="sd-list-item__border"></div>
                                     <div class="sd-list-item__column sd-list-item__column--grow sd-list-item__column--no-border">
                                         <div class="sd-list-item__row">
-                                            <span class="sd-overflow-ellipsis">SEO / Meta Tags</span>
+                                            <span class="text-ellipsis">SEO / Meta Tags</span>
                                         </div>
                                     </div>
                                     <div class="sd-list-item__action-menu">
@@ -905,13 +907,13 @@
                         <div class="side-panel__content-block-overlay" ng-class="{'side-panel__content-block-overlay--open' : $root.overlayPaneOpen}">
                             <div class="side-panel">
                                 <div class="side-panel__header">
-                                    <a class="icn-btn sd-margin-l--1" ng-click="$root.overlayPaneOpen = !$root.overlayPaneOpen" sd-tooltip="Back" flow="right"><i class="icon-arrow-left"></i></a>
+                                    <a class="icn-btn ms-1" ng-click="$root.overlayPaneOpen = !$root.overlayPaneOpen" sd-tooltip="Back" flow="right"><i class="icon-arrow-left"></i></a>
                                     <h3 class="side-panel__heading side-panel__heading--big">Facebook meta data</h3>
                                 </div>
                                 <div class="side-panel__content">
                                     <div class="side-panel__content-block">
                                         <div class="form__row">
-                                            <p class="sd-opacity--60">Important: template has to support this feature. It won't work out of the box.</p>
+                                            <p class="opacity-60">Important: template has to support this feature. It won't work out of the box.</p>
                                         </div>
                                         <div class="form__row">
                                             <div class="sd-line-input">

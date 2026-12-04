@@ -116,11 +116,12 @@
     --blissful-berry-500-a12: hsl(from var(--blissful-berry-500) h s l / .12);
     // NEUTRAL
     // Buoyant Grey
-    --buoyant-grey-500: lch(46% 11 260);
+    // --buoyant-grey-500: lch(46% 11 260);
+    --buoyant-grey-500: lch(46% 9 260);
     --buoyant-grey-000: lch(from var(--buoyant-grey-500) calc(l + 54) calc(c - 12) h);
-    --buoyant-grey-050: lch(from var(--buoyant-grey-500) calc(l + 50.8) calc(c - 9) h);
-    --buoyant-grey-100: lch(from var(--buoyant-grey-500) calc(l + 48.2) calc(c - 9) h);
-    --buoyant-grey-125: lch(from var(--buoyant-grey-500) calc(l + 45.5) calc(c - 8) h);
+    --buoyant-grey-050: lch(from var(--buoyant-grey-500) calc(l + 50.8) calc(c - 8) h);
+    --buoyant-grey-100: lch(from var(--buoyant-grey-500) calc(l + 48.2) calc(c - 7.5) h);
+    --buoyant-grey-125: lch(from var(--buoyant-grey-500) calc(l + 45.5) calc(c - 7) h);
     --buoyant-grey-150: lch(from var(--buoyant-grey-500) calc(l + 39) calc(c - 6) h);
     --buoyant-grey-200: lch(from var(--buoyant-grey-500) calc(l + 30) calc(c - 4) h);
     --buoyant-grey-300: lch(from var(--buoyant-grey-500) calc(l + 20) calc(c - 2) h);
@@ -128,9 +129,11 @@
     --buoyant-grey-600: lch(from var(--buoyant-grey-500) calc(l - 8) calc(c + 0) h);
     --buoyant-grey-700: lch(from var(--buoyant-grey-500) calc(l - 16) calc(c + 0) h);
     --buoyant-grey-800: lch(from var(--buoyant-grey-500) calc(l - 22) calc(c + 0) h);
-    --buoyant-grey-825: lch(from var(--buoyant-grey-500) calc(l - 26) calc(c + 0) h);
-    --buoyant-grey-850: lch(from var(--buoyant-grey-500) calc(l - 31) calc(c + 1) h);
+    --buoyant-grey-825: lch(from var(--buoyant-grey-500) calc(l - 27.1) calc(c + 0) h);
+    --buoyant-grey-850: lch(from var(--buoyant-grey-500) calc(l - 29.8) calc(c + 1) h);
+    --buoyant-grey-875: lch(from var(--buoyant-grey-500) calc(l - 32.6) calc(c + 1.5) h);
     --buoyant-grey-900: lch(from var(--buoyant-grey-500) calc(l - 36) calc(c + 2) h);
+    --buoyant-grey-925: lch(from var(--buoyant-grey-500) calc(l - 40) calc(c + 2) h);
     --buoyant-grey-950: lch(from var(--buoyant-grey-500) calc(l - 42) calc(c + 2) h);
     --buoyant-grey-999: lch(from var(--buoyant-grey-500) calc(l - 46) calc(c - 11) h);
     --buoyant-grey-200-a40: hsl(from var(--buoyant-grey-200) h s l / .40);

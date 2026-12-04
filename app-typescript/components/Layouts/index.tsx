@@ -35,6 +35,7 @@ export {CoreLayoutContainer} from './CoreLayoutContainer';
 export {CoreLayoutTopMenu} from './CoreLayoutTopMenu';
 export {CoreLayoutMain} from './CoreLayoutMain';
 export {CoreLayoutSlideInMenu} from './CoreLayoutSlideInMenu';
+export {CoreLayoutAssistantPanel} from './CoreLayoutAssistantPanel';
 export {CoreLayoutFooter} from './CoreLayoutFooter';
 export {CoreLayoutOverlay} from './CoreLayoutOverlay';
 export {HamburgerButton} from './HamburgerButton';

@@ -1,5 +1,4 @@
 @use "../variables/colors";
-@use "../variables/dimensions";
 
 // Complete CSS Grid layout
 
@@ -8,27 +7,22 @@
     margin: 0;
     display: grid;
     grid-template-columns: auto 1fr;
-    grid-template-rows: 4.8rem 1fr auto auto;
+    // The toolbar row sizes to its content rather than being reserved: a page nested inside
+    // .sd-app-shell has no top menu of its own, and a fixed track would leave a gap.
+    grid-template-rows: auto 1fr auto auto;
     grid-gap: 0;
     height: 100vh;
     position: relative;
-    background-color: var(--sd-colour-panel-bg--100);
+    background-color: var(--page-color-bg);
 
     .sd-main-menu {
         grid-column: 1/2;
         grid-row: 1/5;
-        background-color: var(--sd-colour-bg--02);
+        background-color: var(--color-surface-dark);
         width: 30rem;
         box-shadow: inset -4px 0 12px hsla(0, 0%, 0%, 0.9);
         display: none;
-
-        .sd-left-nav__btn {
-            color: hsla(0, 0%, 100%, 0.75);
-        }
-
-        .sd-left-nav__group-header {
-            border-block-start: 1px solid hsla(0, 0%, 100%, 0.14);
-        }
+        --left-nav-item-color-text-default: var(--color-text-ondark);
     }
 
     .sd-top-menu {
@@ -41,8 +35,9 @@
     .sd-content {
         grid-column: 2/3;
         grid-row: 2/3;
-        z-index: 1;
-        background-color: var(--sd-colour-panel-bg--100);
+        // No z-index: on a grid item it creates a stacking context, which traps overlays
+        // rendered inside the page below the top and bottom bars.
+        background-color: var(--page-color-bg);
         overflow: auto;
     }
 
@@ -56,13 +51,13 @@
 .bottom-bar,
 .sd-bottom-bar {
     min-height: 3.2rem;
-    background-color: var(--sd-colour-bottom-bar);
+    background-color: var(--bottom-bar-color-bg);
     z-index: 2;
     display: flex;
     align-items: center;
     display: grid;
     grid-template-rows: auto;
-    grid-template-columns: dimensions.$sd-sidebarMenu-width 1fr auto auto;
+    grid-template-columns: var(--sidebar-menu-width) 1fr auto auto;
     color: hsla(0, 0%, 100%, 0.75);
 }
 
@@ -71,19 +66,19 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    width: dimensions.$sd-sidebarMenu-width;
+    width: var(--sidebar-menu-width);
     text-align: center;
     padding: 0;
-    background-color: var(--sd-colour-top-menu__btn);
+    background-color: var(--top-menu-button-color-bg-default);
     transition: all 0.2s ease;
 
     &:hover {
-        background-color: hsl(0, 0%, 0%);
+        background-color: var(--top-menu-button-color-bg-hover);
         cursor: pointer;
     }
 
     &:active {
-        background-color: var(--sd-colour-interactive);
+        background-color: var(--color-interactive-default);
     }
 }
 
@@ -137,7 +132,7 @@
     flex-grow: 1;
     flex-shrink: 1;
     overflow: auto;
-    background-color: colors.$mainListBackGround;
+    background-color: var(--page-color-bg);
 }
 
 .sd-column-box__main-column--padded {
@@ -173,7 +168,7 @@
 .sd-column-box__main-column--photo-preview {
     display: flex;
     flex-direction: column;
-    background-color: var(--sd-colour-bg__photo-preview);
+    background-color: var(--color-surface-floating-dark);
     position: relative;
 
     .sd-photo-preview {
@@ -182,11 +177,11 @@
 }
 
 .sd-column-box__main-column--left {
-    border-inline-end: 1px solid var(--sd-colour-line--light);
+    border-inline-end: 1px solid var(--color-line-light);
 }
 
 .sd-column-box__main-column--border-right {
-    border-inline-end: 2px solid var(--sd-colour-line--medium);
+    border-inline-end: 2px solid var(--color-line-medium);
 }
 
 .sd-column-box__main-column--flex {
@@ -196,10 +191,10 @@
 
 .sd-column-box__main-column-top-bar {
     padding: 0.8rem 2.4rem;
-    border-block-end: 1px solid var(--sd-colour-line--x-light);
+    border-block-end: 1px solid var(--color-line-x-light);
     display: flex;
     flex-direction: row;
-    gap: dimensions.$sd-base-increment;
+    gap: var(--gap-1);
 }
 
 .sd-column-box__main-column-inner {
@@ -213,11 +208,11 @@
     transition: all .2s ease-out;
     display: flex;
     flex-direction: column;
-    border-inline-start: 1px solid var(--sd-colour-line--light);
+    border-inline-start: 1px solid var(--color-line-light);
     overflow-x: hidden;
     position: relative;
     flex-shrink: 0;
-    background-color: var(--sd-colour-bg__slide-in-column-inner);
+    background-color: var(--color-surface-inverted-medium);
 
     &::before {
         display: block;
@@ -235,14 +230,14 @@
         opacity: 1;
         transition: all 0.1s ease-out;
         transition-delay: 0.2s;
-        background-color: var(--sd-colour-bg__slide-in-column-inner);
+        background-color: var(--color-surface-inverted-medium);
     }
 
     &.sd-column-box__slide-in-column--light {
-        background-color: var(--sd-colour-panel-bg--000);
+        background-color: var(--color-surface-base);
 
         .sd-column-box__slide-in-column-inner {
-            background-color: var(--sd-colour-panel-bg--000);
+            background-color: var(--color-surface-base);
         }
     }
 }
@@ -278,7 +273,7 @@
     display: flex;
     flex-direction: row;
     align-items: center;
-    box-shadow: 0 1px 0 var(--sd-colour-line--light);
+    box-shadow: 0 1px 0 var(--color-line-light);
 }
 
 .sd-slide-in-panel__heading {
@@ -306,7 +301,7 @@
 .sd-slide-in-panel__close {
     z-index: 2;
     color: var(--color-text-subdued);
-    margin-inline-end: dimensions.$sd-base-increment * 1.5;
+    margin-inline-end: var(--space-1-5);
 }
 
 .sd-slide-in-panel__content {
@@ -336,7 +331,7 @@
     display: flex;
     flex-direction: column;
     justify-content: center;
-    padding: dimensions.$sd-base-increment * 1.5 dimensions.$sd-base-increment * 2;
+    padding: var(--space-1-5) var(--space-2);
 
     &::before {
         position: absolute;
@@ -345,7 +340,7 @@
         inset-inline-start: 0;
         inset-inline-end: 0;
         height: 0.4rem;
-        border-block-end: 1px solid var(--sd-colour--shadow-line);
+        border-block-end: 1px solid var(--color-line-shadow);
         background-image: linear-gradient(to top, rgba(0, 0, 0, 0.12) 0%, rgba(0, 0, 0, 0) 100%);
     }
 }
@@ -384,23 +379,23 @@
 }
 
 .sd-page-content__content-block--double-sidebar {
-    width: calc(100vw - #{dimensions.$sd-sidebarMenu-width * 2});
+    width: calc(100vw - (var(--sidebar-menu-width) * 2));
 }
 
 .sd-page-content__content-block--right::before {
-    border-inline-start: 3px solid var(--sd-colour__splitter);
+    border-inline-start: 3px solid var(--splitter-color-border);
     background-image: linear-gradient(to right, rgba(0, 0, 0, .2) 0, transparent 100%);
     display: block;
     inset-block-end: 0;
     content: '';
     width: 6px;
     position: absolute;
-    z-index: 8000;
+    z-index: 10;
     inset-block-start: 0;
 }
 
 .sd-edit-panel {
-    background-color: colors.$white;
+    background-color: var(--color-surface-base);
     transition: all .2s ease-out;
     display: flex;
     flex-direction: column;
@@ -423,19 +418,19 @@
 
     // Content block width modifiers
     .sd-page-content__content-block--100 {
-        width: calc(100vw - #{dimensions.$sd-sidebarMenu-width});
+        width: calc(100vw - var(--sidebar-menu-width));
     }
 
     .sd-page-content__content-block--70 {
-        width: calc(70vw - #{dimensions.$sd-sidebarMenu-width});
+        width: calc(70vw - var(--sidebar-menu-width));
     }
 
     .sd-page-content__content-block--50 {
-        width: calc(50vw - #{dimensions.$sd-sidebarMenu-width});
+        width: calc(50vw - var(--sidebar-menu-width));
     }
 
     .sd-page-content__content-block--30 {
-        width: calc(30vw - #{dimensions.$sd-sidebarMenu-width});
+        width: calc(30vw - var(--sidebar-menu-width));
     }
 }
 
@@ -453,7 +448,7 @@ $planningEditor-width: 53rem;
     }
 
     .sd-page-content__content-block--main {
-        width: calc(100vw - #{dimensions.$sd-sidebarMenu-width});
+        width: calc(100vw - var(--sidebar-menu-width));
     }
 
     .sd-page-content__content-block--30-slide {
@@ -470,7 +465,7 @@ $planningEditor-width: 53rem;
 
 .sd-page-content--slide-in--open {
     .sd-page-content__content-block--main {
-        width: calc(100vw - #{dimensions.$sd-sidebarMenu-width + $planningEditor-width});
+        width: calc(100vw - var(--sidebar-menu-width) - #{$planningEditor-width});
     }
 
     .sd-page-content__content-block--30-slide {
@@ -488,7 +483,7 @@ $planningEditor-width: 53rem;
 .sd-page-content--split {
     &.edit-closed {
         #leftContent.sd-page-content__content-block {
-            width: calc(100vw - #{dimensions.$sd-sidebarMenu-width});
+            width: calc(100vw - var(--sidebar-menu-width));
         }
 
         #editPane.sd-page-content__content-block {
@@ -528,7 +523,7 @@ $planningEditor-width: 53rem;
 
     &.sd-page-content__content-block.shift-to-left {
         #editPane.sd-page-content__content-block {
-            width: calc(100vw - #{dimensions.$sd-sidebarMenu-width});
+            width: calc(100vw - var(--sidebar-menu-width));
         }
 
         #leftContent.sd-page-content__content-block {
@@ -561,20 +556,9 @@ $planningEditor-width: 53rem;
     }
 }
 
-.sd-filters-panel {
-    background-color: var(--sd-colour-panel-bg--100);
-    border-inline-end: 0px solid hsla(0, 0%, 0%, 0);
-}
-
-.sd-preview-panel {
-    background-color: var(--sd-colour-panel-bg--100);
-    border-inline-start: 0px solid hsla(0, 0%, 0%, 0);
-}
-
 .open-filters {
     .sd-filters-panel {
         width: 36rem;
-        border-inline-end: 2px solid var(--sd-colour__side-panel-border);
 
         .side-panel {
             opacity: 1;
@@ -582,17 +566,11 @@ $planningEditor-width: 53rem;
             transition-delay: .2s;
         }
     }
-
-    .sd-filters-panel--border-left {
-        border-inline-end: none;
-        border-inline-start: 2px solid var(--sd-colour__side-panel-border);
-    }
 }
 
 .open-preview {
     .sd-preview-panel {
         width: 36rem;
-        border-inline-start: 1px solid rgba(0, 0, 0, 0.25);
         flex-shrink: 0;
 
         .side-panel {
@@ -600,10 +578,6 @@ $planningEditor-width: 53rem;
             transition: all 0.2s ease-out;
             transition-delay: .2s;
         }
-    }
-
-    .sd-preview-panel--dark-ui {
-        border-left-color: rgba(0, 0, 0, 0.4);
     }
 
     .authoring & {
@@ -634,13 +608,13 @@ $planningEditor-width: 53rem;
 
 .sd-content-navigation-panel {
     width: 20rem;
-    background-color: var(--sd-colour-background__left-nav);
+    background-color: var(--color-surface-base);
     flex-shrink: 0;
     display: flex;
     flex-direction: column;
     overflow: auto;
     overflow-x: hidden;
-    border-right-color: var(--sd-colour-line--light);
+    border-right-color: var(--color-line-light);
     border-right-style: solid;
     border-right-width: 0;
     transition: all .2s ease-out .1s;
@@ -719,7 +693,7 @@ $planningEditor-width: 53rem;
     grid-column: mainContent;
     grid-row: contentBlock;
     overflow-y: auto;
-    background-color: colors.$mainListBackGround;
+    background-color: var(--page-color-bg);
 
     &.sd-main-content-grid__content--with-filters {
         display: grid;
@@ -788,45 +762,45 @@ $planningEditor-width: 53rem;
 
 .sd-main-content-grid__preview.open-preview {
     .side-panel__container {
-        width: var(--width__container--medium);
+        width: var(--width-container-md);
         overflow-y: auto;
 
         &.side-panel__container--xxx-small {
-            width: var(--width__container--xxx-small);
+            width: var(--width-container-3xs);
         }
 
         &.side-panel__container--xx-small {
-            width: var(--width__container--xx-small);
+            width: var(--width-container-2xs);
         }
 
         &.side-panel__container--x-small {
-            width: var(--width__container--x-small);
+            width: var(--width-container-xs);
         }
 
         &.side-panel__container--small {
-            width: var(--width__container--small);
+            width: var(--width-container-sm);
         }
 
         &.side-panel__container--large {
-            width: var(--width__container--large);
+            width: var(--width-container-lg);
         }
 
         &.side-panel__container--x-large {
-            width: var(--width__container--x-large);
+            width: var(--width-container-xl);
         }
 
         &.side-panel__container--xx-large {
-            width: var(--width__container--xx-large);
+            width: var(--width-container-2xl);
             max-width: 50vw;
         }
 
         &.side-panel__container--xxx-large {
-            width: var(--width__container--xxx-large);
+            width: var(--width-container-3xl);
             max-width: 60vw;
         }
 
         &.side-panel__container--full {
-            width: var(--width__container--full);
+            width: var(--width-container-full);
         }
 
         .side-panel {
@@ -837,7 +811,7 @@ $planningEditor-width: 53rem;
 
 .open-filters {
     .side-panel__container {
-        width: var(--width__container--x-small);
+        width: var(--width-container-xs);
         overflow-y: auto;
 
         .side-panel {
@@ -845,7 +819,7 @@ $planningEditor-width: 53rem;
         }
 
         &.side-panel__container--small {
-            width: var(--width__container--x-small);
+            width: var(--width-container-xs);
         }
 
     }
@@ -869,11 +843,8 @@ $planningEditor-width: 53rem;
 
 .sd-content-wrapper__left-tabs {
     grid-column: sideTabsLeft;
-
     &.sd-sidebar-menu {
         position: static;
-        box-shadow: 1px 0 0 rgba(0, 0, 0, 0.08), 1px 0 4px rgba(0, 0, 0, 0.16);
-        //z-index: 10;
     }
 }
 
@@ -912,136 +883,39 @@ $planningEditor-width: 53rem;
     overflow-y: auto;
 }
 
-// main page structure - top bar, slide-in main navigation, content area and footer (open items bar).
-.sd-page-grid,
-.sd-page-grid--test {
+// main page structure - top bar, slide-in main navigation, content area, slide-in assistant panel and footer (open items bar).
+// Slots are matched as direct children only: grid placement is meaningless for anything deeper, and
+// these class names (.sd-content especially) recur inside page content that has its own grid.
+.sd-app-shell {
     margin: 0;
     display: grid;
-    grid-template-columns: [slideInNavigation] auto [contentContainer] 1fr [notificationPanel] 0;
+    grid-template-columns: [slideInNavigation] auto [contentContainer] 1fr [assistantPanel] auto [notificationPanel] 0;
     grid-template-rows: [mainToolbar] 4.8rem [contentContainer] 1fr [footerBar] auto;
     grid-gap: 0;
     height: 100vh;
     position: relative;
 
-    .sd-main-menu {
+    > .sd-main-menu {
         grid-column: slideInNavigation;
         grid-row: 1/-1;
-        background-color: hsla(214, 13%, 16%, 1);
-        display: grid;
-        grid-template-columns: 1fr;
-        grid-template-rows: 1fr;
-
-        .sd-main-menu__inner {
-            display: grid;
-            grid-template-columns: 1fr;
-            grid-template-rows: 1fr;
-            width: 0;
-            overflow: hidden;
-            transition: opacity ease-in-out 0.2s, width ease-in-out 0.1s;
-            opacity: 0;
-        }
-
-        .sd-main-menu__navigation {
-            display: grid;
-            grid-template-columns: 1fr;
-            grid-template-rows: [mainMenuHeader] dimensions.$nav-height [mainMenuContent] 1fr [mainMenuFooter] auto;
-            width: 0;
-            overflow: hidden;
-            transition: opacity ease-in-out 0.2s, width ease-in-out 0.1s;
-            opacity: 0;
-            box-shadow: inset -8px 0px 12px -4px rgba(0, 0, 0, 0.4), inset -1px 0px 0 0 hsla(214, 13%, 90%, 0.24);
-        }
-
-        .sd-main-menu__header {
-            display: flex;
-            align-items: center;
-            box-shadow: 0 2px 3px hsla(0, 0%, 0%, 0.4);
-            border-block-end: 1px solid hsla(214, 13%, 60%, 0.08);
-        }
-
-        .sd-main-menu__title {
-            font-size: 1.6rem;
-            font-weight: 300;
-            opacity: 0.65;
-            padding-inline-start: 2.4rem;
-        }
-
-        .sd-main-menu__content {
-            overflow-y: auto;
-        }
-
-        .sd-main-menu__footer {
-            display: flex;
-            flex-direction: column;
-            align-items: stretch;
-            justify-content: center;
-            box-shadow: 0 -2px 3px hsla(0, 0%, 0%, 0.24);
-            border-block-start: 1px solid hsla(214, 13%, 60%, 0.08);
-
-            .sd-main-menu__footer-logo {
-                display: flex;
-                align-items: center;
-                border-block-start: 1px solid hsla(214, 13%, 60%, 0.08);
-                background: url(../img/SD-logo.svg) no-repeat center;
-                height: 7.6rem;
-            }
-
-            .sd-main-menu__footer-info {
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                text-align: center;
-                font-size: 10px;
-                font-weight: 300;
-                letter-spacing: 0.05em;
-                padding: 6px 0 6px;
-                opacity: 0.5;
-            }
-
-            .sd-main-menu__footer-content {
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                text-align: center;
-                font-size: 12px;
-                padding: 8px 0 8px;
-                opacity: 0.85;
-                height: 3.2rem;
-                border-block-start: 1px solid hsla(214, 13%, 60%, 0.08);
-                background-color: hsla(214, 13%, 6%, 0.24);
-            }
-        }
-
-        &.sd-main-menu--open {
-
-            .sd-main-menu__inner,
-            .sd-main-menu__navigation {
-                width: 30rem;
-                opacity: 1;
-            }
-        }
-
-        .sd-left-nav {
-            width: 100%;
-        }
     }
 
-    .sd-top-menu {
+    > .sd-top-menu {
         grid-column: contentContainer;
         grid-row: mainToolbar;
         z-index: 2;
         position: static;
     }
 
-    .sd-content {
+    > .sd-content {
         grid-column: contentContainer;
         grid-row: contentContainer;
         z-index: 1;
         overflow: auto;
-        background-color: var(--sd-colour-panel-bg--100);
+        background-color: var(--page-color-bg);
     }
 
-    .sd-notifications-slot {
+    > .sd-notifications-slot {
         grid-column: notificationPanel;
         grid-row: contentContainer;
         z-index: 2;
@@ -1049,10 +923,166 @@ $planningEditor-width: 53rem;
         width: 0;
     }
 
-    .bottom-bar,
-    .sd-bottom-bar {
+    // Slide-in panel on the trailing edge. Mirrors .sd-main-menu, opening from the opposite side:
+    // the cell is sized by its inner element, so the content column reflows instead of being overlapped.
+    > .sd-assistant-panel {
+        grid-column: assistantPanel;
+        grid-row: 1/-1;
+    }
+
+    > .bottom-bar,
+    > .sd-bottom-bar {
         grid-column: contentContainer;
         grid-row: footerBar;
+    }
+}
+
+// The slide-in main navigation. Placement is scoped to the shell above; everything it looks
+// like lives here, so a consumer that renders it deeper than a direct child still gets it.
+.sd-main-menu {
+    background: var(--color-surface-base);
+    color: var(--color-text-default);
+    user-select: none;
+    border-inline-end: 1px solid var(--color-line-x-light);
+
+    // The sliding wrapper. The cell is sized by it, so the content column reflows as the menu
+    // opens, and its grid column stays a fixed width while the box animates, so the menu is
+    // revealed rather than reflowed.
+    .sd-main-menu__inner {
+        display: grid;
+        grid-template-columns: var(--main-menu-width);
+        grid-template-rows: 1fr;
+        block-size: 100%;
+        inline-size: 0;
+        overflow: hidden;
+        transition: inline-size 0.3s ease;
+    }
+
+    // The menu's own header/content/footer rows. Declared after __inner so that a consumer
+    // rendering a single wrapper can put both classes on one element and get this layout.
+    .sd-main-menu__navigation {
+        display: grid;
+        grid-template-columns: var(--main-menu-width);
+        grid-template-rows: auto 1fr auto;
+        block-size: 100%;
+    }
+
+    &.sd-main-menu--open .sd-main-menu__inner {
+        inline-size: var(--main-menu-width);
+    }
+
+    .sd-main-menu__header {
+        grid-row: 1/2;
+        z-index: 1;
+        display: flex;
+        align-items: center;
+        height: var(--nav-height);
+    }
+
+    .sd-main-menu__title {
+        font-size: var(--text-size-md);
+        font-weight: 300;
+        color: var(--color-text-subdued);
+        padding-inline-start: var(--space-3);
+    }
+
+    .sd-main-menu__content {
+        grid-row: 2/3;
+        overflow-y: auto;
+    }
+
+    // An inset card rather than a full-bleed band, so it reads as a distinct block.
+    .sd-main-menu__footer {
+        grid-row: 3/4;
+        z-index: 2;
+        box-shadow: var(--shadow-z2);
+        text-align: center;
+        margin-inline: var(--space-1-5);
+        margin-block-end: var(--space-1-5);
+        background-color: var(--color-surface-muted);
+        border-radius: var(--radius-lg);
+        overflow: hidden;
+
+        .sd-main-menu__footer-logo {
+            // block, so the box applies whichever element the consumer renders it as
+            display: block;
+            background: url(../img/SD-logo.svg) no-repeat center;
+            background-size: contain;
+            width: 130px;
+            height: 42px;
+            margin: var(--space-1-5) auto var(--space-2);
+        }
+
+        .sd-main-menu__footer-info {
+            display: block;
+            color: var(--color-text-subdued);
+            font-size: var(--text-size-2xs);
+            font-weight: 300;
+            letter-spacing: 0.05em;
+            padding: var(--space-1) 0;
+            text-align: center;
+        }
+
+        .sd-main-menu__footer-about {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--color-text-muted);
+            font-size: var(--text-size-xs);
+            font-weight: 400;
+            padding: 0 var(--space-2);
+            height: var(--space-4);
+            letter-spacing: 0.05em;
+
+            a {
+                color: var(--color-text-muted);
+                cursor: pointer;
+            }
+        }
+
+        .sd-main-menu__footer-content {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            font-size: var(--text-size-xs);
+            padding: var(--space-1) 0;
+            height: var(--space-4);
+        }
+    }
+
+    .sd-left-nav {
+        width: 100%;
+    }
+}
+
+// Slide-in panel on the trailing edge. Placement is scoped to the shell above; everything the
+// panel looks like lives here, so it survives being rendered deeper than a direct child.
+.sd-assistant-panel {
+    background-color: var(--color-surface-base);
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-rows: 1fr;
+
+    .sd-assistant-panel__inner {
+        display: grid;
+        background-color: var(--color-surface-base);
+        grid-template-columns: 1fr;
+        grid-template-rows: 1fr;
+        width: 0;
+        overflow: hidden;
+        transition: opacity ease-in-out 0.2s, width ease-in-out 0.1s;
+        opacity: 0;
+        border-radius: var(--radius-xl);
+    }
+
+    &.sd-assistant-panel--open {
+        .sd-assistant-panel__inner {
+            width: var(--assistant-panel-width);
+            opacity: 1;
+            margin: var(--space-0-5);
+            border: 1px solid var(--color-line-light);
+        }
     }
 }
 
@@ -1103,8 +1133,8 @@ $planningEditor-width: 53rem;
     inset-block-start: 0;
     inset-block-end: 0;
     width: 0;
-    background: var(--sd-colour-panel-bg--100);
-    color: var(--color-text);
+    background: var(--color-surface-muted);
+    color: var(--color-text-default);
     overflow: hidden;
     transition: all 0.1s ease-out;
 

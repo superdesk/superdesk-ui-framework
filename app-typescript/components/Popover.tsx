@@ -1,6 +1,7 @@
 import {PopperOptions} from 'popper.js';
 import * as React from 'react';
 import {Positioner} from './_Positioner';
+import {IconV2} from './IconV2';
 
 interface IProps {
     title: string;
@@ -37,7 +38,7 @@ export class Popover extends React.Component<IProps> {
                                 }
                             }}
                         >
-                            <i className="icon-close-small" />
+                            <IconV2 name="x" />
                         </button>
                     )}
                 </div>

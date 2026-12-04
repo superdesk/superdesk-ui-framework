@@ -1,18 +1,12 @@
 @use "sass:color";
+@use "../icon-mask";
 @use "../mixins";
 @use "../variables/colors";
-@use "../variables/dimensions";
 @use "../variables/typography";
 
 // DROPDOWN MENUS : Basic : dropdowns/basic-dropdowns.scss
 
-$dropdownBackground:            var(--color-dropdown-menu-Bg);
-$dropdownLinkColor:             var(--color-dropdown-menu-text);
-$dropdownLinkColorHover:        colors.$sd-text;
-$dropdownLinkBackgroundHover:   colors.$sd-hover;
-
-$dropdownMenuBorderRadius:      dimensions.$border-radius__base--small;
-$focus-box-shadow:              0 0 0 3px colors.$sd-colour--focus-shadow;
+$focus-box-shadow:              0 0 0 3px var(--color-shadow-focus);
 
 // Use the .menu class on any <li> element within the topbar or ul.tabs and you'll get some superfancy dropdowns
 .dropdown {
@@ -24,7 +18,7 @@ $focus-box-shadow:              0 0 0 3px colors.$sd-colour--focus-shadow;
     vertical-align: top;
 
     a {
-        color: $dropdownLinkColor;
+        color: var(--color-text-default);
     }
 
     a:hover {
@@ -62,19 +56,22 @@ $focus-box-shadow:              0 0 0 3px colors.$sd-colour--focus-shadow;
 .dropdown__toggle:active,
 .dropdown.open .dropdown__toggle {
     outline: 0;
-    color: colors.$sd-colour-interactive;
+    color: var(--color-interactive-default);
 }
 
 .dropdown.open .dropdown .dropdown__toggle {
     color: colors.$grayDark;
 }
 
-.dropdown__more-actions .dropdown__toggle > i {
+.dropdown__more-actions .dropdown__toggle > i,
+.dropdown__more-actions .dropdown__toggle > .sd-icon-v2 {
     opacity: 0.3;
 }
 
 .dropdown__more-actions .dropdown__toggle:hover > i,
-.dropdown__more-actions.open .dropdown__toggle > i {
+.dropdown__more-actions .dropdown__toggle:hover > .sd-icon-v2,
+.dropdown__more-actions.open .dropdown__toggle > i,
+.dropdown__more-actions.open .dropdown__toggle > .sd-icon-v2 {
     opacity: 1;
 }
 
@@ -82,32 +79,30 @@ $focus-box-shadow:              0 0 0 3px colors.$sd-colour--focus-shadow;
 // Dropdown arrow/caret
 
 .dropdown__caret {
+    @include icon-mask.icon-mask(chevron-down);
     display: inline-block;
-    width: 0;
-    height: 0;
+    flex-shrink: 0;
+    width: var(--dropdown-caret-size);
+    height: var(--dropdown-caret-size);
     vertical-align: middle;
-    margin-block-start: -2px;
-    margin-inline-start: 6px;
-    border-inline-start:  4px solid transparent;
-    border-inline-end: 4px solid transparent;
-    border-block-start:   4px solid colors.$sd-text;
-    opacity: .3;
-    content: "";
+    margin-inline-start: var(--space-0-5);
+    color: var(--dropdown-caret-color-default);
+    opacity: var(--dropdown-caret-opacity-default);
     transition: all 0.1s ease-in;
 
     &.dropdown__caret--white, 
     &.white {
-        border-top-color: colors.$white;
+        color: var(--color-text-ondark);
     }
 }
 
 .dropdown:hover .dropdown__caret,
 .dropdown.open .dropdown__caret {
-    opacity: 1;
+    opacity: var(--dropdown-caret-opacity-hover);
 }
 
 .dropdown.open .dropdown__caret {
-    border-top-color: colors.$sd-colour-interactive;
+    color: var(--dropdown-caret-color-open);
 }
 
 // The dropdown menu
@@ -116,15 +111,16 @@ $focus-box-shadow:              0 0 0 3px colors.$sd-colour--focus-shadow;
     position: absolute;
     inset-block-start: 100%;
     inset-inline-start: 0;
-    z-index: dimensions.$zindexDropdown;
+    z-index: var(--z-index-dropdown);
     display: none; // none by default, but block on "open" of the menu
-    min-width: 200px;
-    padding: 1rem 0;
+    min-width: var(--menu-min-width);
+    padding-block: var(--menu-padding-block);
+    padding-inline: 0;
     margin: 0; // override default ul
     list-style: none;
-    background-color: $dropdownBackground;
-    box-shadow: dimensions.$shadow__dropdown--default;
-    border-radius: $dropdownMenuBorderRadius;
+    background-color: var(--menu-color-bg);
+    box-shadow: var(--menu-shadow);
+    border-radius: var(--menu-radius);
     text-align: start;
 
     .dropdown {
@@ -134,69 +130,75 @@ $focus-box-shadow:              0 0 0 3px colors.$sd-colour--focus-shadow;
     // Links within the dropdown menu
     li, .dropdown__menu-item {
         a:not(.btn), button:not(.btn):not(.dropdown__menu-close):not(.toggle-button) {
-            display: block;
+            display: flex;
+            align-items: center;
+            gap: var(--menu-item-gap);
             font-weight: normal;
-            line-height: typography.$baseLineHeight;
+            line-height: var(--l-height-sm);
             white-space: nowrap;
             width: 100%;
-            min-width: 200px;
+            min-width: var(--menu-min-width);
             position: relative;
-            color: $dropdownLinkColor;
-            background-color: colors.$sd-colour-background__menu-item;
-            padding: .6rem 1.6rem;
-            margin-block-end: .2rem;
-            font-size: 1.3rem;
+            color: var(--menu-item-color-text-default);
+            background-color: var(--menu-item-color-bg-default);
+            padding-block: var(--menu-item-padding-block);
+            padding-inline: var(--menu-item-padding-inline);
+            margin-block-end: var(--menu-item-margin-block-end);
+            font-size: var(--menu-item-font-size);
             text-decoration: none;
             text-align: start;
-            transition: dimensions.$sd-transition__menu-item;
+            transition: var(--menu-item-transition);
 
-            > i[class^="icon-"], i[class*=" icon-"], i[class^="filetype-icon-"] {
-                margin-inline-end: 1rem;
-                margin-block-start: -0.3rem;
+            > i[class^="icon-"], i[class*=" icon-"], i[class^="filetype-icon-"],
+            .sd-icon-v2 {
+                flex-shrink: 0;
                 min-width: 1.9rem;
                 vertical-align: middle;
                 color: var(--color-text-muted);
             }
 
-            > i[class^="icon-"] {
-                margin-inline-end: 1rem;
-                margin-block-start: -0.3rem;
+            > i[class^="icon-"],
+            .sd-icon-v2 {
                 min-width: 1.9rem;
                 vertical-align: middle;
-                color: var(--color-icon-default);
+                color: var(--color-text-muted);
             }
 
             &.disabled, &[disabled] {
-                opacity: .5;
+                color: var(--menu-item-color-text-disabled);
+
+                > i[class^="icon-"], i[class*=" icon-"], i[class^="filetype-icon-"] {
+                    color: var(--menu-item-color-text-disabled);
+                }
             }
         }
 
         a:not(.btn), button:not(.btn):not(.dropdown__menu-close):not(.toggle-button) {
             &:hover {
-                background-color: colors.$sd-colour-background__menu-item--hover;
+                background-color: var(--menu-item-color-bg-hover);
                 text-decoration: none;
                 cursor: pointer;
             }
 
             &:focus {
-                background-color: colors.$sd-colour-background__menu-item;
-                box-shadow: var(--sd-shadow__menu-item--focus-inner);
+                background-color: var(--menu-item-color-bg-focus);
+                box-shadow: var(--menu-item-shadow-focus);
                 text-decoration: none;
                 outline: none;
             }
 
             &:active {
-                background-color: colors.$sd-colour-background__menu-item--active;
+                background-color: var(--menu-item-color-bg-active);
             }
 
             &.disabled:hover, &[disabled]:hover {
-                background-color: none;
+                background-color: var(--menu-item-color-bg-disabled);
                 cursor: default;
             }
         }
 
         .preferred-desk {
-            background-color: var(--sd-colour-interactive--lighten-30) !important;
+            background-color: var(--color-interactive-surface-selected) !important;
         }
     }
 
@@ -205,34 +207,34 @@ $focus-box-shadow:              0 0 0 3px colors.$sd-colour--focus-shadow;
             padding: .5rem .7rem;
 
             &:hover {
-                background: $dropdownLinkBackgroundHover;
+                background: var(--menu-item-color-bg-hover);
                 cursor: pointer;
             }
         }
     }
 
     .dropdown-filter, .dropdown__filter {
-        height: dimensions.$sd-base-increment * 4;
-        border: 1px solid var(--sd-colour-line--light);
-        border-radius: var(--b-radius--small);
+        height: var(--form-element-height-default);
+        border: 1px solid var(--color-line-light);
+        border-radius: var(--radius-sm);
         padding-inline-end: 5px;
         padding-inline-start: 5px;
         transition: all 0.2s ease;
-        color: var(--color-text);
-        background-color: var(--sd-colour-bg__searchbar);
+        color: var(--color-text-default);
+        background-color: var(--color-surface-floating-default);
 
         &:hover {
-            border: 1px solid var(--sd-colour-line--strong);
+            border: 1px solid var(--color-line-strong);
         }
 
         &:focus {
-            border: 1px solid var(--sd-colour-interactive--alpha-70);
-            box-shadow: inset 0 0 0 3px var(--sd-colour-interactive--alpha-20);
+            border: 1px solid var(--color-interactive-translucent-strong);
+            box-shadow: inset 0 0 0 3px var(--color-interactive-translucent-subtle);
         }
 
         &[disabled] {
-            border-color: var(--sd-colour-line--x-light);
-            background-color: var(--sd-colour-bg__searchbar);
+            border-color: var(--color-line-x-light);
+            background-color: var(--color-surface-floating-default);
         }
     }
 }
@@ -259,7 +261,7 @@ $focus-box-shadow:              0 0 0 3px colors.$sd-colour--focus-shadow;
         overflow-x: hidden;
         flex: 0 1;
         padding: 0.6rem 0;
-        max-height: 320px;
+        max-height: var(--menu-max-height);
     }
 
     .dropdown__menu-body:first-child {
@@ -283,9 +285,10 @@ $focus-box-shadow:              0 0 0 3px colors.$sd-colour--focus-shadow;
 // Dividers (basically an hr) within the dropdown
 .dropdown__menu-divider {
     height: 1px;
-    margin: 0.8rem 0;
+    margin-block: var(--menu-separator-margin-block);
+    margin-inline: 0;
     overflow: hidden;
-    background-color: var(--color-border-line--light);
+    background-color: var(--menu-separator-color);
 }
 
 // Button variation for menu items with active state (.dropdown__menu-item--active); 
@@ -293,17 +296,18 @@ $focus-box-shadow:              0 0 0 3px colors.$sd-colour--focus-shadow;
 .dropdown__menu {
     .dropdown__menu-item--active {
         button, button:hover {
-            background-color: var(--sd-colour-interactive--lighten-10) !important;
-            color: white !important;
+            background-color: var(--menu-item-color-bg-selected) !important;
+            color: var(--menu-item-color-text-selected) !important;
 
             [class^="icon-"], [class*=" icon-"],
-            [class^="filetype-icon-"], [class*=" filetype-icon-"] {
-                color: white !important;
+            [class^="filetype-icon-"], [class*=" filetype-icon-"],
+            .sd-icon-v2 {
+                color: var(--menu-item-color-text-selected) !important;
             }
         }
 
         button:hover {
-            background-color: colors.$sd-colour-interactive !important;
+            background-color: var(--menu-item-color-bg-selected-hover) !important;
         }
     }
 
@@ -315,10 +319,11 @@ $focus-box-shadow:              0 0 0 3px colors.$sd-colour--focus-shadow;
         font-weight: 400;
         line-height: 1.8rem;
         position: relative;
-        color: #747474;
-        padding: .6rem 1.6rem;
-        margin-block-end: .2rem;
-        font-size: 1.3rem;
+        color: var(--menu-item-color-text-disabled);
+        padding-block: var(--menu-item-padding-block);
+        padding-inline: var(--menu-item-padding-inline);
+        margin-block-end: var(--menu-item-margin-block-end);
+        font-size: var(--menu-item-font-size);
         text-align: start;
     }
 
@@ -363,14 +368,14 @@ $focus-box-shadow:              0 0 0 3px colors.$sd-colour--focus-shadow;
     }
 }
 .dropdown__menu-header {
-    border-block-end: 1px solid var(--color-border-line--light);
+    border-block-end: 1px solid var(--color-line-x-light);
     margin-block-end: 0.6rem;
 }
 
 .dropdown__menu-footer {
     padding: 1rem;
     margin-block-start: 0.6rem;
-    border-block-start: 1px solid var(--color-border-line--light);
+    border-block-start: 1px solid var(--color-line-x-light);
 }
 
 .dropdown__menu-footer--align-right {
@@ -416,7 +421,7 @@ $focus-box-shadow:              0 0 0 3px colors.$sd-colour--focus-shadow;
 .dropdown__menu {
     .menu-item--active {
         button, button:hover {
-            background-color: var(--sd-colour-interactive--lighten-10);
+            background-color: var(--color-interactive-highlight);
             color: white;
 
             [class^="icon-"], [class*=" icon-"],
@@ -426,7 +431,7 @@ $focus-box-shadow:              0 0 0 3px colors.$sd-colour--focus-shadow;
         }
 
         button:hover {
-            background-color: colors.$sd-colour-interactive;
+            background-color: var(--color-interactive-default);
         }
     }
 }
@@ -466,9 +471,7 @@ $focus-box-shadow:              0 0 0 3px colors.$sd-colour--focus-shadow;
     // Reverse the caret
     .dropdown__caret {
         @include mixins.transition(all, 0.2s, eas-in);
-        border-block-start: 0;
-        border-block-end: 4px solid colors.$black;
-        content: "\2191";
+        transform: rotate(180deg);
     }
 
     // Different positioning for bottom up menu
@@ -480,7 +483,7 @@ $focus-box-shadow:              0 0 0 3px colors.$sd-colour--focus-shadow;
 
     &.open {
         .dropdown__caret {
-            border-bottom-color: colors.$sd-colour-interactive !important;
+            color: var(--dropdown-caret-color-open) !important;
         }
     }
 }
@@ -603,7 +606,7 @@ $focus-box-shadow:              0 0 0 3px colors.$sd-colour--focus-shadow;
     .dropdown__menu {
         min-width: 0;
         padding: 5px;
-        border-radius: $dropdownMenuBorderRadius;
+        border-radius: var(--menu-radius);
         border:0;
         z-index: 1;
         margin-block-start: -1px;
@@ -648,12 +651,12 @@ $focus-box-shadow:              0 0 0 3px colors.$sd-colour--focus-shadow;
         background: transparent;
         height: var(--form-element-height-default);
         padding: 0.7rem 1.5rem;
-        border-radius: dimensions.$border-radius__base--small;
-        color: var(--color-text);
+        border-radius: var(--radius-sm);
+        color: var(--color-text-default);
         transition: all 0.3s cubic-bezier(0.55, 0, 0.55, 0.2);
 
         .dropdown__caret {
-            border-top-color: var(--color-text);
+            color: var(--dropdown-caret-color-default);
             margin-inline-start: 1rem;
         }
     }
@@ -663,41 +666,41 @@ $focus-box-shadow:              0 0 0 3px colors.$sd-colour--focus-shadow;
     }
 
     .dropdown__toggle--hollow {
-        border: 1px solid var(--sd-colour-line--medium);
+        border: 1px solid var(--color-line-medium);
         background: none;
 
         &:hover {
-            border: 1px solid var(--sd-colour-line--strong);
+            border: 1px solid var(--color-line-strong);
         }
     }
 
     .dropdown__toggle--line {
-        border-radius: dimensions.$border-radius__base--x-small dimensions.$border-radius__base--x-small 0 0;
-        background-color: var(--color-input-bg);
-        border-block-end: 1px solid var(--color-input-border);
+        border-radius: var(--input-radius);
+        background-color: var(--input-color-bg-default);
+        border: var(--input-border-width) solid var(--input-color-border-default);
 
         &:hover {
-            border-color: var(--color-input-border-hover);
-            background-color: var(--color-input-bg--hover);
+            border-color: var(--input-color-border-hover);
+            background-color: var(--input-color-bg-hover);
         }
 
         &:focus {
-            box-shadow: 0 1px 0 0 var(--sd-colour-interactive);
-            border-color: var(--sd-colour-interactive);
-            background-color: var(--sd-colour-interactive--alpha-20);
+            box-shadow: var(--input-shadow-focus);
+            border-color: var(--input-color-border-focus);
+            background-color: var(--input-color-bg-focus);
         }
     }
 
     &.open {
         .dropdown__toggle--hollow {
-            border: 1px solid var(--sd-colour-interactive);
-            background-color: var(--sd-colour-interactive--alpha-20);
+            border: 1px solid var(--color-interactive-default);
+            background-color: var(--color-interactive-translucent-subtle);
         }
 
         .dropdown__toggle--line {
-            box-shadow: 0 1px 0 0 var(--sd-colour-interactive);
-            border-color: var(--sd-colour-interactive);
-            background-color: var(--sd-colour-interactive--alpha-20);
+            box-shadow: 0 1px 0 0 var(--color-interactive-default);
+            border-color: var(--color-interactive-default);
+            background-color: var(--color-interactive-translucent-subtle);
         }
     }
 }
@@ -710,7 +713,6 @@ $focus-box-shadow:              0 0 0 3px colors.$sd-colour--focus-shadow;
     .dropdown__toggle {
         .dropdown__caret {
             float: inline-end;
-            margin-block-start: 6px;
         }
     }
 }
@@ -751,16 +753,6 @@ $focus-box-shadow:              0 0 0 3px colors.$sd-colour--focus-shadow;
 
     li .msg {
         padding: 0 20px;
-    }
-}
-
-.dark-ui {
-    .dropdown__caret {
-        border-top-color: colors.$white;
-    }
-    
-    .dropdown.open .dropdown__caret {
-        border-top-color: colors.$sd-colour-interactive;
     }
 }
 

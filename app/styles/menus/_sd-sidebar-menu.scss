@@ -1,50 +1,50 @@
-@use "sass:math";
 @use "../variables/colors";
 @use "../variables/dimensions";
-
-$sd-sidebarMenu-background: var(--sd-colour-sidebar-menu--00);
-$sd-sidebarMenu-secondLevel-background: var(--sd-colour-sidebar-menu--10);
-$sd-sideTabMenu-background: var(--sd-colour-sidebar-menu--20);
 
 .sd-sidebar-menu {
 	position: absolute;
 	inset-block-end: 0;
-	width: dimensions.$sd-sidebarMenu-width;
-	inset-block-start: dimensions.$nav-height;
-	background-color: $sd-sidebarMenu-background;
-	z-index: dimensions.$zindexFixedNavbar - 1;
+	width: var(--sidebar-menu-width);
+	inset-block-start: var(--nav-height);
+	background-color: var(--sidebar-menu-color-bg-1);
+	z-index: calc(var(--z-index-fixed-navbar) - 1);
 	transition: all .3s ease;
 }
 
 .sd-sidebar-menu--left {
 	inset-inline-start: 0;
-	box-shadow: 2px 0 5px 0 rgba(0, 0, 0, .25);
+	box-shadow: var(--sidebar-menu-shadow-left);
 
 	&.main-menu__open {
-		inset-inline-start: dimensions.$sd-main-menu-width;
+		inset-inline-start: var(--main-menu-width);
 		//inset-inline-end: 0; This doesn't seam to have any function; To be tested;
 	}
 }
 
 .sd-sidebar-menu--second-level {
-	background-color: $sd-sidebarMenu-secondLevel-background;
-	z-index: dimensions.$zindexFixedNavbar - 2;
+	background-color: var(--sidebar-menu-color-bg-2);
+	z-index: calc(var(--z-index-fixed-navbar) - 2);
 }
 
 .sd-sidebar-menu__spacer {
-	width: math.div(dimensions.$sd-sidebarMenu-width, 2);
-	margin: 1.8rem auto;
-	border-block-start: 1px dotted var(--sd-colour-line--medium);
+	width: calc(var(--sidebar-menu-width) / 2);
+	margin: var(--space-2) auto;
+	border-block-start: 1px dotted var(--color-line-medium);
 	border-block-end: 0;
 }
 
 .sd-sidebar-menu__btn {
+	--item-size: 3.6rem;
+	// keep in sync with the IconV2 size the item renders at
+	--item-icon-size: var(--space-3);
+	--item-icon-inset: calc((var(--item-size) - var(--item-icon-size)) / 2);
+	color: var(--color-text-default);
 	display: block;
 	margin: 0.6rem auto;
-	border-radius: dimensions.$border-radius__base--full;
-	height: 3.6rem;
-	width: 3.6rem;
-	opacity: .7;
+	border-radius: var(--radius-full);
+	height: var(--item-size);
+	width: var(--item-size);
+	opacity: .8;
 	overflow: hidden;
 	transition: opacity 0.2s, background-color 0.2s;
 	position: relative;
@@ -52,22 +52,23 @@ $sd-sideTabMenu-background: var(--sd-colour-sidebar-menu--20);
 
 	&:hover {
 		opacity: 1;
-		background-color: var(--sd-colour-sidebar-menu--10);
+		background-color: var(--sidebar-menu-color-bg-2);
 	}
 
 	&:active {
-		background-color: var(--sd-colour-interactive--active);
+		background-color: var(--color-interactive-default);
 		opacity: 1;
 	}
 }
 
 .sd-sidebar-menu__btn--active,
 .sd-sidebar-menu__btn--active:hover {
-	background-color: var(--sd-colour-interactive--active);
+	background-color: var(--color-interactive-default);
 	opacity: 1;
 
-	.sd-sidebar-menu__main-icon {
-		color: colors.$white;
+	.sd-sidebar-menu__main-icon,
+	.sd-sidebar-menu__helper-icon {
+		color: var(--color-text-ondark);
 
 		[class^="big-icon--"],
 		[class*=" big-icon--"],
@@ -80,16 +81,19 @@ $sd-sideTabMenu-background: var(--sd-colour-sidebar-menu--20);
 
 .sd-sidebar-menu__main-icon {
 	position: absolute;
-	inset-block-start: 0.5rem;
-	inset-inline-start: 0.5rem;
-	transition: left 0.2s ease-out;
+	// the svg is inline by default, which would let it sit on the text baseline
+	display: flex;
+	inset-block-start: var(--item-icon-inset);
+	inset-inline-start: var(--item-icon-inset);
+	transition: inset-inline-start 0.2s ease-out;
 }
 
+// parked outside the button, slid in on hover
 .sd-sidebar-menu__helper-icon {
 	position: absolute;
-	inset-block-start: 0.5rem;
-	inset-inline-start: 3rem;
-	transition: left 0.2s ease-out, transform 0.2s;
+	inset-block-start: var(--item-icon-inset);
+	inset-inline-start: var(--item-size);
+	transition: inset-inline-start 0.2s ease-out, transform 0.2s;
 }
 
 .authoring-active__item {
@@ -97,16 +101,16 @@ $sd-sideTabMenu-background: var(--sd-colour-sidebar-menu--20);
 
 		.sd-sidebar-menu__main-icon,
 		.sd-sidebar-menu__helper-icon {
-			color: #fff;
+			color: var(--color-text-ondark);
 		}
 
 		&:hover {
 			.sd-sidebar-menu__main-icon {
-				inset-inline-start: -3rem;
+				inset-inline-start: calc(var(--item-size) * -1);
 			}
 
 			.sd-sidebar-menu__helper-icon {
-				inset-inline-start: 0.5rem;
+				inset-inline-start: var(--item-icon-inset);
 			}
 		}
 	}
@@ -115,16 +119,16 @@ $sd-sideTabMenu-background: var(--sd-colour-sidebar-menu--20);
 		.sd-sidebar-menu__btn--active {
 			.sd-sidebar-menu__helper-icon {
 				transform: rotate(180deg);
-				inset-inline-start: -3rem;
+				inset-inline-start: calc(var(--item-size) * -1);
 			}
 
 			&:hover {
 				.sd-sidebar-menu__main-icon {
-					inset-inline-start: 4rem;
+					inset-inline-start: var(--item-size);
 				}
 
 				.sd-sidebar-menu__helper-icon {
-					inset-inline-start: 0.5rem;
+					inset-inline-start: var(--item-icon-inset);
 				}
 			}
 		}
@@ -135,24 +139,22 @@ $sd-sideTabMenu-background: var(--sd-colour-sidebar-menu--20);
 	position: absolute;
 	inset-block-end: 0;
 	inset-block-start: 0;
-	width: dimensions.$sd-sidebarMenu-width;
-	background-color: $sd-sideTabMenu-background;
+	width: var(--sidebar-menu-width);
+	background-color: var(--sidebar-menu-color-bg-3);
 	z-index: 16;
 	transition: all .3s ease;
 	overflow-y: auto;
 
 	.badge {
 		position: absolute;
-		inset-block-start: 3px;
-		inset-inline-end: 3px;
+		inset-block-start: var(--space-0-5);
+		inset-inline-end: var(--space-0-5);
 		z-index: 1;
 	}
 }
 
 .sd-sidetab-menu--right {
 	inset-inline-end: 0;
-	box-shadow: inset 4px 0 5px -3px rgba(0, 0, 0, 0.25);
-
 }
 
 .sd-sidetab-menu--static {
@@ -160,131 +162,124 @@ $sd-sideTabMenu-background: var(--sd-colour-sidebar-menu--20);
 }
 
 .sd-sidetab-menu__btn {
-	display: flex;
-	align-items: center;
-	justify-content: center;
+	// keep in sync with the IconV2 size the item renders at
+	--item-icon-size: var(--space-3);
+	--item-icon-collapsed-scale: 0.4;
+	color: var(--color-text-muted);
+	// the two icons share one grid cell so they can cross-fade in place; this centres them
+	// whatever size they render at, and needs no direction-specific offsets
+	display: grid;
+	grid-template-areas: "icon";
+	place-items: center;
 	position: relative;
 	width: 100%;
-	height: dimensions.$sd-sidebarMenu-width;
+	height: var(--sidebar-menu-width);
 	text-align: center;
 	padding: 0;
 	margin: 0;
-	box-shadow: 0 1px 0 var(--sd-colour-line--x-light);
-	border-width: 0 0 1px 0;
 	background: none;
 
 	&:hover {
-		background: hsla(0, 0%, 0%, 0.1);
+		background: var(--color-surface-muted-translucent);
 		cursor: pointer;
 	}
 }
 
+// The icon may arrive wrapped in a consumer's icon element. The cell goes on the direct child for a
+// wrapper that has a box, and on the icon's own class for one that is `display: contents`.
+.sd-sidetab-menu__btn > *,
 .sd-sidetab-menu__helper-icon,
 .sd-sidetab-menu__main-icon {
-	color: colors.$sd-text-light;
-	position: absolute;
-	inset-block-start: 1rem;
-	inset-inline-start: 1rem;
-	display: flex;
-	align-items: center;
-	justify-content: center;
+	grid-area: icon;
+}
+
+.sd-sidetab-menu__helper-icon,
+.sd-sidetab-menu__main-icon {
+	color: inherit;
+	transition: opacity 0.2s, transform 0.2s;
 
 	i {
-		color: colors.$sd-text-light;
+		color: inherit;
 	}
 }
 
+// a wrapper element, unlike the helper icon, which carries its class on the icon itself
+.sd-sidetab-menu__main-icon {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+// parked shrunk and invisible, swapped in for the widget icon when an open tab is hovered
 .sd-sidetab-menu__helper-icon,
 i.sd-sidetab-menu__helper-icon {
 	opacity: 0;
+	transform: scale(var(--item-icon-collapsed-scale));
 	margin: 0;
-	inset-block-start: 1.2rem;
-	inset-inline-start: 1.2rem;
-	width: 2.4rem;
-	height: 2.4rem;
-	font-size: 2.4rem;
-	line-height: 2.4rem;
 	z-index: 2;
-	transition: all 0.4s 0s, transform 0.3s 0s;
 }
 
-.sd-sidetab-menu__main-icon,
-.sd-sidetab-menu__main-icon i {
-	opacity: 1;
-	transition: all 0.2s, transform 0.2s;
+// the sprite carries its own width and height; the icon font sizes itself off font-size
+i.sd-sidetab-menu__helper-icon {
+	width: var(--item-icon-size);
+	height: var(--item-icon-size);
+	font-size: var(--item-icon-size);
+	line-height: var(--item-icon-size);
 }
 
 .sd-sidetab-menu__info-label {
 	position: absolute;
-	inset-block-start: 0.3rem;
-	inset-inline-end: 0.3rem;
+	inset-block-start: var(--space-0-5);
+	inset-inline-end: var(--space-0-5);
 	text-shadow: none;
 	z-index: 3;
 	margin: 0;
 }
 
-.active {
-	.sd-sidetab-menu__btn {
-		background: hsla(0, 0%, 0%, 0.2);
-	}
-
-	.sd-sidetab-menu__btn:hover {
-		.sd-sidetab-menu__helper-icon {
-			opacity: 1;
-			transform: rotate(180deg);
-			transition: all 0.3s 0.2s, transform 0.2s 0.2s;
-		}
-
-		.sd-sidetab-menu__main-icon {
-			opacity: 0;
-			height: 0.8rem;
-			width: 0.8rem;
-			inset-inline-start: 2.0rem;
-			font-size: 8px;
-
-			i {
-				opacity: 0;
-				height: 0.8rem;
-				width: 0.8rem;
-				inset-inline-start: 2.0rem;
-				font-size: 8px;
-			}
-		}
-	}
-}
-
-.sd-sidetab-menu__btn--active {
-	background: hsla(0, 0%, 100%, 0.24);
+// The angular sidetab marks the open tab with `.active` on the list item, the react one with a
+// modifier on the button; they are the same state and have to look the same. Listing `:hover` too
+// keeps the open tab's own background, which the idle hover wash would otherwise be specific
+// enough to replace. An opaque surface rather than a translucent brand wash: the tab sits on
+// `--color-surface-deep`, and it has to hold up in both themes.
+.active .sd-sidetab-menu__btn,
+.active .sd-sidetab-menu__btn:hover,
+.sd-sidetab-menu__btn--active,
+.sd-sidetab-menu__btn--active:hover {
+	background: var(--color-surface-muted);
 
 	.sd-sidetab-menu__main-icon,
 	.sd-sidetab-menu__main-icon i {
-		color: var(--sd-colour-interactive--active) !important;
+		// the icon may also carry a per-widget colour utility, which is itself !important
+		color: var(--color-interactive-default) !important;
+	}
+}
+
+// hovering an open tab offers to close it: the widget icon shrinks away, the close icon grows in
+.active .sd-sidetab-menu__btn:hover,
+.sd-sidetab-menu__btn--active:hover {
+	.sd-sidetab-menu__helper-icon {
+		opacity: 1;
+		transform: scale(1);
 	}
 
-	&:hover {
+	.sd-sidetab-menu__main-icon {
+		opacity: 0;
+		transform: scale(var(--item-icon-collapsed-scale));
+	}
+}
 
-		.sd-sidetab-menu__helper-icon,
-		.sd-sidetab-menu__helper-icon i {
-			opacity: 1;
-			transform: rotate(180deg);
-			transition: all 0.3s 0.2s, transform 0.2s 0.2s;
-		}
+// A pinned widget has its own panel, so its tab is inert: dimmed and unclickable even when it is
+// also the open tab, which is the normal state right after pinning. Declared after the active
+// rule, and matching its `!important` on the icon, so the pinned treatment wins for a tab that is
+// both. Pinning exists only in the angular authoring sidebar; `SideBarTabs` has no equivalent.
+.pinned .sd-sidetab-menu__btn {
+	background: var(--color-surface-muted-translucent);
+	pointer-events: none;
 
-		.sd-sidetab-menu__main-icon {
-			opacity: 0;
-			//height:0.8rem;
-			//width:0.8rem;
-			//inset-inline-start: 2.0rem;
-			font-size: 8px;
-
-			i {
-				opacity: 0;
-				height: 0.8rem !important;
-				width: 0.8rem !important;
-				font-size: 8px !important;
-				//inset-inline-start: 2.0rem
-			}
-		}
+	.sd-sidetab-menu__main-icon,
+	.sd-sidetab-menu__main-icon i {
+		// the sprite strokes with `currentColor` and the icon font inherits, so this reaches both
+		color: var(--color-text-subdued) !important;
 	}
 }
 
@@ -294,7 +289,7 @@ i.sd-sidetab-menu__helper-icon {
 .sd-side-menu__btn {
 	display: block;
 	margin: 0.6rem auto;
-	border-radius: dimensions.$border-radius__base--full;
+	border-radius: var(--radius-full);
 	height: 3.6rem;
 	width: 3.6rem;
 	opacity: .7;
@@ -304,18 +299,18 @@ i.sd-sidetab-menu__helper-icon {
 
 	&:hover {
 		opacity: 1;
-		background-color: var(--sd-colour__side-menu--hover);
+		background-color: var(--color-item-bg-hover);
 	}
 
 	&:active {
-		background-color: colors.$sd-colour-interactive;
+		background-color: var(--color-interactive-default);
 		opacity: 1;
 	}
 }
 
 .sd-side-menu__btn--active,
 .sd-side-menu__btn--active:hover {
-	background-color: var(--sd-colour-interactive--active);
+	background-color: var(--color-interactive-default);
 	opacity: 1;
 }
 
@@ -397,8 +392,8 @@ i.sd-sidetab-menu__helper-icon {
 }
 
 .sd-quickbar-menu {
-	width: dimensions.$sd-sidebarMenu-width;
-	background-color: var(--sd-colour-panel-bg--050);
+	width: var(--sidebar-menu-width);
+	background-color: var(--color-surface-muted);
 	z-index: 1;
 	overflow-y: auto;
 	position: relative;
@@ -411,7 +406,7 @@ i.sd-sidetab-menu__helper-icon {
 .sd-quickbar-menu--right {
 	.sd-quickbar__btn--active {
 		border-inline-end-color: transparent;
-		border-inline-start-color: var(--sd-colour-interactive);
+		border-inline-start-color: var(--color-interactive-default);
 	}
 
 }
@@ -420,8 +415,8 @@ i.sd-sidetab-menu__helper-icon {
 
 	.sd-quickbar__btn,
 	.sd-quickbar__btn:hover {
-		background-color: var(--sd-colour-interactive--alpha-10);
-		border-inline-end-color: var(--sd-colour-interactive);
+		background-color: var(--color-interactive-translucent-subtle);
+		border-inline-end-color: var(--color-interactive-default);
 	}
 }
 
@@ -430,8 +425,8 @@ i.sd-sidetab-menu__helper-icon {
 	align-items: center;
 	justify-content: center;
 	position: relative;
-	width: dimensions.$sd-sidebarMenu-width;
-	height: dimensions.$sd-sidebarMenu-width;
+	width: var(--sidebar-menu-width);
+	height: var(--sidebar-menu-width);
 	text-align: center;
 	padding: 0;
 	margin: 0;
@@ -445,7 +440,7 @@ i.sd-sidetab-menu__helper-icon {
 	}
 
 	&:hover {
-		background-color: var(--sd-colour-panel-bg--200);
+		background-color: var(--color-surface-subdued);
 		cursor: pointer;
 
 		i {
@@ -455,11 +450,11 @@ i.sd-sidetab-menu__helper-icon {
 }
 
 .sd-quickbar__btn--active {
-	background-color: var(--sd-colour-interactive--alpha-10);
-	border-inline-end-color: var(--sd-colour-interactive);
+	background-color: var(--color-interactive-translucent-subtle);
+	border-inline-end-color: var(--color-interactive-default);
 
 	i {
 		opacity: 1;
-		color: var(--sd-colour-interactive);
+		color: var(--color-interactive-default);
 	}
 }

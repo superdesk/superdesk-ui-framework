@@ -1,0 +1,35 @@
+.sd-icon-v2 {
+    stroke-width: var(--icon-stroke-width, 1.5);
+
+    // `Icon` forwards its `type` prop as these classes. The icon-font copies are generated per
+    // icon class inside the $sd-icon-font loop in _icon-font.scss, so they never match an svg.
+    // `!important` matches those copies: without it a context rule such as `.icn-btn .sd-icon-v2`
+    // ties on specificity and wins on source order.
+    &.color--default {
+        color: var(--color-text-muted);
+    }
+
+    &.color--primary {
+        color: var(--color-primary-default) !important;
+    }
+
+    &.color--success {
+        color: var(--color-success-default) !important;
+    }
+
+    &.color--warning {
+        color: var(--color-warning-default) !important;
+    }
+
+    &.color--alert {
+        color: var(--color-alert-default) !important;
+    }
+
+    &.color--highlight {
+        color: var(--color-highlight-default) !important;
+    }
+
+    &.color--light {
+        color: var(--color-text-subdued) !important;
+    }
+}

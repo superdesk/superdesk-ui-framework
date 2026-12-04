@@ -15,5 +15,6 @@ yarn-error.log
 package-lock.json
 *storybook.log
 storybook-static
-actionlint
 .claude/worktrees/
+app/img/icons/sprite.svg
+actionlint

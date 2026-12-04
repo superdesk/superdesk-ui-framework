@@ -1,6 +1,7 @@
 @use "../buttons";
 @use "../variables/colors";
 @use "../variables/dimensions";
+@use "../icon-mask";
 
 .p-dialog-mask.p-component-overlay {
     background-color: hsla(214, 13%, 16%, 0.5) !important;
@@ -54,7 +55,7 @@
     align-items: center;
     justify-content: space-between;
     flex-shrink: 0;
-    height: dimensions.$height__modal-header;
+    height: var(--modal-header-height);
 }
 
 .p-dialog-footer {
@@ -62,7 +63,7 @@
     display: flex;
     align-items: center;
     justify-content: flex-end;
-    min-height: dimensions.$height__modal-footer;
+    min-height: var(--modal-footer-height);
 }
 
 .p-dialog .p-dialog-header-icons {
@@ -213,10 +214,10 @@
 
 
 .p-dialog {
-    border-radius: dimensions.$border-radius__base--large;
-    box-shadow: var(--sd-shadow__modal);
+    border-radius: var(--modal-border-radius);
+    box-shadow: var(--modal-shadow);
     border: 0 none;
-    background-color: var(--color-modal-Bg);
+    background-color: var(--modal-color-bg);
 }
 
 .p-dialog .p-dialog-header {
@@ -225,13 +226,13 @@
     position: relative;
     z-index: 1012;
     padding: 0.8rem 0.8rem 0.8rem 1.6rem;
-    border-top-right-radius: dimensions.$border-radius__base--large;
-    border-top-left-radius: dimensions.$border-radius__base--large;
-    box-shadow: 0 1px 0 var(--sd-colour-line--x-light);
+    border-top-right-radius: var(--modal-border-radius);
+    border-top-left-radius: var(--modal-border-radius);
+    box-shadow: 0 1px 0 var(--color-line-x-light);
 }
 
 .p-dialog .p-dialog-header .p-dialog-title {
-    padding-inline-end: var(--space--2);
+    padding-inline-end: var(--space-2);
     font-size: 1.8rem;
     font-weight: 300;
     line-height: 27px;
@@ -243,7 +244,7 @@
     height: 2.4rem;
     border: 0 none;
     background: transparent;
-    border-radius: dimensions.$border-radius__base--full;
+    border-radius: var(--radius-full);
     transition: background-color 0.2s, color 0.2s, box-shadow 0.2s;
     margin-inline-end: 0;
 }
@@ -256,7 +257,7 @@
 .p-dialog .p-dialog-header .p-dialog-header-icon:focus-visible {
     outline: 0 none;
     outline-offset: 0;
-    box-shadow: buttons.$icn-button-focus-box-shadow;
+    box-shadow: var(--button-shadow-focus);
 }
 
 .p-dialog .p-dialog-header .p-dialog-header-icon:last-child {
@@ -276,9 +277,9 @@
     background-color: transparent;
     padding: 0.8rem 1.6rem;
     text-align: end;
-    border-bottom-right-radius: dimensions.$border-radius__base--full;
-    border-bottom-left-radius: dimensions.$border-radius__base--full;
-    box-shadow: 0 -1px 0 var(--sd-colour-line--x-light);
+    border-bottom-right-radius: var(--modal-border-radius);
+    border-bottom-left-radius: var(--modal-border-radius);
+    box-shadow: 0 -1px 0 var(--color-line-x-light);
     position: relative;
     z-index: 2;
 }
@@ -293,21 +294,14 @@
         display: inline-block;
         width: 16px;
         height: 16px;
-        line-height: 16px;
-        font-size: 16px;
-        font-family: 'sd_icons';
-        font-style: normal;
-        font-weight: normal;
-        font-variant: normal;
-        text-transform: none;
-        color: var(--color-icon-default);
-        -webkit-font-smoothing: antialiased;
-        -moz-osx-font-smoothing: grayscale;
+        color: var(--color-text-muted);
         opacity: 0.6;
         transition: color .1s ease-out, opacity .1s ease-out;
 
         &::before {
-            content: "\e647";
+            @include icon-mask.icon-mask(x);
+            display: block;
+            height: 100%;
         }
     }
 
@@ -319,15 +313,15 @@
 
     &:active {
         .p-dialog-header-close-icon {
-            color: colors.$sd-colour-interactive !important;
+            color: var(--color-interactive-default) !important;
             opacity: 1;
         }
     }
 }
 
 .p-dialog-content {
-    padding: var(--dialog-content-padding);
-    background-color: var(--dialog-content-bg);
+    padding: var(--modal-content-padding);
+    background-color: var(--modal-content-color-bg);
     .sd-main-content-grid {
         height: 100% !important;
     }
@@ -335,20 +329,20 @@
 
 // size
 .p-dialog-content--small {
-    width: var(--width__modal--small);
+    width: var(--modal-width-sm);
 }
 
 .p-dialog-content--medium {
-    width: var(--width__modal--medium);
+    width: var(--modal-width-md);
 }
 
 .p-dialog-content--large {
-    width: var(--width__modal--large);
+    width: var(--modal-width-lg);
     min-height: 20rem;
 }
 
 .p-dialog-content--x-large {
-    width: var(--width__modal--x-large);
+    width: var(--modal-width-xl);
     //min-height: 30rem;
     height: calc(100vh - 200px);
 }
@@ -356,44 +350,44 @@
 // padding
 .p-dialog-content--0-padding,
 .p-dialog-content--padding-none  {
-    --dialog-content-padding: 0 !important;
+    --modal-content-padding: 0 !important;
 }
 
 .p-dialog-content--s-padding,
 .p-dialog-content--padding-small {
-    --dialog-content-padding: var(--space--2);
+    --modal-content-padding: var(--space-2);
 }
 
 .p-dialog-content--m-padding,
 .p-dialog-content--padding-medium {
-    --dialog-content-padding: var(--space--3);
+    --modal-content-padding: var(--space-3);
 }
 
 .p-dialog-content--l-padding,
 .p-dialog-content--padding-large, {
-    --dialog-content-padding: var(--space--4);
+    --modal-content-padding: var(--space-4);
 }
 
 .p-dialog-content-bg--default {
-    --dialog-content-bg: var(--color-modal-Bg) !important;
+    --dialog-content-bg: var(--modal-color-bg) !important;
 }
 
 .p-dialog-content-bg--dark {
-    --dialog-content-bg: var(--sd-colour-panel-bg--200) !important;
+    --dialog-content-bg: var(--color-surface-subdued) !important;
 }
 
 .p-dialog-content-bg--medium {
-    --dialog-content-bg: var(--sd-colour-panel-bg--100) !important;
+    --dialog-content-bg: var(--color-surface-muted) !important;
 }
 
 .modal__sticky-header {
     position: sticky;
-    inset-block-start: calc(-1 * var(--dialog-content-padding));
+    inset-block-start: calc(-1 * var(--modal-content-padding));
     background-color: var(--dialog-content-bg);
-    padding-inline: var(--dialog-content-padding);
-    padding-block-start: var(--dialog-content-padding);
-    padding-block-end: var(--space--1);
+    padding-inline: var(--modal-content-padding);
+    padding-block-start: var(--modal-content-padding);
+    padding-block-end: var(--space-1);
     z-index: 2;
-    margin: calc(-1 * var(--dialog-content-padding));
+    margin: calc(-1 * var(--modal-content-padding));
     margin-block-end: 0;
 }

@@ -1,4 +1,4 @@
-<div class="sd-page-grid--test docs-page__full-width-helper" doc-modal ng-init="openHamburger = false, darkUI = false" data-theme="{{darkUI ? 'dark-ui' : 'light-ui'}}">
+<div class="sd-app-shell" doc-modal ng-init="openHamburger = false, darkUI = false" data-theme="{{darkUI ? 'dark-ui' : 'light-ui'}}">
     <div class="sd-main-menu" ng-class="{'sd-main-menu--open': openHamburger}">
         <div class="sd-main-menu__inner">
 
@@ -61,12 +61,10 @@
             <!-- TOOLBAR HEADER -->
             <div class="sd-main-content-grid__header">
                 <div class="subnav">
-                    <div class="subnav__sliding-toolbar" ng-show="select1 || select2 || select3 || select4 || select5 || select6 || select7 || select8 || select9 || select10 || select11 || select12 || select13 || select14 || select15 || select16 || select17 || select18 || select19 || select20 || select21 || select22 || select23 || select24 || select25 || select26 || select27 || select28 || select29 || select30 || select31 || select32 || select33 || select34 || select35 || select36">
-                        <div class="sliding-toolbar__inner">
-                            <button class="btn" ng-click="select1 = false; select2 = false; select3 = false; select4 = false; select5 = false; select6 = false; select7 = false; select8 = false">Cancel</button>
-                            <span class="sliding-toolbar__info-text">1 item selected</span>
-                        </div>
-                        <div class="button-group button-group--right">
+                    <div class="sliding-toolbar" ng-show="select1 || select2 || select3 || select4 || select5 || select6 || select7 || select8 || select9 || select10 || select11 || select12 || select13 || select14 || select15 || select16 || select17 || select18 || select19 || select20 || select21 || select22 || select23 || select24 || select25 || select26 || select27 || select28 || select29 || select30 || select31 || select32 || select33 || select34 || select35 || select36">
+                        <button class="btn" ng-click="select1 = false; select2 = false; select3 = false; select4 = false; select5 = false; select6 = false; select7 = false; select8 = false">Cancel</button>
+                        <span class="sliding-toolbar__info-text">1 item selected</span>
+                        <div class="sliding-toolbar__right">
                             <button class="btn btn--primary">Edit metadata</button>
                             <button class="btn btn--alert"><i class="icon-trash"></i>Delete</button>
                         </div>
@@ -306,12 +304,12 @@
                 </div>
             </div>
             <!-- MAIN CONTENT (Monitoring) -->
-            <div class="sd-main-content-grid__content sd-padding--2">
+            <div class="sd-main-content-grid__content p-2">
                 <div class="sd-list-header" ng-hide="swimlaneView">
                     <span class="sd-list-header__name">Friday September 15, 2017</span>
                 </div>
                 <!-- List item view -->
-                <div class="sd-list-item-group sd-shadow--z2" ng-show="listView" ng-class="{'sd-list-item-group--dark-ui' : darkUI}">
+                <div class="sd-list-item-group shadow--z2" ng-show="listView" ng-class="{'sd-list-item-group--dark-ui' : darkUI}">
                     <!-- list item  1 -->
                     <div class="sd-list-item" ng-class="{'sd-list-item--selected' : select1, 'sd-list-item--activated' : selectThis1}">
                         <div class="sd-list-item__border"></div>
@@ -331,7 +329,7 @@
                         </div>
                         <div class="sd-list-item__column sd-list-item__column--grow sd-list-item__column--no-border" ng-click="leftPreviewOpen = !leftPreviewOpen; selectThis1 = !selectThis1">
                             <div class="sd-list-item__row">
-                                <span class="sd-overflow-ellipsis sd-list-item--element-grow">
+                                <span class="text-ellipsis sd-list-item--element-grow">
                                     <span class="sd-list-item__slugline">This is a slugline</span>
                                     Fusce risus nisl, viverra et, tempor et, pretium in, sapien. Praesent nonummy mi in odio.
                                 </span>
@@ -367,7 +365,7 @@
                         </div>
                         <div class="sd-list-item__column sd-list-item__column--grow sd-list-item__column--no-border">
                             <div class="sd-list-item__row">
-                                <span class="sd-overflow-ellipsis sd-list-item--element-grow">
+                                <span class="text-ellipsis sd-list-item--element-grow">
                                     <span class="sd-list-item__slugline">This is a slugline</span>
                                     In ac dui quis mi consectetuer lacinia. Aenean tellus metus, bibendum sed, posuere ac, mattis non, nunc.
                                 </span>
@@ -400,7 +398,7 @@
                         </div>
                         <div class="sd-list-item__column sd-list-item__column--grow sd-list-item__column--no-border">
                             <div class="sd-list-item__row">
-                                <span class="sd-overflow-ellipsis sd-list-item--element-grow">
+                                <span class="text-ellipsis sd-list-item--element-grow">
                                     <span class="sd-list-item__slugline">This is a slugline</span>
                                     Vestibulum ante ipsum primis in faucibus orci luctus et ultrices posuere cubilia Curae. Aenean tellus metus, bibendum sed...
                                 </span>
@@ -433,7 +431,7 @@
                         </div>
                         <div class="sd-list-item__column sd-list-item__column--grow sd-list-item__column--no-border">
                             <div class="sd-list-item__row">
-                                <span class="sd-overflow-ellipsis sd-list-item--element-grow">
+                                <span class="text-ellipsis sd-list-item--element-grow">
                                     <span class="sd-list-item__slugline">This is a slugline</span>
                                     Sed consequat, leo eget bibendum sodales, augue velit cursus nunc, quis gravida magna mi a libero.
                                 </span>
@@ -466,7 +464,7 @@
                         </div>
                         <div class="sd-list-item__column sd-list-item__column--grow sd-list-item__column--no-border">
                             <div class="sd-list-item__row">
-                                <span class="sd-overflow-ellipsis sd-list-item--element-grow"><span class="sd-list-item__slugline">This is a slugline</span>Pellentesque auctor neque nec urna. Vestibulum turpis sem, aliquet eget lobortis...</span>
+                                <span class="text-ellipsis sd-list-item--element-grow"><span class="sd-list-item__slugline">This is a slugline</span>Pellentesque auctor neque nec urna. Vestibulum turpis sem, aliquet eget lobortis...</span>
                                 <time title="March 22, 2017 11:08 AM">20.11.2017</time>
                             </div>
                         </div>
@@ -495,7 +493,7 @@
                         </div>
                         <div class="sd-list-item__column sd-list-item__column--grow sd-list-item__column--no-border">
                             <div class="sd-list-item__row">
-                                <span class="sd-overflow-ellipsis sd-list-item--element-grow"><span class="sd-list-item__slugline">This is a slugline</span>Vestibulum turpis sem, aliquet eget lobortis...</span>
+                                <span class="text-ellipsis sd-list-item--element-grow"><span class="sd-list-item__slugline">This is a slugline</span>Vestibulum turpis sem, aliquet eget lobortis...</span>
                                 <time title="March 22, 2017 11:08 AM">20.11.2017</time>
                             </div>
                         </div>
@@ -524,7 +522,7 @@
                         </div>
                         <div class="sd-list-item__column sd-list-item__column--grow sd-list-item__column--no-border">
                             <div class="sd-list-item__row">
-                                <span class="sd-overflow-ellipsis sd-list-item--element-grow"><span class="sd-list-item__slugline">This is a slugline</span>Vivamus in erat ut urna cursus vestibulum. Sed consequat, leo eget bibendum sodales...</span>
+                                <span class="text-ellipsis sd-list-item--element-grow"><span class="sd-list-item__slugline">This is a slugline</span>Vivamus in erat ut urna cursus vestibulum. Sed consequat, leo eget bibendum sodales...</span>
                                 <time title="March 22, 2017 11:08 AM">20.11.2017</time>
                             </div>
                         </div>
@@ -553,7 +551,7 @@
                         </div>
                         <div class="sd-list-item__column sd-list-item__column--grow sd-list-item__column--no-border">
                             <div class="sd-list-item__row">
-                                <span class="sd-overflow-ellipsis sd-list-item--element-grow"><span class="sd-list-item__slugline">This is a slugline</span>Mauris sollicitudin fermentum libero, vestibulum et, tempor auctor, justo...</span>
+                                <span class="text-ellipsis sd-list-item--element-grow"><span class="sd-list-item__slugline">This is a slugline</span>Mauris sollicitudin fermentum libero, vestibulum et, tempor auctor, justo...</span>
                                 <time title="March 22, 2017 11:08 AM">20.11.2017</time>
                             </div>
                         </div>
@@ -568,7 +566,7 @@
             <!-- PREVIEW PANEL -->
             <div class="sd-main-content-grid__preview"  ng-class="{'open-preview': leftPreviewOpen}">
                 <div class="side-panel__container">
-                    <div class="side-panel side-panel--bg-00 side-panel--shadow-right">
+                    <div class="side-panel side-panel--shadow-right">
                         <div class="side-panel__header">
                             <div class="side-panel__tools">
                                 <!-- <a class="icn-btn" sd-tooltip="Edit details" flow="top" ng-click="editorOpen = true; leftPreviewOpen = false"><i class="icon-pencil"></i></a> -->
@@ -632,7 +630,7 @@
                                     </div>
                                 </div>
                                 <h3 class="side-panel__heading side-panel__heading--big" ng-hide="multiEdit">Related items</h3>
-                                <div class="sd-grid-list sd-grid-list--x-small sd-margin-y--2" ng-hide="multiEdit">
+                                <div class="sd-grid-list sd-grid-list--x-small my-2" ng-hide="multiEdit">
                                     <!-- related item 1 -->
                                     <div class="sd-grid-item sd-grid-item--small sd-grid-item--with-click">
                                         <div class="sd-grid-item__thumb">

@@ -26,46 +26,46 @@ export default class GridListDoc extends React.Component {
                     <Markup.ReactMarkupPreview>
                         <p className="docs-page__paragraph">// default (small)</p>
                         <GridList size="small" gap="medium" margin="1">
-                            <div className="docs-page__example-box sd-shadow--z2">
+                            <div className="docs-page__example-box shadow--z2">
                                 <p>Item 1</p>
                             </div>
-                            <div className="docs-page__example-box sd-shadow--z2">
+                            <div className="docs-page__example-box shadow--z2">
                                 <p>Item 2</p>
                             </div>
-                            <div className="docs-page__example-box sd-shadow--z2">
+                            <div className="docs-page__example-box shadow--z2">
                                 <p>Item 3</p>
                             </div>
-                            <div className="docs-page__example-box sd-shadow--z2">
+                            <div className="docs-page__example-box shadow--z2">
                                 <p>Item 4</p>
                             </div>
                         </GridList>
                         <p className="docs-page__paragraph">// extra small (x-small)</p>
                         <GridList size="x-small" gap="small" margin="1">
-                            <div className="docs-page__example-box sd-shadow--z2">
+                            <div className="docs-page__example-box shadow--z2">
                                 <p>Item 1</p>
                             </div>
-                            <div className="docs-page__example-box sd-shadow--z2">
+                            <div className="docs-page__example-box shadow--z2">
                                 <p>Item 2</p>
                             </div>
-                            <div className="docs-page__example-box sd-shadow--z2">
+                            <div className="docs-page__example-box shadow--z2">
                                 <p>Item 3</p>
                             </div>
-                            <div className="docs-page__example-box sd-shadow--z2">
+                            <div className="docs-page__example-box shadow--z2">
                                 <p>Item 4</p>
                             </div>
                         </GridList>
                         <p className="docs-page__paragraph">// large</p>
                         <GridList size="large" gap="medium" margin="1">
-                            <div className="docs-page__example-box sd-shadow--z2">
+                            <div className="docs-page__example-box shadow--z2">
                                 <p>Item 1</p>
                             </div>
-                            <div className="docs-page__example-box sd-shadow--z2">
+                            <div className="docs-page__example-box shadow--z2">
                                 <p>Item 2</p>
                             </div>
-                            <div className="docs-page__example-box sd-shadow--z2">
+                            <div className="docs-page__example-box shadow--z2">
                                 <p>Item 3</p>
                             </div>
-                            <div className="docs-page__example-box sd-shadow--z2">
+                            <div className="docs-page__example-box shadow--z2">
                                 <p>Item 4</p>
                             </div>
                         </GridList>
@@ -117,7 +117,7 @@ export default class GridListDoc extends React.Component {
                         isRequired={false}
                         type="0 | 1 | 2 | 3"
                         default="3"
-                        description="Defines the margin around the Grid list. The values are based on multipliers of the the $sd-base-increment (equal to 8px). Setting the value to 3 results in a margin of 24px."
+                        description="Defines the margin around the Grid list. The values are based on multipliers of the the base-increment (equal to 8px). Setting the value to 3 results in a margin of 24px."
                     />
                 </PropsList>
             </section>

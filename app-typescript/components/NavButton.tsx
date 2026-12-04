@@ -2,6 +2,8 @@ import * as React from 'react';
 import classNames from 'classnames';
 import {Icon} from './Icon';
 import {Badge} from './Badge';
+import {Tooltip} from './Tooltip';
+
 interface IProps {
     id?: string;
     icon?: string;
@@ -11,36 +13,59 @@ interface IProps {
     type?: 'default' | 'primary' | 'highlight' | 'darker' | 'dark';
     state?: 'normal' | 'active'; // defaults to 'normal'
     value?: 'button' | 'submit' | 'reset'; // defaults to 'button'
-    onClick(e: React.MouseEvent<HTMLButtonElement>): void;
+    toolTipFlow?: 'top' | 'left' | 'right' | 'down'; // defaults to 'top'
+    className?: string;
     badgeValue?: string;
     'data-test-id'?: string;
+
+    /** Optional because a wrapping `Dropdown` supplies its own. */
+    onClick?(e: React.MouseEvent<HTMLButtonElement>): void;
+
+    /** Set by a wrapping `Dropdown`, or by hand, when the button opens a menu. */
+    'aria-haspopup'?: 'menu';
+    'aria-expanded'?: boolean;
 }
 
 export class NavButton extends React.PureComponent<IProps> {
     render() {
-        let classes = classNames('sd-navbtn', {
-            'sd-navbtn-dark': this.props.theme === 'dark',
-            'sd-navbtn--active': this.props.state === 'active',
-            [`sd-navbtn--${this.props.type}`]: this.props.type,
-            'sd-navbtn--textual': !this.props.icon && this.props.text,
-        });
+        const {icon, text} = this.props;
+        const classes = classNames(
+            'sd-navbtn',
+            {
+                'sd-navbtn-dark': this.props.theme === 'dark',
+                'sd-navbtn--active': this.props.state === 'active',
+                [`sd-navbtn--${this.props.type}`]: this.props.type,
+                'sd-navbtn--textual': !icon && text,
+            },
+            this.props.className,
+        );
         const value = this.props.value === undefined ? 'button' : this.props.value;
-        return (
+        const button = (
             <button
                 data-test-id={this.props['data-test-id']}
                 type={value}
                 className={classes}
                 tabIndex={0}
                 onClick={this.props.onClick}
-                aria-label={this.props.text}
+                aria-label={text}
+                aria-haspopup={this.props['aria-haspopup']}
+                aria-expanded={this.props['aria-expanded']}
                 id={this.props.id}
             >
                 {this.props.badgeValue && <Badge text={this.props.badgeValue} type="primary" />}
-                {this.props.icon ? <Icon name={this.props.icon} size={this.props.iconSize} /> : null}
-                {!this.props.icon && this.props.text ? (
-                    <span className="sd-navbtn__text">{this.props.text}</span>
-                ) : null}
+                {icon ? <Icon name={icon} size={this.props.iconSize} /> : null}
+                {!icon && text ? <span className="sd-navbtn__text">{text}</span> : null}
             </button>
+        );
+
+        // As on IconButton, an icon button's text is its accessible name and shows as its tooltip.
+        // A textual button already shows its text, so it gets none.
+        return icon && text ? (
+            <Tooltip text={text} flow={this.props.toolTipFlow}>
+                {button}
+            </Tooltip>
+        ) : (
+            button
         );
     }
 }

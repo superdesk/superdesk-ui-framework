@@ -1,5 +1,4 @@
 @use "../mixins";
-@use "../variables/dimensions";
 @use "../variables/typography";
 
 .form__row {
@@ -93,35 +92,35 @@
 .form__row-item {
 	label {
 		vertical-align: middle;
-		line-height: 1;
-		margin-inline-end: 0.6rem;
-		@include mixins.transition(color, 0.15s, ease-in);
+		line-height: var(--l-height-none);
+		margin-inline-end: var(--space-1);
+		transition: color 0.15s ease;
 
 		&.form__row-label.form-label {
 			display: block;
 			width: 100%;
-			margin-block-end: 1rem;
+			margin-block-end: var(--space-1);
 			margin-inline-end: 0;
 		}
 	}
 }
 
 .label--active {
-	color: var(--sd-colour-interactive--darken-10);
+	color: var(--color-interactive-text);
 }
 
 .form__block {
 	display: block;
-	margin-block-end: 1rem;
-	padding: 2rem;
-	border-radius: dimensions.$border-radius__base--x-small;
-	box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.1), 0 1px 4px 0 rgba(0, 0, 0, 0.2);
+	margin-block-end: var(--space-1);
+	padding: var(--space-2);
+	border-radius: var(--radius-md);
+	box-shadow: var(--shadow-z1);
 }
 
 .form__heading {
-	font-size: 1.6rem;
-	padding-block-end: 1.2rem;
-	line-height: 120%;
+	font-size: var(--text-size-md);
+	padding-block-end: var(--space-1-5);
+	line-height: var(--l-height-sm);
 }
 
 
@@ -133,19 +132,19 @@
 	flex-direction: row;
 	width: 100%;
 	align-items: flex-start;
-	gap: dimensions.$sd-base-increment * 2;
+	gap: var(--gap-2);
 
 	.form__item {
-		margin-block-end: dimensions.$sd-base-increment * 2;
+		margin-block-end: var(--space-2);
 	}
 }
 
 .form__group--condensed {
-	gap: dimensions.$sd-base-increment;
+	gap: var(--gap-1);
 }
 
 .form__group--relaxed {
-	gap: dimensions.$sd-base-increment * 3;
+	gap: var(--gap-3);
 }
 
 .form__group--mb-0 {
@@ -156,25 +155,25 @@
 
 .form__group--mb-1 {
 	.form__item {
-		margin-block-end: dimensions.$sd-base-increment;
+		margin-block-end: var(--space-1);
 	}
 }
 
 .form__group--mb-2 {
 	.form__item {
-		margin-block-end: dimensions.$sd-base-increment * 2;
+		margin-block-end: var(--space-2);
 	}
 }
 
 .form__group--mb-3 {
 	.form__item {
-		margin-block-end: dimensions.$sd-base-increment * 3;
+		margin-block-end: var(--space-3);
 	}
 }
 
 .form__group--mb-4 {
 	.form__item {
-		margin-block-end: dimensions.$sd-base-increment * 4;
+		margin-block-end: var(--space-4);
 	}
 }
 
@@ -193,22 +192,22 @@
 	}
 
 	&.form__group--mb-1 {
-		margin-block-end: dimensions.$sd-base-increment;
+		margin-block-end: var(--space-1);
 
 	}
 
 	&.form__group--mb-2 {
-		margin-block-end: dimensions.$sd-base-increment * 2;
+		margin-block-end: var(--space-2);
 
 	}
 
 	&.form__group--mb-3 {
-		margin-block-end: dimensions.$sd-base-increment * 3;
+		margin-block-end: var(--space-3);
 
 	}
 
 	&.form__group--mb-4 {
-		margin-block-end: dimensions.$sd-base-increment * 4;
+		margin-block-end: var(--space-4);
 	}
 }
 
@@ -235,7 +234,7 @@
 
 .form__text-block {
 	min-height: var(--form-element-height-default);
-	margin-block-start: dimensions.$form-label-height;
+	margin-block-start: var(--form-label-height);
 	color: inherit;
 	font-size: 1.3rem;
 	display: inline-flex;
@@ -246,7 +245,7 @@
 
 	.btn,
 	.icn-btn {
-		margin-block-start: dimensions.$form-label-height;
+		margin-block-start: var(--form-label-height);
 	}
 }
 
@@ -297,8 +296,7 @@
 }
 
 .sd-form-element {
-	background-color: var(--color-form-bg);
-	color: var(--color-text);
+	color: var(--color-text-default);
 }
 
 
@@ -310,7 +308,7 @@
 	flex-direction: row;
 	width: 100%;
 	align-items: flex-start;
-	gap: dimensions.$sd-base-increment * 2;
+	gap: var(--gap-2);
 
 	.sd-input {
 		flex: 1 1 0;
@@ -322,22 +320,22 @@
 	.btn,
 	.icn-btn {
 		flex: 0 0 auto;
-		margin-block-start: dimensions.$form-label-height;
+		margin-block-start: var(--form-label-height);
 	}
 
 	.sd-text {
 		min-height: var(--form-element-height-default);
-		margin-block-start: dimensions.$form-label-height;
+		margin-block-start: var(--form-label-height);
 		line-height: var(--form-element-height-default);
 	}
 }
 
 .form__group-new--condensed {
-	gap: dimensions.$sd-base-increment;
+	gap: var(--gap-1);
 }
 
 .form__group-new--relaxed {
-	gap: dimensions.$sd-base-increment * 3;
+	gap: var(--gap-3);
 }
 
 .form__group-new--mb-0 {
@@ -345,19 +343,19 @@
 }
 
 .form__group-new--mb-1 {
-	margin-block-end: dimensions.$sd-base-increment;
+	margin-block-end: var(--space-1);
 }
 
 .form__group-new--mb-2 {
-	margin-block-end: dimensions.$sd-base-increment * 2;
+	margin-block-end: var(--space-2);
 }
 
 .form__group-new--mb-3 {
-	margin-block-end: dimensions.$sd-base-increment * 3;
+	margin-block-end: var(--space-3);
 }
 
 .form__group-new--mb-4 {
-	margin-block-end: dimensions.$sd-base-increment * 4;
+	margin-block-end: var(--space-4);
 }
 
 .form__group-new--inline-labels {
@@ -385,14 +383,14 @@
 
 	.form__group-new__label {
 		flex: 0 0 auto;
-		min-height: dimensions.$form-label-height + 0.4rem;
+		min-height: calc(var(--form-label-height) + 0.4rem);
 		display: inline-block;
 		font-size: 1.6rem;
 		margin: 0;
-		margin-block-end: dimensions.$sd-base-increment * 1.5;
+		margin-block-end: var(--space-1-5);
 		line-height: 1;
-		color: var(--color-label-text);
-		font-weight: 500;
+		color: var(--form-label-color-text-default);
+		font-weight: var(--form-label-font-weight);
 		letter-spacing: 0.02em;
 	}
 }
@@ -413,6 +411,7 @@
     display: flex;
     flex-direction: column;
     row-gap: var(--form-layout-row-gap);
+	border: none;
 	width: 100%;
     .form-heading-new {
         font-family: typography.$baseFontFamilySerif;
@@ -435,21 +434,22 @@
 	}
 	&.form-layout--preserve-spaces {
 		--form-layout-row-gap: var(--gap-1-5);
-		--form-heading-margin: var(--space--2);
-		.sd-input .sd-input__message-box {
-			min-height: var(--space--3);
+		--form-heading-margin: var(--space-2);
+		// Only an item's own field; inputs nested inside a composite item are left alone.
+		.form-group-item > .sd-input > .sd-input__message-box {
+			min-height: var(--space-3);
 		}
 		&.form-layout--compact {
 			--form-layout-row-gap: var(--gap-0-5);
-			--form-heading-margin: var(--space--2);
+			--form-heading-margin: var(--space-2);
 		}
 		&.form-layout--standard {
 			--form-layout-row-gap: var(--gap-1-5);
-			--form-heading-margin: var(--space--2);
+			--form-heading-margin: var(--space-2);
 		}
 		&.form-layout--relaxed {
 			--form-layout-row-gap: var(--gap-2);
-			--form-heading-margin: var(--space--1);
+			--form-heading-margin: var(--space-1);
 		}
 	}
 	&.form-layout--mb-none {
@@ -486,9 +486,9 @@
 	.form-group__label {
 		font-size: 1.6rem;
 		font-weight: 500;
-		color: var(--color-text);
+		color: var(--color-text-default);
 		line-height: 1;
-		margin-block-end: var(--space--0-5);
+		margin-block-end: var(--space-0-5);
 	}
 }
 
@@ -511,15 +511,16 @@
 		min-width: 0;
 		flex-basis: auto;
 	}
-	> *:not(.sd-input):not(.form-group-item__inner):not(.sd-check__group-new) {
-		margin-block-start: 1.6rem;
+	// Lines up label-less controls with the inputs beside them.
+	&:not(.form-group-item--composite) > *:not(.sd-input):not(.form-group-item__inner):not(.sd-check__group-new) {
+		margin-block-start: var(--form-label-height);
 	}
 	.form-group-item__inner {
 		display: flex;
-		gap: var(--space--1);
+		gap: var(--space-1);
 		align-items: flex-start;
 		> *:not(.sd-input) {
-			margin-block-start: 1.6rem;
+			margin-block-start: var(--form-label-height);
 		}
 	}
 }

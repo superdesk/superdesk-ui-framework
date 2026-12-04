@@ -77,6 +77,10 @@ import {IllustrationButtonDoc} from './IllustrationButton';
 // Utilities
 import {SpacingUtilitiesDoc} from './utilities/SpacingUtilities';
 import {TextUtilitiesDoc} from './utilities/TextUtilities';
+import {TextColorUtilitiesDoc} from './utilities/TextColorUtilities';
+import {SurfaceColorUtilitiesDoc} from './utilities/SurfaceColorUtilities';
+import {ExtendedColorPaletteUtilitiesDoc} from './utilities/ExtendedColorPaletteUtilities';
+import {MaxHeightUtilitiesDoc} from './utilities/MaxHeightUtilities';
 import {ShadowUtilitiesDoc} from './utilities/ShadowUtilities';
 import {PositionUtilitiesDoc} from './utilities/PositionUtilities';
 import {OverflowUtilitiesDoc} from './utilities/OverflowUtilities';
@@ -470,6 +474,22 @@ const pages: IPages = {
             'text-utilities': {
                 name: 'Text',
                 component: TextUtilitiesDoc,
+            },
+            'text-color-utilities': {
+                name: 'Text Color',
+                component: TextColorUtilitiesDoc,
+            },
+            'surface-color-utilities': {
+                name: 'Surface Color',
+                component: SurfaceColorUtilitiesDoc,
+            },
+            'extended-color-palette-utilities': {
+                name: 'Extended Color Palette',
+                component: ExtendedColorPaletteUtilitiesDoc,
+            },
+            'max-height-utilities': {
+                name: 'Max Height',
+                component: MaxHeightUtilitiesDoc,
             },
         },
     },

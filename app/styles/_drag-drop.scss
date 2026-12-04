@@ -3,12 +3,12 @@
 
 .basic-drag-block {
     border: 2px dashed #cacaca;
-    background-color: var(--sd-colour-bg-translucent--10);
+    background-color: var(--color-surface-muted-translucent);
     position: relative;
     padding: 1.2rem;
     color: colors.$grayText;
     text-align: center;
-    border-radius: dimensions.$border-radius__base--x-small;
+    border-radius: var(--radius-xs);
 
     i {
         opacity: 0.4;

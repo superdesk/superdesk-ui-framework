@@ -1,0 +1,37 @@
+// `margin-*` and `radius` shape the default floating panel; the docked
+// variant drops them and draws an end border instead.
+
+:root {
+    --left-nav-width-md:               var(--width-container-2xs);
+    --left-nav-width-lg:               var(--width-container-xs);
+    --left-nav-radius:                 var(--radius-xl);
+    --left-nav-margin-block:           var(--space-1);
+    --left-nav-margin-inline-start:    var(--space-1);
+    --left-nav-margin-inline-end:      var(--space-0);
+
+    // Width of the item's current-page indicator.
+    --left-nav-item-border-width:      3px;
+    --left-nav-item-transition:        background-color 0.2s ease-out, color 0.1s ease-out;
+    // Rounds the edge opposite the indicator.
+    --left-nav-item-radius:            var(--radius-lg);
+    --left-nav-item-gap:               calc(var(--space-1) / 4);
+}
+
+:root,
+[data-theme="light-ui"],
+[data-theme="dark-ui"],
+.dark-ui {
+    // Panel border (docked) and group dividers.
+    --left-nav-color-bg:               var(--color-surface-base);
+    --left-nav-color-border:           var(--color-line-x-light);
+
+    --left-nav-item-color-bg-default:  transparent;
+    --left-nav-item-color-bg-hover:    var(--color-interactive-translucent-subtle);
+    --left-nav-item-color-bg-active:   var(--color-interactive-translucent-subtle);
+
+    --left-nav-item-color-text-default: var(--color-text-default);
+    --left-nav-item-color-text-active: var(--color-interactive-text);
+
+    --left-nav-item-color-border-default: transparent;
+    --left-nav-item-color-border-active: var(--color-interactive-highlight);
+}

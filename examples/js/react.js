@@ -155,7 +155,7 @@ class ReactNav extends React.PureComponent {
                                     top: '50%',
                                     transform: 'translateY(-50%)',
                                     padding: '0.2em 0.5em',
-                                    background: 'var(--sd-colour-interactive--alpha-20)',
+                                    background: 'var(--color-interactive-translucent-subtle)',
                                     borderRadius: '3px',
                                 }}
                             >

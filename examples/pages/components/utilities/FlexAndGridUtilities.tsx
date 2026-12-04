@@ -1,5 +1,4 @@
 import * as React from 'react';
-import * as Markup from '../../../js/react';
 
 class FlexAndGridUtilitiesDoc extends React.Component {
     render() {

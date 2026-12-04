@@ -1,0 +1,29 @@
+// `base` is the plain `.side-panel`; `muted` and `subdued` back the
+// panel-background modifier classes and the header's `darker` colour.
+// `emphasis-*` back the header's standout colours (`strong` also the top-tools
+// variant) and stay dark with light text in both themes.
+//
+// Repeated under every theme selector on purpose: a `var()` in a custom property
+// resolves on the element that declares it, and themes are also set on
+// descendants, so a `:root`-only alias would keep the root theme's colour.
+
+:root,
+[data-theme="light-ui"],
+[data-theme="dark-ui"],
+.dark-ui {
+    --panel-color-bg-base: var(--color-surface-base);
+    --panel-color-bg-muted: var(--color-surface-muted);
+    --panel-color-bg-subdued: var(--color-surface-subdued);
+
+    --panel-color-bg-emphasis-default: var(--color-surface-emphasis-default);
+    --panel-color-bg-emphasis-strong: var(--color-surface-emphasis-strong);
+
+    --panel-color-text-emphasis: var(--color-text-ondark);
+}
+
+// Floating panel gap from its container edges and corner radius. Theme-invariant.
+
+:root {
+    --panel-floating-inset: var(--space-1);
+    --panel-floating-radius: var(--radius-xl);
+}

@@ -105,7 +105,12 @@ export class InputWrapper extends React.Component<IProps, IState> {
                 )}
                 <div className="sd-input__message-box">
                     {this.props.info && !this.props.invalid && <div className="sd-input__hint">{this.props.info}</div>}
-                    {this.props.invalid && <div className="sd-input__message">{this.props.error}</div>}
+                    {this.props.invalid && (
+                        // The id lets the input point at its error with aria-describedby.
+                        <div className="sd-input__message" id={this.props.htmlId + 'message'}>
+                            {this.props.error}
+                        </div>
+                    )}
                 </div>
             </div>
         );

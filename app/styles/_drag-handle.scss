@@ -5,7 +5,7 @@
     align-items: center;
     transition: all 0.2s ease;
     outline: none;
-    color: var(--color-text);
+    color: var(--color-text-default);
     background-color: transparent;
     .drag-handle-dots {
         transition: all 0.1s ease;
@@ -44,5 +44,19 @@
     height: var(--handle-height);
     background-color: currentColor;
     margin-block: auto;
+}
+
+// `dotRows="fill"`: the handle grows to the height it is given, and the dots spread evenly over it.
+.drag-handle-wrapper {
+    &.drag-handle-wrapper--fill {
+        block-size: 100%;
+        flex-grow: 1;
+        align-self: stretch;
+        align-items: stretch;
+    }
+    &.drag-handle-wrapper--fill .drag-handle-dots {
+        mask-repeat: repeat space;
+        margin-block: 0 var(--drag-handle-dots-fill-margin-end);
+    }
 }
 

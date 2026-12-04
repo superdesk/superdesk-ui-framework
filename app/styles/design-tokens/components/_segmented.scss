@@ -1,0 +1,61 @@
+// Shared by the segmented variants of RadioButtonGroup and TabList (via
+// _sd-segmented-control.scss), which render identically apart from size. If one
+// needs to diverge, override on its `--radio-button-group` / `--tablist`
+// modifier class instead of adding per-component tokens.
+
+:root,
+[data-theme="light-ui"] {
+    // The container and its items share a single height, taken from the
+    // form-element scale, so a segmented control lines up with adjacent inputs.
+    --segmented-height-sm: var(--form-element-height-sm); // 24px
+    --segmented-height-md: var(--form-element-height-md); // 32px
+    --segmented-height-lg: var(--form-element-height-lg); // 40px
+
+    --segmented-item-font-size-sm: var(--text-size-xs);
+    --segmented-item-font-size-md: var(--text-size-sm);
+    --segmented-item-font-size-lg: var(--text-size-md);
+
+    --segmented-item-icon-size-sm: 1.4rem;
+    --segmented-item-icon-size-md: 1.6rem;
+    --segmented-item-icon-size-lg: 2rem;
+
+    --segmented-item-padding-inline-sm: var(--space-1) var(--space-1-5);
+    --segmented-item-padding-inline-md: var(--space-1-5) var(--space-2);
+    --segmented-item-padding-inline-lg: var(--space-2);
+
+    // The container carries no padding. The pill surround is painted outside the
+    // layout box instead, so the control's footprint equals its item height.
+    // The outer visual radius resolves to --segmented-radius + this value, which
+    // keeps the pill and the active item concentric.
+    --segmented-bleed: var(--space-0-5); // 4px
+
+    --segmented-color-bg: var(--color-surface-subdued);
+    --segmented-radius: var(--radius-md);
+    --segmented-gap: var(--space-0-5);
+
+    --segmented-item-radius: var(--radius-md);
+    --segmented-item-color-text: var(--color-text-muted);
+    --segmented-item-color-text-active: var(--color-interactive-text);
+
+    --segmented-item-color-bg-active: var(--color-surface-base);
+    --segmented-item-shadow-active: var(--shadow-z1);
+
+    --segmented-transition-duration: var(--duration-medium);
+    --segmented-transition-easing: var(--easing-standard);
+
+    // Medium-size defaults; the size modifiers in _sd-segmented-control.scss
+    // override them.
+    --segmented-height: var(--segmented-height-md);
+    --segmented-item-font-size: var(--segmented-item-font-size-md);
+    --segmented-item-icon-size: var(--segmented-item-icon-size-md);
+    --segmented-item-padding-inline: var(--segmented-item-padding-inline-md);
+}
+
+[data-theme="dark-ui"],
+.dark-ui {
+    --segmented-color-bg: var(--color-surface-sunken);
+    --segmented-item-color-text: var(--color-text-muted);
+    --segmented-item-color-text-active: var(--color-interactive-text);
+    --segmented-item-color-bg-active: var(--color-surface-muted);
+    --segmented-item-shadow-active: var(--shadow-z1);
+}

@@ -8,9 +8,9 @@
         padding: 0 15px;
         display: block;
         color:colors.$sd-text;
-        height: dimensions.$subnav-height;
+        height: var(--subnav-height);
         text-align: center;
-        line-height: dimensions.$subnav-height;
+        line-height: var(--subnav-height);
         font-size: 15px;
         position: relative;
         z-index: 2;
@@ -27,8 +27,8 @@
 
     &.open {
         & > .dropdown__toggle {
-            background-color: var(--color-dropdown-menu-Bg);
-            color: colors.$sd-colour-interactive;
+            background-color: var(--color-surface-floating-default);
+            color: var(--color-interactive-default);
             z-index: 3;
 
             &.sd-create-btn {
@@ -47,13 +47,13 @@
     }
 
     .dropdown__menu {
-        border-radius: 0px;
+        border-radius: 0 0  var(--menu-radius) var(--menu-radius);
         border:0;
         z-index: 2;
         margin-block-start: -1px;
-        min-width: 200px;
-        box-shadow: dimensions.$shadow__dropdown--default;
-        padding: 10px 0;
+        min-width: var(--menu-min-width);
+        box-shadow: var(--menu-shadow);
+        padding: var(--menu-padding-block) 0;
 
         &:before {
             display: none;
@@ -93,7 +93,7 @@
                     }
 
                     &:hover {
-                        background: colors.$sd-colour-interactive;
+                        background: var(--color-interactive-default);
                         color: #fff;
                     }
                 }
@@ -101,7 +101,7 @@
 
             &:active {
                 > button {
-                    background: colors.$sd-colour-interactive;
+                    background: var(--color-interactive-default);
                     color: #fff;
                 }
             }

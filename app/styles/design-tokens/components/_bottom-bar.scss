@@ -1,0 +1,15 @@
+// Always dark and the same in both themes, except for a darker bar in dark theme.
+// That value is keyed to the app-level theme so dark-ui descendants in light
+// theme keep the light value. `active` marks the item currently open.
+
+:root {
+    --bottom-bar-color-bg:              var(--buoyant-grey-900);
+
+    --bottom-bar-item-color-bg-default: transparent;
+    --bottom-bar-item-color-bg-active:  var(--color-interactive-translucent-subtle);
+}
+
+:root[data-theme="dark-ui"],
+body[data-theme="dark-ui"] {
+    --bottom-bar-color-bg:              var(--buoyant-grey-950);
+}

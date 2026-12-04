@@ -19,12 +19,30 @@
         gap: 0; // no gap
     }
 
+    // Auto overflow fills its container in order to measure it, so where the items sit inside
+    // that width has to be said explicitly
+    &.overflow-stack--align-end {
+        justify-content: flex-end;
+    }
+
+    &.overflow-stack--align-center {
+        justify-content: center;
+    }
+
+    // Auto overflow measures against the width it is given, so it has to claim all of it -
+    // and be allowed to shrink below its own content, or an overflowing stack reports the
+    // width of its items back to itself instead of the space it actually has
+    &.overflow-stack--auto {
+        inline-size: 100%;
+        min-inline-size: 0;
+    }
+
     // Overlapping mode (like avatars)
     &.overflow-stack--overlap {
         gap: 0;
 
         .overflow-stack__item {
-            margin-inline-start: calc(var(--space--1) * -1);
+            margin-inline-start: calc(var(--space-1) * -1);
             transition: transform 0.2s ease, z-index 0.2s ease;
             position: relative;
             z-index: 1;
@@ -41,17 +59,17 @@
                 }
             }
         }
-
-        .overflow-stack__indicator {
-            margin-inline-start: calc(var(--space--1) * -1);
-            z-index: 0;
-
-            &:hover {
-                transform: translateY(-2px);
-                z-index: 10;
-            }
-        }
     }
+}
+
+// Auto overflow can only measure available space if something gives it a definite width.
+// As a flex item it takes what is left over and is allowed to shrink below its own content;
+// outside a flex row the inline-size carries it instead.
+.overflow-stack__auto-wrapper {
+    display: flex;
+    flex: 1 1 auto;
+    inline-size: 100%;
+    min-inline-size: 0;
 }
 
 .overflow-stack__item {
@@ -59,62 +77,80 @@
     align-items: center;
 }
 
-.overflow-stack__indicator {
+// Kept in the DOM for width measurement, but out of the flow and hidden. Scoped under the auto
+// container so it outranks the overlap mode's item rule, which sets `position: relative`.
+.overflow-stack.overflow-stack--auto .overflow-stack__item.overflow-stack__item--measuring {
+    position: absolute;
+    visibility: hidden;
+    pointer-events: none;
+    white-space: nowrap;
+}
+
+.overflow-stack__indicator-measure {
     display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-width: 3.2rem;
-    height: 3.2rem;
-    padding: 0 var(--space--0-5);
-    background-color: var(--sd-colour-primary);
-    color: var(--white);
-    border: none;
-    border-radius: var(--border-radius--medium);
-    font-size: 1.3rem;
-    font-weight: 500;
-    cursor: pointer;
-    transition: background-color 0.2s ease, transform 0.2s ease;
-    position: relative;
-
-    &:hover {
-        background-color: var(--sd-colour-primary--darker);
-    }
-
-    &:active {
-        transform: scale(0.95);
-    }
-
-    &:focus-visible {
-        outline: 2px solid var(--sd-colour-primary);
-        outline-offset: 2px;
-    }
 }
 
 .overflow-stack__indicator-content {
-    font-size: var(--text-size--small);
+    font-size: var(--text-size-sm);
     color: var(--color-text-muted);
     line-height: 1;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     white-space: nowrap;
-    padding: var(--space--0-5);
+    padding: var(--space-0-5);
 }
 
 .overflow-stack__popover {
-    background-color: var(--color-dropdown-menu-Bg);
-    border-radius: var(--b-radius--large);
-    padding: var(--space--1-5);
-    box-shadow: var(--sd-shadow__dropdown);
+    background-color: var(--menu-color-bg);
+    border-radius: var(--menu-radius);
+    padding: var(--menu-padding-block);
+    box-shadow: var(--menu-shadow);
     display: flex;
     flex-direction: column;
+    gap: var(--menu-item-margin-block-end);
     min-width: max-content;
+    max-height: var(--menu-max-height);
     overflow-y: auto;
 }
 
-.overflow-stack__popover-item {
+// A row for popover content that acts like a menu. Built from the shared menu-item tokens so
+// an overflow menu matches every other menu in the app.
+.overflow-stack__menu-item {
     display: flex;
     align-items: center;
-    padding-block: var(--space--0-5);
-    transition: all 0.2s ease;
+    gap: var(--menu-item-gap);
+    inline-size: 100%;
+    min-block-size: var(--menu-item-min-height);
+    padding-block: var(--menu-item-padding-block);
+    padding-inline: var(--menu-item-padding-inline);
+    border: 0;
+    background-color: var(--menu-item-color-bg-default);
+    color: var(--menu-item-color-text-default);
+    font-size: var(--menu-item-font-size);
+    line-height: var(--menu-item-line-height);
+    text-align: start;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: var(--menu-item-transition);
+}
+
+.overflow-stack__menu-item:hover {
+    background-color: var(--menu-item-color-bg-hover);
+}
+
+.overflow-stack__menu-item:focus-visible {
+    background-color: var(--menu-item-color-bg-focus);
+    box-shadow: var(--menu-item-shadow-focus);
+}
+
+// A column, so a renderer that returns several nodes for one entry stacks them as further
+// rows instead of crowding them into one. The same gap inside and between entries keeps the
+// popover reading as a single flat list however the items were grouped.
+.overflow-stack__popover-item {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--menu-item-margin-block-end);
+    transition: var(--menu-item-transition);
 }

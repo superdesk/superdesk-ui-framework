@@ -444,7 +444,7 @@ export default class OverflowStackDoc extends React.Component<IProps, IState> {
                     <Markup.ReactMarkupPreview>
                         <p className="docs-page__paragraph">// Show all items in popover (default)</p>
                         <ResizablePanels direction="horizontal" secondarySize={{default: 10}}>
-                            <div className="left-panel py-3 ps-3 sd-border--medium radius-lg me-0-5">
+                            <div className="left-panel py-3 ps-3 border-medium radius-lg me-0-5">
                                 <OverflowStack
                                     items={labelItems}
                                     overflow={{type: 'auto'}}
@@ -458,7 +458,7 @@ export default class OverflowStackDoc extends React.Component<IProps, IState> {
                         </ResizablePanels>
                         <p className="docs-page__paragraph">// Show only hidden items in popover</p>
                         <ResizablePanels direction="horizontal" secondarySize={{default: 10}}>
-                            <div className="left-panel py-3 ps-3 sd-border--medium radius-lg me-0-5">
+                            <div className="left-panel py-3 ps-3 border-medium radius-lg me-0-5">
                                 <OverflowStack
                                     items={labelItems}
                                     overflow={{type: 'auto'}}
@@ -481,7 +481,7 @@ export default class OverflowStackDoc extends React.Component<IProps, IState> {
                         {`
                             // Show all items in popover (default)
                             <ResizablePanels direction="horizontal" secondarySize={{default: 10}}>
-                                <div className="left-panel py-3 ps-3 sd-border--medium radius-lg me-0-5">
+                                <div className="left-panel py-3 ps-3 border-medium radius-lg me-0-5">
                                     <OverflowStack
                                         type="simple"
                                         items={labelItems}
@@ -500,7 +500,7 @@ export default class OverflowStackDoc extends React.Component<IProps, IState> {
 
                             // Show only hidden items in popover
                             <ResizablePanels direction="horizontal" secondarySize={{default: 10}}>
-                                <div className="left-panel py-3 ps-3 sd-border--medium radius-lg me-0-5">
+                                <div className="left-panel py-3 ps-3 border-medium radius-lg me-0-5">
                                     <OverflowStack
                                         type="simple"
                                         items={labelItems}
@@ -616,7 +616,7 @@ export default class OverflowStackDoc extends React.Component<IProps, IState> {
                                         key={index}
                                         style={{
                                             padding: '8px',
-                                            borderBottom: '1px solid var(--sd-colour-line--light)',
+                                            borderBottom: '1px solid var(--color-line-light)',
                                         }}
                                     >
                                         <span style={{marginRight: '8px'}}>#{index + 1}</span>
@@ -641,7 +641,7 @@ export default class OverflowStackDoc extends React.Component<IProps, IState> {
                                         key={index}
                                         style={{
                                             padding: '8px',
-                                            borderBottom: '1px solid var(--sd-colour-line--light)',
+                                            borderBottom: '1px solid var(--color-line-light)',
                                         }}
                                     >
                                         <span style={{marginRight: '8px'}}>#{index + 1}</span>

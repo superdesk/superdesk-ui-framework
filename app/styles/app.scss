@@ -2,6 +2,9 @@
 @use 'sass:color';
 @use 'sass:map';
 
+// Deprecate
+@use 'deprecate/misc-helpers';
+
 //@import 'normalize';
 @use "sass:meta";
 @use 'design-tokens';
@@ -30,6 +33,7 @@
 @use 'tag-labels';
 @use 'sd-tag-input';
 @use 'boxed-list';
+@use 'sortable-list';
 @use 'empty-states';
 @use 'master-desk';
 @use 'accessibility';
@@ -42,6 +46,7 @@
 @use 'hamburger';
 @use 'drag-handle';
 @use 'expand-button';
+@use 'form-layout-editor';
 
 // Interface elements
 @use 'interface-elements/side-panel';
@@ -59,6 +64,7 @@
 @use 'layout/container';
 
 // Components
+@use 'components/ai-assistant';
 @use 'components/list-item';
 @use 'components/card-item';
 @use 'components/sd-grid-item';
@@ -75,6 +81,7 @@
 @use 'components/sd-toaster';
 @use 'components/subnav';
 @use 'components/theme-selector';
+@use 'components/sd-segmented-control';
 @use 'components/sd-dropzone';
 @use 'components/sd-notification-panel';
 @use 'components/sd-pagination';
@@ -108,10 +115,23 @@
 
 // Editor
 @use 'editor/editor-themes';
+@use 'editor/editor3';
 @use 'editor/editor-buttons';
+
+// Utilities
+@use 'utilities/utilities';
 
 // Publisher specific
 @use 'publisher-styles';
+
+// Icon masks
+@use 'icon-mask';
+
+:root {
+    @include icon-mask.custom-properties;
+}
+
+
 
 // Prime React
 @import '../../node_modules/@superdesk/primereact/resources/primereact.min.css';

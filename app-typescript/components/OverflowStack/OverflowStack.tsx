@@ -5,7 +5,7 @@ import {WithPopover} from '../WithPopover';
 import {HeadlessButton} from '../HeadlessButton';
 import {IconButton} from '../IconButton';
 import {OverflowStackPopover} from './OverflowStackPopover';
-import {defaultIndicator, HIDDEN_ITEM_STYLE} from './utils';
+import {defaultIndicator} from './utils';
 
 interface IPropsOverflowStackBase {
     /**
@@ -26,6 +26,12 @@ interface IPropsOverflowStackBase {
     gap?: 'compact' | 'loose' | 'none';
 
     /**
+     * Where the items sit when the stack is wider than they are, which `auto` overflow always
+     * is since it fills its container to measure it. Defaults to `start`.
+     */
+    align?: 'start' | 'end' | 'center';
+
+    /**
      * When `true`, items will have negative margin and expand on hover
      */
     overlap?: boolean;
@@ -39,6 +45,11 @@ interface IPropsOverflowStackBase {
      */
     indicatorStyle?: 'count' | 'dots';
 
+    /**
+     * Icon for the `dots` indicator. Defaults to `dots`.
+     */
+    indicatorIcon?: string;
+
     renderIndicator?: (count: number) => React.ReactNode;
     onIndicatorClick?: () => void;
 
@@ -49,6 +60,13 @@ interface IPropsOverflowStackBase {
     indicatorRadius?: 'x-small' | 'small' | 'medium' | 'full';
 
     containerClassName?: string;
+
+    /**
+     * Set on the container. The indicator and the popover derive their own from it,
+     * suffixed `--indicator` and `--popover`, so both stay reachable once the popover
+     * is portalled out of the container.
+     */
+    'data-test-id'?: string;
 }
 
 interface IPropsOverflowStackSimple extends IPropsOverflowStackBase {
@@ -58,9 +76,13 @@ interface IPropsOverflowStackSimple extends IPropsOverflowStackBase {
     /**
      * Custom render function for items in the popover.
      * Useful if you just want to wrap children, but still keep everything else default.
-     * If not provided, items will be rendered as-is
+     * If not provided, items will be rendered as-is.
+     *
+     * `closePopup` is passed so action-shaped items can dismiss the popover when picked.
+     * Items that toggle state (checkboxes and the like) simply ignore it and the popover
+     * stays open.
      */
-    renderPopoverItem?: (item: React.ReactNode, index: number) => React.ReactNode;
+    renderPopoverItem?: (item: React.ReactNode, index: number, closePopup: () => void) => React.ReactNode;
 }
 
 interface IPropsOverflowStackData<T> extends IPropsOverflowStackBase {
@@ -70,9 +92,13 @@ interface IPropsOverflowStackData<T> extends IPropsOverflowStackBase {
     renderVisibleItem: (data: T, index: number) => React.ReactNode;
 
     /**
-     * If not provided, `renderVisibleItem` will be used
+     * If not provided, `renderVisibleItem` will be used.
+     *
+     * `closePopup` is passed so action-shaped items can dismiss the popover when picked.
+     * Items that toggle state (checkboxes and the like) simply ignore it and the popover
+     * stays open.
      */
-    renderHiddenItem?: (data: T, index: number) => React.ReactNode;
+    renderHiddenItem?: (data: T, index: number, closePopup: () => void) => React.ReactNode;
 }
 
 export type IPropsOverflowStack<T> = IPropsOverflowStackSimple | IPropsOverflowStackData<T>;
@@ -190,84 +216,112 @@ export class OverflowStack<T> extends React.PureComponent<IPropsOverflowStack<T>
         }
     }
 
+    /**
+     * Read back from the DOM rather than mirrored from the SCSS: the spacing comes from
+     * `--gap-*` tokens, and a hardcoded copy here would silently drift the moment one changes.
+     */
     private getGapSize(): number {
-        const {gap = 'compact', overlap = false} = this.props;
+        const container = this.containerRef.current;
 
-        if (overlap) {
-            return -8; // Overlapping items have negative margin
+        if (container == null) {
+            return 0;
         }
 
-        switch (gap) {
-            case 'compact':
-                return 4;
-            case 'loose':
-                return 8;
-            case 'none':
+        // Overlapping items are pulled together by a negative margin, not by `gap`.
+        // The first item has none, so measure the second.
+        if (this.props.overlap === true) {
+            const overlappingItem = this.itemRefs[1]?.current;
+
+            if (overlappingItem == null) {
                 return 0;
-            default:
-                return 4;
+            }
+
+            const margin = parseFloat(window.getComputedStyle(overlappingItem).marginInlineStart);
+
+            return Number.isNaN(margin) ? 0 : margin;
         }
+
+        const columnGap = parseFloat(window.getComputedStyle(container).columnGap);
+
+        return Number.isNaN(columnGap) ? 0 : columnGap;
     }
 
-    private calculateVisibleItems() {
-        if (!this.containerRef.current || this.props.overflow?.type !== 'auto') {
-            return;
-        }
+    /**
+     * Natural width of every item, or `null` while any of them is still unmeasurable.
+     *
+     * Hidden items keep their intrinsic width because `--measuring` takes them out of flow
+     * rather than out of the DOM, so this reads the same whatever is currently on screen.
+     */
+    private getItemWidths(): Array<number> | null {
+        const widths: Array<number> = [];
 
-        const containerWidth = this.containerRef.current.offsetWidth;
+        for (const ref of this.itemRefs) {
+            const width = ref.current?.offsetWidth ?? 0;
 
-        // If container has no width yet, skip calculation
-        if (containerWidth === 0) {
-            return;
-        }
-
-        const gapSize = this.getGapSize();
-        const indicatorWidth = this.indicatorRef.current?.offsetWidth || 40;
-        const totalItemCount = this.getItemCount(this.props);
-
-        let totalWidth = 0;
-        let visibleCount = 0;
-
-        // Calculate how many items fit
-        for (let i = 0; i < this.itemRefs.length; i++) {
-            const itemRef = this.itemRefs[i];
-
-            if (!itemRef.current) {
-                visibleCount = totalItemCount;
-                break;
+            if (width === 0) {
+                return null;
             }
 
-            const itemWidth = itemRef.current.offsetWidth;
-
-            if (itemWidth === 0) {
-                visibleCount = totalItemCount;
-                break;
-            }
-
-            const widthWithGap = itemWidth + (i > 0 ? gapSize : 0);
-            const needsIndicator = i < totalItemCount - 1;
-            const availableWidth = containerWidth - (needsIndicator ? indicatorWidth + gapSize : 0);
-
-            if (totalWidth + widthWithGap <= availableWidth) {
-                totalWidth += widthWithGap;
-                visibleCount = i + 1;
-            } else {
-                break;
-            }
+            widths.push(width);
         }
 
-        if (visibleCount === 0 && totalItemCount > 0) {
-            visibleCount = 1;
-        }
+        return widths;
+    }
 
+    private setVisibleCount(visibleCount: number) {
         if (this.state.visibleCount !== visibleCount) {
             this.setState({visibleCount});
         }
     }
 
+    private calculateVisibleItems() {
+        if (this.containerRef.current == null || this.props.overflow?.type !== 'auto') {
+            return;
+        }
+
+        const containerWidth = this.containerRef.current.offsetWidth;
+        const itemWidths = this.getItemWidths();
+
+        // Not measurable right now: a container collapsed mid-resize, or items not yet laid out.
+        // Hold the last answer rather than deciding from a zero: a resize can report the collapse
+        // and the new size as separate observations, and writing "show everything" on the first
+        // one sticks if the second never comes.
+        if (containerWidth === 0 || itemWidths == null) {
+            return;
+        }
+
+        const gap = this.getGapSize();
+        const widthOfFirst = (count: number) =>
+            itemWidths.slice(0, count).reduce((total, width, i) => total + width + (i > 0 ? gap : 0), 0);
+
+        // Check whether everything fits against the full width first. Reserving room for an
+        // indicator up front would make a stack that exactly fits give up items.
+        if (widthOfFirst(itemWidths.length) <= containerWidth) {
+            this.setVisibleCount(itemWidths.length);
+
+            return;
+        }
+
+        // Something has to move into the popover, so the indicator takes up room as well.
+        // It stays mounted in auto mode, so this is a measured width rather than a guess.
+        const indicatorWidth = this.indicatorRef.current?.offsetWidth ?? 0;
+        const available = containerWidth - indicatorWidth - gap;
+
+        let visibleCount = 0;
+
+        while (visibleCount < itemWidths.length && widthOfFirst(visibleCount + 1) <= available) {
+            visibleCount++;
+        }
+
+        // Zero is left as zero: where not even one item fits beside the indicator, an indicator
+        // on its own is honest, and forcing one out would overflow the container.
+        this.setVisibleCount(visibleCount);
+    }
+
     render() {
         const {
             gap = 'compact',
+            align = 'start',
             overlap = false,
             overflow = {
                 type: 'fixed',
@@ -275,10 +329,12 @@ export class OverflowStack<T> extends React.PureComponent<IPropsOverflowStack<T>
             },
             showOnlyHiddenInPopover = false,
             indicatorStyle = 'count',
+            indicatorIcon = 'dots',
             renderIndicator,
             onIndicatorClick,
             indicatorRadius = 'full',
             containerClassName: className,
+            'data-test-id': testId,
         } = this.props;
 
         const itemCount = this.getItemCount(this.props);
@@ -303,8 +359,9 @@ export class OverflowStack<T> extends React.PureComponent<IPropsOverflowStack<T>
                     <div
                         key={index}
                         ref={overflow.type === 'auto' ? this.itemRefs[index] : undefined}
-                        className="overflow-stack__item"
-                        style={overflow.type === 'auto' && !isVisible ? HIDDEN_ITEM_STYLE : undefined}
+                        className={classNames('overflow-stack__item', {
+                            'overflow-stack__item--measuring': overflow.type === 'auto' && !isVisible,
+                        })}
                     >
                         {content}
                     </div>
@@ -344,7 +401,15 @@ export class OverflowStack<T> extends React.PureComponent<IPropsOverflowStack<T>
             let indicator: React.ReactNode;
 
             if (indicatorStyle === 'dots') {
-                indicator = <IconButton size="small" icon="dots" ariaValue={ariaLabel} onClick={handleClick} />;
+                indicator = (
+                    <IconButton
+                        size="small"
+                        icon={indicatorIcon}
+                        ariaValue={ariaLabel}
+                        onClick={handleClick}
+                        data-test-id={testId == null ? undefined : `${testId}--indicator`}
+                    />
+                );
             } else {
                 const content = renderIndicator?.(itemsOverLimit) ?? defaultIndicator(itemsOverLimit);
 
@@ -354,16 +419,24 @@ export class OverflowStack<T> extends React.PureComponent<IPropsOverflowStack<T>
                         onClick={handleClick}
                         ariaLabel={ariaLabel}
                         tooltip={ariaLabel}
+                        data-test-id={testId == null ? undefined : `${testId}--indicator`}
                     >
                         {content}
                     </HeadlessButton>
                 );
             }
 
-            // Wrap in a div with ref for auto mode (needed for width measurement)
+            // Auto mode keeps the indicator mounted even when nothing overflows, so its width is
+            // always measured rather than guessed. `--measuring` takes the unused one out of flow,
+            // out of sight and out of the accessibility tree.
             if (overflow.type === 'auto') {
                 return (
-                    <div ref={this.indicatorRef} style={{display: 'inline-flex'}}>
+                    <div
+                        ref={this.indicatorRef}
+                        className={classNames('overflow-stack__indicator-measure', {
+                            'overflow-stack__item--measuring': itemsOverLimit <= 0,
+                        })}
+                    >
                         {indicator}
                     </div>
                 );
@@ -376,7 +449,9 @@ export class OverflowStack<T> extends React.PureComponent<IPropsOverflowStack<T>
             'overflow-stack',
             {
                 'overflow-stack--overlap': overlap,
+                'overflow-stack--auto': overflow.type === 'auto',
                 [`overflow-stack--gap-${gap}`]: !overlap,
+                [`overflow-stack--align-${align}`]: align !== 'start',
             },
             className,
         );
@@ -390,24 +465,20 @@ export class OverflowStack<T> extends React.PureComponent<IPropsOverflowStack<T>
                         max={max}
                         showOnlyHiddenInPopover={showOnlyHiddenInPopover}
                         closePopup={closePopup}
+                        data-test-id={testId == null ? undefined : `${testId}--popover`}
                     />
                 )}
             >
                 {(onToggle) => {
                     const stackContent = (
-                        <div
-                            ref={this.containerRef}
-                            className={classes}
-                            role="group"
-                            style={overflow.type === 'auto' ? {width: '100%'} : undefined}
-                        >
+                        <div ref={this.containerRef} className={classes} role="group" data-test-id={testId}>
                             {renderVisibleItems()}
-                            {itemsOverLimit > 0 && renderIndicatorButton(onToggle)}
+                            {(itemsOverLimit > 0 || overflow.type === 'auto') && renderIndicatorButton(onToggle)}
                         </div>
                     );
 
                     if (overflow.type === 'auto') {
-                        return <div style={{display: 'flex', width: '100%', minWidth: 0}}>{stackContent}</div>;
+                        return <div className="overflow-stack__auto-wrapper">{stackContent}</div>;
                     }
 
                     return stackContent;

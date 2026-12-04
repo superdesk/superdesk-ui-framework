@@ -128,6 +128,61 @@ export default class TabsDoc extends React.Component<{}, IState> {
                     </Markup.ReactMarkupCode>
                 </Markup.ReactMarkup>
 
+                <h3 className="docs-page__h3">Segmented tabs</h3>
+                <p className="docs-page__paragraph">
+                    Add <code>variant='segmented'</code> to the <code>TabList</code> to render a pill-style segmented
+                    control with a sliding active indicator. Each <code>Tab</code> can take an <code>iconV2</code> prop
+                    (an{' '}
+                    <a className="link" href="#/components/iconV2" target="blank">
+                        IconV2
+                    </a>{' '}
+                    sprite name) shown before its label. The indicator animates to the selected segment and adapts to
+                    unequal segment widths automatically.
+                </p>
+                <Markup.ReactMarkup>
+                    <Markup.ReactMarkupPreview>
+                        <div className="docs-page__content-row">
+                            <p className="docs-page__paragraph">// Segmented with icons</p>
+                            <TabList variant="segmented">
+                                <Tab label="Content" iconV2="list">
+                                    Content here.
+                                </Tab>
+                                <Tab label="Metadata" iconV2="eye">
+                                    Metadata here.
+                                </Tab>
+                                <Tab label="Duplicates" iconV2="check">
+                                    Duplicates here.
+                                </Tab>
+                            </TabList>
+                        </div>
+                        <div className="docs-page__content-row">
+                            <p className="docs-page__paragraph">// Segmented, small, labels only</p>
+                            <TabList variant="segmented" size="small">
+                                <Tab label="Content">Content here.</Tab>
+                                <Tab label="Metadata">Metadata here.</Tab>
+                                <Tab label="Duplicates">Duplicates here.</Tab>
+                            </TabList>
+                        </div>
+                    </Markup.ReactMarkupPreview>
+                    <Markup.ReactMarkupCode>
+                        {`
+                        // Segmented with icons
+                        <TabList variant='segmented'>
+                            <Tab label='Content' iconV2='list'>Content here.</Tab>
+                            <Tab label='Metadata' iconV2='eye'>Metadata here.</Tab>
+                            <Tab label='Duplicates' iconV2='check'>Duplicates here.</Tab>
+                        </TabList>
+
+                        // Segmented, small, labels only
+                        <TabList variant='segmented' size='small'>
+                            <Tab label='Content'>Content here.</Tab>
+                            <Tab label='Metadata'>Metadata here.</Tab>
+                            <Tab label='Duplicates'>Duplicates here.</Tab>
+                        </TabList>
+                    `}
+                    </Markup.ReactMarkupCode>
+                </Markup.ReactMarkup>
+
                 <h3 className="docs-page__h3">
                     Tabs with two components ( <code>Tabs</code> and <code> TabContent</code> ){' '}
                 </h3>
@@ -195,11 +250,25 @@ export default class TabsDoc extends React.Component<{}, IState> {
                         description="Styles tablist for diffrent background."
                     />
                     <Prop
+                        name="tablist variant"
+                        isRequired={false}
+                        type="default | segmented"
+                        default="default"
+                        description="'segmented' renders a pill-style segmented control with a sliding active indicator."
+                    />
+                    <Prop
                         name="tab label"
                         isRequired={false}
                         type="string"
                         default="/"
                         description="Text value of Tab label"
+                    />
+                    <Prop
+                        name="tab iconV2"
+                        isRequired={false}
+                        type="string"
+                        default="/"
+                        description="IconV2 sprite name shown before the label in the segmented variant."
                     />
                 </PropsList>
                 <br />

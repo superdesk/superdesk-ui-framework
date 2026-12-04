@@ -292,7 +292,7 @@ export class Editor extends React.Component<{}, IEditor> {
                         />
                     }
                     sidePanel={
-                        <Layout.Panel side="right" background="grey" open={false} size="x-small">
+                        <Layout.Panel side="right" background="subdued" open={false} size="x-small">
                             <Layout.PanelHeader title="Pinned content" onClose={() => false}></Layout.PanelHeader>
                             <Layout.PanelContent>
                                 <Layout.PanelContentBlock>

@@ -1,0 +1,69 @@
+// The bar's own height is a layout singleton and lives in
+// semantic/_semantic-layout.scss as `--subnav-height`.
+
+// Structure, stacking and divider widths do not follow the theme, so they are
+// declared once on the root. `.subnav--boxed` overrides the margin, radius and
+// shadow tokens on the element itself.
+
+:root {
+    --subnav-margin-inline: 0;
+    --subnav-margin-block: 0;
+    --subnav-padding-inline: 0;
+    --subnav-radius: 0;
+    --subnav-transition: all 0.3s ease;
+
+    // Local to the bar; a second stacked subnav drops to the lower value.
+    --subnav-z-index: 3;
+    --subnav-z-index-stacked: 2;
+
+    // Widths for the SubNavDivider spacer element.
+    --subnav-divider-width-sm: var(--space-1-5);
+    --subnav-divider-width-md: var(--space-2);
+    --subnav-divider-width-lg: var(--space-3);
+    --subnav-divider-width-xl: var(--space-4);
+}
+
+// Repeated under every theme selector on purpose: a `var()` in a custom property
+// resolves on the element that declares it, and themes are also set on
+// descendants, so a `:root`-only alias would keep the root theme's colour.
+
+:root,
+[data-theme="light-ui"],
+[data-theme="dark-ui"],
+.dark-ui {
+    // One per value of the `color` prop. `default` matches the page background so
+    // the bar blends in. The rest borrow their names and order from the surface
+    // scale, not their values: a step may point at a different surface token if
+    // the bar needs it. In dark theme each step is the lighter one.
+    //
+    // `emphasis` and `emphasis-strong` back the standout variants, which also
+    // switch the subtree to `dark-ui`; they stay dark with light text in both
+    // themes. `transparent` shows the surface the bar sits on.
+    --subnav-color-bg-default: var(--color-surface-sunken);
+    --subnav-color-bg-base: var(--color-surface-base);
+    --subnav-color-bg-muted: var(--color-surface-muted);
+    --subnav-color-bg-subdued: var(--color-surface-subdued);
+    --subnav-color-bg-faded: var(--color-surface-faded);
+
+    --subnav-color-bg-emphasis-default: var(--color-surface-emphasis-default);
+    --subnav-color-bg-emphasis-strong: var(--color-surface-emphasis-strong);
+
+    --subnav-color-bg-transparent: transparent;
+
+    // `emphasis` covers both standout backgrounds, which are dark under either
+    // theme.
+    --subnav-color-text-default: var(--color-text-default);
+    --subnav-color-text-emphasis: var(--color-text-ondark);
+
+    // The bottom edge line under a flush bar. `.subnav--boxed` clears it.
+    --subnav-shadow: 0 1px 0 var(--color-line-shadow), 0 1px 0 0 hsla(0, 0%, 0%, 0.1);
+}
+
+[data-theme="dark-ui"],
+.dark-ui {
+    --subnav-shadow: 0 1px 0 var(--color-line-shadow);
+
+    // The dark surface steps are wider near black: faded sits 12.9 L above the
+    // page here against 5.3 L in light, so the bar takes the muted step instead.
+    --subnav-color-bg-faded: var(--color-surface-muted);
+}

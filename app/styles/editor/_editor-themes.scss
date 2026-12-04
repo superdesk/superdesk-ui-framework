@@ -5,8 +5,10 @@
 // EDITOR Themes
 
 :root,
+[data-theme="light-ui"],
 [data-theme="dark-ui"] {
 	--sd-editor-colour__main-bg: var(--color-surface-base);
+	--sd-editor-colour__main-bg--alt: var(--color-surface-muted);
 	--sd-editor-colour__main-border: var(--color-line-medium);
 	--sd-editor-colour__txt: var(--color-text-default);
 	--sd-editor-colour__txt--accent: var(--color-interactive-default);
@@ -23,9 +25,9 @@
 	--sd-editor-colour__comment-bg:     hsl(54 88% 55% / 0.35);
 	--sd-editor-colour__annotation:     hsl(91 100% 40% / 0.6);
 	--sd-editor-colour__removing:       var(--color-highlight-text);
-	--sd-editor-colour__removing-bg:    var(--color-highlight-translucent);
+	--sd-editor-colour__removing-bg:    var(--color-highlight-translucent-subtle);
 	--sd-editor-colour__adding:         var(--color-success-text);
-	--sd-editor-colour__adding-bg:      var(--color-success-translucent);
+	--sd-editor-colour__adding-bg:      var(--color-success-translucent-subtle);
 
 	--sd-editor-colour__mark-people:    var(--sorcerer-blue-300);
 	--sd-editor-colour__mark-company:   var(--syrah-soil-200);
@@ -34,7 +36,9 @@
 	--sd-editor-colour__hard-limit:     var(--morocco-red-500);
 	
 
-	.sd-editor--theme-default {
+	// `default` has no override: it uses the tokens above and follows the global theme.
+
+	.sd-editor--theme-light {
 		--theme-color-base: hsl(0 0% 100%);
 		--sd-editor-colour__main-bg: var(--theme-color-base);
 		--sd-editor-colour__main-bg--alt: hsl(214 13% 96%);
@@ -59,7 +63,7 @@
 	}
 
 	.sd-editor--theme-dark {
-		--theme-color-base: hsl(214 13% 12%);
+		--theme-color-base: var(--buoyant-grey-925);
 		--sd-editor-colour__main-bg: var(--theme-color-base);
 		--sd-editor-colour__main-bg--alt: lch(from var(--theme-color-base) calc(l - 5) c h);
 		--sd-editor-colour__main-border: lch(from var(--theme-color-base) calc(l + 55) c h / 0.3);
@@ -72,7 +76,7 @@
 		--sd-editor-colour__field-label-bg: lch(from var(--theme-color-base) calc(l - 10) c h);
 
 		--sd-editor-colour__removing:       var(--blissful-berry-300);
-		--sd-editor-colour__removing-bg:    var(--blissful-berry-400-a24);
+		--sd-editor-colour__removing-bg:    var(--blissful-berry-500-a24);
 		--sd-editor-colour__adding:         var(--green-brier-100);
 		--sd-editor-colour__adding-bg:      var(--green-brier-400-a12);
 
@@ -96,7 +100,7 @@
 		--sd-editor-colour__field-label-bg: lch(from var(--theme-color-base) calc(l - 10) c h);
 
 		--sd-editor-colour__removing:       var(--blissful-berry-300);
-		--sd-editor-colour__removing-bg:    var(--blissful-berry-400-a24);
+		--sd-editor-colour__removing-bg:    var(--blissful-berry-500-a24);
 		--sd-editor-colour__adding:         var(--green-brier-100);
 		--sd-editor-colour__adding-bg:      var(--green-brier-400-a12);
 
@@ -174,7 +178,7 @@
 }
 
 $color-swatch-border-color: transparent;
-$color-swatch-border-active-color: colors.$sd-colour-interactive;
+$color-swatch-border-active-color: var(--color-interactive-default);
 
 $color-swatch-size: 6.8rem;
 $color-swatch-inner-size: 6rem;
@@ -191,21 +195,6 @@ $theme-font-list: (
 	sans: $font-sans-1,
 	serif: $font-serif-1,
 	mono: $font-monospace-1,
-);
-
-$themes: (
-	'default': ('bg-color': colors.$white,
-		'text-color': colors.$sd-text ),
-	'dark': ('bg-color': colors.$grayDarker,
-		'text-color': #AACCD1),
-	'blue': ('bg-color': #06356A,
-		'text-color': colors.$white ),
-	'turquoise': ('bg-color': #5AC7C3,
-		'text-color': #122235),
-	'military': ('bg-color': #949E5F,
-		'text-color': #252818),
-	'natural': ('bg-color': #EFE9C5,
-		'text-color': #1D1414)
 );
 
 $headline-font-size: (
@@ -233,7 +222,7 @@ $body-font-size: (
 	padding: 0 0.8rem;
 	height: 1.8rem;
 	vertical-align: middle;
-	border-radius: dimensions.$border-radius__base--x-small;
+	border-radius: var(--radius-xs);
 	text-transform: uppercase;
 	line-height: 1;
 	letter-spacing: 0.05em;
@@ -256,7 +245,7 @@ $body-font-size: (
 	height: $color-swatch-size;
 	width: $color-swatch-size;
 	padding: 0.2rem;
-	border-radius: dimensions.$border-radius__base--full;
+	border-radius: var(--radius-full);
 	border: 2px solid $color-swatch-border-color;
 }
 
@@ -266,18 +255,18 @@ $body-font-size: (
 	align-items: center;
 	height: $color-swatch-inner-size;
 	width: $color-swatch-inner-size;
-	border-radius: dimensions.$border-radius__base--full;
+	border-radius: var(--radius-full);
 	background-color: var(--sd-editor-colour__main-bg);
 	color: var(--sd-editor-colour__txt);
 	text-align: center;
 	font-size: 2rem;
 	line-height: $color-swatch-inner-size;
 	text-transform: uppercase;
-	box-shadow: 0 1px 3px rgba(0, 0, 0, .16), 0 0 1px rgba(0, 0, 0, .1);
+	box-shadow: var(--shadow-z1);
 	cursor: pointer;
 
 	&:hover {
-		box-shadow: 0 1px 3px rgba(0, 0, 0, .26), 0 0 1px rgba(0, 0, 0, .2);
+		box-shadow: var(--shadow-z2);
 	}
 }
 
@@ -385,7 +374,7 @@ $body-font-size: (
 		border-color: var(--sd-editor-colour__main-border);
 
 		&.checked {
-			border-color: var(--sd-colour-interactive--active) !important;
+			border-color: var(--color-interactive-text) !important;
 			color: colors.$white;
 
 			label {
@@ -438,18 +427,6 @@ $body-font-size: (
 .main-article {
 	background-color: var(--sd-editor-colour__main-bg);
 	color: var(--sd-editor-colour__txt);
-
-	.Editor3-root {
-		.DraftEditor-editorContainer {
-			blockquote {
-				margin: 0 0 0 4px;
-				box-shadow: -4px 0 0 var(--sd-editor-colour__quote-border);
-				font-style: italic;
-				font-weight: 400;
-				padding: 0.5em 0 0 1em;
-			}
-		}
-	}
 }
 
 .main-article {

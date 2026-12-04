@@ -1,0 +1,26 @@
+// The track is transparent until hovered. In light theme the thumb is translucent, so it takes its
+// contrast from the surface behind it; in dark theme it is opaque so it stays visible over the
+// darker hover track. Scroll containers inherit the global look; dense panes switch to the compact
+// size and keep the colours.
+
+:root {
+    --scrollbar-size: 8px;
+    --scrollbar-size-compact: 4px;
+}
+
+:root,
+[data-theme="light-ui"] {
+    --scrollbar-color-thumb-default: var(--color-surface-faded-translucent);
+    --scrollbar-color-thumb-hover: var(--color-line-light);
+    --scrollbar-color-track-hover: var(--color-surface-faded-translucent);
+}
+
+[data-theme="dark-ui"],
+.dark-ui {
+    // Opaque, so the thumb keeps its colour over the dark hover track. It sits between the base
+    // surface and the sidetab bar, which faded-translucent matches here.
+    --scrollbar-color-thumb-default: var(--color-surface-muted);
+    --scrollbar-color-thumb-hover: var(--color-line-light);
+    // the hovered track goes darker than the surrounding surfaces, like the opened-articles bar
+    --scrollbar-color-track-hover: var(--buoyant-grey-950);
+}

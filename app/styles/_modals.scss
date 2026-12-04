@@ -1,24 +1,16 @@
 @use "sass:map";
 @use "mixins";
 @use "variables/colors";
-@use "variables/dimensions";
 
 // MODALS
 
-// Recalculate z-index where appropriate
-$zindexDropdown: 2000;
-$zindexPopover: 2010;
-$zindexTooltip: 2040;
-$zindexModalBackdrop: 1045;
-$zindexModal: 1050;
-$nav-height: 48px;
-
+// Lift overlays above the modal while one is open
 .modal-open {
     overflow: hidden;
-    .dropdown__menu {  z-index: $zindexDropdown + $zindexModal; }
-    .dropdown.open  { *z-index: $zindexDropdown + $zindexModal; }
-    .popover        {  z-index: $zindexPopover  + $zindexModal; }
-    .tooltip        {  z-index: $zindexTooltip  + $zindexModal; }
+    .dropdown__menu {  z-index: calc(var(--z-index-dropdown) + var(--z-index-modal)); }
+    .dropdown.open  { *z-index: calc(var(--z-index-dropdown) + var(--z-index-modal)); }
+    .popover        {  z-index: calc(var(--z-index-popover) + var(--z-index-modal)); }
+    .tooltip        {  z-index: calc(var(--z-index-tooltip) + var(--z-index-modal)); }
 }
 
 // Variables
@@ -28,16 +20,14 @@ $modal-x-large-width : 1000px;
 $modal-fill-width: 100%;
 $modal-fullscreen-width: 100%;
 
-$modal-border-radius: dimensions.$border-radius__base--large;
-$modal-line-color: var(--sd-colour-line--x-light);
-$modal-bg-color: var(--color-modal-Bg);
+$modal-border-radius: var(--radius-lg);
+$modal-line-color: var(--color-line-x-light);
+$modal-bg-color: var(--modal-color-bg);
 
-$modal-header-height : $nav-height;
-$modal-footer-height : 48px;
-$modal-subnav-height : $nav-height;
+$modal-header-height : var(--modal-header-height);
+$modal-footer-height : var(--modal-footer-height);
+$modal-subnav-height : var(--modal-header-height);
 
-$modal-padding : dimensions.$sd-base-increment * 2;
-$modal-box-shadow: var(--sd-shadow__modal);
 
 // Map with all modal sizes
 $modal-sizes: (
@@ -60,7 +50,7 @@ $modal-sizes: (
     align-items: $align-items;
     flex-direction: column;
     overflow: hidden;
-    z-index: $zindexModal;
+    z-index: var(--z-index-modal);
     display: none;
 }
 
@@ -77,27 +67,27 @@ $modal-sizes: (
     flex-direction: column;
     margin: 10px 0;
     border-radius: $modal-border-radius;
-    box-shadow: $modal-box-shadow;
+    box-shadow: var(--modal-shadow);
 }
 
 @mixin modal-header() {
-    padding: $modal-padding - dimensions.$sd-base-increment $modal-padding;
+    padding: var(--space-1) var(--space-2);
     border-block-end: 1px solid $modal-line-color;
     min-height: $modal-header-height;
     background-color: $modal-bg-color;
-    border-radius: dimensions.$border-radius__base--large dimensions.$border-radius__base--large 0 0;
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
 }
 
 @mixin modal-body() {
     background: $modal-bg-color;
     overflow-y: auto;
-    padding: $modal-padding;
+    padding: var(--space-2);
     position: relative;
 }
 
 @mixin modal-footer() {
     @include mixins.clearfix(); // clear it in case folks use .pull-* classes on buttons
-    padding: $modal-padding - dimensions.$sd-base-increment $modal-padding;
+    padding: var(--space-1) var(--space-2);
     text-align: end; // right align buttons
     border-block-start: 1px solid $modal-line-color;
     min-height: $modal-footer-height;
@@ -234,13 +224,13 @@ $modal-sizes: (
             flex: 1 1 auto;
             width: 100%;
             overflow-y: auto;
-            padding: $modal-padding;
+            padding: var(--space-2);
             min-height: 60px;
         }
 
         .modal__body-footer {
             flex: 0 0 auto;
-            padding: $modal-padding - .8rem $modal-padding;
+            padding: var(--space-1) var(--space-2);
             border-block-start: 1px solid $modal-line-color;
             text-align: end;
             min-height: $modal-footer-height;
@@ -264,7 +254,7 @@ $modal-sizes: (
 
     .modal__footer {
         &> .btn + .btn {
-            margin-inline-start: dimensions.$sd-base-increment;
+            margin-inline-start: var(--space-1);
         }
     }
 
@@ -385,7 +375,7 @@ $modal-sizes: (
 
 .modal__header--flex {
     .icn-btn {
-        margin-inline-end: - dimensions.$sd-base-increment;
+        margin-inline-end: calc(var(--space-1) * -1);
     }
 }
 
@@ -420,8 +410,8 @@ $modal-sizes: (
     inset-inline-end: 0;
     inset-block-end: 0;
     inset-inline-start: 0;
-    z-index: $zindexModalBackdrop;
-    background-color: var(--sd-colour-bg--03);
+    z-index: var(--z-index-modal-backdrop);
+    background-color: var(--color-surface-dark);
 
     // Fade for backdrop
     &.fade { opacity: 0; }
@@ -434,19 +424,10 @@ $modal-sizes: (
 
 .modal--fullscreen {
     .modal__header, .modal__body {
-        padding-inline-start: var(--space--3);
+        padding-inline-start: var(--space-3);
     }
 
     .modal__heading {
         min-width: 12rem;
-    }
-}
-
-.dark-ui,
-[data-theme="dark-ui"] {
-    .modal__content {
-        .side-panel {
-            --color-bg-00: hsla(0, 0%, 14%, 1);
-        }
     }
 }

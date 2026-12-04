@@ -2,7 +2,7 @@ import * as React from 'react';
 
 import * as Markup from '../../js/react';
 
-import {SubNav, NavButton, ButtonGroup, Tooltip, PropsList, Prop} from '../../../app-typescript';
+import {SubNav, NavButton, ButtonGroup, PropsList, Prop} from '../../../app-typescript';
 
 export default class NavButtonsDoc extends React.Component {
     render() {
@@ -20,30 +20,31 @@ export default class NavButtonsDoc extends React.Component {
                     <Markup.ReactMarkupPreview>
                         <SubNav>
                             <ButtonGroup align="start" spaces="no-space">
-                                <Tooltip text="Filters" flow="right">
-                                    <NavButton
-                                        icon="filter-large"
-                                        type="darker"
-                                        state="active"
-                                        text="Filter"
-                                        onClick={() => false}
-                                    />
-                                </Tooltip>
+                                <NavButton
+                                    toolTipFlow="right"
+                                    icon="filter-large"
+                                    type="darker"
+                                    state="active"
+                                    text="Filter"
+                                    onClick={() => false}
+                                />
                                 <NavButton icon="search" text="Search" onClick={() => false} />
                             </ButtonGroup>
                             <ButtonGroup align="end" spaces="no-space">
                                 <NavButton icon="list-plus" text="Add to list" onClick={() => false} />
-                                <Tooltip text="More actions" flow="down">
-                                    <NavButton icon="dots-vertical" text="More actions" onClick={() => false} />
-                                </Tooltip>
-                                <Tooltip text="Send to / Publish" flow="left">
-                                    <NavButton
-                                        icon="expand-thin"
-                                        text="Send to / Publish"
-                                        type="highlight"
-                                        onClick={() => false}
-                                    />
-                                </Tooltip>
+                                <NavButton
+                                    toolTipFlow="down"
+                                    icon="dots-vertical"
+                                    text="More actions"
+                                    onClick={() => false}
+                                />
+                                <NavButton
+                                    toolTipFlow="left"
+                                    icon="expand-thin"
+                                    text="Send to / Publish"
+                                    type="highlight"
+                                    onClick={() => false}
+                                />
                             </ButtonGroup>
                         </SubNav>
                     </Markup.ReactMarkupPreview>
@@ -51,19 +52,13 @@ export default class NavButtonsDoc extends React.Component {
                         {`
                         <SubNav>
                             <ButtonGroup align='start' spaces='no-space'>
-                                <Tooltip text='Filters' flow='right'>
-                                    <NavButton icon='filter-large' type='darker' state="active" text="Filter" onClick={() => false} />
-                                </Tooltip>
+                                <NavButton toolTipFlow='right' icon='filter-large' type='darker' state="active" text="Filter" onClick={() => false} />
                                 <NavButton icon='search' text="Search" onClick={() => false} />
                             </ButtonGroup>
                             <ButtonGroup align='end' spaces='no-space'>
                                 <NavButton icon='list-plus' text="Add to list" onClick={() => false} />
-                                <Tooltip text='More actions' flow='down'>
-                                    <NavButton icon='dots-vertical' text="More actions" onClick={() => false} />
-                                </Tooltip>
-                                <Tooltip text='Send to / Publish' flow='left'>
-                                    <NavButton icon='expand-thin' text='Send to / Publish' type='highlight' onClick={() => false} />
-                                </Tooltip>
+                                <NavButton toolTipFlow='down' icon='dots-vertical' text="More actions" onClick={() => false} />
+                                <NavButton toolTipFlow='left' icon='expand-thin' text='Send to / Publish' type='highlight' onClick={() => false} />
                             </ButtonGroup>
                         </SubNav>        
                     `}
@@ -115,7 +110,7 @@ export default class NavButtonsDoc extends React.Component {
                         isRequired={false}
                         type="string"
                         default="/"
-                        description="Defines the value for aria-label, for screen-readers accessibility."
+                        description="Accessible name (aria-label). On an icon button it also shows as the tooltip; without an icon it is shown as the label."
                     />
                     <Prop
                         name="iconSize"
@@ -151,6 +146,41 @@ export default class NavButtonsDoc extends React.Component {
                         type="button | submit | reset"
                         default="button"
                         description="Specifies a value of nav button"
+                    />
+                    <Prop
+                        name="toolTipFlow"
+                        isRequired={false}
+                        type="top | left | right | down"
+                        default="top"
+                        description="Where the tooltip of an icon button appears."
+                    />
+                    <Prop
+                        name="className"
+                        isRequired={false}
+                        type="string"
+                        default="/"
+                        description="Extra classes on the button."
+                    />
+                    <Prop
+                        name="onClick"
+                        isRequired={false}
+                        type="function"
+                        default="/"
+                        description="Click handler. Optional when a Dropdown wraps the button and supplies its own."
+                    />
+                    <Prop
+                        name="aria-haspopup"
+                        isRequired={false}
+                        type="menu"
+                        default="/"
+                        description="Set by a wrapping Dropdown, or by hand, when the button opens a menu."
+                    />
+                    <Prop
+                        name="aria-expanded"
+                        isRequired={false}
+                        type="boolean"
+                        default="/"
+                        description="Whether the menu the button opens is currently open."
                     />
                 </PropsList>
             </section>

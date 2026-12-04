@@ -1,5 +1,4 @@
 import * as React from 'react';
-import * as Markup from '../../../js/react';
 
 class SpacingUtilitiesDoc extends React.Component {
     render() {
@@ -33,49 +32,49 @@ class SpacingUtilitiesDoc extends React.Component {
                                 <tr>
                                     <td>p-0-5</td>
                                     <td>
-                                        {'padding: var(--space--0-5) !important;'}{' '}
+                                        {'padding: var(--space-0-5) !important;'}{' '}
                                         <span className="doc-text--highlight">/* 4px */</span>
                                     </td>
                                 </tr>
                                 <tr>
                                     <td>p-1</td>
                                     <td>
-                                        {'padding: var(--space--1) !important;'}{' '}
+                                        {'padding: var(--space-1) !important;'}{' '}
                                         <span className="doc-text--highlight">/* 8px */</span>
                                     </td>
                                 </tr>
                                 <tr>
                                     <td>p-1-5</td>
                                     <td>
-                                        {'padding: var(--space--1-5) !important;'}{' '}
+                                        {'padding: var(--space-1-5) !important;'}{' '}
                                         <span className="doc-text--highlight">/* 12px */</span>
                                     </td>
                                 </tr>
                                 <tr>
                                     <td>p-2</td>
                                     <td>
-                                        {'padding: var(--space--2) !important;'}{' '}
+                                        {'padding: var(--space-2) !important;'}{' '}
                                         <span className="doc-text--highlight">/* 16px */</span>
                                     </td>
                                 </tr>
                                 <tr>
                                     <td>p-3</td>
                                     <td>
-                                        {'padding: var(--space--3) !important;'}{' '}
+                                        {'padding: var(--space-3) !important;'}{' '}
                                         <span className="doc-text--highlight">/* 24px */</span>
                                     </td>
                                 </tr>
                                 <tr>
                                     <td>p-4</td>
                                     <td>
-                                        {'padding: var(--space--4) !important;'}{' '}
+                                        {'padding: var(--space-4) !important;'}{' '}
                                         <span className="doc-text--highlight">/* 32px */</span>
                                     </td>
                                 </tr>
                                 <tr>
                                     <td>p-5</td>
                                     <td>
-                                        {'padding: var(--space--5) !important;'}{' '}
+                                        {'padding: var(--space-5) !important;'}{' '}
                                         <span className="doc-text--highlight">/* 40px */</span>
                                     </td>
                                 </tr>
@@ -92,49 +91,49 @@ class SpacingUtilitiesDoc extends React.Component {
                                 <tr>
                                     <td>ps-0-5</td>
                                     <td>
-                                        {'padding-inline-start: var(--space--0-5) !important;'}{' '}
+                                        {'padding-inline-start: var(--space-0-5) !important;'}{' '}
                                         <span className="doc-text--highlight">/* 4px */</span>
                                     </td>
                                 </tr>
                                 <tr>
                                     <td>ps-1</td>
                                     <td>
-                                        {'padding-inline-start: var(--space--1) !important;'}{' '}
+                                        {'padding-inline-start: var(--space-1) !important;'}{' '}
                                         <span className="doc-text--highlight">/* 8px */</span>
                                     </td>
                                 </tr>
                                 <tr>
                                     <td>ps-1-5</td>
                                     <td>
-                                        {'padding-inline-start: var(--space--1-5) !important;'}{' '}
+                                        {'padding-inline-start: var(--space-1-5) !important;'}{' '}
                                         <span className="doc-text--highlight">/* 12px */</span>
                                     </td>
                                 </tr>
                                 <tr>
                                     <td>ps-2</td>
                                     <td>
-                                        {'padding-inline-start: var(--space--2) !important;'}{' '}
+                                        {'padding-inline-start: var(--space-2) !important;'}{' '}
                                         <span className="doc-text--highlight">/* 16px */</span>
                                     </td>
                                 </tr>
                                 <tr>
                                     <td>ps-3</td>
                                     <td>
-                                        {'padding-inline-start: var(--space--3) !important;'}{' '}
+                                        {'padding-inline-start: var(--space-3) !important;'}{' '}
                                         <span className="doc-text--highlight">/* 24px */</span>
                                     </td>
                                 </tr>
                                 <tr>
                                     <td>ps-4</td>
                                     <td>
-                                        {'padding-inline-start: var(--space--4) !important;'}{' '}
+                                        {'padding-inline-start: var(--space-4) !important;'}{' '}
                                         <span className="doc-text--highlight">/* 32px */</span>
                                     </td>
                                 </tr>
                                 <tr>
                                     <td>ps-5</td>
                                     <td>
-                                        {'padding-inline-start: var(--space--5) !important;'}{' '}
+                                        {'padding-inline-start: var(--space-5) !important;'}{' '}
                                         <span className="doc-text--highlight">/* 40px */</span>
                                     </td>
                                 </tr>
@@ -151,49 +150,49 @@ class SpacingUtilitiesDoc extends React.Component {
                                 <tr>
                                     <td>pe-0-5</td>
                                     <td>
-                                        {'padding-inline-end: var(--space--0-5) !important;'}{' '}
+                                        {'padding-inline-end: var(--space-0-5) !important;'}{' '}
                                         <span className="doc-text--highlight">/* 4px */</span>
                                     </td>
                                 </tr>
                                 <tr>
                                     <td>pe-1</td>
                                     <td>
-                                        {'padding-inline-end: var(--space--1) !important;'}{' '}
+                                        {'padding-inline-end: var(--space-1) !important;'}{' '}
                                         <span className="doc-text--highlight">/* 8px */</span>
                                     </td>
                                 </tr>
                                 <tr>
                                     <td>pe-1-5</td>
                                     <td>
-                                        {'padding-inline-end: var(--space--1-5) !important;'}{' '}
+                                        {'padding-inline-end: var(--space-1-5) !important;'}{' '}
                                         <span className="doc-text--highlight">/* 12px */</span>
                                     </td>
                                 </tr>
                                 <tr>
                                     <td>pe-2</td>
                                     <td>
-                                        {'padding-inline-end: var(--space--2) !important;'}{' '}
+                                        {'padding-inline-end: var(--space-2) !important;'}{' '}
                                         <span className="doc-text--highlight">/* 16px */</span>
                                     </td>
                                 </tr>
                                 <tr>
                                     <td>pe-3</td>
                                     <td>
-                                        {'padding-inline-end: var(--space--3) !important;'}{' '}
+                                        {'padding-inline-end: var(--space-3) !important;'}{' '}
                                         <span className="doc-text--highlight">/* 24px */</span>
                                     </td>
                                 </tr>
                                 <tr>
                                     <td>pe-4</td>
                                     <td>
-                                        {'padding-inline-end: var(--space--4) !important;'}{' '}
+                                        {'padding-inline-end: var(--space-4) !important;'}{' '}
                                         <span className="doc-text--highlight">/* 32px */</span>
                                     </td>
                                 </tr>
                                 <tr>
                                     <td>pe-5</td>
                                     <td>
-                                        {'padding-inline-end: var(--space--5) !important;'}{' '}
+                                        {'padding-inline-end: var(--space-5) !important;'}{' '}
                                         <span className="doc-text--highlight">/* 40px */</span>
                                     </td>
                                 </tr>
@@ -214,70 +213,70 @@ class SpacingUtilitiesDoc extends React.Component {
                                 <tr>
                                     <td>px-0-5</td>
                                     <td>
-                                        {'padding-inline-start: var(--space--0-5) !important;'}{' '}
+                                        {'padding-inline-start: var(--space-0-5) !important;'}{' '}
                                         <span className="doc-text--highlight">/* 4px */</span>
                                         <br />
-                                        {'padding-inline-end: var(--space--0-5) !important;'}{' '}
+                                        {'padding-inline-end: var(--space-0-5) !important;'}{' '}
                                         <span className="doc-text--highlight">/* 4px */</span>
                                     </td>
                                 </tr>
                                 <tr>
                                     <td>px-1</td>
                                     <td>
-                                        {'padding-inline-start: var(--space--1) !important;'}{' '}
+                                        {'padding-inline-start: var(--space-1) !important;'}{' '}
                                         <span className="doc-text--highlight">/* 8px */</span>
                                         <br />
-                                        {'padding-inline-end: var(--space--1) !important;'}{' '}
+                                        {'padding-inline-end: var(--space-1) !important;'}{' '}
                                         <span className="doc-text--highlight">/* 8px */</span>
                                     </td>
                                 </tr>
                                 <tr>
                                     <td>px-1-5</td>
                                     <td>
-                                        {'padding-inline-start: var(--space--1-5) !important;'}{' '}
+                                        {'padding-inline-start: var(--space-1-5) !important;'}{' '}
                                         <span className="doc-text--highlight">/* 12px */</span>
                                         <br />
-                                        {'padding-inline-end: var(--space--1-5) !important;'}{' '}
+                                        {'padding-inline-end: var(--space-1-5) !important;'}{' '}
                                         <span className="doc-text--highlight">/* 12px */</span>
                                     </td>
                                 </tr>
                                 <tr>
                                     <td>px-2</td>
                                     <td>
-                                        {'padding-inline-start: var(--space--2) !important;'}{' '}
+                                        {'padding-inline-start: var(--space-2) !important;'}{' '}
                                         <span className="doc-text--highlight">/* 16px */</span>
                                         <br />
-                                        {'padding-inline-end: var(--space--2) !important;'}{' '}
+                                        {'padding-inline-end: var(--space-2) !important;'}{' '}
                                         <span className="doc-text--highlight">/* 16px */</span>
                                     </td>
                                 </tr>
                                 <tr>
                                     <td>px-3</td>
                                     <td>
-                                        {'padding-inline-start: var(--space--3) !important;'}{' '}
+                                        {'padding-inline-start: var(--space-3) !important;'}{' '}
                                         <span className="doc-text--highlight">/* 24px */</span>
                                         <br />
-                                        {'padding-inline-end: var(--space--3) !important;'}{' '}
+                                        {'padding-inline-end: var(--space-3) !important;'}{' '}
                                         <span className="doc-text--highlight">/* 24px */</span>
                                     </td>
                                 </tr>
                                 <tr>
                                     <td>px-4</td>
                                     <td>
-                                        {'padding-inline-start: var(--space--4) !important;'}{' '}
+                                        {'padding-inline-start: var(--space-4) !important;'}{' '}
                                         <span className="doc-text--highlight">/* 32px */</span>
                                         <br />
-                                        {'padding-inline-end: var(--space--4) !important;'}{' '}
+                                        {'padding-inline-end: var(--space-4) !important;'}{' '}
                                         <span className="doc-text--highlight">/* 32px */</span>
                                     </td>
                                 </tr>
                                 <tr>
                                     <td>px-5</td>
                                     <td>
-                                        {'padding-inline-start: var(--space--5) !important;'}{' '}
+                                        {'padding-inline-start: var(--space-5) !important;'}{' '}
                                         <span className="doc-text--highlight">/* 40px */</span>
                                         <br />
-                                        {'padding-inline-end: var(--space--5) !important;'}{' '}
+                                        {'padding-inline-end: var(--space-5) !important;'}{' '}
                                         <span className="doc-text--highlight">/* 40px */</span>
                                     </td>
                                 </tr>
@@ -293,49 +292,49 @@ class SpacingUtilitiesDoc extends React.Component {
                                 <tr>
                                     <td>pt-0-5</td>
                                     <td>
-                                        {'padding-block-start: var(--space--0-5) !important;'}{' '}
+                                        {'padding-block-start: var(--space-0-5) !important;'}{' '}
                                         <span className="doc-text--highlight">/* 4px */</span>
                                     </td>
                                 </tr>
                                 <tr>
                                     <td>pt-1</td>
                                     <td>
-                                        {'padding-block-start: var(--space--1) !important;'}{' '}
+                                        {'padding-block-start: var(--space-1) !important;'}{' '}
                                         <span className="doc-text--highlight">/* 8px */</span>
                                     </td>
                                 </tr>
                                 <tr>
                                     <td>pt-1-5</td>
                                     <td>
-                                        {'padding-block-start: var(--space--1-5) !important;'}{' '}
+                                        {'padding-block-start: var(--space-1-5) !important;'}{' '}
                                         <span className="doc-text--highlight">/* 12px */</span>
                                     </td>
                                 </tr>
                                 <tr>
                                     <td>pt-2</td>
                                     <td>
-                                        {'padding-block-start: var(--space--2) !important;'}{' '}
+                                        {'padding-block-start: var(--space-2) !important;'}{' '}
                                         <span className="doc-text--highlight">/* 16px */</span>
                                     </td>
                                 </tr>
                                 <tr>
                                     <td>pt-3</td>
                                     <td>
-                                        {'padding-block-start: var(--space--3) !important;'}{' '}
+                                        {'padding-block-start: var(--space-3) !important;'}{' '}
                                         <span className="doc-text--highlight">/* 24px */</span>
                                     </td>
                                 </tr>
                                 <tr>
                                     <td>pt-4</td>
                                     <td>
-                                        {'padding-block-start: var(--space--4) !important;'}{' '}
+                                        {'padding-block-start: var(--space-4) !important;'}{' '}
                                         <span className="doc-text--highlight">/* 32px */</span>
                                     </td>
                                 </tr>
                                 <tr>
                                     <td>pt-5</td>
                                     <td>
-                                        {'padding-block-start: var(--space--5) !important;'}{' '}
+                                        {'padding-block-start: var(--space-5) !important;'}{' '}
                                         <span className="doc-text--highlight">/* 40px */</span>
                                     </td>
                                 </tr>
@@ -352,49 +351,49 @@ class SpacingUtilitiesDoc extends React.Component {
                                 <tr>
                                     <td>pb-0-5</td>
                                     <td>
-                                        {'padding-block-end: var(--space--0-5) !important;'}{' '}
+                                        {'padding-block-end: var(--space-0-5) !important;'}{' '}
                                         <span className="doc-text--highlight">/* 4px */</span>
                                     </td>
                                 </tr>
                                 <tr>
                                     <td>pb-1</td>
                                     <td>
-                                        {'padding-block-end: var(--space--1) !important;'}{' '}
+                                        {'padding-block-end: var(--space-1) !important;'}{' '}
                                         <span className="doc-text--highlight">/* 8px */</span>
                                     </td>
                                 </tr>
                                 <tr>
                                     <td>pb-1-5</td>
                                     <td>
-                                        {'padding-block-end: var(--space--1-5) !important;'}{' '}
+                                        {'padding-block-end: var(--space-1-5) !important;'}{' '}
                                         <span className="doc-text--highlight">/* 12px */</span>
                                     </td>
                                 </tr>
                                 <tr>
                                     <td>pb-2</td>
                                     <td>
-                                        {'padding-block-end: var(--space--2) !important;'}{' '}
+                                        {'padding-block-end: var(--space-2) !important;'}{' '}
                                         <span className="doc-text--highlight">/* 16px */</span>
                                     </td>
                                 </tr>
                                 <tr>
                                     <td>pe-3</td>
                                     <td>
-                                        {'padding-block-end: var(--space--3) !important;'}{' '}
+                                        {'padding-block-end: var(--space-3) !important;'}{' '}
                                         <span className="doc-text--highlight">/* 24px */</span>
                                     </td>
                                 </tr>
                                 <tr>
                                     <td>pb-4</td>
                                     <td>
-                                        {'padding-block-end: var(--space--4) !important;'}{' '}
+                                        {'padding-block-end: var(--space-4) !important;'}{' '}
                                         <span className="doc-text--highlight">/* 32px */</span>
                                     </td>
                                 </tr>
                                 <tr>
                                     <td>pb-5</td>
                                     <td>
-                                        {'padding-block-end: var(--space--5) !important;'}{' '}
+                                        {'padding-block-end: var(--space-5) !important;'}{' '}
                                         <span className="doc-text--highlight">/* 40px */</span>
                                     </td>
                                 </tr>
@@ -415,70 +414,70 @@ class SpacingUtilitiesDoc extends React.Component {
                                 <tr>
                                     <td>py-0-5</td>
                                     <td>
-                                        {'padding-block-start: var(--space--0-5) !important;'}{' '}
+                                        {'padding-block-start: var(--space-0-5) !important;'}{' '}
                                         <span className="doc-text--highlight">/* 4px */</span>
                                         <br />
-                                        {'padding-block-end: var(--space--0-5) !important;'}{' '}
+                                        {'padding-block-end: var(--space-0-5) !important;'}{' '}
                                         <span className="doc-text--highlight">/* 4px */</span>
                                     </td>
                                 </tr>
                                 <tr>
                                     <td>py-1</td>
                                     <td>
-                                        {'padding-block-start: var(--space--1) !important;'}{' '}
+                                        {'padding-block-start: var(--space-1) !important;'}{' '}
                                         <span className="doc-text--highlight">/* 8px */</span>
                                         <br />
-                                        {'padding-block-end: var(--space--1) !important;'}{' '}
+                                        {'padding-block-end: var(--space-1) !important;'}{' '}
                                         <span className="doc-text--highlight">/* 8px */</span>
                                     </td>
                                 </tr>
                                 <tr>
                                     <td>py-1-5</td>
                                     <td>
-                                        {'padding-block-start: var(--space--1-5) !important;'}{' '}
+                                        {'padding-block-start: var(--space-1-5) !important;'}{' '}
                                         <span className="doc-text--highlight">/* 12px */</span>
                                         <br />
-                                        {'padding-block-end: var(--space--1-5) !important;'}{' '}
+                                        {'padding-block-end: var(--space-1-5) !important;'}{' '}
                                         <span className="doc-text--highlight">/* 12px */</span>
                                     </td>
                                 </tr>
                                 <tr>
                                     <td>py-2</td>
                                     <td>
-                                        {'padding-block-start: var(--space--2) !important;'}{' '}
+                                        {'padding-block-start: var(--space-2) !important;'}{' '}
                                         <span className="doc-text--highlight">/* 16px */</span>
                                         <br />
-                                        {'padding-block-end: var(--space--2) !important;'}{' '}
+                                        {'padding-block-end: var(--space-2) !important;'}{' '}
                                         <span className="doc-text--highlight">/* 16px */</span>
                                     </td>
                                 </tr>
                                 <tr>
                                     <td>py-3</td>
                                     <td>
-                                        {'padding-block-start: var(--space--3) !important;'}{' '}
+                                        {'padding-block-start: var(--space-3) !important;'}{' '}
                                         <span className="doc-text--highlight">/* 24px */</span>
                                         <br />
-                                        {'padding-block-end: var(--space--3) !important;'}{' '}
+                                        {'padding-block-end: var(--space-3) !important;'}{' '}
                                         <span className="doc-text--highlight">/* 24px */</span>
                                     </td>
                                 </tr>
                                 <tr>
                                     <td>py-4</td>
                                     <td>
-                                        {'padding-block-start: var(--space--4) !important;'}{' '}
+                                        {'padding-block-start: var(--space-4) !important;'}{' '}
                                         <span className="doc-text--highlight">/* 32px */</span>
                                         <br />
-                                        {'padding-block-end: var(--space--4) !important;'}{' '}
+                                        {'padding-block-end: var(--space-4) !important;'}{' '}
                                         <span className="doc-text--highlight">/* 32px */</span>
                                     </td>
                                 </tr>
                                 <tr>
                                     <td>py-5</td>
                                     <td>
-                                        {'padding-block-start: var(--space--5) !important;'}{' '}
+                                        {'padding-block-start: var(--space-5) !important;'}{' '}
                                         <span className="doc-text--highlight">/* 40px */</span>
                                         <br />
-                                        {'padding-block-end: var(--space--5) !important;'}{' '}
+                                        {'padding-block-end: var(--space-5) !important;'}{' '}
                                         <span className="doc-text--highlight">/* 40px */</span>
                                     </td>
                                 </tr>
@@ -509,49 +508,49 @@ class SpacingUtilitiesDoc extends React.Component {
                                 <tr>
                                     <td>m-0-5</td>
                                     <td>
-                                        {'margin: var(--space--0-5) !important;'}{' '}
+                                        {'margin: var(--space-0-5) !important;'}{' '}
                                         <span className="doc-text--highlight">/* 4px */</span>
                                     </td>
                                 </tr>
                                 <tr>
                                     <td>m-1</td>
                                     <td>
-                                        {'margin: var(--space--1) !important;'}{' '}
+                                        {'margin: var(--space-1) !important;'}{' '}
                                         <span className="doc-text--highlight">/* 8px */</span>
                                     </td>
                                 </tr>
                                 <tr>
                                     <td>m-1-5</td>
                                     <td>
-                                        {'margin: var(--space--1-5) !important;'}{' '}
+                                        {'margin: var(--space-1-5) !important;'}{' '}
                                         <span className="doc-text--highlight">/* 12px */</span>
                                     </td>
                                 </tr>
                                 <tr>
                                     <td>m-2</td>
                                     <td>
-                                        {'margin: var(--space--2) !important;'}{' '}
+                                        {'margin: var(--space-2) !important;'}{' '}
                                         <span className="doc-text--highlight">/* 16px */</span>
                                     </td>
                                 </tr>
                                 <tr>
                                     <td>m-3</td>
                                     <td>
-                                        {'margin: var(--space--3) !important;'}{' '}
+                                        {'margin: var(--space-3) !important;'}{' '}
                                         <span className="doc-text--highlight">/* 24px */</span>
                                     </td>
                                 </tr>
                                 <tr>
                                     <td>m-4</td>
                                     <td>
-                                        {'margin: var(--space--4) !important;'}{' '}
+                                        {'margin: var(--space-4) !important;'}{' '}
                                         <span className="doc-text--highlight">/* 32px */</span>
                                     </td>
                                 </tr>
                                 <tr>
                                     <td>m-5</td>
                                     <td>
-                                        {'margin: var(--space--5) !important;'}{' '}
+                                        {'margin: var(--space-5) !important;'}{' '}
                                         <span className="doc-text--highlight">/* 40px */</span>
                                     </td>
                                 </tr>
@@ -568,49 +567,49 @@ class SpacingUtilitiesDoc extends React.Component {
                                 <tr>
                                     <td>ms-0-5</td>
                                     <td>
-                                        {'margin-inline-start: var(--space--0-5) !important;'}{' '}
+                                        {'margin-inline-start: var(--space-0-5) !important;'}{' '}
                                         <span className="doc-text--highlight">/* 4px */</span>
                                     </td>
                                 </tr>
                                 <tr>
                                     <td>ms-1</td>
                                     <td>
-                                        {'margin-inline-start: var(--space--1) !important;'}{' '}
+                                        {'margin-inline-start: var(--space-1) !important;'}{' '}
                                         <span className="doc-text--highlight">/* 8px */</span>
                                     </td>
                                 </tr>
                                 <tr>
                                     <td>ms-1-5</td>
                                     <td>
-                                        {'margin-inline-start: var(--space--1-5) !important;'}{' '}
+                                        {'margin-inline-start: var(--space-1-5) !important;'}{' '}
                                         <span className="doc-text--highlight">/* 12px */</span>
                                     </td>
                                 </tr>
                                 <tr>
                                     <td>ms-2</td>
                                     <td>
-                                        {'margin-inline-start: var(--space--2) !important;'}{' '}
+                                        {'margin-inline-start: var(--space-2) !important;'}{' '}
                                         <span className="doc-text--highlight">/* 16px */</span>
                                     </td>
                                 </tr>
                                 <tr>
                                     <td>ms-3</td>
                                     <td>
-                                        {'margin-inline-start: var(--space--3) !important;'}{' '}
+                                        {'margin-inline-start: var(--space-3) !important;'}{' '}
                                         <span className="doc-text--highlight">/* 24px */</span>
                                     </td>
                                 </tr>
                                 <tr>
                                     <td>ms-4</td>
                                     <td>
-                                        {'margin-inline-start: var(--space--4) !important;'}{' '}
+                                        {'margin-inline-start: var(--space-4) !important;'}{' '}
                                         <span className="doc-text--highlight">/* 32px */</span>
                                     </td>
                                 </tr>
                                 <tr>
                                     <td>ms-5</td>
                                     <td>
-                                        {'margin-inline-start: var(--space--5) !important;'}{' '}
+                                        {'margin-inline-start: var(--space-5) !important;'}{' '}
                                         <span className="doc-text--highlight">/* 40px */</span>
                                     </td>
                                 </tr>
@@ -627,49 +626,49 @@ class SpacingUtilitiesDoc extends React.Component {
                                 <tr>
                                     <td>me-0-5</td>
                                     <td>
-                                        {'margin-inline-end: var(--space--0-5) !important;'}{' '}
+                                        {'margin-inline-end: var(--space-0-5) !important;'}{' '}
                                         <span className="doc-text--highlight">/* 4px */</span>
                                     </td>
                                 </tr>
                                 <tr>
                                     <td>me-1</td>
                                     <td>
-                                        {'margin-inline-end: var(--space--1) !important;'}{' '}
+                                        {'margin-inline-end: var(--space-1) !important;'}{' '}
                                         <span className="doc-text--highlight">/* 8px */</span>
                                     </td>
                                 </tr>
                                 <tr>
                                     <td>me-1-5</td>
                                     <td>
-                                        {'margin-inline-end: var(--space--1-5) !important;'}{' '}
+                                        {'margin-inline-end: var(--space-1-5) !important;'}{' '}
                                         <span className="doc-text--highlight">/* 12px */</span>
                                     </td>
                                 </tr>
                                 <tr>
                                     <td>me-2</td>
                                     <td>
-                                        {'margin-inline-end: var(--space--2) !important;'}{' '}
+                                        {'margin-inline-end: var(--space-2) !important;'}{' '}
                                         <span className="doc-text--highlight">/* 16px */</span>
                                     </td>
                                 </tr>
                                 <tr>
                                     <td>me-3</td>
                                     <td>
-                                        {'margin-inline-end: var(--space--3) !important;'}{' '}
+                                        {'margin-inline-end: var(--space-3) !important;'}{' '}
                                         <span className="doc-text--highlight">/* 24px */</span>
                                     </td>
                                 </tr>
                                 <tr>
                                     <td>me-4</td>
                                     <td>
-                                        {'margin-inline-end: var(--space--4) !important;'}{' '}
+                                        {'margin-inline-end: var(--space-4) !important;'}{' '}
                                         <span className="doc-text--highlight">/* 32px */</span>
                                     </td>
                                 </tr>
                                 <tr>
                                     <td>me-5</td>
                                     <td>
-                                        {'margin-inline-end: var(--space--5) !important;'}{' '}
+                                        {'margin-inline-end: var(--space-5) !important;'}{' '}
                                         <span className="doc-text--highlight">/* 40px */</span>
                                     </td>
                                 </tr>
@@ -690,70 +689,70 @@ class SpacingUtilitiesDoc extends React.Component {
                                 <tr>
                                     <td>mx-0-5</td>
                                     <td>
-                                        {'margin-inline-start: var(--space--0-5) !important;'}{' '}
+                                        {'margin-inline-start: var(--space-0-5) !important;'}{' '}
                                         <span className="doc-text--highlight">/* 4px */</span>
                                         <br />
-                                        {'margin-inline-end: var(--space--0-5) !important;'}{' '}
+                                        {'margin-inline-end: var(--space-0-5) !important;'}{' '}
                                         <span className="doc-text--highlight">/* 4px */</span>
                                     </td>
                                 </tr>
                                 <tr>
                                     <td>mx-1</td>
                                     <td>
-                                        {'margin-inline-start: var(--space--1) !important;'}{' '}
+                                        {'margin-inline-start: var(--space-1) !important;'}{' '}
                                         <span className="doc-text--highlight">/* 8px */</span>
                                         <br />
-                                        {'margin-inline-end: var(--space--1) !important;'}{' '}
+                                        {'margin-inline-end: var(--space-1) !important;'}{' '}
                                         <span className="doc-text--highlight">/* 8px */</span>
                                     </td>
                                 </tr>
                                 <tr>
                                     <td>mx-1-5</td>
                                     <td>
-                                        {'margin-inline-start: var(--space--1-5) !important;'}{' '}
+                                        {'margin-inline-start: var(--space-1-5) !important;'}{' '}
                                         <span className="doc-text--highlight">/* 12px */</span>
                                         <br />
-                                        {'margin-inline-end: var(--space--1-5) !important;'}{' '}
+                                        {'margin-inline-end: var(--space-1-5) !important;'}{' '}
                                         <span className="doc-text--highlight">/* 12px */</span>
                                     </td>
                                 </tr>
                                 <tr>
                                     <td>mx-2</td>
                                     <td>
-                                        {'margin-inline-start: var(--space--2) !important;'}{' '}
+                                        {'margin-inline-start: var(--space-2) !important;'}{' '}
                                         <span className="doc-text--highlight">/* 16px */</span>
                                         <br />
-                                        {'margin-inline-end: var(--space--2) !important;'}{' '}
+                                        {'margin-inline-end: var(--space-2) !important;'}{' '}
                                         <span className="doc-text--highlight">/* 16px */</span>
                                     </td>
                                 </tr>
                                 <tr>
                                     <td>mx-3</td>
                                     <td>
-                                        {'margin-inline-start: var(--space--3) !important;'}{' '}
+                                        {'margin-inline-start: var(--space-3) !important;'}{' '}
                                         <span className="doc-text--highlight">/* 24px */</span>
                                         <br />
-                                        {'margin-inline-end: var(--space--3) !important;'}{' '}
+                                        {'margin-inline-end: var(--space-3) !important;'}{' '}
                                         <span className="doc-text--highlight">/* 24px */</span>
                                     </td>
                                 </tr>
                                 <tr>
                                     <td>mx-4</td>
                                     <td>
-                                        {'margin-inline-start: var(--space--4) !important;'}{' '}
+                                        {'margin-inline-start: var(--space-4) !important;'}{' '}
                                         <span className="doc-text--highlight">/* 32px */</span>
                                         <br />
-                                        {'margin-inline-end: var(--space--4) !important;'}{' '}
+                                        {'margin-inline-end: var(--space-4) !important;'}{' '}
                                         <span className="doc-text--highlight">/* 32px */</span>
                                     </td>
                                 </tr>
                                 <tr>
                                     <td>mx-5</td>
                                     <td>
-                                        {'margin-inline-start: var(--space--5) !important;'}{' '}
+                                        {'margin-inline-start: var(--space-5) !important;'}{' '}
                                         <span className="doc-text--highlight">/* 40px */</span>
                                         <br />
-                                        {'margin-inline-end: var(--space--5) !important;'}{' '}
+                                        {'margin-inline-end: var(--space-5) !important;'}{' '}
                                         <span className="doc-text--highlight">/* 40px */</span>
                                     </td>
                                 </tr>
@@ -769,49 +768,49 @@ class SpacingUtilitiesDoc extends React.Component {
                                 <tr>
                                     <td>mt-0-5</td>
                                     <td>
-                                        {'margin-block-start: var(--space--0-5) !important;'}{' '}
+                                        {'margin-block-start: var(--space-0-5) !important;'}{' '}
                                         <span className="doc-text--highlight">/* 4px */</span>
                                     </td>
                                 </tr>
                                 <tr>
                                     <td>mt-1</td>
                                     <td>
-                                        {'margin-block-start: var(--space--1) !important;'}{' '}
+                                        {'margin-block-start: var(--space-1) !important;'}{' '}
                                         <span className="doc-text--highlight">/* 8px */</span>
                                     </td>
                                 </tr>
                                 <tr>
                                     <td>mt-1-5</td>
                                     <td>
-                                        {'margin-block-start: var(--space--1-5) !important;'}{' '}
+                                        {'margin-block-start: var(--space-1-5) !important;'}{' '}
                                         <span className="doc-text--highlight">/* 12px */</span>
                                     </td>
                                 </tr>
                                 <tr>
                                     <td>mt-2</td>
                                     <td>
-                                        {'margin-block-start: var(--space--2) !important;'}{' '}
+                                        {'margin-block-start: var(--space-2) !important;'}{' '}
                                         <span className="doc-text--highlight">/* 16px */</span>
                                     </td>
                                 </tr>
                                 <tr>
                                     <td>mt-3</td>
                                     <td>
-                                        {'margin-block-start: var(--space--3) !important;'}{' '}
+                                        {'margin-block-start: var(--space-3) !important;'}{' '}
                                         <span className="doc-text--highlight">/* 24px */</span>
                                     </td>
                                 </tr>
                                 <tr>
                                     <td>mt-4</td>
                                     <td>
-                                        {'margin-block-start: var(--space--4) !important;'}{' '}
+                                        {'margin-block-start: var(--space-4) !important;'}{' '}
                                         <span className="doc-text--highlight">/* 32px */</span>
                                     </td>
                                 </tr>
                                 <tr>
                                     <td>mt-5</td>
                                     <td>
-                                        {'margin-block-start: var(--space--5) !important;'}{' '}
+                                        {'margin-block-start: var(--space-5) !important;'}{' '}
                                         <span className="doc-text--highlight">/* 40px */</span>
                                     </td>
                                 </tr>
@@ -828,49 +827,49 @@ class SpacingUtilitiesDoc extends React.Component {
                                 <tr>
                                     <td>mb-0-5</td>
                                     <td>
-                                        {'margin-block-end: var(--space--0-5) !important;'}{' '}
+                                        {'margin-block-end: var(--space-0-5) !important;'}{' '}
                                         <span className="doc-text--highlight">/* 4px */</span>
                                     </td>
                                 </tr>
                                 <tr>
                                     <td>mb-1</td>
                                     <td>
-                                        {'margin-block-end: var(--space--1) !important;'}{' '}
+                                        {'margin-block-end: var(--space-1) !important;'}{' '}
                                         <span className="doc-text--highlight">/* 8px */</span>
                                     </td>
                                 </tr>
                                 <tr>
                                     <td>mb-1-5</td>
                                     <td>
-                                        {'margin-block-end: var(--space--1-5) !important;'}{' '}
+                                        {'margin-block-end: var(--space-1-5) !important;'}{' '}
                                         <span className="doc-text--highlight">/* 12px */</span>
                                     </td>
                                 </tr>
                                 <tr>
                                     <td>mb-2</td>
                                     <td>
-                                        {'margin-block-end: var(--space--2) !important;'}{' '}
+                                        {'margin-block-end: var(--space-2) !important;'}{' '}
                                         <span className="doc-text--highlight">/* 16px */</span>
                                     </td>
                                 </tr>
                                 <tr>
                                     <td>me-3</td>
                                     <td>
-                                        {'margin-block-end: var(--space--3) !important;'}{' '}
+                                        {'margin-block-end: var(--space-3) !important;'}{' '}
                                         <span className="doc-text--highlight">/* 24px */</span>
                                     </td>
                                 </tr>
                                 <tr>
                                     <td>mb-4</td>
                                     <td>
-                                        {'margin-block-end: var(--space--4) !important;'}{' '}
+                                        {'margin-block-end: var(--space-4) !important;'}{' '}
                                         <span className="doc-text--highlight">/* 32px */</span>
                                     </td>
                                 </tr>
                                 <tr>
                                     <td>mb-5</td>
                                     <td>
-                                        {'margin-block-end: var(--space--5) !important;'}{' '}
+                                        {'margin-block-end: var(--space-5) !important;'}{' '}
                                         <span className="doc-text--highlight">/* 40px */</span>
                                     </td>
                                 </tr>
@@ -891,70 +890,70 @@ class SpacingUtilitiesDoc extends React.Component {
                                 <tr>
                                     <td>my-0-5</td>
                                     <td>
-                                        {'margin-block-start: var(--space--0-5) !important;'}{' '}
+                                        {'margin-block-start: var(--space-0-5) !important;'}{' '}
                                         <span className="doc-text--highlight">/* 4px */</span>
                                         <br />
-                                        {'margin-block-end: var(--space--0-5) !important;'}{' '}
+                                        {'margin-block-end: var(--space-0-5) !important;'}{' '}
                                         <span className="doc-text--highlight">/* 4px */</span>
                                     </td>
                                 </tr>
                                 <tr>
                                     <td>my-1</td>
                                     <td>
-                                        {'margin-block-start: var(--space--1) !important;'}{' '}
+                                        {'margin-block-start: var(--space-1) !important;'}{' '}
                                         <span className="doc-text--highlight">/* 8px */</span>
                                         <br />
-                                        {'margin-block-end: var(--space--1) !important;'}{' '}
+                                        {'margin-block-end: var(--space-1) !important;'}{' '}
                                         <span className="doc-text--highlight">/* 8px */</span>
                                     </td>
                                 </tr>
                                 <tr>
                                     <td>my-1-5</td>
                                     <td>
-                                        {'margin-block-start: var(--space--1-5) !important;'}{' '}
+                                        {'margin-block-start: var(--space-1-5) !important;'}{' '}
                                         <span className="doc-text--highlight">/* 12px */</span>
                                         <br />
-                                        {'margin-block-end: var(--space--1-5) !important;'}{' '}
+                                        {'margin-block-end: var(--space-1-5) !important;'}{' '}
                                         <span className="doc-text--highlight">/* 12px */</span>
                                     </td>
                                 </tr>
                                 <tr>
                                     <td>my-2</td>
                                     <td>
-                                        {'margin-block-start: var(--space--2) !important;'}{' '}
+                                        {'margin-block-start: var(--space-2) !important;'}{' '}
                                         <span className="doc-text--highlight">/* 16px */</span>
                                         <br />
-                                        {'margin-block-end: var(--space--2) !important;'}{' '}
+                                        {'margin-block-end: var(--space-2) !important;'}{' '}
                                         <span className="doc-text--highlight">/* 16px */</span>
                                     </td>
                                 </tr>
                                 <tr>
                                     <td>my-3</td>
                                     <td>
-                                        {'margin-block-start: var(--space--3) !important;'}{' '}
+                                        {'margin-block-start: var(--space-3) !important;'}{' '}
                                         <span className="doc-text--highlight">/* 24px */</span>
                                         <br />
-                                        {'margin-block-end: var(--space--3) !important;'}{' '}
+                                        {'margin-block-end: var(--space-3) !important;'}{' '}
                                         <span className="doc-text--highlight">/* 24px */</span>
                                     </td>
                                 </tr>
                                 <tr>
                                     <td>my-4</td>
                                     <td>
-                                        {'margin-block-start: var(--space--4) !important;'}{' '}
+                                        {'margin-block-start: var(--space-4) !important;'}{' '}
                                         <span className="doc-text--highlight">/* 32px */</span>
                                         <br />
-                                        {'margin-block-end: var(--space--4) !important;'}{' '}
+                                        {'margin-block-end: var(--space-4) !important;'}{' '}
                                         <span className="doc-text--highlight">/* 32px */</span>
                                     </td>
                                 </tr>
                                 <tr>
                                     <td>my-5</td>
                                     <td>
-                                        {'margin-block-start: var(--space--5) !important;'}{' '}
+                                        {'margin-block-start: var(--space-5) !important;'}{' '}
                                         <span className="doc-text--highlight">/* 40px */</span>
                                         <br />
-                                        {'margin-block-end: var(--space--5) !important;'}{' '}
+                                        {'margin-block-end: var(--space-5) !important;'}{' '}
                                         <span className="doc-text--highlight">/* 40px */</span>
                                     </td>
                                 </tr>

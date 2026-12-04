@@ -1,6 +1,4 @@
-@use "sass:math";
 @use "../tag-labels";
-@use "../variables/dimensions";
 
 .tags-preview {
     display: flex;
@@ -16,7 +14,7 @@
         justify-content: flex-start;
         align-items: center;
         flex-wrap: wrap;
-        gap: math.div(dimensions.$sd-base-increment, 2);
+        gap: var(--gap-0-5);
         margin: 0;
         padding: 0;
         list-style-type: none;
@@ -57,15 +55,15 @@
     grid-column: 2/4;
 
     &:focus-within {
-        box-shadow: 0 1px 0 0 var(--sd-colour-interactive);
-        border-color: var(--sd-colour-interactive);
-        background-color: var(--sd-colour-interactive--alpha-20);
+        box-shadow: 0 1px 0 0 var(--color-interactive-default);
+        border-color: var(--color-interactive-default);
+        background-color: var(--color-interactive-translucent-subtle);
     }
 
     .duration-input-preview {
         display: inline-block;
         text-align: end;
-        color: var(--color-text);
+        color: var(--color-text-default);
         width: 2.5ch;
         height: 3.2rem;
         font-size: 1.4rem;

@@ -54,7 +54,7 @@ export class SvgIconIllustration extends React.PureComponent<IProps> {
                             fillRule="evenodd"
                             clipRule="evenodd"
                             d="M27 5C26.4477 5 26 5.44772 26 6V10C26 10.5523 26.4477 11 27 11H33V8.6C33 7.71634 33.7163 7 34.6 7H42V6C42 5.44772 41.5523 5 41 5H27Z"
-                            fill="var(--sd-colour-primary--active)"
+                            fill="var(--color-interactive-default)"
                         />
                         <path
                             fillRule="evenodd"
@@ -63,35 +63,35 @@ export class SvgIconIllustration extends React.PureComponent<IProps> {
                             fill="var(--color-text-muted)"
                             fillOpacity="0.8"
                         />
-                        <rect x="35" y="9" width="16" height="6" rx="1" fill="var(--sd-colour-primary--active)" />
+                        <rect x="35" y="9" width="16" height="6" rx="1" fill="var(--color-interactive-default)" />
                         <path
                             d="M53.25 10L54.8167 6.56667L58.25 5L54.8167 3.43333L53.25 0L51.6833 3.43333L48.25 5L51.6833 6.56667L53.25 10Z"
-                            fill="var(--sd-colour-primary--active)"
+                            fill="var(--color-interactive-default)"
                             fillOpacity="0.4"
                         />
                         <path
                             d="M58.25 14L58.8767 12.6267L60.25 12L58.8767 11.3733L58.25 10L57.6233 11.3733L56.25 12L57.6233 12.6267L58.25 14Z"
-                            fill="var(--sd-colour-primary--active)"
+                            fill="var(--color-interactive-default)"
                             fillOpacity="0.32"
                         />
                         <path
                             d="M59 23L59.94 20.94L62 20L59.94 19.06L59 17L58.06 19.06L56 20L58.06 20.94L59 23Z"
-                            fill="var(--sd-colour-primary--active)"
+                            fill="var(--color-interactive-default)"
                             fillOpacity="0.32"
                         />
                         <path
                             d="M5 15L5.94 12.94L8 12L5.94 11.06L5 9L4.06 11.06L2 12L4.06 12.94L5 15Z"
-                            fill="var(--sd-colour-primary--active)"
+                            fill="var(--color-interactive-default)"
                             fillOpacity="0.32"
                         />
                         <path
                             d="M10 9L11.2533 6.25333L14 5L11.2533 3.74667L10 1L8.74667 3.74667L6 5L8.74667 6.25333L10 9Z"
-                            fill="var(--sd-colour-primary--active)"
+                            fill="var(--color-interactive-default)"
                             fillOpacity="0.4"
                         />
                         <path
                             d="M10 19L10.6267 17.6267L12 17L10.6267 16.3733L10 15L9.37333 16.3733L8 17L9.37333 17.6267L10 19Z"
-                            fill="var(--sd-colour-primary--active)"
+                            fill="var(--color-interactive-default)"
                             fillOpacity="0.32"
                         />
                         <defs>
@@ -173,7 +173,7 @@ export class SvgIconIllustration extends React.PureComponent<IProps> {
                                 fill="var(--color-text-muted)"
                                 fillOpacity="0.8"
                             />
-                            <rect x="45" y="17" width="19" height="8" rx="1" fill="var(--sd-colour-primary--active)" />
+                            <rect x="45" y="17" width="19" height="8" rx="1" fill="var(--color-interactive-default)" />
                             <path
                                 d="M48 19.5C48 19.2239 48.2239 19 48.5 19H51.5C51.7761 19 52 19.2239 52 19.5C52 19.7761 51.7761 20 51.5 20H48.5C48.2239 20 48 19.7761 48 19.5Z"
                                 fill="#F6F7F8"
@@ -194,7 +194,7 @@ export class SvgIconIllustration extends React.PureComponent<IProps> {
                                 d="M55.5 22C55.2239 22 55 22.2239 55 22.5C55 22.7761 55.2239 23 55.5 23H57.5C57.7761 23 58 22.7761 58 22.5C58 22.2239 57.7761 22 57.5 22H55.5Z"
                                 fill="#F6F7F8"
                             />
-                            <rect y="8" width="19" height="10" rx="1" fill="var(--sd-colour-primary--active)" />
+                            <rect y="8" width="19" height="10" rx="1" fill="var(--color-interactive-default)" />
                             <path
                                 d="M3 11.5C3 11.2239 3.22386 11 3.5 11H6.5C6.77614 11 7 11.2239 7 11.5C7 11.7761 6.77614 12 6.5 12H3.5C3.22386 12 3 11.7761 3 11.5Z"
                                 fill="#F6F7F8"
@@ -217,42 +217,42 @@ export class SvgIconIllustration extends React.PureComponent<IProps> {
                             />
                             <path
                                 d="M55 9L56.2533 6.25333L59 5L56.2533 3.74667L55 1L53.7467 3.74667L51 5L53.7467 6.25333L55 9Z"
-                                fill="var(--sd-colour-primary--active)"
+                                fill="var(--color-interactive-default)"
                                 fillOpacity="0.4"
                             />
                             <path
                                 d="M5 32L6.25333 29.2533L9 28L6.25333 26.7467L5 24L3.74667 26.7467L1 28L3.74667 29.2533L5 32Z"
-                                fill="var(--sd-colour-primary--active)"
+                                fill="var(--color-interactive-default)"
                                 fillOpacity="0.4"
                             />
                             <path
                                 d="M59.5 32L60.1267 30.6267L61.5 30L60.1267 29.3733L59.5 28L58.8733 29.3733L57.5 30L58.8733 30.6267L59.5 32Z"
-                                fill="var(--sd-colour-primary--active)"
+                                fill="var(--color-interactive-default)"
                                 fillOpacity="0.32"
                             />
                             <path
                                 d="M53 15L53.6267 13.6267L55 13L53.6267 12.3733L53 11L52.3733 12.3733L51 13L52.3733 13.6267L53 15Z"
-                                fill="var(--sd-colour-primary--active)"
+                                fill="var(--color-interactive-default)"
                                 fillOpacity="0.32"
                             />
                             <path
                                 d="M11 25L11.6267 23.6267L13 23L11.6267 22.3733L11 21L10.3733 22.3733L9 23L10.3733 23.6267L11 25Z"
-                                fill="var(--sd-colour-primary--active)"
+                                fill="var(--color-interactive-default)"
                                 fillOpacity="0.32"
                             />
                             <path
                                 d="M2 4L2.62667 2.62667L4 2L2.62667 1.37333L2 0L1.37333 1.37333L0 2L1.37333 2.62667L2 4Z"
-                                fill="var(--sd-colour-primary--active)"
+                                fill="var(--color-interactive-default)"
                                 fillOpacity="0.32"
                             />
                             <path
                                 d="M60.5 15L61.44 12.94L63.5 12L61.44 11.06L60.5 9L59.56 11.06L57.5 12L59.56 12.94L60.5 15Z"
-                                fill="var(--sd-colour-primary--active)"
+                                fill="var(--color-interactive-default)"
                                 fillOpacity="0.4"
                             />
                             <path
                                 d="M10 6L10.94 3.94L13 3L10.94 2.06L10 0L9.06 2.06L7 3L9.06 3.94L10 6Z"
-                                fill="var(--sd-colour-primary--active)"
+                                fill="var(--color-interactive-default)"
                                 fillOpacity="0.4"
                             />
                         </g>
@@ -336,62 +336,62 @@ export class SvgIconIllustration extends React.PureComponent<IProps> {
                                 fill="var(--color-text-muted)"
                                 fillOpacity="0.8"
                             />
-                            <circle cx="45" cy="16" r="7" fill="var(--color-bg-00)" />
+                            <circle cx="45" cy="16" r="7" fill="var(--color-surface-base)" />
                             <path
                                 fillRule="evenodd"
                                 clipRule="evenodd"
                                 d="M53 16C53 11.5848 49.4152 8 45 8C40.5848 8 37 11.5848 37 16C37 20.4152 40.5848 24 45 24C46.9918 24 48.8147 23.2704 50.2156 22.0642L52.7246 24.5732C52.5137 25.1115 52.6257 25.7471 53.0607 26.182L56.5962 29.7175C57.182 30.3033 58.1317 30.3033 58.7175 29.7175C59.3033 29.1317 59.3033 28.182 58.7175 27.5962L55.182 24.0607C54.747 23.6257 54.1114 23.5137 53.5732 23.7247L51.0641 21.2156C52.2704 19.8147 53 17.9919 53 16ZM51 16C51 12.6894 48.3106 10 45 10C41.6894 10 39 12.6894 39 16C39 19.3106 41.6894 22 45 22C48.3106 22 51 19.3106 51 16Z"
-                                fill="var(--sd-colour-primary--active)"
+                                fill="var(--color-interactive-default)"
                             />
                             <path
                                 fillRule="evenodd"
                                 clipRule="evenodd"
                                 d="M48.7046 13.2955C49.0937 13.6846 49.0937 14.3155 48.7046 14.7046L44.7046 18.7046C44.3155 19.0938 43.6846 19.0938 43.2954 18.7046L41.2954 16.7046C40.9063 16.3155 40.9063 15.6846 41.2954 15.2955C41.6846 14.9064 42.3155 14.9064 42.7046 15.2955L44 16.5909L47.2954 13.2955C47.6846 12.9064 48.3155 12.9064 48.7046 13.2955Z"
-                                fill="var(--sd-colour-primary--hover)"
+                                fill="var(--color-interactive-highlight)"
                             />
                             <path
                                 d="M53.75 9L55.0033 6.25333L57.75 5L55.0033 3.74667L53.75 1L52.4967 3.74667L49.75 5L52.4967 6.25333L53.75 9Z"
-                                fill="var(--sd-colour-primary--active)"
+                                fill="var(--color-interactive-default)"
                                 fillOpacity="0.4"
                             />
                             <path
                                 d="M3.75 13L5.00333 10.2533L7.75 9L5.00333 7.74667L3.75 5L2.49667 7.74667L-0.25 9L2.49667 10.2533L3.75 13Z"
-                                fill="var(--sd-colour-primary--active)"
+                                fill="var(--color-interactive-default)"
                                 fillOpacity="0.4"
                             />
                             <path
                                 d="M55.75 16L56.3767 14.6267L57.75 14L56.3767 13.3733L55.75 12L55.1233 13.3733L53.75 14L55.1233 14.6267L55.75 16Z"
-                                fill="var(--sd-colour-primary--active)"
+                                fill="var(--color-interactive-default)"
                                 fillOpacity="0.32"
                             />
                             <path
                                 d="M8.5 29L9.12667 27.6267L10.5 27L9.12667 26.3733L8.5 25L7.87333 26.3733L6.5 27L7.87333 27.6267L8.5 29Z"
-                                fill="var(--sd-colour-primary--active)"
+                                fill="var(--color-interactive-default)"
                                 fillOpacity="0.32"
                             />
                             <path
                                 d="M60.75 18L61.3767 16.6267L62.75 16L61.3767 15.3733L60.75 14L60.1233 15.3733L58.75 16L60.1233 16.6267L60.75 18Z"
-                                fill="var(--sd-colour-primary--active)"
+                                fill="var(--color-interactive-default)"
                                 fillOpacity="0.32"
                             />
                             <path
                                 d="M7.75 5L8.37667 3.62667L9.75 3L8.37667 2.37333L7.75 1L7.12333 2.37333L5.75 3L7.12333 3.62667L7.75 5Z"
-                                fill="var(--sd-colour-primary--active)"
+                                fill="var(--color-interactive-default)"
                                 fillOpacity="0.32"
                             />
                             <path
                                 d="M50.75 32L51.3767 30.6267L52.75 30L51.3767 29.3733L50.75 28L50.1233 29.3733L48.75 30L50.1233 30.6267L50.75 32Z"
-                                fill="var(--sd-colour-primary--active)"
+                                fill="var(--color-interactive-default)"
                                 fillOpacity="0.32"
                             />
                             <path
                                 d="M58.75 25L59.69 22.94L61.75 22L59.69 21.06L58.75 19L57.81 21.06L55.75 22L57.81 22.94L58.75 25Z"
-                                fill="var(--sd-colour-primary--active)"
+                                fill="var(--color-interactive-default)"
                                 fillOpacity="0.4"
                             />
                             <path
                                 d="M6.75 21L7.69 18.94L9.75 18L7.69 17.06L6.75 15L5.81 17.06L3.75 18L5.81 18.94L6.75 21Z"
-                                fill="var(--sd-colour-primary--active)"
+                                fill="var(--color-interactive-default)"
                                 fillOpacity="0.4"
                             />
                         </g>
@@ -432,14 +432,14 @@ export class SvgIconIllustration extends React.PureComponent<IProps> {
                                 fill="var(--color-text-muted)"
                                 fillOpacity="0.8"
                             />
-                            <circle cx="48" cy="12" r="7" fill="var(--sd-colour-primary--active)" />
+                            <circle cx="48" cy="12" r="7" fill="var(--color-interactive-default)" />
                             <path
                                 fillRule="evenodd"
                                 clipRule="evenodd"
                                 d="M51.2043 9.67574C51.4386 9.91005 51.4386 10.2899 51.2043 10.5243L47.3614 14.3671C47.1271 14.6014 46.7472 14.6014 46.5129 14.3671L44.9757 12.83C44.7414 12.5957 44.7414 12.2158 44.9757 11.9814C45.21 11.7471 45.5899 11.7471 45.8243 11.9814L46.9371 13.0943L50.3557 9.67574C50.59 9.44142 50.9699 9.44142 51.2043 9.67574Z"
                                 fill="white"
                             />
-                            <circle cx="14" cy="21" r="5" fill="var(--sd-colour-primary--active)" />
+                            <circle cx="14" cy="21" r="5" fill="var(--color-interactive-default)" />
                             <path
                                 fillRule="evenodd"
                                 clipRule="evenodd"
@@ -448,32 +448,32 @@ export class SvgIconIllustration extends React.PureComponent<IProps> {
                             />
                             <path
                                 d="M55.25 27L56.5033 24.2533L59.25 23L56.5033 21.7467L55.25 19L53.9967 21.7467L51.25 23L53.9967 24.2533L55.25 27Z"
-                                fill="var(--sd-colour-primary--active)"
+                                fill="var(--color-interactive-default)"
                                 fillOpacity="0.4"
                             />
                             <path
                                 d="M57.5 6L58.1267 4.62667L59.5 4L58.1267 3.37333L57.5 2L56.8733 3.37333L55.5 4L56.8733 4.62667L57.5 6Z"
-                                fill="var(--sd-colour-primary--active)"
+                                fill="var(--color-interactive-default)"
                                 fillOpacity="0.32"
                             />
                             <path
                                 d="M60.25 16L61.19 13.94L63.25 13L61.19 12.06L60.25 10L59.31 12.06L57.25 13L59.31 13.94L60.25 16Z"
-                                fill="var(--sd-colour-primary--active)"
+                                fill="var(--color-interactive-default)"
                                 fillOpacity="0.32"
                             />
                             <path
                                 d="M3 14L3.94 11.94L6 11L3.94 10.06L3 8L2.06 10.06L0 11L2.06 11.94L3 14Z"
-                                fill="var(--sd-colour-primary--active)"
+                                fill="var(--color-interactive-default)"
                                 fillOpacity="0.32"
                             />
                             <path
                                 d="M8 8L9.25333 5.25333L12 4L9.25333 2.74667L8 0L6.74667 2.74667L4 4L6.74667 5.25333L8 8Z"
-                                fill="var(--sd-colour-primary--active)"
+                                fill="var(--color-interactive-default)"
                                 fillOpacity="0.4"
                             />
                             <path
                                 d="M8 16L8.62667 14.6267L10 14L8.62667 13.3733L8 12L7.37333 13.3733L6 14L7.37333 14.6267L8 16Z"
-                                fill="var(--sd-colour-primary--active)"
+                                fill="var(--color-interactive-default)"
                                 fillOpacity="0.32"
                             />
                         </g>
@@ -505,17 +505,17 @@ export class SvgIconIllustration extends React.PureComponent<IProps> {
                         />
                         <path
                             d="M49 8L50.2533 5.25333L53 4L50.2533 2.74667L49 0L47.7467 2.74667L45 4L47.7467 5.25333L49 8Z"
-                            fill="var(--sd-colour-primary--active)"
+                            fill="var(--color-interactive-default)"
                             fillOpacity="0.4"
                         />
                         <path
                             d="M59 5L59.6267 3.62667L61 3L59.6267 2.37333L59 1L58.3733 2.37333L57 3L58.3733 3.62667L59 5Z"
-                            fill="var(--sd-colour-primary--active)"
+                            fill="var(--color-interactive-default)"
                             fillOpacity="0.32"
                         />
                         <path
                             d="M10 2C10 0.89543 10.8954 0 12 0H30C31.1046 0 32 0.895431 32 2V16C32 17.1046 31.1046 18 30 18H15L10 23V2Z"
-                            fill="var(--sd-colour-primary--active)"
+                            fill="var(--color-interactive-default)"
                         />
                         <path
                             fillRule="evenodd"
@@ -525,22 +525,22 @@ export class SvgIconIllustration extends React.PureComponent<IProps> {
                         />
                         <path
                             d="M19 28L20.2533 25.2533L23 24L20.2533 22.7467L19 20L17.7467 22.7467L15 24L17.7467 25.2533L19 28Z"
-                            fill="var(--sd-colour-primary--active)"
+                            fill="var(--color-interactive-default)"
                             fillOpacity="0.4"
                         />
                         <path
                             d="M7 31L7.94 28.94L10 28L7.94 27.06L7 25L6.06 27.06L4 28L6.06 28.94L7 31Z"
-                            fill="var(--sd-colour-primary--active)"
+                            fill="var(--color-interactive-default)"
                             fillOpacity="0.32"
                         />
                         <path
                             d="M25 31L25.6267 29.6267L27 29L25.6267 28.3733L25 27L24.3733 28.3733L23 29L24.3733 29.6267L25 31Z"
-                            fill="var(--sd-colour-primary--active)"
+                            fill="var(--color-interactive-default)"
                             fillOpacity="0.32"
                         />
                         <path
                             d="M54 16L54.94 13.94L57 13L54.94 12.06L54 10L53.06 12.06L51 13L53.06 13.94L54 16Z"
-                            fill="var(--sd-colour-primary--active)"
+                            fill="var(--color-interactive-default)"
                             fillOpacity="0.32"
                         />
                     </svg>

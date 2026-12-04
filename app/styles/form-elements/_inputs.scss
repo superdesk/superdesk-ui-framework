@@ -1,44 +1,48 @@
 @use "sass:math";
 @use "../buttons";
-@use "../icon-font";
 @use "../mixins";
 @use "../variables/colors";
 @use "../variables/dimensions";
 @use "../variables/typography";
+@use "../icon-mask";
+@use "input-caret";
 
 // FORM ELEMENTS : Input and select : form-elements/inputs.scss
 
+// Shared by every input control: text input, textarea, select, tree select,
+// multiselect, autocomplete, date/time pickers and tag input.
 @mixin Line-input-base {
     @include mixins.appearance-reset();
-    width: 100%;
-    color: var(--color-text);
-    border: 0;
-    border-block-end: 1px solid var(--color-input-border);
-    font-size: 1.4rem;
-    background-color: var(--color-input-bg);
-    transition: all 0.3s cubic-bezier(0.55, 0, 0.55, 0.2);
-    padding: 0 0.8rem;
-    height: var(--form-element-height-default);
-    border-radius: dimensions.$border-radius__base--x-small dimensions.$border-radius__base--x-small 0 0;
     display: block;
     position: relative;
+    width: 100%;
+    height: var(--input-height-md);
+    padding-inline: var(--input-padding-inline-md);
+    color: var(--input-color-text-default);
+    font-size: var(--input-font-size-md);
+    font-weight: 400;
+    background-color: var(--input-color-bg-default);
+    border: var(--input-border-width) solid var(--input-color-border-default);
+    border-radius: var(--input-radius);
+    transition: var(--input-transition);
 
     &::placeholder {
-        color: var(--color-text-subdued);
+        color: var(--input-color-text-placeholder);
         font-weight: 400;
         opacity: 0.75;
     }
 
     &:hover {
-        border-color: var(--color-input-border-hover);
-        background-color: var(--color-input-bg--hover);
+        background-color: var(--input-color-bg-hover);
+        border-color: var(--input-color-border-hover);
     }
 
     &:focus,
     &:focus-within {
-        box-shadow: 0 1px 0 0 var(--sd-colour-interactive);
-        border-color: var(--sd-colour-interactive);
-        background-color: var(--sd-colour-interactive--alpha-20);
+        outline: none;
+        background-color: var(--input-color-bg-focus);
+        border-color: var(--input-color-border-focus);
+        box-shadow: var(--input-shadow-focus);
 
         &::placeholder {
             opacity: 0.45;
@@ -46,39 +50,65 @@
     }
 }
 
+// Applied to a control in the invalid state, on top of Line-input-base.
+@mixin Input-invalid-base {
+    background-color: var(--input-color-bg-invalid);
+    border-color: var(--input-color-border-invalid);
+
+    &:hover {
+        background-color: var(--input-color-bg-invalid-hover);
+        border-color: var(--input-color-border-invalid);
+    }
+
+    &:focus,
+    &:focus-within {
+        background-color: var(--input-color-bg-invalid-focus);
+        border-color: var(--input-color-border-invalid);
+        box-shadow: var(--input-shadow-focus-invalid);
+    }
+}
+
+// Applied to a control in the disabled state, on top of Line-input-base.
+@mixin Input-disabled-base {
+    opacity: var(--input-opacity-disabled);
+    background-color: var(--input-color-bg-disabled);
+    border-color: var(--input-color-border-disabled);
+    cursor: not-allowed !important;
+    box-shadow: none;
+}
+
 @mixin Form-label-base {
     display: inline-flex;
     align-items: flex-start;
     justify-content: flex-start;
-    font-size: 1.1rem;
-    margin: 0 0.5rem 0 0;
+    font-size: var(--form-label-font-size);
+    margin: 0 var(--form-label-margin-inline-end) 0 0;
     line-height: 1;
-    color: var(--color-label-text);
+    color: var(--form-label-color-text-default);
     text-transform: uppercase;
-    font-weight: 500;
-    letter-spacing: 0.08em;
+    font-weight: var(--form-label-font-weight);
+    letter-spacing: var(--form-label-letter-spacing);
 }
 
 @mixin Boxed-label-base {
-    background-color: hsla(214, 13%, 30%, 0.4);
-    border-radius: var(--b-radius--small);
-    color: hsl(214, 13%, 96%);
+    background-color: var(--form-label-color-bg-boxed-default);
+    border-radius: var(--form-label-radius-boxed);
+    color: var(--form-label-color-text-boxed);
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    padding: 2px 8px;
-    font-size: 1.1rem;
+    padding-inline: var(--form-label-padding-inline-boxed);
+    font-size: var(--form-label-font-size);
     font-family: typography.$baseFontFamily;
     font-weight: 400;
-    line-height: 2rem;
+    line-height: var(--form-label-height-boxed);
     text-transform: uppercase;
     font-style: normal;
-    letter-spacing: 0.08em;
-    height: 2rem;
-    transition: opacity ease 0.2s;
+    letter-spacing: var(--form-label-letter-spacing);
+    height: var(--form-label-height-boxed);
     justify-self: start;
     position: relative;
-    margin-block-end: dimensions.$sd-base-increment;
+    margin-block-end: var(--space-1);
     transition: background-color ease 0.2s;
 }
 
@@ -90,12 +120,12 @@
 }
 
 .form-label--light {
-    color: var(--color-text-subdued);
+    color: var(--form-label-color-text-light);
     font-weight: 400;
 }
 
 .form-label--marg-b10 {
-    margin-block-end: 10px;
+    margin-block-end: var(--space-1-5);
 }
 
 .form-label--block {
@@ -106,24 +136,24 @@
     position: relative;
 
     &::after {
-        color: colors.$red;
+        color: var(--form-label-color-marker);
         content: "*";
         vertical-align: top;
-        font-size: 1.2rem;
+        font-size: var(--form-label-font-size);
         padding-inline-start: 0.3rem;
         margin-block-start: -2px
     }
 }
 
 .form-label--invalid {
-    color: colors.$red;
+    color: var(--form-label-color-text-invalid);
 }
 
 .form-label--focused {
-    color: var(--sd-colour-interactive);
+    color: var(--form-label-color-text-focus);
 
     &.form-label--invalid {
-        color: colors.$red;
+        color: var(--form-label-color-text-invalid);
     }
 }
 
@@ -133,10 +163,10 @@
     &.form-label--required {
         &::after {
             margin-inline-start: 0.2rem;
-            color: var(--color-warning-default);
+            color: var(--form-label-color-marker);
             content: "*";
             vertical-align: top;
-            font-size: 1.2rem;
+            font-size: var(--form-label-font-size);
             padding-inline-start: 0.3rem;
             position: absolute;
             inset-block-start: -4px;
@@ -146,24 +176,20 @@
 
     &.form-label--invalid,
     &.form-label--invalid.form-label--focused {
-        background-color: colors.$red;
-        color: hsl(214, 13%, 96%);
+        background-color: var(--form-label-color-bg-boxed-invalid);
+        color: var(--form-label-color-text-boxed);
     }
 
     &.form-label--focused {
-        background-color: var(--sd-colour-interactive);
-        color: hsl(214, 13%, 96%);
+        background-color: var(--form-label-color-bg-boxed-focus);
+        color: var(--form-label-color-text-boxed);
     }
 }
 
-.form-label--boxed--light {
-    background-color: hsla(214, 13%, 30%, 0.4);
-    color: hsl(214, 13%, 96%);
-}
-
+.form-label--boxed--light,
 .form-label--boxed--dark {
-    background-color: hsla(214, 13%, 30%, 0.4);
-    color: hsl(214, 13%, 96%);
+    background-color: var(--form-label-color-bg-boxed-default);
+    color: var(--form-label-color-text-boxed);
 }
 
 .form-label__container {
@@ -219,9 +245,9 @@
 
     input[type="file"] {
         &.sd-line-input__input {
-            height: 3rem;
-            padding-block-start: 0.6rem;
-            font-size: 1.3rem;
+            height: var(--input-height-md);
+            padding-block-start: var(--space-0-5);
+            font-size: var(--input-font-size-md);
 
             &:focus {
                 outline: none;
@@ -239,16 +265,15 @@
             z-index: 2;
 
             option {
-                color: var(--color-text);
-                font-size: 1.4rem;
-                line-height: 2rem;
-                background-color: var(--color-dropdown-menu-Bg);
+                color: var(--input-color-text-default);
+                font-size: var(--input-font-size-md);
+                background-color: var(--color-surface-floating-default);
             }
         }
     }
 
     textarea.sd-line-input__input {
-        padding-block-start: 0.6rem;
+        padding-block-start: var(--space-0-5);
         display: block;
     }
 
@@ -257,17 +282,16 @@
         // use for 1-2 letter info that appear inside inputs ("W" - for width; "H" - for height; px, mm - for units, etc.)
         position: absolute;
         inset-block-start: 2.5rem;
-        opacity: 0.3;
-        font-size: 1.5rem;
-        font-weight: 300;
+        color: var(--input-affix-color-text);
+        font-size: var(--input-affix-font-size);
     }
 
     .sd-line-input__info-right {
-        inset-inline-end: 0.8rem;
+        inset-inline-end: var(--input-padding-inline-md);
     }
 
     .sd-line-input__info-left {
-        inset-inline-start: 0.8rem;
+        inset-inline-start: var(--input-padding-inline-md);
     }
 
     .sd-line-input__icon-left,
@@ -318,21 +342,20 @@
     }
 
     .sd-line-input__label--required::after {
-        color: colors.$red;
+        color: var(--form-label-color-marker);
         content: "*";
         vertical-align: top;
-        font-size: 1.2rem;
+        font-size: var(--form-label-font-size);
         padding-inline-start: 0.3rem;
     }
 
     .sd-line-input__hint,
     .sd-line-input__message,
     .sd-line-input__char-count {
-        font-size: 1.2rem;
+        font-size: var(--input-message-font-size);
         line-height: 1.4rem;
-        transition: all 0.3s cubic-bezier(0.55, 0, 0.55, 0.2);
-        color: var(--color-text-muted);
-        font-weight: 300;
+        transition: var(--input-transition);
+        color: var(--input-message-color-text-default);
         letter-spacing: 0.03em;
     }
 
@@ -341,63 +364,37 @@
         inset-inline-start: 1px;
         inset-inline-end: auto;
         padding-inline-end: 5.5rem;
-        margin-block-start: 0.4rem;
+        margin-block-start: var(--space-0-5);
     }
 
     .sd-line-input__char-count {
         position: absolute;
         inset-inline-end: 1px;
         inset-inline-start: auto;
-        margin-block-start: 0.5rem;
-        font-size: 1.1rem;
-        font-weight: 400;
+        margin-block-start: var(--space-0-5);
         font-style: italic;
     }
 
     .sd-line-input__message {
-        padding-block-start: 0.4rem;
+        padding-block-start: var(--space-0-5);
     }
 
     &.sd-line-input--invalid {
         .sd-line-input__label,
         .sd-line-input__message {
-            color: colors.$red;
+            color: var(--input-message-color-text-invalid);
         }
 
         input,
         textarea {
             &.sd-line-input__input {
-                background-color: hsla(357, 79%, 50%, 0.075);
-                border-color: colors.$red;
-
-                &:hover {
-                    background-color: hsla(357, 79%, 50%, 0.12);
-                    border-color: colors.$red;
-                }
-
-                &:focus {
-                    background-color: hsla(357, 79%, 50%, 0.16);
-                    border-color: colors.$red;
-                    box-shadow: 0 1px 0 0 colors.$red;
-                }
+                @include Input-invalid-base;
             }
         }
 
         select {
             &.sd-line-input__select {
-                background-color: hsla(357, 79%, 50%, 0.075);
-                border-color: colors.$red;
-
-                &:hover {
-                    background-color: hsla(357, 79%, 50%, 0.12);
-                    border-color: colors.$red;
-                }
-
-                &:focus {
-                    background-color: hsla(357, 79%, 50%, 0.16);
-                    border-color: colors.$red;
-                    box-shadow: 0 1px 0 0 colors.$red;
-                }
+                @include Input-invalid-base;
             }
         }
     }
@@ -408,11 +405,7 @@
             &.sd-line-input__input,
             &.sd-input__input:hover,
             &.sd-input__input:focus {
-                opacity: 0.5;
-                background-color: var(--color-input-bg);
-                border-block-end: 1px dotted var(--color-input-border);
-                cursor: not-allowed !important;
-                box-shadow: none;
+                @include Input-disabled-base;
             }
         }
 
@@ -420,55 +413,44 @@
             &.sd-line-input__select,
             &.sd-line-input__select:hover,
             &.sd-line-input__select:focus {
-                opacity: 0.5;
-                background-color: var(--color-input-bg);
-                border-block-end: 1px dotted var(--color-input-border);
-                cursor: not-allowed !important;
-                box-shadow: none;
+                @include Input-disabled-base;
             }
         }
     }
 
     &.sd-line-input--is-select {
         &::after {
+            @include input-caret.Input-caret-base;
             position: absolute;
-            inset-block-start: 3.2rem;
-            inset-inline-end: 0.8rem;
+            inset-block-start: calc(3.4rem - var(--input-caret-size) / 2);
+            inset-inline-end: var(--input-padding-inline-md);
             display: inline-block;
-            width: 0;
-            height: 0;
-            vertical-align: middle;
-            border-inline-start: 0.4rem solid transparent;
-            border-inline-end: 0.4rem solid transparent;
-            border-block-start: 0.4rem solid colors.$sd-text;
-            opacity: 0.3;
-            content: "";
-            z-index: 0;
+            margin-inline-end: 0;
         }
 
         &:hover {
             &::after {
-                opacity: 0.6;
+                opacity: var(--input-caret-opacity-hover);
             }
         }
 
         &.sd-line-input--disabled {
             &:hover {
                 &::after {
-                    opacity: 0.3;
+                    opacity: var(--input-caret-opacity-default);
                 }
             }
         }
 
         &.sd-line-input--no-label {
             &::after {
-                inset-block-start: 1.4rem;
+                inset-block-start: calc(1.6rem - var(--input-caret-size) / 2);
             }
         }
 
         &.sd-line-input--label-left {
             &::after {
-                inset-block-start: 1.2rem;
+                inset-block-start: calc(1.6rem - var(--input-caret-size) / 2);
             }
         }
     }
@@ -481,10 +463,10 @@
 
     &.sd-line-input--required {
         .sd-line-input__label::after {
-            color: colors.$red;
+            color: var(--form-label-color-marker);
             content: "*";
             vertical-align: top;
-            font-size: 1.2rem;
+            font-size: var(--form-label-font-size);
             padding-inline-start: 0.3rem;
         }
     }
@@ -501,25 +483,24 @@
         position: absolute;
         inset-block-start: 1.8rem;
         inset-inline-start: 0;
-        height: 2.2rem;
-        width: 2.2rem;
-        background-color: var(--sd-colour-interactive--alpha-70);
-        transition: buttons.$button-transition;
-        border-radius: dimensions.$border-radius__base--x-small;
+        height: var(--space-3);
+        width: var(--space-3);
+        background-color: var(--color-interactive-default);
+        transition: var(--button-transition);
+        border-radius: var(--radius-xs);
         cursor: pointer;
         text-align: center;
 
         &::before {
-            @include icon-font.icon-base;
-            margin-block-start: 0.2rem;
-            content: "\e629";
-            color: colors.$white;
-            -webkit-font-smoothing: antialiased;
-            -moz-osx-font-smoothing: grayscale;
+            @include icon-mask.icon-mask(plus, 16px);
+            display: block;
+            width: 100%;
+            height: 100%;
+            color: var(--color-text-ondark);
         }
 
         &:hover {
-            background-color: colors.$sd-colour-interactive;
+            background-color: var(--color-interactive-highlight);
         }
     }
 
@@ -528,7 +509,8 @@
 .sd-line-input--flex-row {
     display: inline-flex;
     align-items: center;
-    border-block-end: 1px solid var(--color-input-border);
+    border: var(--input-border-width) solid var(--input-color-border-default);
+    border-radius: var(--input-radius);
     width: 100%;
 }
 
@@ -616,96 +598,45 @@
 }
 
 .sd-input__input--invalid {
-    border-block-end: 1px solid colors.$red;
-    background-color: hsla(357, 79%, 50%, 0.075);
-
-    &:hover {
-        background-color: hsla(357, 79%, 50%, 0.12);
-        border-bottom-color: colors.$red;
-    }
-
-    &:focus {
-        background-color: hsla(357, 79%, 50%, 0.16);
-        border-bottom-color: colors.$red;
-        box-shadow: 0 1px 0 0 colors.$red;
-    }
+    @include Input-invalid-base;
 }
 
 .sd-input__input--disabled {
-    opacity: 0.5;
-    background-color: var(--color-input-bg);
-    border-block-end: 1px dotted var(--color-input-border);
-    cursor: not-allowed !important;
-    box-shadow: none;
+    @include Input-disabled-base;
 
     &:hover {
-        background-color: var(--color-input-bg);
-        border-bottom-color: var(--color-input-border);
+        background-color: var(--input-color-bg-disabled);
+        border-color: var(--input-color-border-disabled);
     }
 }
 
 .sd-input__input--boxed-style {
-    border: 0;
-    border: 2px solid var(--color-input-border);
-    background-color: transparent;
-    transition: all ease 0.3s;
-    border-radius: var(--b-radius--large);
     display: block;
 
-    &:hover {
-        border-color: var(--color-input-border-hover);
-        background-color: transparent;
-    }
-
-    &:focus {
-        outline: none;
-        border-color: var(--sd-colour-interactive--alpha-50);
-        box-shadow: inset 0 0 0 4px var(--sd-colour-interactive--alpha-20);
-        background-color: transparent;
-    }
-
     &.sd-input__input--disabled {
-        border: 2px solid var(--color-input-border);
-        // cursor: not-allowed !important;
         box-shadow: none;
 
         &:hover {
-            //background-color: var(--color-input-bg);
-            border-color: var(--color-input-border);
+            border-color: var(--input-color-border-disabled);
         }
     }
 
     &.sd-input__input--invalid {
-        background-color: hsla(357, 79%, 50%, 0.075);
-        border-color: colors.$red;
-
-        &:hover,
-        &:focus {
-            background-color: hsla(357, 79%, 50%, 0.12);
-            box-shadow: none !important;
-        }
-    }
-}
-
-.sd-input__input--medium {
-    border-radius: var(--b-radius--medium);
-
-    &:focus {
-        box-shadow: inset 0 0 0 3px var(--sd-colour-interactive--alpha-20);
+        @include Input-invalid-base;
     }
 }
 
 .sd-input__input--large {
-    padding: 0 1.6rem;
-    min-height: 4.8rem;
-    font-size: 2.4rem;
+    padding-inline: var(--input-padding-inline-lg);
+    min-height: var(--input-height-lg);
+    font-size: var(--input-font-size-lg);
     font-weight: 500;
 }
 
 .sd-input__input--x-large {
-    padding: 0 1.6rem;
-    min-height: 5.6rem;
-    font-size: 3.2rem;
+    padding-inline: var(--input-padding-inline-xl);
+    min-height: var(--input-height-xl);
+    font-size: var(--input-font-size-xl);
     font-weight: 500;
 }
 
@@ -713,75 +644,70 @@
     @include Line-input-base;
     display: block;
     position: relative;
-    padding-inline-end: var(--space--3);
+    padding-inline-end: var(--space-3);
     min-width: 5rem;
     cursor: pointer;
 
     option {
-        color: inherit;
-        font-size: 1.4rem;
-        line-height: 2rem;
-        background-color: var(--color-dropdown-menu-Bg);
-        color: var(--color-dropdown-menu-text);
+        font-size: var(--input-font-size-md);
+        background-color: var(--color-surface-floating-default);
+        color: var(--color-text-default);
     }
 }
 
 .sd-input__hint,
 .sd-input__message,
 .sd-input__char-count {
-    font-size: 1.2rem;
+    font-size: var(--input-message-font-size);
     line-height: 1.4rem;
-    transition: all 0.3s cubic-bezier(0.55, 0, 0.55, 0.2);
-    color: var(--color-text-muted);
-    font-weight: 300;
+    transition: var(--input-transition);
+    color: var(--input-message-color-text-default);
     letter-spacing: 0.03em;
     display: block;
 }
 
 .sd-input__char-count {
-    font-size: 1.1rem;
-    font-weight: 400;
     font-style: italic;
 }
 
 .sd-input__char-count--error {
-    color: colors.$red;
+    color: var(--input-char-count-color-text-error);
 }
 
 input[type="color"].sd-input__color-input {
-    background-color: var(--color-input-bg);
-    border: 1px solid var(--color-input-border);
-    border-radius: var(--b-radius--full);
-    padding: var(--space--0-5);
-    width: var(--form-element-height-default);
-    height: var(--form-element-height-default);
-    transition: all ease 0.2s;
+    background-color: var(--input-color-bg-default);
+    border: 1px solid var(--input-color-border-default);
+    border-radius: var(--radius-full);
+    padding: var(--space-0-5);
+    width: var(--input-height-md);
+    height: var(--input-height-md);
+    transition: var(--input-transition);
     &:hover {
-        border-color: var(--color-input-border-hover);
+        border-color: var(--input-color-border-hover);
         cursor: pointer;
     }
     &:focus-visible {
-        outline: 2px solid var(--color-interactive-shadow-focus);
+        outline: 2px solid var(--color-shadow-focus);
     }
 }
 input[type="color" i].sd-input__color-input::-webkit-color-swatch-wrapper {
-    border-radius: var(--b-radius--full);
+    border-radius: var(--radius-full);
     padding: 0;
     border: 1px solid var(--color-line-strong) !important;
 }
 input[type="color" i].sd-input__color-input::-moz-color-swatch-wrapper {
-    border-radius: var(--b-radius--full);
+    border-radius: var(--radius-full);
     padding: 0;
     border: none !important;
 }
 input[type="color" i].sd-input__color-input::-moz-color-swatch {
-    border-radius: var(--b-radius--full);
+    border-radius: var(--radius-full);
     border-width: 1px !important;
     border-style: solid;
     border-color: var(--color-line-strong) !important;
 }
 input[type="color" i].sd-input__color-input::-webkit-color-swatch {
-    border-radius: var(--b-radius--full);
+    border-radius: var(--radius-full);
     border: none !important;
 }
 
@@ -790,13 +716,11 @@ input[type="color" i].sd-input__color-input::-webkit-color-swatch {
     margin: 0;
     display: grid;
     grid-template-columns: auto 1fr auto;
-    grid-template-rows: dimensions.$form-label-height auto 1fr;
+    grid-template-rows: var(--form-label-height) auto 1fr;
     grid-gap: 0;
     position: relative;
-    align-self: stretch;
 
     .sd-input__input {
-        //@include Line-input-base;
         grid-row: 2/3;
         grid-column: 2/4;
     }
@@ -814,10 +738,9 @@ input[type="color" i].sd-input__color-input::-webkit-color-swatch {
     textarea {
         &.sd-input__input {
             height: auto;
-            min-height: var(--form-element-height-default);
-            // A single row is as tall as a single-line input: 0.6rem + 2rem + 0.6rem.
-            padding-block: 0.6rem;
-            line-height: 2rem;
+            min-height: var(--input-height-md);
+            padding-block: var(--input-textarea-padding-block);
+            line-height: var(--input-textarea-line-height);
             resize: vertical;
             // Height changes come from the resize handle or autoHeight and must follow instantly.
             transition-property: background-color, border-color, box-shadow;
@@ -828,20 +751,11 @@ input[type="color" i].sd-input__color-input::-webkit-color-swatch {
         }
     }
 
-    &:not(.sd-input--boxed-style) textarea.sd-input__input[readonly] {
-        border-block-end-style: dotted;
-
-        &:hover {
-            background-color: var(--color-input-bg);
-            border-color: var(--color-input-border);
-        }
-    }
-
     input[type="file"] {
         &.sd-input__input {
-            height: 3rem;
-            padding-block-start: 0.6rem;
-            font-size: 1.3rem;
+            height: var(--input-height-md);
+            padding-block-start: var(--space-0-5);
+            font-size: var(--input-font-size-md);
 
             &:focus {
                 outline: none;
@@ -870,36 +784,18 @@ input[type="color" i].sd-input__color-input::-webkit-color-swatch {
 
     &.sd-input--is-select {
         &::after {
+            @include input-caret.Input-caret-base;
             position: relative;
-            font-family: 'sd_icons';
-            content: "\e64b";
             grid-row: 2/3;
             grid-column: 2/4;
-            --icon-base-size: 14px !important;
-            width: var(--icon-base-size);
-            height: var(--icon-base-size);
-            line-height: var(--icon-base-size);
-            font-size: var(--icon-base-size);
-            speak: none;
-            font-style: normal;
-            font-weight: normal;
-            font-variant: normal;
-            text-transform: none;
-            color: var(--color-icon-default);
-            -webkit-font-smoothing: antialiased;
             align-self: center;
             justify-self: flex-end;
             display: inline-block;
-            margin-inline-end: var(--space--1);
-            pointer-events: none;
-            opacity: 0.4;
-            z-index: 0;
-            transition: opacity 0.2s ease;
         }
 
         &:hover {
             &::after {
-                opacity: 0.6;
+                opacity: var(--input-caret-opacity-hover);
             }
         }
     }
@@ -907,33 +803,15 @@ input[type="color" i].sd-input__color-input::-webkit-color-swatch {
         position: relative;
         display: block;
         &::after {
-            --icon-base-size: 14px !important;
-            font-family: 'sd_icons';
-            content: "\e64b";
+            @include input-caret.Input-caret-base;
             position: absolute;
-            inset-block-start: 10px;
+            inset-block-start: calc(50% - var(--input-caret-size) / 2);
             inset-inline-end: 0;
-            width: var(--icon-base-size);
-            height: var(--icon-base-size);
-            line-height: var(--icon-base-size);
-            font-size: var(--icon-base-size);
-            speak: none;
-            font-style: normal;
-            font-weight: normal;
-            font-variant: normal;
-            text-transform: none;
-            color: var(--color-text);
-            -webkit-font-smoothing: antialiased;
-            margin-inline-end: var(--space--1);
-            pointer-events: none;
-            opacity: 0.6;
-            z-index: 0;
-            transition: opacity 0.2s ease;
         }
 
         &:hover {
             &::after {
-                opacity: 1;
+                opacity: var(--input-caret-opacity-hover);
             }
         }
     }
@@ -977,10 +855,10 @@ input[type="color" i].sd-input__color-input::-webkit-color-swatch {
     }
 
     .sd-input__label--required::after {
-        color: colors.$red;
+        color: var(--form-label-color-marker);
         content: "*";
         vertical-align: top;
-        font-size: 1.2rem;
+        font-size: var(--form-label-font-size);
         padding-inline-start: 0.3rem;
     }
 
@@ -1029,34 +907,22 @@ input[type="color" i].sd-input__color-input::-webkit-color-swatch {
     .sd-input__duration-input,
     .p-multiselect,
     .p-calendar {
-        background-color: hsla(357, 79%, 50%, 0.075);
-        border-color: colors.$red;
-
-        &:hover {
-            background-color: hsla(357, 79%, 50%, 0.12);
-            border-color: colors.$red;
-        }
-
-        &:focus {
-            background-color: hsla(357, 79%, 50%, 0.16);
-            border-color: colors.$red;
-            box-shadow: 0 1px 0 0 colors.$red;
-        }
+        @include Input-invalid-base;
     }
 
     .sd-input__label,
     .sd-input__message,
     .sd-input__message-box {
-        color: colors.$red;
+        color: var(--input-message-color-text-invalid);
     }
 }
 
 .sd-input--required {
     .sd-input__label::after {
-        color: colors.$red;
+        color: var(--form-label-color-marker);
         content: "*";
         vertical-align: top;
-        font-size: 1.2rem;
+        font-size: var(--form-label-font-size);
         padding-inline-start: 0.3rem;
     }
 
@@ -1073,11 +939,7 @@ input[type="color" i].sd-input__color-input::-webkit-color-swatch {
         &.sd-input__input,
         &.sd-input__input:hover,
         &.sd-input__input:focus {
-            opacity: 0.5;
-            background-color: var(--color-input-bg);
-            border-block-end: 1px dotted var(--color-input-border);
-            cursor: not-allowed !important;
-            box-shadow: none;
+            @include Input-disabled-base;
         }
     }
 
@@ -1085,16 +947,12 @@ input[type="color" i].sd-input__color-input::-webkit-color-swatch {
         &.sd-input__select,
         &.sd-input__select:hover,
         &.sd-input__select:focus {
-            opacity: 0.5;
-            background-color: var(--color-input-bg);
-            border-block-end: 1px dotted var(--color-input-border);
-            cursor: not-allowed !important;
-            box-shadow: none;
+            @include Input-disabled-base;
         }
 
         &.sd-input__select:hover {
             &::after {
-                @include mixins.opacity(30);
+                opacity: var(--input-caret-opacity-default);
             }
         }
     }
@@ -1103,9 +961,7 @@ input[type="color" i].sd-input__color-input::-webkit-color-swatch {
         &.sd-input__duration-input,
         &.sd-input__duration-input:hover,
         &.sd-input__duration-input:focus {
-            opacity: 0.5;
-            //background-color: var(--color-input-bg);
-            //border-block-end: 1px dotted var(--color-input-border);
+            opacity: var(--input-opacity-disabled);
             cursor: not-allowed !important;
             box-shadow: none;
         }
@@ -1114,9 +970,7 @@ input[type="color" i].sd-input__color-input::-webkit-color-swatch {
             &.duration-input,
             &.duration-input:hover,
             &.duration-input:focus {
-                opacity: 0.5;
-                //background-color: var(--color-input-bg);
-                //border-block-end: 1px dotted var(--color-input-border);
+                opacity: var(--input-opacity-disabled);
                 cursor: not-allowed !important;
                 box-shadow: none;
             }
@@ -1126,7 +980,7 @@ input[type="color" i].sd-input__color-input::-webkit-color-swatch {
     .sd-input__label,
     .sd-input__message-box,
     .sd-input__char-count {
-        opacity: 0.5 !important;
+        opacity: var(--input-opacity-disabled) !important;
         pointer-events: none !important;
     }
 
@@ -1146,36 +1000,22 @@ input[type="color" i].sd-input__color-input::-webkit-color-swatch {
     width: 100%;
 }
 
-.sd-input--medium {
-    &.sd-input--boxed-style {
-        .sd-input__input,
-        .sd-input__select {
-            border-radius: var(--b-radius--medium);
-
-            &:focus {
-                box-shadow: inset 0 0 0 3px var(--sd-colour-interactive--alpha-20);
-            }
-        }
-    }
-}
-
 .sd-input--large {
     .sd-input__input,
     .sd-input__select {
-        padding: 0 1.6rem;
-        min-height: 4.8rem;
-        font-size: 2.4rem;
+        padding-inline: var(--input-padding-inline-lg);
+        min-height: var(--input-height-lg);
+        font-size: var(--input-font-size-lg);
         font-weight: 500;
     }
 
     .sd-input__select {
-        line-height: 2.4rem;
+        line-height: var(--input-font-size-lg);
 
         option {
-            color: var(--color-text);
-            font-size: 1.4rem !important;
-            line-height: 2rem;
-            background-color: var(--color-dropdown-menu-Bg);
+            color: var(--input-color-text-default);
+            font-size: var(--input-font-size-md) !important;
+            background-color: var(--color-surface-floating-default);
         }
     }
 }
@@ -1183,20 +1023,19 @@ input[type="color" i].sd-input__color-input::-webkit-color-swatch {
 .sd-input--x-large {
     .sd-input__input,
     .sd-input__select {
-        padding: 0 1.6rem;
-        min-height: 5.6rem;
-        font-size: 3.2rem;
+        padding-inline: var(--input-padding-inline-xl);
+        min-height: var(--input-height-xl);
+        font-size: var(--input-font-size-xl);
         font-weight: 500;
     }
 
     .sd-input__select {
-        line-height: 3.2rem;
+        line-height: var(--input-font-size-xl);
 
         option {
-            color: var(--color-text);
-            font-size: 1.4rem !important;
-            line-height: 2rem;
-            background-color: var(--color-dropdown-menu-Bg);
+            color: var(--input-color-text-default);
+            font-size: var(--input-font-size-md) !important;
+            background-color: var(--color-surface-floating-default);
         }
     }
 }
@@ -1204,24 +1043,7 @@ input[type="color" i].sd-input__color-input::-webkit-color-swatch {
 .sd-input--boxed-style {
     .sd-input__input,
     .sd-input__select {
-        border: 0;
-        border: 2px solid var(--color-input-border);
-        background-color: transparent;
-        transition: all ease 0.3s;
-        border-radius: var(--b-radius--large);
         display: block;
-
-        &:hover {
-            border-color: var(--color-input-border-hover);
-            background-color: transparent;
-        }
-
-        &:focus {
-            outline: none;
-            border-color: var(--sd-colour-interactive--alpha-50);
-            box-shadow: inset 0 0 0 4px var(--sd-colour-interactive--alpha-20);
-            background-color: transparent;
-        }
     }
 
     &.sd-input--disabled {
@@ -1230,10 +1052,7 @@ input[type="color" i].sd-input__color-input::-webkit-color-swatch {
             &.sd-input__input,
             &.sd-input__input:hover,
             &.sd-input__input:focus {
-                opacity: 0.5;
-                background-color: transparent;
-                border: 2px solid var(--color-input-border) !important;
-                box-shadow: none;
+                @include Input-disabled-base;
             }
         }
 
@@ -1241,11 +1060,7 @@ input[type="color" i].sd-input__color-input::-webkit-color-swatch {
             &.sd-input__select,
             &.sd-input__select:hover,
             &.sd-input__select:focus {
-                opacity: 0.5;
-                background-color: transparent;
-                border: 2px solid var(--color-input-border) !important;
-                //ursor: not-allowed !important;
-                box-shadow: none;
+                @include Input-disabled-base;
             }
         }
 
@@ -1259,7 +1074,7 @@ input[type="color" i].sd-input__color-input::-webkit-color-swatch {
             .sd-input__label,
             .sd-input__message-box,
             .sd-input__char-count {
-                opacity: 0.5;
+                opacity: var(--input-opacity-disabled);
             }
         }
 
@@ -1275,7 +1090,7 @@ input[type="color" i].sd-input__color-input::-webkit-color-swatch {
         textarea {
             &.sd-input__input {
                 &:focus {
-                    background-color: hsla(357, 79%, 50%, 0.1);
+                    background-color: var(--input-color-bg-invalid-focus);
                     box-shadow: none;
                 }
             }
@@ -1284,7 +1099,7 @@ input[type="color" i].sd-input__color-input::-webkit-color-swatch {
         select {
             &.sd-input__select {
                 &:focus {
-                    background-color: hsla(357, 79%, 50%, 0.1);
+                    background-color: var(--input-color-bg-invalid-focus);
                     box-shadow: none;
                 }
             }
@@ -1292,7 +1107,7 @@ input[type="color" i].sd-input__color-input::-webkit-color-swatch {
 
         .sd-input__label,
         .sd-input__message {
-            color: colors.$red;
+            color: var(--input-message-color-text-invalid);
         }
     }
 }
@@ -1304,7 +1119,7 @@ input[type="color" i].sd-input__color-input::-webkit-color-swatch {
     &:hover {
         .sd-input__label {
             &.sd-input__label--boxed {
-                background-color: hsla(214, 13%, 30%, 0.54);
+                background-color: var(--form-label-color-bg-boxed-hover);
             }
         }
     }
@@ -1312,21 +1127,21 @@ input[type="color" i].sd-input__color-input::-webkit-color-swatch {
     &:focus-within {
         .sd-input__label {
             &.sd-input__label--boxed {
-                background-color: var(--sd-colour-interactive--alpha-70);
+                background-color: var(--form-label-color-bg-boxed-focus);
             }
         }
     }
 
     &.sd-input--invalid {
         .sd-input__label--boxed {
-            background-color: colors.$red !important;
-            color: hsla(214, 13%, 100%, 1);
+            background-color: var(--form-label-color-bg-boxed-invalid) !important;
+            color: var(--form-label-color-text-boxed);
         }
     }
 
     &.sd-input--disabled {
         .sd-input__label--boxed {
-            background-color: hsla(214, 13%, 0%, 0.4) !important;
+            background-color: var(--form-label-color-bg-boxed-disabled) !important;
         }
     }
 }
@@ -1346,12 +1161,6 @@ input[type="color" i].sd-input__color-input::-webkit-color-swatch {
     gap: 2px;
     grid-row: 2/3;
     grid-column: 2/4;
-
-    &:focus-within {
-        box-shadow: 0 1px 0 0 var(--sd-colour-interactive);
-        border-color: var(--sd-colour-interactive);
-        background-color: var(--sd-colour-interactive--alpha-20);
-    }
 }
 
 .sd-input__duration-input {
@@ -1363,12 +1172,12 @@ input[type="color" i].sd-input__color-input::-webkit-color-swatch {
         background-color: transparent;
         display: inline-block;
         text-align: end;
-        color: var(--color-text);
+        color: var(--input-color-text-default);
         width: 2.5ch;
-        height: 3.2rem;
-        font-size: 1.4rem;
+        height: var(--input-height-md);
+        font-size: var(--input-font-size-md);
         padding: 0 !important;
-        line-height: 3.2rem;
+        line-height: var(--input-height-md);
 
         &::-webkit-outer-spin-button,
         &::-webkit-inner-spin-button {
@@ -1387,10 +1196,10 @@ input[type="color" i].sd-input__color-input::-webkit-color-swatch {
     }
 
     .sd-input__suffix {
-        height: 3.2rem;
-        line-height: 3.2rem;
-        font-size: 1.4rem;
-        color: var(--color-text-muted);
+        height: var(--input-height-md);
+        line-height: var(--input-height-md);
+        font-size: var(--input-affix-font-size);
+        color: var(--input-affix-color-text);
         display: inline-block;
         pointer-events: none;
         margin-inline-end: 2px;
@@ -1414,7 +1223,7 @@ input[type="color" i].sd-input__color-input::-webkit-color-swatch {
         .p-multiselect,
         .p-dropdown,
         .tags-input {
-            opacity: 0.5;
+            opacity: var(--input-opacity-disabled);
             cursor: not-allowed;
         }
     }

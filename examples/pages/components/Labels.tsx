@@ -70,7 +70,6 @@ export default class LabelsDoc extends React.Component {
                             <Label text="warning label" type="warning" />
                             <Label text="alert label" type="alert" />
                             <Label text="highlight label" type="highlight" />
-                            <Label text="sd-green label" type="sd-green" />
                         </div>
                         <p className="docs-page__paragraph">// Extended colour examples</p>
                         <div className="docs-page__content-row">
@@ -96,7 +95,6 @@ export default class LabelsDoc extends React.Component {
                         <Label text='warning label' type='warning'/>
                         <Label text='alert label' type='alert'/>
                         <Label text='highlight label' type='highlight'/>
-                        <Label text='sd-green label' type='sd-green'/>
                         // Extended colour examples
                         <Label text='indigo--700' color='indigo--700'/>
                         <Label text='pink--400' color='pink--400'/>
@@ -125,7 +123,6 @@ export default class LabelsDoc extends React.Component {
                             <Label text="warning label" type="warning" style="hollow" />
                             <Label text="alert label" type="alert" style="hollow" />
                             <Label text="highlight label" type="highlight" style="hollow" />
-                            <Label text="sd-gren label" type="sd-green" style="hollow" />
                         </div>
                         <div className="docs-page__content-row">
                             <Label text="hollow large" size="large" style="hollow" />
@@ -161,7 +158,6 @@ export default class LabelsDoc extends React.Component {
                         <Label text='warning label' type='warning' style='hollow'/>
                         <Label text='alert label' type='alert' style='hollow'/>
                         <Label text='highlight label' type='highlight' style='hollow'/>
-                        <Label text='sd-gren label' type='sd-green' style='hollow'/>
 
                         <Label text='hollow large' size='large' style='hollow'/>
                         <Label text='hollow large' size='large' type='primary' style='hollow'/>
@@ -196,7 +192,6 @@ export default class LabelsDoc extends React.Component {
                             <Label text="warning label" type="warning" style="translucent" />
                             <Label text="alert label" type="alert" style="translucent" />
                             <Label text="highlight label" type="highlight" style="translucent" />
-                            <Label text="sd-gren label" type="sd-green" style="translucent" />
                         </div>
                         <div className="docs-page__content-row">
                             <Label text="Translucent large" size="large" style="translucent" />
@@ -224,7 +219,6 @@ export default class LabelsDoc extends React.Component {
                         <Label text='warning label' type='warning' style='translucent'/>
                         <Label text='alert label' type='alert' style='translucent'/>
                         <Label text='highlight label' type='highlight' style='translucent'/>
-                        <Label text='sd-gren label' type='sd-green' style='translucent'/>
 
                         <Label text='Translucent large' size='large' style='translucent'/>
                         <Label text='Translucent large' size='large' type='primary' style='translucent'/>
@@ -308,7 +302,7 @@ export default class LabelsDoc extends React.Component {
                     <Prop
                         name="type"
                         isRequired={false}
-                        type="default | primary | success | warning | alert | highlight | sd-green"
+                        type="default | primary | success | warning | alert | highlight"
                         default="default"
                         description="Default + semantic colour variations (e.g. primary, success etc.)."
                     />

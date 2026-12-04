@@ -30,6 +30,7 @@ import {RundownEditor} from './RundownEditor';
 import {ContentList} from '../../../../app-typescript/components/Lists/ContentList';
 import {TableList} from '../../../../app-typescript/components/Lists/TableList';
 import {SearchBar} from './components/Index';
+import {AiAssistantDemo} from './components/AiAssistantDemo';
 
 interface IProps {
     children?: React.ReactNode;
@@ -44,11 +45,13 @@ interface IState {
     theme: 'dark' | 'light' | string;
     mainMenuOpen: boolean;
     notificationsOpen: boolean;
+    assistantPanelOpen: boolean;
     botNavArray: any;
     itemType: string;
     dropDownState: string;
     openPreview: boolean;
     openFilter: boolean;
+    openOverlayPanel: boolean;
     itemSelected1: boolean;
     itemSelected2: boolean;
     itemSelected3: boolean;
@@ -74,9 +77,10 @@ export class CoreLayout extends React.Component<IProps, IState> {
     constructor(props: IProps) {
         super(props);
         this.state = {
-            theme: 'light',
+            theme: 'light-ui',
             mainMenuOpen: false,
             notificationsOpen: false,
+            assistantPanelOpen: false,
             botNavArray: [
                 {
                     icon: 'photo',
@@ -101,6 +105,7 @@ export class CoreLayout extends React.Component<IProps, IState> {
             dropDownState: '',
             openPreview: false,
             openFilter: false,
+            openOverlayPanel: false,
             itemSelected1: false,
             itemSelected2: false,
             itemSelected3: false,
@@ -175,6 +180,7 @@ export class CoreLayout extends React.Component<IProps, IState> {
 
         this.handleMainMenu = this.handleMainMenu.bind(this);
         this.handleNotifications = this.handleNotifications.bind(this);
+        this.handleAssistantPanel = this.handleAssistantPanel.bind(this);
         this.handleDelete = this.handleDelete.bind(this);
         this.handleFilter = this.handleFilter.bind(this);
         this.handlePreview = this.handlePreview.bind(this);
@@ -191,6 +197,12 @@ export class CoreLayout extends React.Component<IProps, IState> {
     handleNotifications() {
         this.setState((state) => ({
             notificationsOpen: !state.notificationsOpen,
+        }));
+    }
+
+    handleAssistantPanel() {
+        this.setState((state) => ({
+            assistantPanelOpen: !state.assistantPanelOpen,
         }));
     }
 
@@ -238,6 +250,7 @@ export class CoreLayout extends React.Component<IProps, IState> {
     render() {
         return (
             <Layout.CoreLayout
+                theme={this.state.theme}
                 heading="Core Layout"
                 menuOpen={this.state.mainMenuOpen}
                 onClick={this.handleMainMenu}
@@ -255,6 +268,7 @@ export class CoreLayout extends React.Component<IProps, IState> {
                         footer={<p>Menu footer testing</p>}
                     >
                         <LeftMenu
+                            docked={true}
                             style="blanc"
                             reverseItemBorder={true}
                             size="large"
@@ -289,13 +303,28 @@ export class CoreLayout extends React.Component<IProps, IState> {
                     </Layout.MainMenu>
                 }
                 topMenu={
-                    <NavButton
-                        badgeValue="6"
-                        icon="bell"
-                        text="Show notifications"
-                        onClick={this.handleNotifications}
-                    />
+                    <>
+                        <ButtonGroup align="end" spaces="no-space" className="me-0-5">
+                            <NavButton
+                                badgeValue="6"
+                                icon="bell"
+                                text="Show notifications"
+                                onClick={this.handleNotifications}
+                            />
+                            <IconButton
+                                iconV2={this.state.assistantPanelOpen ? 'panel-right-close' : 'panel-right'}
+                                ariaValue={
+                                    this.state.assistantPanelOpen ? 'Close assistant panel' : 'Open assistant panel'
+                                }
+                                toolTipFlow="left"
+                                onClick={this.handleAssistantPanel}
+                            />
+                        </ButtonGroup>
+                    </>
                 }
+                assistantPanelId="assistant-panel"
+                assistantPanelOpen={this.state.assistantPanelOpen}
+                assistantPanel={<AiAssistantDemo />}
                 footer={
                     <>
                         <Layout.BottomBarAction onClick={() => false} />
@@ -387,9 +416,14 @@ export class CoreLayout extends React.Component<IProps, IState> {
                 {!this.state.fullEditor && !this.state.rightPanel && (
                     <Layout.LayoutContainer>
                         <Layout.HeaderPanel>
-                            <SubNav>
+                            <SubNav boxed={true} color="transparent" className="my-0 ps-0-5">
                                 <SearchBar placeholder="Search media"></SearchBar>
                                 <ButtonGroup align="end" spaces="no-space">
+                                    <NavButton
+                                        icon="send-horizontal"
+                                        text="Send to"
+                                        onClick={() => this.setState({openOverlayPanel: !this.state.openOverlayPanel})}
+                                    />
                                     <Dropdown
                                         items={[
                                             {
@@ -477,7 +511,7 @@ export class CoreLayout extends React.Component<IProps, IState> {
                                     </Dropdown>
                                 </ButtonGroup>
                             </SubNav>
-                            <SubNav>
+                            <SubNav boxed={true} color="faded" className="mb-0">
                                 <ButtonGroup align="start">
                                     <NavButton icon="filter-large" onClick={this.handleFilter} />
                                 </ButtonGroup>
@@ -573,7 +607,7 @@ export class CoreLayout extends React.Component<IProps, IState> {
                         {/* TOOLBAR HEADER */}
 
                         <Layout.LeftPanel open={this.state.openFilter}>
-                            <Layout.Panel side="left" background="grey">
+                            <Layout.Panel side="left" background="subdued">
                                 <Layout.PanelHeader
                                     title="Advanced filters"
                                     onClose={() => this.setState({openFilter: false})}
@@ -703,7 +737,7 @@ export class CoreLayout extends React.Component<IProps, IState> {
                                                                     size="small"
                                                                 />
                                                                 <time
-                                                                    className="sd-margin-s--auto"
+                                                                    className="ms-auto"
                                                                     title="June 01, 2022 11:08 AM"
                                                                 >
                                                                     11:08, 01.06.2022
@@ -721,7 +755,7 @@ export class CoreLayout extends React.Component<IProps, IState> {
                                                                     </span>
                                                                     <span>Marker Daily</span>
                                                                 </span>
-                                                                <span className="sd-overflow-ellipsis sd-list-item--element-grow sd-list-item__headline">
+                                                                <span className="text-ellipsis sd-list-item--element-grow sd-list-item__headline">
                                                                     Marker // 01.06.2022
                                                                 </span>
                                                                 <Label
@@ -782,7 +816,7 @@ export class CoreLayout extends React.Component<IProps, IState> {
                                                                     size="small"
                                                                 />
                                                                 <time
-                                                                    className="sd-margin-s--auto"
+                                                                    className="ms-auto"
                                                                     title="June 01, 2022 11:08 AM"
                                                                 >
                                                                     11:08, 01.06.2022
@@ -800,7 +834,7 @@ export class CoreLayout extends React.Component<IProps, IState> {
                                                                     </span>
                                                                     <span>Tabu Daily</span>
                                                                 </span>
-                                                                <span className="sd-overflow-ellipsis sd-list-item--element-grow sd-list-item__headline">
+                                                                <span className="text-ellipsis sd-list-item--element-grow sd-list-item__headline">
                                                                     Marker // 01.06.2022
                                                                 </span>
                                                                 <Label style="translucent" text="Draft" />
@@ -835,15 +869,15 @@ export class CoreLayout extends React.Component<IProps, IState> {
                                     <Layout.PanelContentBlock flex={true}>
                                         <Layout.Container direction="column" gap="x-small">
                                             <Layout.Container direction="row" gap="small">
-                                                <Text color="light">Created 09.06.2022 by </Text>
+                                                <Text color="muted">Created 09.06.2022 by </Text>
                                                 <Text weight="medium">Mika Karapet</Text>
                                             </Layout.Container>
                                             <Layout.Container direction="row" gap="small">
-                                                <Text color="light">Updated 3 hours ago by </Text>
+                                                <Text color="muted">Updated 3 hours ago by </Text>
                                                 <Text weight="medium">John Doe</Text>
                                             </Layout.Container>
                                         </Layout.Container>
-                                        <Layout.Container className="sd-margin-s--auto sd-flex--items-center">
+                                        <Layout.Container className="ms-auto items-center">
                                             {/* <Dropdown
                                                 align = 'right'
                                                 items={[
@@ -861,10 +895,10 @@ export class CoreLayout extends React.Component<IProps, IState> {
                                     </Layout.PanelContentBlock>
 
                                     <Layout.PanelContentBlock>
-                                        <Layout.Container direction="row" gap="large" className="sd-margin-b--3">
+                                        <Layout.Container direction="row" gap="large" className="mb-3">
                                             <Label size="large" text="Tabu" color="blue--800" />
                                             <Layout.Container direction="row" gap="small">
-                                                <Text color="light" size="small" style="italic">
+                                                <Text color="muted" size="small" style="italic">
                                                     Template:
                                                 </Text>
                                                 <Text size="small" style="italic" weight="medium">
@@ -873,7 +907,7 @@ export class CoreLayout extends React.Component<IProps, IState> {
                                             </Layout.Container>
                                         </Layout.Container>
 
-                                        <Layout.Container direction="column" className="sd-margin-y--2">
+                                        <Layout.Container direction="column" className="my-2">
                                             {/* <FormLabel text='Title' /> */}
                                             <Heading type="h2">Tabu // 01.06.2022</Heading>
                                         </Layout.Container>
@@ -890,13 +924,13 @@ export class CoreLayout extends React.Component<IProps, IState> {
                                                 text="00:56"
                                                 type="warning"
                                             />
-                                            <Text color="light" size="small" className="sd-margin--0">
+                                            <Text color="muted" size="small" className="m-0">
                                                 OF
                                             </Text>
                                             <IconLabel style="translucent" innerLabel="Planned:" text="01:00" />
                                         </ButtonGroup>
                                         <TableList
-                                            className="sd-margin-y--4"
+                                            className="my-4"
                                             array={this.state.array}
                                             itemsDropdown={() => [
                                                 {
@@ -916,7 +950,17 @@ export class CoreLayout extends React.Component<IProps, IState> {
                         </Layout.RightPanel>
                         {/* PREVIEW PANEL*/}
 
-                        <Layout.OverlayPanel />
+                        <Layout.OverlayPanel open={this.state.openOverlayPanel} theme="dark-ui">
+                            <Layout.PanelHeader
+                                title="Send to"
+                                onClose={() => this.setState({openOverlayPanel: false})}
+                            />
+                            <Layout.PanelContent>
+                                <Layout.PanelContentBlock>
+                                    <Text>Overlay panel content</Text>
+                                </Layout.PanelContentBlock>
+                            </Layout.PanelContent>
+                        </Layout.OverlayPanel>
                         {/* OVERLAY PANEL (Send To) */}
                     </Layout.LayoutContainer>
                 )}

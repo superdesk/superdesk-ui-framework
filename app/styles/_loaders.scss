@@ -9,9 +9,9 @@
     background-repeat: no-repeat;
     background-position: center center;
     background-size: 60px;
-    background-color: var(--sd-colour-overlay-actioning);
+    background-color: var(--color-item-overlay-actioning);
     pointer-events: none;
-    border-radius: var(--b-radius--medium);
+    border-radius: var(--radius-md);
 }
 
 .sd-loading-overlay--plain {
@@ -24,6 +24,6 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    background-color: var(--sd-colour-overlay-actioning);
+    background-color: var(--color-item-overlay-actioning);
     pointer-events: none;
 }

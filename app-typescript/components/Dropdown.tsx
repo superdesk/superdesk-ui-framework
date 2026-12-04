@@ -3,6 +3,7 @@ import * as ReactDOM from 'react-dom';
 import {createPopper} from '@popperjs/core';
 import {useId} from 'react-id-generator';
 import {getNextZIndex} from './../zIndex';
+import {Icon} from './Icon';
 
 export interface IMenuItem {
     label: string | React.ReactNode;
@@ -39,6 +40,11 @@ interface IMenu {
     children: React.ReactNode;
     onChange?(event?: any): void;
     maxHeight?: number;
+    /**
+     * The menu is portaled to the body, so it cannot inherit a theme from the element that opened
+     * it. Set this when the toggle sits on a surface whose theme differs from the page.
+     */
+    theme?: 'light' | 'dark';
     'data-test-id'?: string;
     'data-test-value'?: string;
 }
@@ -64,7 +70,7 @@ function ensureDropdownContainer(): HTMLElement {
 }
 
 export const Dropdown = (props: IMenu) => {
-    const {items, header, footer, children, align, onChange, maxHeight} = props;
+    const {items, header, footer, children, align, onChange, maxHeight, theme} = props;
     const [zIndex] = React.useState(getNextZIndex);
     const [open, setOpen] = React.useState(false);
     const [container, setContainer] = React.useState<HTMLElement | null>(null);
@@ -185,9 +191,18 @@ export const Dropdown = (props: IMenu) => {
             ...(maxHeight != null ? {maxHeight, overflowY: 'auto' as const} : {}),
         };
 
+        const themeAttribute = theme == null ? undefined : `${theme}-ui`;
+
         if (header == null && footer == null) {
             return (
-                <ul className="dropdown__menu" id={menuID} role="menu" ref={setMenuRef} style={menuStyle}>
+                <ul
+                    className="dropdown__menu"
+                    id={menuID}
+                    role="menu"
+                    ref={setMenuRef}
+                    style={menuStyle}
+                    data-theme={themeAttribute}
+                >
                     {items.map(each)}
                 </ul>
             );
@@ -200,6 +215,7 @@ export const Dropdown = (props: IMenu) => {
                 role="menu"
                 ref={setMenuRef}
                 style={menuStyle}
+                data-theme={themeAttribute}
             >
                 {header != null && <ul className="dropdown__menu-header">{header.map(each)}</ul>}
                 <ul className="dropdown__menu-body">{items.map(each)}</ul>
@@ -222,7 +238,7 @@ export const Dropdown = (props: IMenu) => {
             data-test-id={props['data-test-id']}
             data-test-value={props['data-test-value']}
         >
-            {React.isValidElement<React.HTMLAttributes<HTMLElement>>(children) ? (
+            {React.isValidElement<{className?: string}>(children) ? (
                 // The wrapper (not the cloned child) is the popper anchor, so a plain
                 // function component can be used as the toggle without forwarding a ref.
                 <div ref={setButtonRef}>
@@ -263,7 +279,7 @@ const DropdownItem = ({label, icon, active, onSelect, onChange}: IMenuItemRes) =
                     onChange?.();
                 }}
             >
-                <i className={icon ? 'icon-' + icon : ''} />
+                {icon ? <Icon name={icon} ariaHidden /> : null}
                 {label}
             </button>
         </li>
@@ -372,7 +388,7 @@ const DropdownItemWithSubmenu = ({item, zIndex, subMenuItems, onChange}: IDropdo
                     }}
                     onMouseOver={openSubmenu}
                 >
-                    {item.icon ? <i className={'icon-' + item.icon} /> : null}
+                    {item.icon ? <Icon name={item.icon} ariaHidden /> : null}
                     {item.label}
                 </button>
             </div>

@@ -1,12 +1,11 @@
 import * as React from 'react';
-import * as Markup from '../../../js/react';
 
 class BorderUtilitiesDoc extends React.Component {
     render() {
         return (
             <section className="docs-page__container">
                 <h2 className="docs-page__h2">Border</h2>
-                <p className="docs-page__paragraph">Utility classes for controlling the borders of an element..</p>
+                <p className="docs-page__paragraph">Utility classes for controlling the borders of an element.</p>
                 <div className="docs-page__container-block--border">
                     <h3 className="docs-page__h3">Basic Border with neutral color</h3>
                     <p className="docs-page__paragraph">
@@ -23,31 +22,38 @@ class BorderUtilitiesDoc extends React.Component {
                             </thead>
                             <tbody>
                                 <tr>
-                                    <td>sd-border--x-light</td>
-                                    <td>{'border: 1px solid var(--sd-colour-line--x-light);'}</td>
+                                    <td>border-x-light</td>
+                                    <td>{'border: 1px solid var(--color-line-x-light);'}</td>
                                     <td>
-                                        <div className="border-example-box sd-border--x-light"></div>
+                                        <div className="border-example-box border-x-light"></div>
                                     </td>
                                 </tr>
                                 <tr>
-                                    <td>sd-border--light</td>
-                                    <td>{'border: 1px solid var(--sd-colour-line--light);'}</td>
+                                    <td>border-light</td>
+                                    <td>{'border: 1px solid var(--color-line-light);'}</td>
                                     <td>
-                                        <div className="border-example-box sd-border--light"></div>
+                                        <div className="border-example-box border-light"></div>
                                     </td>
                                 </tr>
                                 <tr>
-                                    <td>sd-border--medium</td>
-                                    <td>{'border: 1px solid var(--sd-colour-line--medium);'}</td>
+                                    <td>border-medium</td>
+                                    <td>{'border: 1px solid var(--color-line-medium);'}</td>
                                     <td>
-                                        <div className="border-example-box sd-border--medium"></div>
+                                        <div className="border-example-box border-medium"></div>
                                     </td>
                                 </tr>
                                 <tr>
-                                    <td>sd-border--strong</td>
-                                    <td>{'border: 1px solid var(--sd-colour-line--strong);'}</td>
+                                    <td>border-strong</td>
+                                    <td>{'border: 1px solid var(--color-line-strong);'}</td>
                                     <td>
-                                        <div className="border-example-box sd-border--strong"></div>
+                                        <div className="border-example-box border-strong"></div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>border-x-strong</td>
+                                    <td>{'border: 1px solid var(--color-line-x-strong);'}</td>
+                                    <td>
+                                        <div className="border-example-box border-x-strong"></div>
                                     </td>
                                 </tr>
                             </tbody>
@@ -156,6 +162,53 @@ class BorderUtilitiesDoc extends React.Component {
                                 <tr>
                                     <td>border-double</td>
                                     <td>{'border-style: double;'}</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div className="docs-page__container-block--border-color">
+                    <h3 className="docs-page__h3">Border Color</h3>
+                    <p className="docs-page__paragraph">
+                        Utilities classes for overriding the border color of an element.
+                    </p>
+                    <div className="utilities-table__container utilities-table__container--no-height">
+                        <table className="table utilities-table">
+                            <thead>
+                                <tr>
+                                    <th>Class</th>
+                                    <th>Properties</th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>border-color-x-light</td>
+                                    <td>{'border-color: var(--color-line-x-light);'}</td>
+                                    <td style={{verticalAlign: 'middle'}}>
+                                        <div className="border-example-line border-1 border-solid border-color-x-light"></div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>border-color-light</td>
+                                    <td>{'border-color: var(--color-line-light);'}</td>
+                                    <td style={{verticalAlign: 'middle'}}>
+                                        <div className="border-example-line border-1 border-solid border-color-light"></div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>border-color-medium</td>
+                                    <td>{'border-color: var(--color-line-medium);'}</td>
+                                    <td style={{verticalAlign: 'middle'}}>
+                                        <div className="border-example-line border-1 border-solid border-color-medium"></div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>border-color-strong</td>
+                                    <td>{'border-color: var(--color-line-strong);'}</td>
+                                    <td style={{verticalAlign: 'middle'}}>
+                                        <div className="border-example-line border-1 border-solid border-color-strong"></div>
+                                    </td>
                                 </tr>
                             </tbody>
                         </table>

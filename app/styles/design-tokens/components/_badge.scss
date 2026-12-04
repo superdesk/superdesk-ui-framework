@@ -1,0 +1,34 @@
+:root,
+[data-theme="light-ui"],
+[data-theme="dark-ui"],
+.dark-ui {
+    --badge-radius: var(--radius-full);
+    --badge-radius-square: var(--radius-sm);
+
+    --badge-min-width: 1.8em;
+
+    --badge-padding: 0.4em 0.5em 0.3em;
+
+    --badge-font-size: var(--text-size-2xs);
+    --badge-line-height: 1.1em;
+    --badge-font-weight: 400;
+    --badge-font-weight-light: 500;
+
+    --badge-color-bg: var(--color-neutral-strong-default);
+
+    --badge-color-text-solid: var(--color-text-ondark);
+    --badge-color-text-light: var(--color-text-default);
+
+    --badge-color-bg-primary: var(--color-primary-default);
+    --badge-color-bg-success: var(--color-success-default);
+    --badge-color-bg-warning: var(--color-warning-default);
+    --badge-color-bg-alert: var(--color-alert-default);
+    --badge-color-bg-highlight: var(--color-highlight-default);
+    --badge-color-bg-secondary: var(--color-neutral-strong-default);
+
+    --badge-color-bg-light: var(--color-surface-faded-translucent);
+
+    --badge-element-offset-block: -0.5rem;
+    --badge-element-offset-inline: -0.8rem;
+    --badge-element-margin-inline: var(--space-1-5);
+}

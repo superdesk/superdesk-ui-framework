@@ -1,11 +1,15 @@
 <div class="flat-searchbar extended">
     <div class="search-handler" ng-class="{'search-handler--left-border': borderleft}">
-        <label for="search-input" class="trigger-icon"><i class="icon-search"></i></label>
+        <label for="search-input" class="trigger-icon">
+            <svg class="sd-icon-v2" width="18" height="18" focusable="false" aria-hidden="true"><use href="#icon-search"></use></svg>
+        </label>
         <input id="search-input" type="text" placeholder="{{ :: label || 'Search' }}" ng-model="model" ng-model-options="{debounce: debounce}">
-        <button class="search-close" ng-if="model.length" ng-click="clearInput()" ng-class="{visible: model.length}"><i class="icon-remove-sign"></i></button>
+        <button class="search-close" ng-if="model.length" ng-click="clearInput()" ng-class="{visible: model.length}">
+            <svg class="sd-icon-v2" width="16" height="16" focusable="false" aria-hidden="true"><use href="#icon-circle-x"></use></svg>
+        </button>
 
         <button class="search-close" ng-if="button && model.length" ng-click="" ng-class="{visible: button && model.length}">
-            <i class="big-icon--chevron-right"></i>
+            <svg class="sd-icon-v2" width="18" height="18" focusable="false" aria-hidden="true"><use href="#icon-chevron-right"></use></svg>
         </button>
     </div>
 </div>

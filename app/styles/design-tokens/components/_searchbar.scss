@@ -1,0 +1,69 @@
+// Sizing, radius and structure do not follow the theme, so they are declared
+// once on the root.
+
+:root {
+    // In a subnav the bar stretches to the parent and only holds this floor.
+    --searchbar-height-min: var(--form-element-height-md);
+    --searchbar-height-sm: 3.6rem;
+    --searchbar-height-boxed: var(--space-5);
+
+    // Shared by the leading search icon and the search button's chevron.
+    --searchbar-icon-size: 18px;
+    --searchbar-search-btn-size: 2.4rem;
+    --searchbar-cancel-size: var(--space-2);
+
+    // Off the spacing scale on purpose: it centres the button in the bar.
+    --searchbar-search-btn-margin-inline-end: 6px;
+
+    --searchbar-font-size: var(--text-size-sm);
+    --searchbar-message-font-size: var(--text-size-xs);
+
+    --searchbar-radius: var(--radius-full);
+    --searchbar-border-width: 1px;
+    --searchbar-transition: all 0.2s ease-out;
+
+    --searchbar-icon-opacity: 0.6;
+    --searchbar-cancel-opacity-default: 0.6;
+    --searchbar-cancel-opacity-hover: 0.8;
+    --searchbar-opacity-disabled: 0.5;
+}
+
+// Repeated under every theme selector so the aliases re-resolve inside a
+// themed subtree rather than inheriting the root's resolved value.
+
+:root,
+[data-theme="light-ui"],
+[data-theme="dark-ui"],
+.dark-ui {
+    // The two variants carry a full state set each. Nothing is shared between
+    // them, so either can be retuned without touching the other.
+
+    --searchbar-color-bg-default: var(--color-surface-base);
+    --searchbar-color-bg-hover: var(--color-surface-base);
+    --searchbar-color-bg-focus: var(--color-surface-base);
+
+    --searchbar-color-border-default: transparent;
+    --searchbar-color-border-hover: var(--color-line-strong);
+    --searchbar-color-border-focus: var(--color-interactive-highlight);
+
+    --searchbar-color-bg-boxed-default: var(--color-surface-muted-translucent);
+    --searchbar-color-bg-boxed-hover: var(--color-surface-base);
+    --searchbar-color-bg-boxed-focus: var(--color-surface-base);
+
+    --searchbar-color-border-boxed-default: var(--color-line-medium);
+    --searchbar-color-border-boxed-hover: var(--color-line-strong);
+    --searchbar-color-border-boxed-focus: var(--searchbar-color-border-focus);
+    --searchbar-color-border-boxed-invalid: var(--color-alert-default);
+
+    --searchbar-shadow-inset: inset 0 1px 3px hsla(0, 0%, 0%, 0.14);
+    --searchbar-shadow-focus:
+        inset 0 0 0 3px var(--color-shadow-focus);
+    --searchbar-shadow-focus-invalid:
+        inset 0 0 0 3px hsl(from var(--color-alert-default) h s l / 0.32);
+
+    --searchbar-btn-color-bg-default: var(--color-interactive-translucent-strong);
+    --searchbar-btn-color-bg-hover: var(--color-interactive-highlight);
+    --searchbar-btn-color-bg-active: var(--color-interactive-default);
+    --searchbar-btn-color-icon-default: var(--color-interactive-text);
+    --searchbar-btn-color-icon-active: var(--color-text-ondark);
+}

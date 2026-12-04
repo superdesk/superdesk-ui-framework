@@ -50,7 +50,7 @@ export default class HeadingDoc extends React.Component<IProps> {
                         <p className="docs-page__paragraph">// Variations</p>
 
                         <div className="docs-page__content-row">
-                            <Heading fontStyle="serif" color="light" weight="strong" type="h1">
+                            <Heading fontStyle="serif" color="muted" weight="strong" type="h1">
                                 Maecenas faucibus mollis interdum.
                             </Heading>
                         </div>
@@ -60,7 +60,7 @@ export default class HeadingDoc extends React.Component<IProps> {
                             </Heading>
                         </div>
                         <div className="docs-page__content-row">
-                            <Heading fontStyle="serif" type="h3" align="center" color="lighter">
+                            <Heading fontStyle="serif" type="h3" align="center" color="subdued">
                                 Etiam porta sem malesuada magna mollis euismod. Donec ullamcorper nulla.
                             </Heading>
                         </div>
@@ -78,7 +78,7 @@ export default class HeadingDoc extends React.Component<IProps> {
 
                         // Variations
 
-                        <Heading fontStyle='serif' color='light' weight='strong' type='h1'>
+                        <Heading fontStyle='serif' color='muted' weight='strong' type='h1'>
                             Maecenas faucibus mollis interdum.
                         </Heading>
 
@@ -86,7 +86,7 @@ export default class HeadingDoc extends React.Component<IProps> {
                             Cras mattis consectetur purus sit amet fermentum.
                         </Heading>
 
-                        <Heading  fontStyle='serif' type='h3' align='center' color='lighter'>
+                        <Heading  fontStyle='serif' type='h3' align='center' color='subdued'>
                             Etiam porta sem malesuada magna mollis euismod. Donec ullamcorper nulla.
                         </Heading>
   

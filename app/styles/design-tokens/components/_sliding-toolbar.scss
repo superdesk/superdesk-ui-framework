@@ -1,0 +1,24 @@
+// The bar slides over the subnav it is mounted in and takes that subnav's box,
+// so its height, radius and inline padding track the bar it covers.
+
+// Structure does not follow the theme, so it is declared once on the root.
+
+:root {
+    --sliding-toolbar-height: var(--nav-height);
+    --sliding-toolbar-radius: var(--radius-lg);
+    --sliding-toolbar-padding-inline: var(--space-2);
+}
+
+// Repeated under every theme selector on purpose: a `var()` in a custom property
+// resolves on the element that declares it, and themes are also set on
+// descendants, so a `:root`-only alias would keep the root theme's colour.
+
+:root,
+[data-theme="light-ui"],
+[data-theme="dark-ui"],
+.dark-ui {
+    // The bar marks a selection, so it paints the selected-item surface and
+    // rings itself with the interactive highlight rather than a neutral line.
+    --sliding-toolbar-color-bg: var(--color-item-bg-selected);
+    --sliding-toolbar-color-outline: var(--color-interactive-highlight);
+}

@@ -60,7 +60,7 @@ export default class SimpleListDoc extends React.Component {
                             <SimpleListItem>
                                 <Icon name="photo" />
                                 <Text weight="medium">Adipiscing</Text>
-                                <Text color="light">Tellus Dolor Amet</Text>
+                                <Text color="muted">Tellus Dolor Amet</Text>
                                 <ButtonGroup align="end">
                                     <IconButton icon="pencil" ariaValue="Edit" onClick={() => false} />
                                     <IconButton icon="trash" ariaValue="Delete" onClick={() => false} />
@@ -69,7 +69,7 @@ export default class SimpleListDoc extends React.Component {
                             <SimpleListItem>
                                 <Icon name="video" />
                                 <Text weight="medium">Condimentum</Text>
-                                <Text color="light">Nullam Ridiculus Mattis</Text>
+                                <Text color="muted">Nullam Ridiculus Mattis</Text>
                                 <ButtonGroup align="end">
                                     <IconButton icon="pencil" ariaValue="Edit" onClick={() => false} />
                                     <IconButton icon="trash" ariaValue="Delete" onClick={() => false} />
@@ -78,7 +78,7 @@ export default class SimpleListDoc extends React.Component {
                             <SimpleListItem>
                                 <Icon name="slideshow" />
                                 <Text weight="medium">Magna Bibendum</Text>
-                                <Text color="light">Vehicula Ornare Cras Aenean</Text>
+                                <Text color="muted">Vehicula Ornare Cras Aenean</Text>
                                 <ButtonGroup align="end">
                                     <IconButton icon="pencil" ariaValue="Edit" onClick={() => false} />
                                     <IconButton icon="trash" ariaValue="Delete" onClick={() => false} />
@@ -114,7 +114,7 @@ export default class SimpleListDoc extends React.Component {
                             <SimpleListItem>
                                 <Icon name='photo' />
                                 <Text weight='medium'>Adipiscing</Text>
-                                <Text color='light'>Tellus Dolor Amet</Text>
+                                <Text color='muted'>Tellus Dolor Amet</Text>
                                 <ButtonGroup align='end'>
                                     <IconButton icon='pencil' ariaValue="Edit" onClick={()=> false}  />
                                     <IconButton icon='trash' ariaValue="Delete" onClick={()=> false}  />
@@ -123,7 +123,7 @@ export default class SimpleListDoc extends React.Component {
                             <SimpleListItem>
                                 <Icon name='video' />
                                 <Text weight='medium'>Condimentum</Text>
-                                <Text color='light'>Nullam Ridiculus Mattis</Text>
+                                <Text color='muted'>Nullam Ridiculus Mattis</Text>
                                 <ButtonGroup align='end'>
                                     <IconButton icon='pencil' ariaValue="Edit" onClick={()=> false}  />
                                     <IconButton icon='trash' ariaValue="Delete" onClick={()=> false}  />
@@ -132,7 +132,7 @@ export default class SimpleListDoc extends React.Component {
                             <SimpleListItem>
                                 <Icon name='slideshow' />
                                 <Text weight='medium'>Magna Bibendum</Text>
-                                <Text color='light'>Vehicula Ornare Cras Aenean</Text>
+                                <Text color='muted'>Vehicula Ornare Cras Aenean</Text>
                                 <ButtonGroup align='end'>
                                     <IconButton icon='pencil' ariaValue="Edit" onClick={()=> false}  />
                                     <IconButton icon='trash' ariaValue="Delete" onClick={()=> false}  />

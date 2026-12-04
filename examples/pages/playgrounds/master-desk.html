@@ -1,4 +1,4 @@
-<div class="sd-page-grid--test docs-page__full-width-helper" doc-modal ng-init="openHamburger = false, darkUI = false" data-theme="{{darkUI ? 'dark-ui' : 'light-ui'}}">
+<div class="sd-app-shell" doc-modal ng-init="openHamburger = false, darkUI = false" data-theme="{{darkUI ? 'dark-ui' : 'light-ui'}}">
     <div class="sd-main-menu" ng-class="{'sd-main-menu--open': openHamburger}">
         <div class="sd-main-menu__inner">
 
@@ -35,8 +35,8 @@
                         </div>
                     </li>
                     <li class="dropdown__menu-divider"></li>
-                    <li class="sd-padding-x--2 sd-padding-y--0-5"><button class="btn btn--hollow btn--expanded">Manage profile</button></li>
-                    <li class="sd-padding-x--2 sd-padding-y--0-5"><button class="btn btn--hollow btn--expanded">Sign out</button></li>
+                    <li class="px-2 py-0-5"><button class="btn btn--hollow btn--expanded">Manage profile</button></li>
+                    <li class="px-2 py-0-5"><button class="btn btn--hollow btn--expanded">Sign out</button></li>
                 </ul>
             </div>
         </div>
@@ -102,11 +102,11 @@
                         <sd-check ng-model="masterDeskView" type="radio" ng-value="overview" label-position="inside">Overview</sd-check>
                         <sd-check ng-model="masterDeskView" type="radio" ng-value="users" label-position="inside">Users</sd-check>
                         <sd-check ng-model="masterDeskView" type="radio" ng-value="assignments" label-position="inside">Assignments</sd-check>
-                        <div class="button-group__divider button-group__divider--small button-group__divider--border sd-margin-l--2" ng-show="masterDeskView === 'users'"></div>
+                        <div class="button-group__divider button-group__divider--small button-group__divider--border ms-2" ng-show="masterDeskView === 'users'"></div>
                         <span ng-show="masterDeskView === 'users'">
                             <span ng-model="AB" sd-switch></span><label>Show only online users</label>
                         </span>
-                        <div class="dropdown dropdown--align-left sd-margin-l--1-5" dropdown>    
+                        <div class="dropdown dropdown--align-left ms-1-5" dropdown>    
                             <button class="dropdown__toggle sd-navbtn sd-navbtn--textual" dropdown__toggle>
                                 <i class="icon-switches"></i>
                                 <span class="sd-navbtn__text">Something</span>
@@ -145,7 +145,7 @@
             <!-- FILTER PANEL -->
             <div class="sd-main-content-grid__filter" ng-class="{'open-filters': leftFilterOpen}">
                 <div class="side-panel__container side-panel__container--small">
-                    <div class="side-panel side-panel--shadow-left side-panel--bg-00">
+                    <div class="side-panel side-panel--shadow-left">
                         <div class="side-panel__header side-panel__header--border-b">
                             <a class="icn-btn side-panel__close" sd-tooltip="Close filters" flow="left" ng-click="leftFilterOpen = !leftFilterOpen"><i class="icon-close-small"></i></a>
                             <h3 class="side-panel__heading">Filters</h3>  
@@ -222,16 +222,16 @@
                             <button class="tag-label__remove"><i class="icon-close-small"></i></button>
                         </li>
                     </ul>
-                    <a class="text-link sd-margin-l--auto" href="#">Clear all filters</a>
+                    <a class="text-link ms-auto" href="#">Clear all filters</a>
                 </div>
                 <div class="sd-main-content-grid__content-inner">
                     <!-- Desk grid view -->
-                    <div class="sd-grid-list sd-grid-list--medium sd-grid-list--gap-xl sd-margin--3 sd-margin-x--5">
+                    <div class="sd-grid-list sd-grid-list--medium sd-grid-list--gap-xl m-3 mx-5">
                         <div class="sd-board">
                             <div class="sd-board__header sd-board__header--clickable">
                                 <h3 class="sd-board__header-title">Desk One</h3>
                             </div>
-                            <div class="sd-board__content sd-padding-t--1">
+                            <div class="sd-board__content pt-1">
                                 <div class="sd-board__content-block sd-board__content-block--clickable">
                                     <ul class="sd-board__list">
                                         <li class="sd-board__list-item">
@@ -242,16 +242,16 @@
                                             </div>
                                         </li>
                                         <li class="sd-board__list-item">
-                                            <h6 class="sd-board__list-item-title">Incoming</h6><span class="badge orange--600 sd-margin-r--0-5" >25</span>
+                                            <h6 class="sd-board__list-item-title">Incoming</h6><span class="badge orange--600 me-0-5" >25</span>
                                         </li>
                                         <li class="sd-board__list-item">
-                                            <h6 class="sd-board__list-item-title">Working</h6><span class="badge light-blue--600 sd-margin-r--0-5">22</span>
+                                            <h6 class="sd-board__list-item-title">Working</h6><span class="badge light-blue--600 me-0-5">22</span>
                                         </li>
                                         <li class="sd-board__list-item">
-                                            <h6 class="sd-board__list-item-title">Sub-editor</h6><span class="badge purple--600 sd-margin-r--0-5">24</span>
+                                            <h6 class="sd-board__list-item-title">Sub-editor</h6><span class="badge purple--600 me-0-5">24</span>
                                         </li>
                                         <li class="sd-board__list-item">
-                                            <h6 class="sd-board__list-item-title">Routed</h6><span class="badge light-green--600 sd-margin-r--0-5">34</span>
+                                            <h6 class="sd-board__list-item-title">Routed</h6><span class="badge light-green--600 me-0-5">34</span>
                                         </li>
                                     </ul>
                                 </div>
@@ -261,7 +261,7 @@
                             <div class="sd-board__header">
                                 <h3 class="sd-board__header-title">Desk Two</h3>
                             </div>
-                            <div class="sd-board__content sd-padding-t--1">
+                            <div class="sd-board__content pt-1">
                                 <div class="sd-board__content-block">
                                     <ul class="sd-board__list">
                                         <li class="sd-board__list-item">
@@ -291,7 +291,7 @@
                             <div class="sd-board__header">
                                 <h3 class="sd-board__header-title">Desk Three</h3>
                             </div>
-                            <div class="sd-board__content sd-padding-t--1">
+                            <div class="sd-board__content pt-1">
                                 <div class="sd-board__content-block">
                                     <ul class="sd-board__list">
                                         <li class="sd-board__list-item">
@@ -302,13 +302,13 @@
                                             </div>
                                         </li>
                                         <li class="sd-board__list-item">
-                                            <h6 class="sd-board__list-item-title">Incoming</h6><span class="badge orange--600 sd-margin-r--0-5">21</span>
+                                            <h6 class="sd-board__list-item-title">Incoming</h6><span class="badge orange--600 me-0-5">21</span>
                                         </li>
                                         <li class="sd-board__list-item">
-                                            <h6 class="sd-board__list-item-title">Working</h6><span class="badge light-blue--600 sd-margin-r--0-5">22</span>
+                                            <h6 class="sd-board__list-item-title">Working</h6><span class="badge light-blue--600 me-0-5">22</span>
                                         </li>
                                         <li class="sd-board__list-item">
-                                            <h6 class="sd-board__list-item-title">Routed</h6><span class="badge light-green--600 sd-margin-r--0-5">26</span>
+                                            <h6 class="sd-board__list-item-title">Routed</h6><span class="badge light-green--600 me-0-5">26</span>
                                         </li>
                                     </ul>
                                 </div>
@@ -318,7 +318,7 @@
                             <div class="sd-board__header">
                                 <h3 class="sd-board__header-title">Desk Four</h3>
                             </div>
-                            <div class="sd-board__content sd-padding-t--1">
+                            <div class="sd-board__content pt-1">
                                 <div class="sd-board__content-block">
                                     <ul class="sd-board__list">
                                         <li class="sd-board__list-item">
@@ -329,16 +329,16 @@
                                             </div>
                                         </li>
                                         <li class="sd-board__list-item">
-                                            <h6 class="sd-board__list-item-title">Incoming</h6><span class="badge orange--600 sd-margin-r--0-5">25</span>
+                                            <h6 class="sd-board__list-item-title">Incoming</h6><span class="badge orange--600 me-0-5">25</span>
                                         </li>
                                         <li class="sd-board__list-item">
-                                            <h6 class="sd-board__list-item-title">Working</h6><span class="badge light-blue--600 sd-margin-r--0-5">22</span>
+                                            <h6 class="sd-board__list-item-title">Working</h6><span class="badge light-blue--600 me-0-5">22</span>
                                         </li>
                                         <li class="sd-board__list-item">
-                                            <h6 class="sd-board__list-item-title">Sub-editor</h6><span class="badge purple--600 sd-margin-r--0-5">24</span>
+                                            <h6 class="sd-board__list-item-title">Sub-editor</h6><span class="badge purple--600 me-0-5">24</span>
                                         </li>
                                         <li class="sd-board__list-item">
-                                            <h6 class="sd-board__list-item-title">Routed</h6><span class="badge light-green--600 sd-margin-r--0-5">24</span>
+                                            <h6 class="sd-board__list-item-title">Routed</h6><span class="badge light-green--600 me-0-5">24</span>
                                         </li>
                                     </ul>
                                 </div>
@@ -348,7 +348,7 @@
                             <div class="sd-board__header">
                                 <h3 class="sd-board__header-title">Desk Five</h3>
                             </div>
-                            <div class="sd-board__content sd-padding-t--1">
+                            <div class="sd-board__content pt-1">
                                 <div class="sd-board__content-block">
                                     <ul class="sd-board__list">
                                         <li class="sd-board__list-item">
@@ -359,16 +359,16 @@
                                             </div>
                                         </li>
                                         <li class="sd-board__list-item">
-                                            <h6 class="sd-board__list-item-title">Incoming</h6><span class="badge orange--600 sd-margin-r--0-5">25</span>
+                                            <h6 class="sd-board__list-item-title">Incoming</h6><span class="badge orange--600 me-0-5">25</span>
                                         </li>
                                         <li class="sd-board__list-item">
-                                            <h6 class="sd-board__list-item-title">Working</h6><span class="badge light-blue--600 sd-margin-r--0-5">22</span>
+                                            <h6 class="sd-board__list-item-title">Working</h6><span class="badge light-blue--600 me-0-5">22</span>
                                         </li>
                                         <li class="sd-board__list-item">
-                                            <h6 class="sd-board__list-item-title">Sub-editor</h6><span class="badge purple--600 sd-margin-r--0-5">24</span>
+                                            <h6 class="sd-board__list-item-title">Sub-editor</h6><span class="badge purple--600 me-0-5">24</span>
                                         </li>
                                         <li class="sd-board__list-item">
-                                            <h6 class="sd-board__list-item-title">Routed</h6><span class="badge light-green--600 sd-margin-r--0-5">24</span>
+                                            <h6 class="sd-board__list-item-title">Routed</h6><span class="badge light-green--600 me-0-5">24</span>
                                         </li>
                                     </ul>
                                 </div>
@@ -378,7 +378,7 @@
                             <div class="sd-board__header">
                                 <h3 class="sd-board__header-title">Desk Six</h3>
                             </div>
-                            <div class="sd-board__content sd-padding-t--1">
+                            <div class="sd-board__content pt-1">
                                 <div class="sd-board__content-block">
                                     <ul class="sd-board__list">
                                         <li class="sd-board__list-item">
@@ -389,16 +389,16 @@
                                             </div>
                                         </li>
                                         <li class="sd-board__list-item">
-                                            <h6 class="sd-board__list-item-title">Incoming</h6><span class="badge orange--600 sd-margin-r--0-5">25</span>
+                                            <h6 class="sd-board__list-item-title">Incoming</h6><span class="badge orange--600 me-0-5">25</span>
                                         </li>
                                         <li class="sd-board__list-item">
-                                            <h6 class="sd-board__list-item-title">Working</h6><span class="badge light-blue--600 sd-margin-r--0-5">22</span>
+                                            <h6 class="sd-board__list-item-title">Working</h6><span class="badge light-blue--600 me-0-5">22</span>
                                         </li>
                                         <li class="sd-board__list-item">
-                                            <h6 class="sd-board__list-item-title">Sub-editor</h6><span class="badge purple--600 sd-margin-r--0-5">24</span>
+                                            <h6 class="sd-board__list-item-title">Sub-editor</h6><span class="badge purple--600 me-0-5">24</span>
                                         </li>
                                         <li class="sd-board__list-item">
-                                            <h6 class="sd-board__list-item-title">Routed</h6><span class="badge light-green--600 sd-margin-r--0-5">24</span>
+                                            <h6 class="sd-board__list-item-title">Routed</h6><span class="badge light-green--600 me-0-5">24</span>
                                         </li>
                                     </ul>
                                 </div>
@@ -408,7 +408,7 @@
                             <div class="sd-board__header">
                                 <h3 class="sd-board__header-title">Desk Seven</h3>
                             </div>
-                            <div class="sd-board__content sd-padding-t--1">
+                            <div class="sd-board__content pt-1">
                                 <div class="sd-board__content-block">
                                     <ul class="sd-board__list">
                                         <li class="sd-board__list-item">
@@ -419,16 +419,16 @@
                                             </div>
                                         </li>
                                         <li class="sd-board__list-item">
-                                            <h6 class="sd-board__list-item-title">Incoming</h6><span class="badge orange--600 sd-margin-r--0-5">25</span>
+                                            <h6 class="sd-board__list-item-title">Incoming</h6><span class="badge orange--600 me-0-5">25</span>
                                         </li>
                                         <li class="sd-board__list-item">
-                                            <h6 class="sd-board__list-item-title">Working</h6><span class="badge light-blue--600 sd-margin-r--0-5">22</span>
+                                            <h6 class="sd-board__list-item-title">Working</h6><span class="badge light-blue--600 me-0-5">22</span>
                                         </li>
                                         <li class="sd-board__list-item">
-                                            <h6 class="sd-board__list-item-title">Sub-editor</h6><span class="badge purple--600 sd-margin-r--0-5">24</span>
+                                            <h6 class="sd-board__list-item-title">Sub-editor</h6><span class="badge purple--600 me-0-5">24</span>
                                         </li>
                                         <li class="sd-board__list-item">
-                                            <h6 class="sd-board__list-item-title">Routed</h6><span class="badge light-green--600 sd-margin-r--0-5">24</span>
+                                            <h6 class="sd-board__list-item-title">Routed</h6><span class="badge light-green--600 me-0-5">24</span>
                                         </li>
                                     </ul>
                                 </div>
@@ -438,7 +438,7 @@
                             <div class="sd-board__header">
                                 <h3 class="sd-board__header-title">Desk Eight</h3>
                             </div>
-                            <div class="sd-board__content sd-padding-t--1">
+                            <div class="sd-board__content pt-1">
                                 <div class="sd-board__content-block">
                                     <ul class="sd-board__list">
                                         <li class="sd-board__list-item">
@@ -449,16 +449,16 @@
                                             </div>
                                         </li>
                                         <li class="sd-board__list-item">
-                                            <h6 class="sd-board__list-item-title">Incoming</h6><span class="badge orange--600 sd-margin-r--0-5">25</span>
+                                            <h6 class="sd-board__list-item-title">Incoming</h6><span class="badge orange--600 me-0-5">25</span>
                                         </li>
                                         <li class="sd-board__list-item">
-                                            <h6 class="sd-board__list-item-title">Working</h6><span class="badge light-blue--600 sd-margin-r--0-5">22</span>
+                                            <h6 class="sd-board__list-item-title">Working</h6><span class="badge light-blue--600 me-0-5">22</span>
                                         </li>
                                         <li class="sd-board__list-item">
-                                            <h6 class="sd-board__list-item-title">Sub-editor</h6><span class="badge purple--600 sd-margin-r--0-5">24</span>
+                                            <h6 class="sd-board__list-item-title">Sub-editor</h6><span class="badge purple--600 me-0-5">24</span>
                                         </li>
                                         <li class="sd-board__list-item">
-                                            <h6 class="sd-board__list-item-title">Routed</h6><span class="badge light-green--600 sd-margin-r--0-5">24</span>
+                                            <h6 class="sd-board__list-item-title">Routed</h6><span class="badge light-green--600 me-0-5">24</span>
                                         </li>
                                     </ul>
                                 </div>
@@ -472,19 +472,19 @@
 
                 <div class="sd-main-content-grid__content-inner">
                     <!-- Desk kanban view -->
-                    <div class="sd-kanban-list sd-pdding-x--2 sd-padding-t--2">
+                    <div class="sd-kanban-list sd-pdding-x--2 pt-2">
                         <div class="sd-board">
                             <div class="sd-board__header">
                                 <h3 class="sd-board__header-title">Desk one</h3>
                             </div>
-                            <div class="sd-board__content sd-padding-t--1">
+                            <div class="sd-board__content pt-1">
                                 <div class="sd-board__subheader">
                                     <h5 class="sd-board__subheader-title">Editor</h5>
                                 </div>
-                                <ul class="sd-list-item-group sd-shadow--z2">
+                                <ul class="sd-list-item-group shadow--z2">
                                     <li class="sd-list-item"  ng-repeat="i in [].constructor(3) track by $index">
                                         <div class="sd-list-item__border"></div>
-                                        <div class="sd-list-item__column sd-list-item__column--no-border sd-padding-x--0-5">
+                                        <div class="sd-list-item__column sd-list-item__column--no-border px-0-5">
                                             <span class="sd-avatar sd-avatar--small">
                                                 <span class="sd-avatar-content sd-avatar-content--text" title="John Doe"><span>CJM</span></span>
                                                 <span class="sd-avatar--indicator-status--online" title="Online"></span>
@@ -492,7 +492,7 @@
                                         </div>
                                         <div class="sd-list-item__column sd-list-item__column--grow sd-list-item__column--no-border">
                                             <div class="sd-list-item__row">
-                                                <span class="sd-overflow-ellipsis sd-list-item--element-grow"><span class="">Carla Jean Moss</span></span>
+                                                <span class="text-ellipsis sd-list-item--element-grow"><span class="">Carla Jean Moss</span></span>
                                                 <span class="sd-text-icon sd-text-icon--aligned-r user-items--locked"><i class="icon-lock"></i>3</span>
                                                 <span class="sd-text-icon sd-text-icon--aligned-r user-items--assigned"><i class="icon-pick"></i>2</span>
                                             </div>
@@ -508,10 +508,10 @@
                                 <div class="sd-board__subheader">
                                     <h5 class="sd-board__subheader-title">Journalist</h5>
                                 </div>
-                                <ul class="sd-list-item-group sd-shadow--z2">
+                                <ul class="sd-list-item-group shadow--z2">
                                     <li class="sd-list-item"  ng-repeat="i in [].constructor(6) track by $index">
                                         <div class="sd-list-item__border"></div>
-                                        <div class="sd-list-item__column sd-list-item__column--no-border sd-padding-x--0-5">
+                                        <div class="sd-list-item__column sd-list-item__column--no-border px-0-5">
                                             <span class="sd-avatar sd-avatar--small">
                                                 <span class="sd-avatar-content sd-avatar-content--text" title="John Doe"><span>LM</span></span>
                                                 <span class="sd-avatar--indicator-status--offline" title="Offline"></span>
@@ -519,7 +519,7 @@
                                         </div>
                                         <div class="sd-list-item__column sd-list-item__column--grow sd-list-item__column--no-border">
                                             <div class="sd-list-item__row">
-                                                <span class="sd-overflow-ellipsis sd-list-item--element-grow"><span class="">Llewelyn Moss</span></span>
+                                                <span class="text-ellipsis sd-list-item--element-grow"><span class="">Llewelyn Moss</span></span>
                                                 <span class="sd-text-icon sd-text-icon--aligned-r user-items--locked"><i class="icon-lock"></i>6</span>
                                                 <span class="sd-text-icon sd-text-icon--aligned-r user-items--assigned"><i class="icon-pick"></i>3</span>
                                             </div>
@@ -535,10 +535,10 @@
                                 <div class="sd-board__subheader">
                                     <h5 class="sd-board__subheader-title">Sub-Editor</h5>
                                 </div>
-                                <ul class="sd-list-item-group sd-shadow--z2">
+                                <ul class="sd-list-item-group shadow--z2">
                                     <li class="sd-list-item"  ng-repeat="i in [].constructor(3) track by $index">
                                         <div class="sd-list-item__border"></div>
-                                        <div class="sd-list-item__column sd-list-item__column--no-border sd-padding-x--0-5">
+                                        <div class="sd-list-item__column sd-list-item__column--no-border px-0-5">
                                             <span class="sd-avatar sd-avatar--small">
                                                 <span class="sd-avatar-content sd-avatar-content--text" title="John Doe"><span>AC</span></span>
                                                 <span class="sd-avatar--indicator-status--online" title="Online"></span>
@@ -546,7 +546,7 @@
                                         </div>
                                         <div class="sd-list-item__column sd-list-item__column--grow sd-list-item__column--no-border">
                                             <div class="sd-list-item__row">
-                                                <span class="sd-overflow-ellipsis sd-list-item--element-grow"><span class="">Anton Chigurh</span></span>
+                                                <span class="text-ellipsis sd-list-item--element-grow"><span class="">Anton Chigurh</span></span>
                                                 <span class="sd-text-icon sd-text-icon--aligned-r user-items--locked"><i class="icon-lock"></i>6</span>
                                                 <span class="sd-text-icon sd-text-icon--aligned-r user-items--assigned"><i class="icon-pick"></i>3</span>
                                             </div>
@@ -565,14 +565,14 @@
                             <div class="sd-board__header">
                                 <h3 class="sd-board__header-title">Desk Two</h3>
                             </div>
-                            <div class="sd-board__content sd-padding-t--1">
+                            <div class="sd-board__content pt-1">
                                 <div class="sd-board__subheader">
                                     <h5 class="sd-board__subheader-title">Editor</h5>
                                 </div>
-                                <ul class="sd-list-item-group sd-shadow--z2">
+                                <ul class="sd-list-item-group shadow--z2">
                                     <li class="sd-list-item"  ng-repeat="i in [].constructor(4) track by $index">
                                         <div class="sd-list-item__border"></div>
-                                        <div class="sd-list-item__column sd-list-item__column--no-border sd-padding-x--0-5">
+                                        <div class="sd-list-item__column sd-list-item__column--no-border px-0-5">
                                             <span class="sd-avatar sd-avatar--small">
                                                 <span class="sd-avatar-content sd-avatar-content--text" title="John Doe"><span>VS</span></span>
                                                 <span class="sd-avatar--indicator-status--online" title="Online"></span>
@@ -580,7 +580,7 @@
                                         </div>
                                         <div class="sd-list-item__column sd-list-item__column--grow sd-list-item__column--no-border">
                                             <div class="sd-list-item__row">
-                                                <span class="sd-overflow-ellipsis sd-list-item--element-grow"><span class="">Vladimir Stefanovic</span></span>
+                                                <span class="text-ellipsis sd-list-item--element-grow"><span class="">Vladimir Stefanovic</span></span>
                                                 <span class="sd-text-icon sd-text-icon--aligned-r user-items--locked"><i class="icon-lock"></i>3</span>
                                                 <span class="sd-text-icon sd-text-icon--aligned-r user-items--assigned"><i class="icon-pick"></i>2</span>
                                             </div>
@@ -596,10 +596,10 @@
                                 <div class="sd-board__subheader">
                                     <h5 class="sd-board__subheader-title">Journalist</h5>
                                 </div>
-                                <ul class="sd-list-item-group sd-shadow--z2">
+                                <ul class="sd-list-item-group shadow--z2">
                                     <li class="sd-list-item"  ng-repeat="i in [].constructor(8) track by $index">
                                         <div class="sd-list-item__border"></div>
-                                        <div class="sd-list-item__column sd-list-item__column--no-border sd-padding-x--0-5">
+                                        <div class="sd-list-item__column sd-list-item__column--no-border px-0-5">
                                             <span class="sd-avatar sd-avatar--small">
                                                 <span class="sd-avatar-content sd-avatar-content--text" title="John Doe"><span>CW</span></span>
                                                 <span class="sd-avatar--indicator-status--offline" title="Offline"></span>
@@ -607,7 +607,7 @@
                                         </div>
                                         <div class="sd-list-item__column sd-list-item__column--grow sd-list-item__column--no-border">
                                             <div class="sd-list-item__row">
-                                                <span class="sd-overflow-ellipsis sd-list-item--element-grow"><span class="">Carson Wells</span></span>
+                                                <span class="text-ellipsis sd-list-item--element-grow"><span class="">Carson Wells</span></span>
                                                 <span class="sd-text-icon sd-text-icon--aligned-r user-items--locked"><i class="icon-lock"></i>6</span>
                                                 <span class="sd-text-icon sd-text-icon--aligned-r user-items--assigned"><i class="icon-pick"></i>3</span>
                                             </div>
@@ -626,14 +626,14 @@
                             <div class="sd-board__header">
                                 <h3 class="sd-board__header-title">Desk Three</h3>
                             </div>
-                            <div class="sd-board__content sd-padding-t--1">
+                            <div class="sd-board__content pt-1">
                                 <div class="sd-board__subheader">
                                     <h5 class="sd-board__subheader-title">Editor</h5>
                                 </div>
-                                <ul class="sd-list-item-group sd-shadow--z2">
+                                <ul class="sd-list-item-group shadow--z2">
                                     <li class="sd-list-item"  ng-repeat="i in [].constructor(2) track by $index">
                                         <div class="sd-list-item__border"></div>
-                                        <div class="sd-list-item__column sd-list-item__column--no-border sd-padding-x--0-5">
+                                        <div class="sd-list-item__column sd-list-item__column--no-border px-0-5">
                                             <span class="sd-avatar sd-avatar--small">
                                                 <span class="sd-avatar-content sd-avatar-content--text" title="John Doe"><span>BL</span></span>
                                                 <span class="sd-avatar--indicator-status--online" title="Online"></span>
@@ -641,7 +641,7 @@
                                         </div>
                                         <div class="sd-list-item__column sd-list-item__column--grow sd-list-item__column--no-border">
                                             <div class="sd-list-item__row">
-                                                <span class="sd-overflow-ellipsis sd-list-item--element-grow"><span class="">Bunny Lebowski</span></span>
+                                                <span class="text-ellipsis sd-list-item--element-grow"><span class="">Bunny Lebowski</span></span>
                                                 <span class="sd-text-icon sd-text-icon--aligned-r user-items--locked"><i class="icon-lock"></i>3</span>
                                                 <span class="sd-text-icon sd-text-icon--aligned-r user-items--assigned"><i class="icon-pick"></i>2</span>
                                             </div>
@@ -657,10 +657,10 @@
                                 <div class="sd-board__subheader">
                                     <h5 class="sd-board__subheader-title">Journalist</h5>
                                 </div>
-                                <ul class="sd-list-item-group sd-shadow--z2">
+                                <ul class="sd-list-item-group shadow--z2">
                                     <li class="sd-list-item"  ng-repeat="i in [].constructor(6) track by $index">
                                         <div class="sd-list-item__border"></div>
-                                        <div class="sd-list-item__column sd-list-item__column--no-border sd-padding-x--0-5">
+                                        <div class="sd-list-item__column sd-list-item__column--no-border px-0-5">
                                             <span class="sd-avatar sd-avatar--small">
                                                 <span class="sd-avatar-content sd-avatar-content--text" title="John Doe"><span>WS</span></span>
                                                 <span class="sd-avatar--indicator-status--offline" title="Offline"></span>
@@ -668,7 +668,7 @@
                                         </div>
                                         <div class="sd-list-item__column sd-list-item__column--grow sd-list-item__column--no-border">
                                             <div class="sd-list-item__row">
-                                                <span class="sd-overflow-ellipsis sd-list-item--element-grow"><span class="">Walter Sobchak</span></span>
+                                                <span class="text-ellipsis sd-list-item--element-grow"><span class="">Walter Sobchak</span></span>
                                                 <span class="sd-text-icon sd-text-icon--aligned-r user-items--locked"><i class="icon-lock"></i>6</span>
                                                 <span class="sd-text-icon sd-text-icon--aligned-r user-items--assigned"><i class="icon-pick"></i>3</span>
                                             </div>
@@ -684,10 +684,10 @@
                                 <div class="sd-board__subheader">
                                     <h5 class="sd-board__subheader-title">Sub-Editor</h5>
                                 </div>
-                                <ul class="sd-list-item-group sd-shadow--z2">
+                                <ul class="sd-list-item-group shadow--z2">
                                     <li class="sd-list-item"  ng-repeat="i in [].constructor(3) track by $index">
                                         <div class="sd-list-item__border"></div>
-                                        <div class="sd-list-item__column sd-list-item__column--no-border sd-padding-x--0-5">
+                                        <div class="sd-list-item__column sd-list-item__column--no-border px-0-5">
                                             <span class="sd-avatar sd-avatar--small">
                                                 <span class="sd-avatar-content sd-avatar-content--text" title="John Doe"><span>DK</span></span>
                                                 <span class="sd-avatar--indicator-status--online" title="Online"></span>
@@ -695,7 +695,7 @@
                                         </div>
                                         <div class="sd-list-item__column sd-list-item__column--grow sd-list-item__column--no-border">
                                             <div class="sd-list-item__row">
-                                                <span class="sd-overflow-ellipsis sd-list-item--element-grow"><span class="">Donny Kerabatsos</span></span>
+                                                <span class="text-ellipsis sd-list-item--element-grow"><span class="">Donny Kerabatsos</span></span>
                                                 <span class="sd-text-icon sd-text-icon--aligned-r user-items--locked"><i class="icon-lock"></i>6</span>
                                                 <span class="sd-text-icon sd-text-icon--aligned-r user-items--assigned"><i class="icon-pick"></i>3</span>
                                             </div>
@@ -711,10 +711,10 @@
                                 <div class="sd-board__subheader">
                                     <h5 class="sd-board__subheader-title">Producer</h5>
                                 </div>
-                                <ul class="sd-list-item-group sd-shadow--z2">
+                                <ul class="sd-list-item-group shadow--z2">
                                     <li class="sd-list-item"  ng-repeat="i in [].constructor(2) track by $index">
                                         <div class="sd-list-item__border"></div>
-                                        <div class="sd-list-item__column sd-list-item__column--no-border sd-padding-x--0-5">
+                                        <div class="sd-list-item__column sd-list-item__column--no-border px-0-5">
                                             <span class="sd-avatar sd-avatar--small">
                                                 <span class="sd-avatar-content sd-avatar-content--text" title="John Doe"><span>JL</span></span>
                                                 <span class="sd-avatar--indicator-status--online" title="Online"></span>
@@ -722,7 +722,7 @@
                                         </div>
                                         <div class="sd-list-item__column sd-list-item__column--grow sd-list-item__column--no-border">
                                             <div class="sd-list-item__row">
-                                                <span class="sd-overflow-ellipsis sd-list-item--element-grow"><span class="">Jeff Lebowski</span></span>
+                                                <span class="text-ellipsis sd-list-item--element-grow"><span class="">Jeff Lebowski</span></span>
                                                 <span class="sd-text-icon sd-text-icon--aligned-r user-items--locked"><i class="icon-lock"></i>6</span>
                                                 <span class="sd-text-icon sd-text-icon--aligned-r user-items--assigned"><i class="icon-pick"></i>3</span>
                                             </div>
@@ -741,14 +741,14 @@
                             <div class="sd-board__header">
                                 <h3 class="sd-board__header-title">Desk Four</h3>
                             </div>
-                            <div class="sd-board__content sd-padding-t--1">
+                            <div class="sd-board__content pt-1">
                                 <div class="sd-board__subheader">
                                     <h5 class="sd-board__subheader-title">Editor</h5>
                                 </div>
-                                <ul class="sd-list-item-group sd-shadow--z2">
+                                <ul class="sd-list-item-group shadow--z2">
                                     <li class="sd-list-item"  ng-repeat="i in [].constructor(2) track by $index">
                                         <div class="sd-list-item__border"></div>
-                                        <div class="sd-list-item__column sd-list-item__column--no-border sd-padding-x--0-5">
+                                        <div class="sd-list-item__column sd-list-item__column--no-border px-0-5">
                                             <span class="sd-avatar sd-avatar--small">
                                                 <span class="sd-avatar-content sd-avatar-content--text" title="John Doe"><span>JT</span></span>
                                                 <span class="sd-avatar--indicator-status--offline" title="Offline"></span>
@@ -756,7 +756,7 @@
                                         </div>
                                         <div class="sd-list-item__column sd-list-item__column--grow sd-list-item__column--no-border">
                                             <div class="sd-list-item__row">
-                                                <span class="sd-overflow-ellipsis sd-list-item--element-grow"><span class="">Jackie Treehorn</span></span>
+                                                <span class="text-ellipsis sd-list-item--element-grow"><span class="">Jackie Treehorn</span></span>
                                                 <span class="sd-text-icon sd-text-icon--aligned-r user-items--locked"><i class="icon-lock"></i>6</span>
                                                 <span class="sd-text-icon sd-text-icon--aligned-r user-items--assigned"><i class="icon-pick"></i>3</span>
                                             </div>
@@ -772,10 +772,10 @@
                                 <div class="sd-board__subheader">
                                     <h5 class="sd-board__subheader-title">Journalist</h5>
                                 </div>
-                                <ul class="sd-list-item-group sd-shadow--z2">
+                                <ul class="sd-list-item-group shadow--z2">
                                     <li class="sd-list-item"  ng-repeat="i in [].constructor(5) track by $index">
                                         <div class="sd-list-item__border"></div>
-                                        <div class="sd-list-item__column sd-list-item__column--no-border sd-padding-x--0-5">
+                                        <div class="sd-list-item__column sd-list-item__column--no-border px-0-5">
                                             <span class="sd-avatar sd-avatar--small">
                                                 <span class="sd-avatar-content sd-avatar-content--text" title="John Doe"><span>JQ</span></span>
                                                 <span class="sd-avatar--indicator-status--online" title="Online"></span>
@@ -783,7 +783,7 @@
                                         </div>
                                         <div class="sd-list-item__column sd-list-item__column--grow sd-list-item__column--no-border">
                                             <div class="sd-list-item__row">
-                                                <span class="sd-overflow-ellipsis sd-list-item--element-grow"><span class="">Jesus Quintana</span></span>
+                                                <span class="text-ellipsis sd-list-item--element-grow"><span class="">Jesus Quintana</span></span>
                                                 <span class="sd-text-icon sd-text-icon--aligned-r user-items--locked"><i class="icon-lock"></i>6</span>
                                                 <span class="sd-text-icon sd-text-icon--aligned-r user-items--assigned"><i class="icon-pick"></i>3</span>
                                             </div>
@@ -799,10 +799,10 @@
                                 <div class="sd-board__subheader">
                                     <h5 class="sd-board__subheader-title">Sub-Editor</h5>
                                 </div>
-                                <ul class="sd-list-item-group sd-shadow--z2">
+                                <ul class="sd-list-item-group shadow--z2">
                                     <li class="sd-list-item"  ng-repeat="i in [].constructor(3) track by $index">
                                         <div class="sd-list-item__border"></div>
-                                        <div class="sd-list-item__column sd-list-item__column--no-border sd-padding-x--0-5">
+                                        <div class="sd-list-item__column sd-list-item__column--no-border px-0-5">
                                             <span class="sd-avatar sd-avatar--small">
                                                 <span class="sd-avatar-content sd-avatar-content--text" title="John Doe"><span>KH</span></span>
                                                 <span class="sd-avatar--indicator-status--online" title="Online"></span>
@@ -810,7 +810,7 @@
                                         </div>
                                         <div class="sd-list-item__column sd-list-item__column--grow sd-list-item__column--no-border">
                                             <div class="sd-list-item__row">
-                                                <span class="sd-overflow-ellipsis sd-list-item--element-grow"><span class="">Karl Hungus</span></span>
+                                                <span class="text-ellipsis sd-list-item--element-grow"><span class="">Karl Hungus</span></span>
                                                 <span class="sd-text-icon sd-text-icon--aligned-r user-items--locked"><i class="icon-lock"></i>6</span>
                                                 <span class="sd-text-icon sd-text-icon--aligned-r user-items--assigned"><i class="icon-pick"></i>3</span>
                                             </div>
@@ -829,14 +829,14 @@
                             <div class="sd-board__header">
                                 <h3 class="sd-board__header-title">Desk Five</h3>
                             </div>
-                            <div class="sd-board__content sd-padding-t--1">
+                            <div class="sd-board__content pt-1">
                                 <div class="sd-board__subheader">
                                     <h5 class="sd-board__subheader-title">Editor</h5>
                                 </div>
-                                <ul class="sd-list-item-group sd-shadow--z2">
+                                <ul class="sd-list-item-group shadow--z2">
                                     <li class="sd-list-item"  ng-repeat="i in [].constructor(3) track by $index">
                                         <div class="sd-list-item__border"></div>
-                                        <div class="sd-list-item__column sd-list-item__column--no-border sd-padding-x--0-5">
+                                        <div class="sd-list-item__column sd-list-item__column--no-border px-0-5">
                                             <span class="sd-avatar sd-avatar--small">
                                                 <span class="sd-avatar-content sd-avatar-content--text" title="John Doe"><span>JL</span></span>
                                                 <span class="sd-avatar--indicator-status--offline" title="Offline"></span>
@@ -844,7 +844,7 @@
                                         </div>
                                         <div class="sd-list-item__column sd-list-item__column--grow sd-list-item__column--no-border">
                                             <div class="sd-list-item__row">
-                                                <span class="sd-overflow-ellipsis sd-list-item--element-grow"><span class="">Jerry Lundegaard</span></span>
+                                                <span class="text-ellipsis sd-list-item--element-grow"><span class="">Jerry Lundegaard</span></span>
                                                 <span class="sd-text-icon sd-text-icon--aligned-r user-items--locked"><i class="icon-lock"></i>6</span>
                                                 <span class="sd-text-icon sd-text-icon--aligned-r user-items--assigned"><i class="icon-pick"></i>3</span>
                                             </div>
@@ -860,10 +860,10 @@
                                 <div class="sd-board__subheader">
                                     <h5 class="sd-board__subheader-title">Journalist</h5>
                                 </div>
-                                <ul class="sd-list-item-group sd-shadow--z2">
+                                <ul class="sd-list-item-group shadow--z2">
                                     <li class="sd-list-item"  ng-repeat="i in [].constructor(5) track by $index">
                                         <div class="sd-list-item__border"></div>
-                                        <div class="sd-list-item__column sd-list-item__column--no-border sd-padding-x--0-5">
+                                        <div class="sd-list-item__column sd-list-item__column--no-border px-0-5">
                                             <span class="sd-avatar sd-avatar--small">
                                                 <span class="sd-avatar-content sd-avatar-content--text" title="John Doe"><span>GG</span></span>
                                                 <span class="sd-avatar--indicator-status--online" title="Online"></span>
@@ -871,7 +871,7 @@
                                         </div>
                                         <div class="sd-list-item__column sd-list-item__column--grow sd-list-item__column--no-border">
                                             <div class="sd-list-item__row">
-                                                <span class="sd-overflow-ellipsis sd-list-item--element-grow"><span class="">Gaear Grimsrud</span></span>
+                                                <span class="text-ellipsis sd-list-item--element-grow"><span class="">Gaear Grimsrud</span></span>
                                                 <span class="sd-text-icon sd-text-icon--aligned-r user-items--locked"><i class="icon-lock"></i>6</span>
                                                 <span class="sd-text-icon sd-text-icon--aligned-r user-items--assigned"><i class="icon-pick"></i>3</span>
                                             </div>
@@ -887,10 +887,10 @@
                                 <div class="sd-board__subheader">
                                     <h5 class="sd-board__subheader-title">Sub-Editor</h5>
                                 </div>
-                                <ul class="sd-list-item-group sd-shadow--z2">
+                                <ul class="sd-list-item-group shadow--z2">
                                     <li class="sd-list-item"  ng-repeat="i in [].constructor(3) track by $index">
                                         <div class="sd-list-item__border"></div>
-                                        <div class="sd-list-item__column sd-list-item__column--no-border sd-padding-x--0-5">
+                                        <div class="sd-list-item__column sd-list-item__column--no-border px-0-5">
                                             <span class="sd-avatar sd-avatar--small">
                                                 <span class="sd-avatar-content sd-avatar-content--text" title="John Doe"><span>WG</span></span>
                                                 <span class="sd-avatar--indicator-status--online" title="Online"></span>
@@ -898,7 +898,7 @@
                                         </div>
                                         <div class="sd-list-item__column sd-list-item__column--grow sd-list-item__column--no-border">
                                             <div class="sd-list-item__row">
-                                                <span class="sd-overflow-ellipsis sd-list-item--element-grow"><span class="">Wade Gustafson</span></span>
+                                                <span class="text-ellipsis sd-list-item--element-grow"><span class="">Wade Gustafson</span></span>
                                                 <span class="sd-text-icon sd-text-icon--aligned-r user-items--locked"><i class="icon-lock"></i>6</span>
                                                 <span class="sd-text-icon sd-text-icon--aligned-r user-items--assigned"><i class="icon-pick"></i>3</span>
                                             </div>
@@ -917,14 +917,14 @@
                             <div class="sd-board__header">
                                 <h3 class="sd-board__header-title">Desk Six</h3>
                             </div>
-                            <div class="sd-board__content sd-padding-t--1">
+                            <div class="sd-board__content pt-1">
                                 <div class="sd-board__subheader">
                                     <h5 class="sd-board__subheader-title">Editor</h5>
                                 </div>
-                                <ul class="sd-list-item-group sd-shadow--z2">
+                                <ul class="sd-list-item-group shadow--z2">
                                     <li class="sd-list-item"  ng-repeat="i in [].constructor(3) track by $index">
                                         <div class="sd-list-item__border"></div>
-                                        <div class="sd-list-item__column sd-list-item__column--no-border sd-padding-x--0-5">
+                                        <div class="sd-list-item__column sd-list-item__column--no-border px-0-5">
                                             <span class="sd-avatar sd-avatar--small">
                                                 <span class="sd-avatar-content sd-avatar-content--text" title="John Doe"><span>SP</span></span>
                                                 <span class="sd-avatar--indicator-status--offline" title="Offline"></span>
@@ -932,7 +932,7 @@
                                         </div>
                                         <div class="sd-list-item__column sd-list-item__column--grow sd-list-item__column--no-border">
                                             <div class="sd-list-item__row">
-                                                <span class="sd-overflow-ellipsis sd-list-item--element-grow"><span class="">Shep Proudfoot</span></span>
+                                                <span class="text-ellipsis sd-list-item--element-grow"><span class="">Shep Proudfoot</span></span>
                                                 <span class="sd-text-icon sd-text-icon--aligned-r user-items--locked"><i class="icon-lock"></i>6</span>
                                                 <span class="sd-text-icon sd-text-icon--aligned-r user-items--assigned"><i class="icon-pick"></i>3</span>
                                             </div>
@@ -948,10 +948,10 @@
                                 <div class="sd-board__subheader">
                                     <h5 class="sd-board__subheader-title">Journalist</h5>
                                 </div>
-                                <ul class="sd-list-item-group sd-shadow--z2">
+                                <ul class="sd-list-item-group shadow--z2">
                                     <li class="sd-list-item"  ng-repeat="i in [].constructor(7) track by $index">
                                         <div class="sd-list-item__border"></div>
-                                        <div class="sd-list-item__column sd-list-item__column--no-border sd-padding-x--0-5">
+                                        <div class="sd-list-item__column sd-list-item__column--no-border px-0-5">
                                             <span class="sd-avatar sd-avatar--small">
                                                 <span class="sd-avatar-content sd-avatar-content--text" title="John Doe"><span>BF</span></span>
                                                 <span class="sd-avatar--indicator-status--online" title="Online"></span>
@@ -959,7 +959,7 @@
                                         </div>
                                         <div class="sd-list-item__column sd-list-item__column--grow sd-list-item__column--no-border">
                                             <div class="sd-list-item__row">
-                                                <span class="sd-overflow-ellipsis sd-list-item--element-grow"><span class="">Barton Fink</span></span>
+                                                <span class="text-ellipsis sd-list-item--element-grow"><span class="">Barton Fink</span></span>
                                                 <span class="sd-text-icon sd-text-icon--aligned-r user-items--locked"><i class="icon-lock"></i>6</span>
                                                 <span class="sd-text-icon sd-text-icon--aligned-r user-items--assigned"><i class="icon-pick"></i>3</span>
                                             </div>
@@ -975,10 +975,10 @@
                                 <div class="sd-board__subheader">
                                     <h5 class="sd-board__subheader-title">Sub-Editor</h5>
                                 </div>
-                                <ul class="sd-list-item-group sd-shadow--z2">
+                                <ul class="sd-list-item-group shadow--z2">
                                     <li class="sd-list-item"  ng-repeat="i in [].constructor(4) track by $index">
                                         <div class="sd-list-item__border"></div>
-                                        <div class="sd-list-item__column sd-list-item__column--no-border sd-padding-x--0-5">
+                                        <div class="sd-list-item__column sd-list-item__column--no-border px-0-5">
                                             <span class="sd-avatar sd-avatar--small">
                                                 <span class="sd-avatar-content sd-avatar-content--text" title="John Doe"><span>CM</span></span>
                                                 <span class="sd-avatar--indicator-status--online" title="Online"></span>
@@ -986,7 +986,7 @@
                                         </div>
                                         <div class="sd-list-item__column sd-list-item__column--grow sd-list-item__column--no-border">
                                             <div class="sd-list-item__row">
-                                                <span class="sd-overflow-ellipsis sd-list-item--element-grow"><span class="">Charlie Meadows</span></span>
+                                                <span class="text-ellipsis sd-list-item--element-grow"><span class="">Charlie Meadows</span></span>
                                                 <span class="sd-text-icon sd-text-icon--aligned-r user-items--locked"><i class="icon-lock"></i>6</span>
                                                 <span class="sd-text-icon sd-text-icon--aligned-r user-items--assigned"><i class="icon-pick"></i>3</span>
                                             </div>
@@ -1005,14 +1005,14 @@
                             <div class="sd-board__header">
                                 <h3 class="sd-board__header-title">Desk Seven</h3>
                             </div>
-                            <div class="sd-board__content sd-padding-t--1">
+                            <div class="sd-board__content pt-1">
                                 <div class="sd-board__subheader">
                                     <h5 class="sd-board__subheader-title">Editor</h5>
                                 </div>
-                                <ul class="sd-list-item-group sd-shadow--z2">
+                                <ul class="sd-list-item-group shadow--z2">
                                     <li class="sd-list-item"  ng-repeat="i in [].constructor(2) track by $index">
                                         <div class="sd-list-item__border"></div>
-                                        <div class="sd-list-item__column sd-list-item__column--no-border sd-padding-x--0-5">
+                                        <div class="sd-list-item__column sd-list-item__column--no-border px-0-5">
                                             <span class="sd-avatar sd-avatar--small">
                                                 <span class="sd-avatar-content sd-avatar-content--text" title="John Doe"><span>LB</span></span>
                                                 <span class="sd-avatar--indicator-status--offline" title="Offline"></span>
@@ -1020,7 +1020,7 @@
                                         </div>
                                         <div class="sd-list-item__column sd-list-item__column--grow sd-list-item__column--no-border">
                                             <div class="sd-list-item__row">
-                                                <span class="sd-overflow-ellipsis sd-list-item--element-grow"><span class="">Lou Breeze</span></span>
+                                                <span class="text-ellipsis sd-list-item--element-grow"><span class="">Lou Breeze</span></span>
                                                 <span class="sd-text-icon sd-text-icon--aligned-r user-items--locked"><i class="icon-lock"></i>6</span>
                                                 <span class="sd-text-icon sd-text-icon--aligned-r user-items--assigned"><i class="icon-pick"></i>3</span>
                                             </div>
@@ -1036,10 +1036,10 @@
                                 <div class="sd-board__subheader">
                                     <h5 class="sd-board__subheader-title">Journalist</h5>
                                 </div>
-                                <ul class="sd-list-item-group sd-shadow--z2">
+                                <ul class="sd-list-item-group shadow--z2">
                                     <li class="sd-list-item"  ng-repeat="i in [].constructor(5) track by $index">
                                         <div class="sd-list-item__border"></div>
-                                        <div class="sd-list-item__column sd-list-item__column--no-border sd-padding-x--0-5">
+                                        <div class="sd-list-item__column sd-list-item__column--no-border px-0-5">
                                             <span class="sd-avatar sd-avatar--small">
                                                 <span class="sd-avatar-content sd-avatar-content--text" title="John Doe"><span>BB</span></span>
                                                 <span class="sd-avatar--indicator-status--online" title="Online"></span>
@@ -1047,7 +1047,7 @@
                                         </div>
                                         <div class="sd-list-item__column sd-list-item__column--grow sd-list-item__column--no-border">
                                             <div class="sd-list-item__row">
-                                                <span class="sd-overflow-ellipsis sd-list-item--element-grow"><span class="">Bernie Bernbaum</span></span>
+                                                <span class="text-ellipsis sd-list-item--element-grow"><span class="">Bernie Bernbaum</span></span>
                                                 <span class="sd-text-icon sd-text-icon--aligned-r user-items--locked"><i class="icon-lock"></i>6</span>
                                                 <span class="sd-text-icon sd-text-icon--aligned-r user-items--assigned"><i class="icon-pick"></i>3</span>
                                             </div>
@@ -1063,10 +1063,10 @@
                                 <div class="sd-board__subheader">
                                     <h5 class="sd-board__subheader-title">Sub-Editor</h5>
                                 </div>
-                                <ul class="sd-list-item-group sd-shadow--z2">
+                                <ul class="sd-list-item-group shadow--z2">
                                     <li class="sd-list-item"  ng-repeat="i in [].constructor(3) track by $index">
                                         <div class="sd-list-item__border"></div>
-                                        <div class="sd-list-item__column sd-list-item__column--no-border sd-padding-x--0-5">
+                                        <div class="sd-list-item__column sd-list-item__column--no-border px-0-5">
                                             <span class="sd-avatar sd-avatar--small">
                                                 <span class="sd-avatar-content sd-avatar-content--text" title="John Doe"><span>CF</span></span>
                                                 <span class="sd-avatar--indicator-status--online" title="Online"></span>
@@ -1074,7 +1074,7 @@
                                         </div>
                                         <div class="sd-list-item__column sd-list-item__column--grow sd-list-item__column--no-border">
                                             <div class="sd-list-item__row">
-                                                <span class="sd-overflow-ellipsis sd-list-item--element-grow"><span class="">Chad Feldheimer</span></span>
+                                                <span class="text-ellipsis sd-list-item--element-grow"><span class="">Chad Feldheimer</span></span>
                                                 <span class="sd-text-icon sd-text-icon--aligned-r user-items--locked"><i class="icon-lock"></i>6</span>
                                                 <span class="sd-text-icon sd-text-icon--aligned-r user-items--assigned"><i class="icon-pick"></i>3</span>
                                             </div>
@@ -1093,14 +1093,14 @@
                             <div class="sd-board__header">
                                 <h3 class="sd-board__header-title">Desk Eight</h3>
                             </div>
-                            <div class="sd-board__content sd-padding-t--1">
+                            <div class="sd-board__content pt-1">
                                 <div class="sd-board__subheader">
                                     <h5 class="sd-board__subheader-title">Editor</h5>
                                 </div>
-                                <ul class="sd-list-item-group sd-shadow--z2">
+                                <ul class="sd-list-item-group shadow--z2">
                                     <li class="sd-list-item"  ng-repeat="i in [].constructor(2) track by $index">
                                         <div class="sd-list-item__border"></div>
-                                        <div class="sd-list-item__column sd-list-item__column--no-border sd-padding-x--0-5">
+                                        <div class="sd-list-item__column sd-list-item__column--no-border px-0-5">
                                             <span class="sd-avatar sd-avatar--small">
                                                 <span class="sd-avatar-content sd-avatar-content--text" title="John Doe"><span>RC</span></span>
                                                 <span class="sd-avatar--indicator-status--offline" title="Offline"></span>
@@ -1108,7 +1108,7 @@
                                         </div>
                                         <div class="sd-list-item__column sd-list-item__column--grow sd-list-item__column--no-border">
                                             <div class="sd-list-item__row">
-                                                <span class="sd-overflow-ellipsis sd-list-item--element-grow"><span class="">Rooster Cogburn</span></span>
+                                                <span class="text-ellipsis sd-list-item--element-grow"><span class="">Rooster Cogburn</span></span>
                                                 <span class="sd-text-icon sd-text-icon--aligned-r user-items--locked"><i class="icon-lock"></i>6</span>
                                                 <span class="sd-text-icon sd-text-icon--aligned-r user-items--assigned"><i class="icon-pick"></i>3</span>
                                             </div>
@@ -1124,10 +1124,10 @@
                                 <div class="sd-board__subheader">
                                     <h5 class="sd-board__subheader-title">Journalist</h5>
                                 </div>
-                                <ul class="sd-list-item-group sd-shadow--z2">
+                                <ul class="sd-list-item-group shadow--z2">
                                     <li class="sd-list-item"  ng-repeat="i in [].constructor(5) track by $index">
                                         <div class="sd-list-item__border"></div>
-                                        <div class="sd-list-item__column sd-list-item__column--no-border sd-padding-x--0-5">
+                                        <div class="sd-list-item__column sd-list-item__column--no-border px-0-5">
                                             <span class="sd-avatar sd-avatar--small">
                                                 <span class="sd-avatar-content sd-avatar-content--text" title="John Doe"><span>MR</span></span>
                                                 <span class="sd-avatar--indicator-status--online" title="Online"></span>
@@ -1135,7 +1135,7 @@
                                         </div>
                                         <div class="sd-list-item__column sd-list-item__column--grow sd-list-item__column--no-border">
                                             <div class="sd-list-item__row">
-                                                <span class="sd-overflow-ellipsis sd-list-item--element-grow"><span class="">Mattie Ross</span></span>
+                                                <span class="text-ellipsis sd-list-item--element-grow"><span class="">Mattie Ross</span></span>
                                                 <span class="sd-text-icon sd-text-icon--aligned-r user-items--locked"><i class="icon-lock"></i>6</span>
                                                 <span class="sd-text-icon sd-text-icon--aligned-r user-items--assigned"><i class="icon-pick"></i>3</span>
                                             </div>
@@ -1151,10 +1151,10 @@
                                 <div class="sd-board__subheader">
                                     <h5 class="sd-board__subheader-title">Sub-Editor</h5>
                                 </div>
-                                <ul class="sd-list-item-group sd-shadow--z2">
+                                <ul class="sd-list-item-group shadow--z2">
                                     <li class="sd-list-item"  ng-repeat="i in [].constructor(3) track by $index">
                                         <div class="sd-list-item__border"></div>
-                                        <div class="sd-list-item__column sd-list-item__column--no-border sd-padding-x--0-5">
+                                        <div class="sd-list-item__column sd-list-item__column--no-border px-0-5">
                                             <span class="sd-avatar sd-avatar--small">
                                                 <span class="sd-avatar-content sd-avatar-content--text" title="John Doe"><span>TC</span></span>
                                                 <span class="sd-avatar--indicator-status--online" title="Online"></span>
@@ -1162,7 +1162,7 @@
                                         </div>
                                         <div class="sd-list-item__column sd-list-item__column--grow sd-list-item__column--no-border">
                                             <div class="sd-list-item__row">
-                                                <span class="sd-overflow-ellipsis sd-list-item--element-grow"><span class="">Tom Chaney</span></span>
+                                                <span class="text-ellipsis sd-list-item--element-grow"><span class="">Tom Chaney</span></span>
                                                 <span class="sd-text-icon sd-text-icon--aligned-r user-items--locked"><i class="icon-lock"></i>6</span>
                                                 <span class="sd-text-icon sd-text-icon--aligned-r user-items--assigned"><i class="icon-pick"></i>3</span>
                                             </div>
@@ -1178,10 +1178,10 @@
                                 <div class="sd-board__subheader">
                                     <h5 class="sd-board__subheader-title">Producer</h5>
                                 </div>
-                                <ul class="sd-list-item-group sd-shadow--z2">
+                                <ul class="sd-list-item-group shadow--z2">
                                     <li class="sd-list-item"  ng-repeat="i in [].constructor(2) track by $index">
                                         <div class="sd-list-item__border"></div>
-                                        <div class="sd-list-item__column sd-list-item__column--no-border sd-padding-x--0-5">
+                                        <div class="sd-list-item__column sd-list-item__column--no-border px-0-5">
                                             <span class="sd-avatar sd-avatar--small">
                                                 <span class="sd-avatar-content sd-avatar-content--text" title="John Doe"><span>BS</span></span>
                                                 <span class="sd-avatar--indicator-status--offline" title="Offline"></span>
@@ -1189,7 +1189,7 @@
                                         </div>
                                         <div class="sd-list-item__column sd-list-item__column--grow sd-list-item__column--no-border">
                                             <div class="sd-list-item__row">
-                                                <span class="sd-overflow-ellipsis sd-list-item--element-grow"><span class="">Buster Scruggs</span></span>
+                                                <span class="text-ellipsis sd-list-item--element-grow"><span class="">Buster Scruggs</span></span>
                                                 <span class="sd-text-icon sd-text-icon--aligned-r user-items--locked"><i class="icon-lock"></i>6</span>
                                                 <span class="sd-text-icon sd-text-icon--aligned-r user-items--assigned"><i class="icon-pick"></i>3</span>
                                             </div>
@@ -1220,16 +1220,16 @@
                             <button class="tag-label__remove"><i class="icon-close-small"></i></button>
                         </li>
                     </ul>
-                    <a class="text-link sd-margin-l--auto" href="#">Clear all filters</a>
+                    <a class="text-link ms-auto" href="#">Clear all filters</a>
                 </div>
                 <div class="sd-main-content-grid__content-inner">
                     <!-- Desk grid view -->
-                    <div class="sd-grid-list sd-grid-list--medium sd-grid-list--gap-xl sd-margin--3 sd-margin-x--5">
+                    <div class="sd-grid-list sd-grid-list--medium sd-grid-list--gap-xl m-3 mx-5">
                         <div class="sd-board">
                             <div class="sd-board__header">
                                 <h3 class="sd-board__header-title">Desk One</h3>
                             </div>
-                            <div class="sd-board__content sd-padding-t--1">
+                            <div class="sd-board__content pt-1">
                                 <div class="sd-board__content-block">
                                     <ul class="sd-board__list">
                                         <li class="sd-board__list-item">
@@ -1237,13 +1237,13 @@
                                             <p class="sd-board__count-label sd-board__count-label--l">unassigned items<br> of <strong>105</strong> in production</p>
                                         </li>
                                         <li class="sd-board__list-item">
-                                            <h6 class="sd-board__list-item-title sd-board__list-item-title--to-do">To Do</h6><span class="badge red--700 sd-margin-r--0-5" >25</span>
+                                            <h6 class="sd-board__list-item-title sd-board__list-item-title--to-do">To Do</h6><span class="badge red--700 me-0-5" >25</span>
                                         </li>
                                         <li class="sd-board__list-item">
-                                            <h6 class="sd-board__list-item-title sd-board__list-item-title--progress">In Progress</h6><span class="badge orange--600 sd-margin-r--0-5">22</span>
+                                            <h6 class="sd-board__list-item-title sd-board__list-item-title--progress">In Progress</h6><span class="badge orange--600 me-0-5">22</span>
                                         </li>
                                         <li class="sd-board__list-item">
-                                            <h6 class="sd-board__list-item-title sd-board__list-item-title--completed">Completed</h6><span class="badge light-green--600 sd-margin-r--0-5">34</span>
+                                            <h6 class="sd-board__list-item-title sd-board__list-item-title--completed">Completed</h6><span class="badge light-green--600 me-0-5">34</span>
                                         </li>
                                     </ul>
                                 </div>
@@ -1253,7 +1253,7 @@
                             <div class="sd-board__header">
                                 <h3 class="sd-board__header-title">Desk Two</h3>
                             </div>
-                            <div class="sd-board__content sd-padding-t--1">
+                            <div class="sd-board__content pt-1">
                                 <div class="sd-board__content-block">
                                     <ul class="sd-board__list">
                                         <li class="sd-board__list-item">
@@ -1277,7 +1277,7 @@
                             <div class="sd-board__header">
                                 <h3 class="sd-board__header-title">Desk Three</h3>
                             </div>
-                            <div class="sd-board__content sd-padding-t--1">
+                            <div class="sd-board__content pt-1">
                                 <div class="sd-board__content-block">
                                     <ul class="sd-board__list">
                                         <li class="sd-board__list-item">
@@ -1285,13 +1285,13 @@
                                             <p class="sd-board__count-label sd-board__count-label--l">unassigned items<br> of <strong>69</strong> in production</p>
                                         </li>
                                         <li class="sd-board__list-item">
-                                            <h6 class="sd-board__list-item-title sd-board__list-item-title--to-do">To Do</h6><span class="badge red--700 sd-margin-r--0-5">21</span>
+                                            <h6 class="sd-board__list-item-title sd-board__list-item-title--to-do">To Do</h6><span class="badge red--700 me-0-5">21</span>
                                         </li>
                                         <li class="sd-board__list-item">
-                                            <h6 class="sd-board__list-item-title sd-board__list-item-title--progress">In Progress</h6><span class="badge orange--600 sd-margin-r--0-5">22</span>
+                                            <h6 class="sd-board__list-item-title sd-board__list-item-title--progress">In Progress</h6><span class="badge orange--600 me-0-5">22</span>
                                         </li>
                                         <li class="sd-board__list-item">
-                                            <h6 class="sd-board__list-item-title sd-board__list-item-title--completed">Completed</h6><span class="badge light-green--600 sd-margin-r--0-5">26</span>
+                                            <h6 class="sd-board__list-item-title sd-board__list-item-title--completed">Completed</h6><span class="badge light-green--600 me-0-5">26</span>
                                         </li>
                                     </ul>
                                 </div>
@@ -1301,7 +1301,7 @@
                             <div class="sd-board__header">
                                 <h3 class="sd-board__header-title">Desk Four</h3>
                             </div>
-                            <div class="sd-board__content sd-padding-t--1">
+                            <div class="sd-board__content pt-1">
                                 <div class="sd-board__content-block">
                                     <ul class="sd-board__list">
                                         <li class="sd-board__list-item">
@@ -1309,13 +1309,13 @@
                                             <p class="sd-board__count-label sd-board__count-label--l">unassigned items<br> of <strong>92</strong> in production</p>
                                         </li>
                                         <li class="sd-board__list-item">
-                                            <h6 class="sd-board__list-item-title sd-board__list-item-title--to-do">To Do</h6><span class="badge red--700 sd-margin-r--0-5">25</span>
+                                            <h6 class="sd-board__list-item-title sd-board__list-item-title--to-do">To Do</h6><span class="badge red--700 me-0-5">25</span>
                                         </li>
                                         <li class="sd-board__list-item">
-                                            <h6 class="sd-board__list-item-title sd-board__list-item-title--progress">In Progress</h6><span class="badge orange--600 sd-margin-r--0-5">22</span>
+                                            <h6 class="sd-board__list-item-title sd-board__list-item-title--progress">In Progress</h6><span class="badge orange--600 me-0-5">22</span>
                                         </li>
                                         <li class="sd-board__list-item">
-                                            <h6 class="sd-board__list-item-title sd-board__list-item-title--completed">Completed</h6><span class="badge light-green--600 sd-margin-r--0-5">24</span>
+                                            <h6 class="sd-board__list-item-title sd-board__list-item-title--completed">Completed</h6><span class="badge light-green--600 me-0-5">24</span>
                                         </li>
                                     </ul>
                                 </div>
@@ -1325,7 +1325,7 @@
                             <div class="sd-board__header">
                                 <h3 class="sd-board__header-title">Desk Five</h3>
                             </div>
-                            <div class="sd-board__content sd-padding-t--1">
+                            <div class="sd-board__content pt-1">
                                 <div class="sd-board__content-block">
                                     <ul class="sd-board__list">
                                         <li class="sd-board__list-item">
@@ -1333,13 +1333,13 @@
                                             <p class="sd-board__count-label sd-board__count-label--l">unassigned items<br> of <strong>68</strong> in production</p>
                                         </li>
                                         <li class="sd-board__list-item">
-                                            <h6 class="sd-board__list-item-title sd-board__list-item-title--to-do">To Do</h6><span class="badge red--700 sd-margin-r--0-5">25</span>
+                                            <h6 class="sd-board__list-item-title sd-board__list-item-title--to-do">To Do</h6><span class="badge red--700 me-0-5">25</span>
                                         </li>
                                         <li class="sd-board__list-item">
-                                            <h6 class="sd-board__list-item-title sd-board__list-item-title--progress">In Progress</h6><span class="badge orange--600 sd-margin-r--0-5">22</span>
+                                            <h6 class="sd-board__list-item-title sd-board__list-item-title--progress">In Progress</h6><span class="badge orange--600 me-0-5">22</span>
                                         </li>
                                         <li class="sd-board__list-item">
-                                            <h6 class="sd-board__list-item-title sd-board__list-item-title--completed">Completed</h6><span class="badge light-green--600 sd-margin-r--0-5">24</span>
+                                            <h6 class="sd-board__list-item-title sd-board__list-item-title--completed">Completed</h6><span class="badge light-green--600 me-0-5">24</span>
                                         </li>
                                     </ul>
                                 </div>
@@ -1349,7 +1349,7 @@
                             <div class="sd-board__header">
                                 <h3 class="sd-board__header-title">Desk Six</h3>
                             </div>
-                            <div class="sd-board__content sd-padding-t--1">
+                            <div class="sd-board__content pt-1">
                                 <div class="sd-board__content-block">
                                     <ul class="sd-board__list">
                                         <li class="sd-board__list-item">
@@ -1357,13 +1357,13 @@
                                             <p class="sd-board__count-label sd-board__count-label--l">unassigned items<br> of <strong>74</strong> in production</p>
                                         </li>
                                         <li class="sd-board__list-item">
-                                            <h6 class="sd-board__list-item-title sd-board__list-item-title--to-do">To Do</h6><span class="badge red--700 sd-margin-r--0-5">25</span>
+                                            <h6 class="sd-board__list-item-title sd-board__list-item-title--to-do">To Do</h6><span class="badge red--700 me-0-5">25</span>
                                         </li>
                                         <li class="sd-board__list-item">
-                                            <h6 class="sd-board__list-item-title sd-board__list-item-title--progress">In Progress</h6><span class="badge orange--600 sd-margin-r--0-5">22</span>
+                                            <h6 class="sd-board__list-item-title sd-board__list-item-title--progress">In Progress</h6><span class="badge orange--600 me-0-5">22</span>
                                         </li>
                                         <li class="sd-board__list-item">
-                                            <h6 class="sd-board__list-item-title sd-board__list-item-title--completed">Completed</h6><span class="badge light-green--600 sd-margin-r--0-5">24</span>
+                                            <h6 class="sd-board__list-item-title sd-board__list-item-title--completed">Completed</h6><span class="badge light-green--600 me-0-5">24</span>
                                         </li>
                                     </ul>
                                 </div>
@@ -1373,7 +1373,7 @@
                             <div class="sd-board__header">
                                 <h3 class="sd-board__header-title">Desk Seven</h3>
                             </div>
-                            <div class="sd-board__content sd-padding-t--1">
+                            <div class="sd-board__content pt-1">
                                 <div class="sd-board__content-block">
                                     <ul class="sd-board__list">
                                         <li class="sd-board__list-item">
@@ -1381,13 +1381,13 @@
                                             <p class="sd-board__count-label sd-board__count-label--l">unassigned items<br> of <strong>123</strong> in production</p>
                                         </li>
                                         <li class="sd-board__list-item">
-                                            <h6 class="sd-board__list-item-title sd-board__list-item-title--to-do">To Do</h6><span class="badge red--700 sd-margin-r--0-5">25</span>
+                                            <h6 class="sd-board__list-item-title sd-board__list-item-title--to-do">To Do</h6><span class="badge red--700 me-0-5">25</span>
                                         </li>
                                         <li class="sd-board__list-item">
-                                            <h6 class="sd-board__list-item-title sd-board__list-item-title--progress">In Progress</h6><span class="badge orange--600 sd-margin-r--0-5">22</span>
+                                            <h6 class="sd-board__list-item-title sd-board__list-item-title--progress">In Progress</h6><span class="badge orange--600 me-0-5">22</span>
                                         </li>
                                         <li class="sd-board__list-item">
-                                            <h6 class="sd-board__list-item-title sd-board__list-item-title--completed">Completed</h6><span class="badge light-green--600 sd-margin-r--0-5">24</span>
+                                            <h6 class="sd-board__list-item-title sd-board__list-item-title--completed">Completed</h6><span class="badge light-green--600 me-0-5">24</span>
                                         </li>
                                     </ul>
                                 </div>
@@ -1397,7 +1397,7 @@
                             <div class="sd-board__header">
                                 <h3 class="sd-board__header-title">Desk Eight</h3>
                             </div>
-                            <div class="sd-board__content sd-padding-t--1">
+                            <div class="sd-board__content pt-1">
                                 <div class="sd-board__content-block">
                                     <ul class="sd-board__list">
                                         <li class="sd-board__list-item">
@@ -1405,13 +1405,13 @@
                                             <p class="sd-board__count-label sd-board__count-label--l">unassigned items<br> of <strong>83</strong> in production</p>
                                         </li>
                                         <li class="sd-board__list-item">
-                                            <h6 class="sd-board__list-item-title sd-board__list-item-title--to-do">To Do</h6><span class="badge red--700 sd-margin-r--0-5">25</span>
+                                            <h6 class="sd-board__list-item-title sd-board__list-item-title--to-do">To Do</h6><span class="badge red--700 me-0-5">25</span>
                                         </li>
                                         <li class="sd-board__list-item">
-                                            <h6 class="sd-board__list-item-title sd-board__list-item-title--progress">In Progress</h6><span class="badge orange--600 sd-margin-r--0-5">22</span>
+                                            <h6 class="sd-board__list-item-title sd-board__list-item-title--progress">In Progress</h6><span class="badge orange--600 me-0-5">22</span>
                                         </li>
                                         <li class="sd-board__list-item">
-                                            <h6 class="sd-board__list-item-title sd-board__list-item-title--completed">Completed</h6><span class="badge light-green--600 sd-margin-r--0-5">24</span>
+                                            <h6 class="sd-board__list-item-title sd-board__list-item-title--completed">Completed</h6><span class="badge light-green--600 me-0-5">24</span>
                                         </li>
                                     </ul>
                                 </div>
@@ -1423,7 +1423,7 @@
             <!-- PREVIEW PANEL -->
             <div class="sd-main-content-grid__preview"  ng-class="{'open-preview': true}">
                 <div class="side-panel__container">
-                    <div class="side-panel side-panel--bg-00 side-panel--shadow-right" ng-class="{'side-panel--dark-ui' : darkUI}">
+                    <div class="side-panel side-panel--shadow-right" ng-class="{'side-panel--dark-ui' : darkUI}">
                         <div class="side-panel__header">
                             <div class="side-panel__tools">
                                 <!-- <a class="icn-btn" sd-tooltip="Edit details" flow="top" ng-click="editorOpen = true; leftPreviewOpen = false"><i class="icon-pencil"></i></a> -->
@@ -1487,7 +1487,7 @@
                                     </div>
                                 </div>
                                 <h3 class="side-panel__heading side-panel__heading--big" ng-hide="multiEdit">Related items</h3>
-                                <div class="sd-grid-list sd-grid-list--x-small sd-margin-y--2" ng-hide="multiEdit">
+                                <div class="sd-grid-list sd-grid-list--x-small my-2" ng-hide="multiEdit">
                                     <!-- related item 1 -->
                                     <div class="sd-grid-item sd-grid-item--small sd-grid-item--with-click">
                                         <div class="sd-grid-item__thumb">
@@ -1580,14 +1580,14 @@
             </div>
         </div>
         <div class="side-panel__content">
-            <ul class="boxed-list sd-margin--2">
+            <ul class="boxed-list m-2">
                 <li class="boxed-list__item">
                     <div class="boxed-list__item-media">
-                        <figure class="avatar sd-margin--0 pink--600">MM</figure>
+                        <figure class="avatar m-0 pink--600">MM</figure>
                     </div>
                     <div class="boxed-list__item-content">
                         <div class="boxed-list__item-content-row boxed-list__item-content-row--fixed">
-                            <span class="sd-text--bold sd-overflow-ellipsis">Max Mustermann</span>
+                            <span class="font-bold text-ellipsis">Max Mustermann</span>
                             <time class="sd-text__date-time sd-text__date-time--small ml-auto">25.09.2020</time>
                         </div>
                         <div class="boxed-list__item-content-row">
@@ -1625,11 +1625,11 @@
                 </li>
                 <li class="boxed-list__item">
                     <div class="boxed-list__item-media">
-                        <figure class="avatar sd-margin--0 teal--500">WS</figure>
+                        <figure class="avatar m-0 teal--500">WS</figure>
                     </div>
                     <div class="boxed-list__item-content">
                         <div class="boxed-list__item-content-row boxed-list__item-content-row--fixed">
-                            <span class="sd-text--bold sd-overflow-ellipsis">Walter Sobchak</span>
+                            <span class="font-bold text-ellipsis">Walter Sobchak</span>
                             <time class="sd-text__date-time sd-text__date-time--small ml-auto">25.09.2020</time>
                         </div>
                         <div class="boxed-list__item-content-row">
@@ -1639,11 +1639,11 @@
                 </li>
                 <li class="boxed-list__item">
                     <div class="boxed-list__item-media">
-                        <figure class="avatar sd-margin--0 light-green--700">JL</figure>
+                        <figure class="avatar m-0 light-green--700">JL</figure>
                     </div>
                     <div class="boxed-list__item-content">
                         <div class="boxed-list__item-content-row boxed-list__item-content-row--fixed">
-                            <span class="sd-text--bold sd-overflow-ellipsis">Jeff Lebowski</span>
+                            <span class="font-bold text-ellipsis">Jeff Lebowski</span>
                             <time class="sd-text__date-time sd-text__date-time--small ml-auto">25.09.2020</time>
                         </div>
                         <div class="boxed-list__item-content-row">
@@ -1653,11 +1653,11 @@
                 </li>
                 <li class="boxed-list__item">
                     <div class="boxed-list__item-media">
-                        <figure class="avatar sd-margin--0 purple--500">BL</figure>
+                        <figure class="avatar m-0 purple--500">BL</figure>
                     </div>
                     <div class="boxed-list__item-content">
                         <div class="boxed-list__item-content-row boxed-list__item-content-row--fixed">
-                            <span class="sd-text--bold sd-overflow-ellipsis">Bunny Lebowski</span>
+                            <span class="font-bold text-ellipsis">Bunny Lebowski</span>
                             <time class="sd-text__date-time sd-text__date-time--small ml-auto">25.09.2020</time>
                         </div>
                         <div class="boxed-list__item-content-row">

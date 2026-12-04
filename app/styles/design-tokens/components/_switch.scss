@@ -1,0 +1,7 @@
+:root,
+[data-theme="light-ui"],
+[data-theme="dark-ui"],
+.dark-ui {
+    // Track in the off state.
+    --switch-color-bg-default: var(--color-surface-deep);
+}

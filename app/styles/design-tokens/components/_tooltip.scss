@@ -1,0 +1,7 @@
+:root,
+[data-theme="light-ui"],
+[data-theme="dark-ui"],
+.dark-ui {
+    // Also colours the arrow.
+    --tooltip-color-bg: var(--color-surface-inverted-medium);
+}

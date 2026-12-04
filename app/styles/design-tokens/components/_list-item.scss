@@ -1,0 +1,7 @@
+:root,
+[data-theme="light-ui"],
+[data-theme="dark-ui"],
+.dark-ui {
+    // Item corners. Items in a list group without space between them sit flush and are square.
+    --list-item-radius: var(--radius-sm);
+}

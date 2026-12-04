@@ -1,0 +1,62 @@
+:root,
+[data-theme="light-ui"],
+[data-theme="dark-ui"],
+.dark-ui {
+    
+    --alert-radius: var(--radius-lg);
+
+    --alert-shadow: none;
+    --alert-shadow-small: none;
+
+    --alert-padding-block: var(--space-2);
+    --alert-padding-inline-start: var(--space-3);
+    --alert-padding-inline-end: var(--space-4);
+
+    --alert-padding-block-small: var(--space-1);
+    --alert-padding-inline-start-small: var(--space-1-5);
+    --alert-padding-inline-end-small: var(--space-3);
+
+    --alert-icon-size: var(--space-4);
+    --alert-icon-size-small: var(--space-3);
+
+    --alert-color-text-solid: var(--color-text-ondark);
+
+    --alert-color-bg-neutral: var(--color-neutral-light-default);
+    --alert-color-bg-info: var(--color-info-default);
+    --alert-color-bg-success: var(--color-success-default);
+    --alert-color-bg-warning: var(--color-warning-default);
+    --alert-color-bg-alert: var(--color-alert-default);
+    --alert-color-bg-highlight: var(--color-highlight-default);
+    --alert-color-bg-primary: var(--color-primary-default);
+
+    --alert-color-bg-hollow-neutral: var(--color-surface-subdued);
+    --alert-color-bg-hollow-info: var(--color-info-translucent-subtle);
+    --alert-color-bg-hollow-success: var(--color-success-translucent-subtle);
+    --alert-color-bg-hollow-warning: var(--color-warning-translucent-subtle);
+    --alert-color-bg-hollow-alert: var(--color-alert-translucent-subtle);
+    --alert-color-bg-hollow-highlight: var(--color-highlight-translucent-subtle);
+    --alert-color-bg-hollow-primary: var(--color-primary-translucent-subtle);
+
+    --alert-color-border-hollow-neutral: var(--color-line-medium);
+    --alert-color-border-hollow-info: var(--color-info-translucent-strong);
+    --alert-color-border-hollow-success: var(--color-success-translucent-strong);
+    --alert-color-border-hollow-warning: var(--color-warning-translucent-strong);
+    --alert-color-border-hollow-alert: var(--color-alert-translucent-strong);
+    --alert-color-border-hollow-highlight: var(--color-highlight-translucent-strong);
+    --alert-color-border-hollow-primary: var(--color-primary-translucent-strong);
+
+    --alert-color-text-hollow-neutral: var(--color-text-muted);
+    --alert-color-text-hollow-info: var(--color-info-text);
+    --alert-color-text-hollow-success: var(--color-success-text);
+    --alert-color-text-hollow-warning: var(--color-warning-text);
+    --alert-color-text-hollow-alert: var(--color-alert-text);
+    --alert-color-text-hollow-highlight: var(--color-highlight-text);
+    --alert-color-text-hollow-primary: var(--color-primary-text);
+
+    --alert-color-bg-info-btn-info-hover: var(--color-info-highlight);
+    --alert-color-bg-info-btn-success-hover: var(--color-success-highlight);
+    --alert-color-bg-info-btn-warning-hover: var(--color-warning-highlight);
+    --alert-color-bg-info-btn-alert-hover: var(--color-alert-highlight);
+    --alert-color-bg-info-btn-highlight-hover: var(--color-highlight-highlight);
+    --alert-color-bg-info-btn-primary-hover: var(--color-primary-highlight);
+}

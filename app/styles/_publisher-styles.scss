@@ -64,14 +64,14 @@
 }
 
 .dashboard-thumbnail-block__link {
-    color: colors.$sd-colour-interactive;
+    color: var(--color-interactive-default);
     text-decoration: none;
-    border-block-end: 1px dotted colors.$sd-colour-interactive;
+    border-block-end: 1px dotted var(--color-interactive-default);
 
     &:hover {
-        border-block-end: 1px solid colors.$sd-colour-interactive;
+        border-block-end: 1px solid var(--color-interactive-default);
         text-decoration: none;
-        color: colors.$sd-colour-interactive;
+        color: var(--color-interactive-default);
     }
 }
 
@@ -138,7 +138,7 @@
     width: 5.6rem;
     height: 5.6rem;
     border: 2px solid rgba(255, 255, 255, 0.5);
-    border-radius: dimensions.$border-radius__base--full;
+    border-radius: var(--radius-full);
     display: flex;
     flex-direction: column;
     align-items: center;
