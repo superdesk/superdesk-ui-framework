@@ -51,7 +51,7 @@ export class RadioGroup extends React.Component<IProps> {
                         <input
                             type="radio"
                             className="sd-check-new__input"
-                            id={this.htmlId + index}
+                            id={`${this.htmlId}-${index}`}
                             tabIndex={this.props.tabindex}
                             name={this.htmlId}
                             onChange={() => this.handleChange(item)}
@@ -61,7 +61,7 @@ export class RadioGroup extends React.Component<IProps> {
                         />
 
                         <span className="sd-radio-new"></span>
-                        <label htmlFor={this.htmlId + index}>{item.label}</label>
+                        <label htmlFor={`${this.htmlId}-${index}`}>{item.label}</label>
                     </span>
                 ))}
             </div>

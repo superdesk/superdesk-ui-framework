@@ -19,6 +19,7 @@ export class SimpleToggleBox extends React.PureComponent<IPropsSimple, IState> {
     htmlId = nextId('togglebox-');
     contentRef = React.createRef<HTMLDivElement>();
     rootRef = React.createRef<HTMLDivElement>();
+    cancelPendingScroll: (() => void) | null = null;
 
     constructor(props: IPropsSimple) {
         super(props);
@@ -57,6 +58,7 @@ export class SimpleToggleBox extends React.PureComponent<IPropsSimple, IState> {
 
     componentDidUpdate(_prevProps: IPropsSimple, prevState: IState) {
         if (prevState.isOpen !== this.state.isOpen) {
+            this.cancelPendingScroll?.();
             this.setState({isAnimating: true});
 
             if (this.contentRef.current) {
@@ -88,14 +90,35 @@ export class SimpleToggleBox extends React.PureComponent<IPropsSimple, IState> {
             return;
         }
 
+        const isOwnTransition = (event: TransitionEvent) =>
+            event.target === root && event.propertyName === 'grid-template-rows';
+
+        const removeListeners = () => {
+            root.removeEventListener('transitionend', onTransitionEnd);
+            root.removeEventListener('transitioncancel', onTransitionCancel);
+            this.cancelPendingScroll = null;
+        };
+
         const onTransitionEnd = (event: TransitionEvent) => {
-            if (event.target === root && event.propertyName === 'grid-template-rows') {
-                root.removeEventListener('transitionend', onTransitionEnd);
+            if (isOwnTransition(event)) {
+                removeListeners();
                 scroll();
             }
         };
 
+        const onTransitionCancel = (event: TransitionEvent) => {
+            if (isOwnTransition(event)) {
+                removeListeners();
+            }
+        };
+
         root.addEventListener('transitionend', onTransitionEnd);
+        root.addEventListener('transitioncancel', onTransitionCancel);
+        this.cancelPendingScroll = removeListeners;
+    }
+
+    componentWillUnmount() {
+        this.cancelPendingScroll?.();
     }
 
     handleAnimationEnd = () => {

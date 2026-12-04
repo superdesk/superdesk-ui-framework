@@ -102,7 +102,7 @@ export class ThemeSelector extends React.Component<IProps> {
                             <input
                                 type="radio"
                                 className="sd-theme-selector__input"
-                                id={this.htmlId + index}
+                                id={`${this.htmlId}-${index}`}
                                 tabIndex={0}
                                 name={this.htmlId}
                                 onChange={() => this.handleChange(item)}
@@ -110,7 +110,7 @@ export class ThemeSelector extends React.Component<IProps> {
                             />
                             <span className="sd-radio-new"></span>
 
-                            <label className="sd-theme-selector__label" htmlFor={this.htmlId + index}>
+                            <label className="sd-theme-selector__label" htmlFor={`${this.htmlId}-${index}`}>
                                 {item.label}
                             </label>
                             <span className="sd-theme-selector__label-text" aria-hidden="true">

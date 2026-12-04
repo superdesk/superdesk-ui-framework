@@ -456,6 +456,14 @@
     &.navbtn--publish {
         background-color: rgba(0, 0, 0, 0.05);
     }
+
+    &.navbtn--darker {
+        background: var(--navbutton-color-bg-muted-default);
+
+        &:hover {
+            background-color: var(--navbutton-color-bg-muted-hover);
+        }
+    }
 }
 
 .dropdown.open {

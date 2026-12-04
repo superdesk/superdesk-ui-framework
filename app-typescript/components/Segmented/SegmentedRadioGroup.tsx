@@ -57,7 +57,7 @@ export function SegmentedRadioGroup(props: IProps) {
                         <input
                             type="radio"
                             className="sd-segmented-control__input"
-                            id={props.htmlId + index}
+                            id={`${props.htmlId}-${index}`}
                             tabIndex={props.tabindex}
                             name={props.htmlId}
                             onChange={() => handleChange(item)}
@@ -67,7 +67,7 @@ export function SegmentedRadioGroup(props: IProps) {
                         />
                         <label
                             className="sd-segmented-control__item"
-                            htmlFor={props.htmlId + index}
+                            htmlFor={`${props.htmlId}-${index}`}
                             data-segmented-item
                             data-segmented-active={isActive ? 'true' : 'false'}
                             aria-label={item.labelHidden ? item.label : undefined}

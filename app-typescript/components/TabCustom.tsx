@@ -38,6 +38,16 @@ export const TabLabel = ({label}: ITabLabel) => {
 
 export const Tabs = (props: ITabs) => {
     const {initiallySelectedIndex, selectedIndex, size, theme, style, ariaLabel, children, onClick} = props;
+
+    // Falsy children (`{condition && <TabLabel />}`) get no tab, but a tab's index stays its position among
+    // the children, so it keeps matching the `indexValue` of its `TabPanel`.
+    const tabPositions: Array<number> = [];
+
+    children.forEach((item, i) => {
+        if (React.isValidElement(item)) {
+            tabPositions.push(i);
+        }
+    });
     const [uncontrolledIndex, setIndex] = React.useState(initiallySelectedIndex ?? 0);
     const index = selectedIndex ?? uncontrolledIndex;
 
@@ -50,16 +60,20 @@ export const Tabs = (props: ITabs) => {
         onClick(i);
     };
 
+    const handleSegmentSelected = (segmentIndex: number) => {
+        handleSelected(tabPositions[segmentIndex]);
+    };
+
     if (style === 'segmented') {
         return (
             <SegmentedTabList
-                tabs={children.map((item) => ({label: item.props.label}))}
-                activeIndex={index}
+                tabs={tabPositions.map((i) => ({label: children[i].props.label}))}
+                activeIndex={tabPositions.indexOf(index)}
                 size={size}
                 theme={theme}
                 ariaLabel={ariaLabel}
                 data-test-id={props['data-test-id']}
-                onSelect={handleSelected}
+                onSelect={handleSegmentSelected}
             />
         );
     }
@@ -76,7 +90,7 @@ export const Tabs = (props: ITabs) => {
             aria-label={ariaLabel ? ariaLabel : 'tabs'}
             data-test-id={props['data-test-id']}
         >
-            {children.map((item, i) => (
+            {tabPositions.map((i) => (
                 <button
                     key={i}
                     aria-controls={'tabpanel-' + i}
@@ -85,7 +99,7 @@ export const Tabs = (props: ITabs) => {
                     role="tab"
                     aria-selected={index === i ? 'true' : 'false'}
                 >
-                    {item}
+                    {children[i]}
                 </button>
             ))}
         </div>
@@ -95,8 +109,9 @@ export const Tabs = (props: ITabs) => {
 export const TabContent = ({theme, children, activePanel}: ITabContent) => {
     return (
         <div className={'sd-nav-tabs__content' + (theme === 'dark' ? ' sd-nav-tabs__content--ui-dark' : '')}>
-            {children.map(
+            {React.Children.toArray(children).map(
                 (panel: any, i: number) =>
+                    React.isValidElement<ITabPanel>(panel) &&
                     panel.props.indexValue === activePanel && (
                         <div
                             className="sd-nav-tabs__pane"

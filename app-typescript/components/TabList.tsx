@@ -29,6 +29,12 @@ class Tab extends React.PureComponent<ITab> {
 }
 
 class TabList extends React.PureComponent<ITabList, IState> {
+    private getTabs(): Array<React.ReactElement<ITab>> {
+        return React.Children.toArray(this.props.children).filter(React.isValidElement) as Array<
+            React.ReactElement<ITab>
+        >;
+    }
+
     constructor(props: ITabList) {
         super(props);
         this.state = {
@@ -45,18 +51,21 @@ class TabList extends React.PureComponent<ITabList, IState> {
     }
 
     public goTo(label: string) {
-        const refLabel = this.props.children.find((item) => item.props.label === label);
+        const tabs = this.getTabs();
+
         this.setState({
-            index: this.props.children.indexOf(refLabel),
+            index: tabs.findIndex((item) => item.props.label === label),
         });
     }
 
     render() {
+        const tabs = this.getTabs();
+
         if (this.props.variant === 'segmented') {
             return (
                 <React.Fragment>
                     <SegmentedTabList
-                        tabs={this.props.children.map((item) => ({
+                        tabs={tabs.map((item) => ({
                             label: item.props.label,
                             iconV2: item.props.iconV2,
                         }))}
@@ -71,7 +80,7 @@ class TabList extends React.PureComponent<ITabList, IState> {
                             (this.props.theme === 'dark' ? ' sd-nav-tabs__content--ui-dark' : '')
                         }
                     >
-                        {this.props.children[this.state.index]}
+                        {tabs[this.state.index]}
                     </div>
                 </React.Fragment>
             );
@@ -85,7 +94,7 @@ class TabList extends React.PureComponent<ITabList, IState> {
         return (
             <React.Fragment>
                 <div className={classes} role="tablist">
-                    {this.props.children.map((item, index) => (
+                    {tabs.map((item, index) => (
                         <button
                             key={index}
                             onClick={() => this.handleChange(index)}
@@ -104,7 +113,7 @@ class TabList extends React.PureComponent<ITabList, IState> {
                         'sd-nav-tabs__content' + (this.props.theme === 'dark' ? ' sd-nav-tabs__content--ui-dark' : '')
                     }
                 >
-                    {this.props.children[this.state.index]}
+                    {tabs[this.state.index]}
                 </div>
             </React.Fragment>
         );

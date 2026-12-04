@@ -543,9 +543,17 @@ export class FormLayoutEditor extends React.PureComponent<IFormLayoutEditorProps
         const {renderItem, onEditItem, onRemoveItem, onAddItem, activeItemId, renderAddItemContent} = this.props;
         const {rows, isDraggingAny, activeItemDragSourceRowId, phantomIsDraggingOver, resizeDrag} = this.state;
         const allRows = [...rows, PHANTOM_ROW];
+        const isInert = activeItemId != null;
+
+        // Keeps resize handles, drag handles and item buttons out of reach while an item is being edited.
+        // `inert` is spread in because React 16's types don't know it.
+        const inertProps = isInert ? {inert: '', 'aria-hidden': true} : {};
 
         return (
-            <div className={classNames('form-layout-editor', {'form-layout-editor--is-inert': activeItemId != null})}>
+            <div
+                className={classNames('form-layout-editor', {'form-layout-editor--is-inert': isInert})}
+                {...inertProps}
+            >
                 <DragDropContext
                     onDragStart={this.onDragStart}
                     onDragUpdate={this.onDragUpdate}

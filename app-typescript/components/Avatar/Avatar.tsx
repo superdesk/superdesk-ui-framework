@@ -39,7 +39,7 @@ export interface IPropsAvatar {
         name: string;
         color?: string;
     };
-    /** Rendered inside the `icon` badge; ignored when there is no `icon`. */
+    /** Rendered inside the `icon` badge, or on the avatar itself when there is no `icon`. */
     statusDot?: {
         color?: string;
     };
@@ -109,6 +109,11 @@ export const Avatar = React.memo<IPropsAvatar>((props) => {
         [size, statusIndicator, noAvatarPlaceholderColor],
     );
 
+    const statusDotElement =
+        statusDot != null ? (
+            <span style={{backgroundColor: statusDot.color}} className="sd-avatar__coverage-state" />
+        ) : null;
+
     const avatarElement = (
         <span className={avatarClassName}>
             {avatarContent}
@@ -119,13 +124,13 @@ export const Avatar = React.memo<IPropsAvatar>((props) => {
                 </span>
             )}
 
-            {icon != null && (
+            {icon != null ? (
                 <span style={{backgroundColor: icon.color}} className="sd-avatar__icon">
                     <Icon name={icon.name} />
-                    {statusDot != null && (
-                        <span style={{backgroundColor: statusDot.color}} className="sd-avatar__coverage-state" />
-                    )}
+                    {statusDotElement}
                 </span>
+            ) : (
+                statusDotElement
             )}
         </span>
     );

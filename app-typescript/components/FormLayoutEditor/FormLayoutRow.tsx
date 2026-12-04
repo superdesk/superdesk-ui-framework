@@ -53,13 +53,27 @@ export class FormLayoutRow extends React.PureComponent<IProps, IState> {
         rightEdgeLeftPx: null,
     };
 
+    private resizeObserver: ResizeObserver | null = null;
+
     componentDidMount() {
-        window.addEventListener('resize', this.handleWindowResize);
+        // The observer catches the row changing size. A parent transform (a dialog's scale-in animation)
+        // changes the measured rects without resizing the row, so the window `resize` event is kept as a trigger.
+        window.addEventListener('resize', this.handleResize);
+
+        const container = this.props.rowRef.current;
+
+        if (container != null && typeof ResizeObserver !== 'undefined') {
+            this.resizeObserver = new ResizeObserver(this.handleResize);
+            this.resizeObserver.observe(container);
+        }
+
         this.updateHandlePositions();
     }
 
     componentWillUnmount() {
-        window.removeEventListener('resize', this.handleWindowResize);
+        window.removeEventListener('resize', this.handleResize);
+        this.resizeObserver?.disconnect();
+        this.resizeObserver = null;
     }
 
     componentDidUpdate(prevProps: IProps) {
@@ -72,7 +86,7 @@ export class FormLayoutRow extends React.PureComponent<IProps, IState> {
         }
     }
 
-    private handleWindowResize = () => {
+    private handleResize = () => {
         this.updateHandlePositions();
     };
 

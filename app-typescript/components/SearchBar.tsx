@@ -3,6 +3,7 @@ import classNames from 'classnames';
 import debounce from 'lodash/debounce';
 import uniqueId from 'lodash/uniqueId';
 import {IconV2} from './IconV2';
+import {gettext} from '../translations';
 
 /**
  * The imperative handle a `ref` on SearchBar receives (not a component
@@ -193,6 +194,7 @@ export const SearchBar = forwardRef<ISearchBarHandle, IProps>((props, ref) => {
             {value && (
                 <button
                     className="sd-searchbar__cancel"
+                    aria-label={gettext('Clear')}
                     onClick={() => {
                         setValue('');
                         submit('');
@@ -204,6 +206,7 @@ export const SearchBar = forwardRef<ISearchBarHandle, IProps>((props, ref) => {
             {!props.hideSearchButton && value && !searchOnType && (
                 <button
                     className={searchButtonClasses}
+                    aria-label={gettext('Search')}
                     onClick={() => {
                         submit(value);
                     }}

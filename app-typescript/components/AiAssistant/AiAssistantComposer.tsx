@@ -21,7 +21,7 @@ interface IProps {
 }
 
 export function AiAssistantComposer(props: IProps) {
-    const canSubmit = props.disabled !== true && props.value.trim() !== '';
+    const canSubmit = props.disabled !== true && props.busy !== true && props.value.trim() !== '';
 
     function submit() {
         if (canSubmit) {
@@ -30,7 +30,8 @@ export function AiAssistantComposer(props: IProps) {
     }
 
     function handleKeyDown(event: React.KeyboardEvent<HTMLTextAreaElement>) {
-        if (event.key !== 'Enter') {
+        // Enter while an IME is composing confirms the candidate, it is not a submit.
+        if (event.key !== 'Enter' || event.nativeEvent.isComposing) {
             return;
         }
 

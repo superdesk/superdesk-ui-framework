@@ -77,8 +77,9 @@
     align-items: center;
 }
 
-// Kept in the flow for width measurement, taken out of it visually
-.overflow-stack__item--measuring {
+// Kept in the DOM for width measurement, but out of the flow and hidden. Scoped under the auto
+// container so it outranks the overlap mode's item rule, which sets `position: relative`.
+.overflow-stack.overflow-stack--auto .overflow-stack__item.overflow-stack__item--measuring {
     position: absolute;
     visibility: hidden;
     pointer-events: none;

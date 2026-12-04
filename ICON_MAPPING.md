@@ -78,8 +78,8 @@ A name marked **passthrough** already matches a sprite symbol id, so it needs no
 | `crop`               | `crop`                    |                     |
 | `cut`                | `scissors`                |                     |
 | `descending`         | `arrow-down-wide-narrow`  |                     |
-| `dots`               | `ellipsis`                | shared              |
-| `dots-vertical`      | `ellipsis`                | shared              |
+| `dots`               | `ellipsis`                |                     |
+| `dots-vertical`      | `ellipsis-vertical`       |                     |
 | `download`           | `download`                |                     |
 | `download-alt`       | `cloud-download`          |                     |
 | `edit-line`          | `pencil-line`             |                     |

@@ -108,4 +108,11 @@ describe('SearchBar', () => {
 
         assert.deepStrictEqual(submitted, ['ap']);
     });
+
+    it('gives the icon-only clear and search buttons accessible names', () => {
+        const wrapper = mount(<SearchBar placeholder="Search" value="budget" onSubmit={noop} />);
+
+        assert.strictEqual(wrapper.find('button.sd-searchbar__cancel').prop('aria-label'), 'Clear');
+        assert.strictEqual(wrapper.find('button').last().prop('aria-label'), 'Search');
+    });
 });

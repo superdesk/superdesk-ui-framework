@@ -5,6 +5,7 @@
 
 const fs = require('fs');
 const path = require('path');
+const prettier = require('prettier');
 
 const scssPath = path.join(__dirname, '../app/styles/_icon-font.scss');
 const outPath = path.join(__dirname, '../app-typescript/components/iconNames.ts');
@@ -30,5 +31,15 @@ const output = `\
 export const ICON_NAMES = ${JSON.stringify(names, null, 4)} as const;
 `;
 
-fs.writeFileSync(outPath, output);
-console.log(`Generated ${names.length} icon names → ${path.relative(process.cwd(), outPath)}`);
+// Formatted with the repo's prettier config so the generated file passes `npm run lint`.
+prettier
+    .resolveConfig(outPath)
+    .then((config) => prettier.format(output, {...config, filepath: outPath}))
+    .then((formatted) => {
+        fs.writeFileSync(outPath, formatted);
+        console.log(`Generated ${names.length} icon names → ${path.relative(process.cwd(), outPath)}`);
+    })
+    .catch((error) => {
+        console.error(error);
+        process.exit(1);
+    });

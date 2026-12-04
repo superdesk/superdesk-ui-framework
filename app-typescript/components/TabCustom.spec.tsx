@@ -73,4 +73,27 @@ describe('Tabs', () => {
 
         assert.deepStrictEqual(getSelected(wrapper), [false, true]);
     });
+
+    it('gives falsy children no tab and keeps the position of the others, in both styles', () => {
+        const showMetadata = false;
+
+        for (const style of ['default', 'segmented'] as const) {
+            const clicked: Array<number> = [];
+            const wrapper = mount(
+                <Tabs style={style} onClick={(index) => clicked.push(index)}>
+                    <TabLabel label="Content" indexValue={0} />
+                    {showMetadata && <TabLabel label="Metadata" indexValue={1} />}
+                    <TabLabel label="History" indexValue={2} />
+                    {null}
+                </Tabs>,
+            );
+
+            assert.deepStrictEqual(getSelected(wrapper), [true, false], style);
+
+            wrapper.find('button[role="tab"]').at(1).simulate('click');
+
+            assert.deepStrictEqual(clicked, [2], style);
+            assert.deepStrictEqual(getSelected(wrapper), [false, true], style);
+        }
+    });
 });

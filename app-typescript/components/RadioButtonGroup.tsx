@@ -80,7 +80,7 @@ export class RadioButtonGroup extends React.Component<IProps> {
                 <input
                     type="radio"
                     className="sd-check-button__input"
-                    id={this.htmlId + index}
+                    id={`${this.htmlId}-${index}`}
                     tabIndex={tabindex}
                     name={this.htmlId}
                     onChange={() => this.handleChange(item)}
@@ -90,7 +90,7 @@ export class RadioButtonGroup extends React.Component<IProps> {
                 />
                 <label
                     className="sd-check-button__text-label"
-                    htmlFor={this.htmlId + index}
+                    htmlFor={`${this.htmlId}-${index}`}
                     aria-label={item.labelHidden ? item.label : undefined}
                     data-test-id={testAttributes ? 'item' : undefined}
                     data-test-value={testAttributes ? item.label : undefined}

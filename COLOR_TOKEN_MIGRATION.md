@@ -2,17 +2,23 @@
 
 The deprecated colour tokens in `app/styles/deprecate/_new-colors.scss` are gone. Every colour now comes from the design tokens in `app/styles/design-tokens/`: semantic tokens (`--color-*`) for general roles, and component tokens (`--button-*`, `--card-*`, …) for React components.
 
-This is a breaking change for code outside this repository that reads the old custom properties, uses the `sd-green` variant, or relies on the classes listed below.
+This is a breaking change for code outside this repository that reads the old custom properties, uses the `sd-green` variant, or relies on the classes listed below. The same release also removes the old dimension and shadow tokens, a set of legacy classes and some deep-import paths; they are listed here too.
 
 ## Find what you need to change
 
 Search your source for the old names:
 
 ```sh
-grep -rnE -- '--sd-colour|--sd-item__|--sd-card-header|--sd-shadow__item|--sd-shadow__subnav|--color-(icon-default|label-text|input-bg|input-border|checkbox-border|border-line|navbutton|subnav-bg|modal-Bg|dropdown-menu|bg-[0-9]|selected-bg|kanban|assignment|inset-search|form-bg|text-light|text-lighter)|sd-green' src/
+grep -rnE -- '--sd-colour|--sd-item__|--sd-card-header|--sd-shadow(__item|__subnav|__modal|__toast|--z)|--sd-drop-shadow|--space--|--b-radius--|--text-size-(-base|(xx?-)?(small|large)|medium|xxs|xxl)|--width__|--color-(icon-default|label-text|input-bg|input-border|checkbox-border|border-line|navbutton|subnav-bg|modal-Bg|dropdown-menu|bg-[0-9]|selected-bg|kanban|assignment|inset-search|form-bg|text-light|text-lighter)|sd-green' src/
 ```
 
-Then look each hit up in the [replacement table](#replacement-table). Hits on `--sd-colour--locked-info` and `--sd-colour--locked-subnav` are superdesk-client-core's own tokens and are not affected. An old token that is no longer defined fails without an error, so the build will not catch it; check the result in the browser.
+And for the removed classes and moved import paths:
+
+```sh
+grep -rnE -- 'sd-shadow--z|subnav__sliding-toolbar|sliding-toolbar(__inner|--)|navbtn--left|[^-]navbtn--border-r|sd-grid-item__footer-block--(multi|single)|sd-searchbar--border|side-panel--shadow|components/(ToastMessage|TooltipV2|avatar/)' src/
+```
+
+Then look each hit up in the [replacement table](#replacement-table), [Removed dimension and shadow tokens](#removed-dimension-and-shadow-tokens), [Removed classes](#removed-classes) or [Moved import paths](#moved-import-paths). Hits on `--sd-colour--locked-info` and `--sd-colour--locked-subnav` are superdesk-client-core's own tokens and are not affected. An old token that is no longer defined fails without an error, so the build will not catch it; check the result in the browser.
 
 Removed SCSS variables do fail the build. They are listed in [Removed SCSS variables](#removed-scss-variables).
 
@@ -26,6 +32,10 @@ Removed SCSS variables do fail the build. They are listed in [Removed SCSS varia
 - The SCSS variable `$sd-green` is removed.
 - `PanelHeader`'s `color` prop follows the SubNav naming: `light` → `base`, `darker` → `muted`, `blueGrey` → `emphasis`, `blueGreyDarker` → `emphasis-strong`. The matching classes are renamed the same way: `side-panel__header--light`, `--darker`, `--blueGreyDarker` and `--dark-blue-grey` are now `side-panel__header--base`, `--muted` and `--emphasis-strong`, and `side-panel__top-tools--dark-blue-grey` is `side-panel__top-tools--emphasis-strong`.
 - `Text`, `Heading` and `Time` take `color="default" | "muted" | "subdued"` instead of `"normal" | "light" | "lighter"`.
+- `SubNav`'s `color` prop is renamed the same way, except for `darker`: `light` (the old default) → `muted` for the same surface, `darker` → `subdued`, `blueGrey` → `emphasis`, `blueGreyDarker` → `emphasis-strong`. New values are `default` (now the default, on the sunken surface), `base`, `faded` and `transparent`. The old classes `subnav--darker`, `subnav--blueGrey` and `subnav--blueGreyDarker` still resolve.
+- `Panel`'s `background` prop takes `'transparent' | 'base' | 'muted' | 'subdued'`; `'light'` and `'grey'` are gone. Use `base` (the default) for `light` and `subdued` for `grey`. The classes `side-panel--light` and `side-panel--grey` still resolve.
+- `Avatar`'s `icon.color` now sets the background of the icon badge. It used to colour the glyph; the glyph now always uses `--avatar-icon-color-text`.
+- `AvatarGroup` no longer takes `onClick`. To open your own content when the group is clicked, pass `popoverTrigger="group"` and `popoverContent`. A click handler that runs instead of a popover has no replacement.
 
 ## Renamed and new tokens
 
@@ -35,6 +45,48 @@ Removed SCSS variables do fail the build. They are listed in [Removed SCSS varia
 - New semantic tokens: `--color-line-shadow`, `--color-line-shadow-strong`, and `--shadow-item-selected`, `--shadow-item-selected-thin`, `--shadow-item-unread`.
 - New component token files: `_navbutton.scss`, `_card.scss`, `_splitter.scss`, `_switch.scss`, `_tooltip.scss`, `_tag-label.scss`, `_toggle-box.scss`. Avatar, Button and Badge gained colour tokens in their existing files.
 - `--color-text-muted`, `--color-text-subdued` and `--color-text-inverse` keep their names. They now resolve to the design-tokens values in every theme.
+
+## Removed dimension and shadow tokens
+
+The old names kept "for backwards compatibility" are gone. Values are unchanged unless the note says otherwise.
+
+| Removed token                                                                                                                                    | Use instead                                                                                 | Notes                                                        |
+| ------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------- | ------------------------------------------------------------ |
+| `--space--0` to `--space--8` (`--space--0-5`, `--space--1-5`, …)                                                                                 | `--space-0` to `--space-8`                                                                  | Same steps, single dash                                      |
+| `--b-radius--x-small`, `--small`, `--medium`, `--large`, `--x-large`, `--full`                                                                   | `--radius-xs`, `-sm`, `-md`, `-lg`, `-xl`, `-full`                                          |                                                              |
+| `--text-size--base`                                                                                                                              | `--text-size-base`                                                                          |                                                              |
+| `--text-size-xx-small`, `-x-small`, `-small`, `-medium`, `-large`, `-x-large`, `-xx-large`                                                       | `--text-size-2xs`, `-xs`, `-sm`, `-md`, `-lg`, `-xl`, `-2xl`                                |                                                              |
+| `--text-size-xxs`, `--text-size-xxl`                                                                                                             | `--text-size-2xs`, `--text-size-2xl`                                                        |                                                              |
+| `--width__container--xxx-small`, `--xx-small`, `--x-small`, `--small`, `--medium`, `--large`, `--x-large`, `--xx-large`, `--xxx-large`, `--full` | `--width-container-3xs`, `-2xs`, `-xs`, `-sm`, `-md`, `-lg`, `-xl`, `-2xl`, `-3xl`, `-full` |                                                              |
+| `--width__modal--small`, `--medium`, `--large`, `--x-large`                                                                                      | `--modal-width-sm`, `-md`, `-lg`, `-xl`                                                     |                                                              |
+| `--sd-shadow--z1` to `--sd-shadow--z4`                                                                                                           | `--shadow-z1` to `--shadow-z4`                                                              |                                                              |
+| `--sd-drop-shadow--z1` to `--sd-drop-shadow--z4`, `--sd-drop-shadow--none`                                                                       | `--drop-shadow-z1` to `--drop-shadow-z4`, `--drop-shadow-none`                              |                                                              |
+| `--sd-shadow__modal`                                                                                                                             | `--modal-shadow`                                                                            | Under the accessible and contrast themes it is `--shadow-z4` |
+| `--sd-shadow__toast`                                                                                                                             | `--toast-shadow`                                                                            | Now `--shadow-z3`                                            |
+
+## Removed classes
+
+| Removed class                                                                        | Use instead                                                                                                    |
+| ------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------- |
+| `subnav__sliding-toolbar`                                                            | `sliding-toolbar`, or the `SlidingToolbar` / `PanelHeaderSlidingToolbar` components                            |
+| `sliding-toolbar--right`, `subnav__sliding-toolbar--right`, `sliding-toolbar__inner` | Put the trailing content in a `sliding-toolbar__right` child; `SlidingToolbar` does this unless `side="start"` |
+| `sliding-toolbar--static`                                                            | None; the toolbar is always absolutely positioned over its parent                                              |
+| `sd-shadow--z1` to `sd-shadow--z4`                                                   | `shadow--z1` to `shadow--z4`                                                                                   |
+| `navbtn--left`, `sd-navbtn--left`, `navbtn--border-r`                                | None; nav buttons have no border any more                                                                      |
+| `sd-grid-item__footer-block--multi-l`, `--multi-r`, `--single-r`                     | `sd-grid-item__footer-block--left` and `--right` (`GridItemFooterBlock align`)                                 |
+| `sd-searchbar--border-r`, `--border-l`, `--border-l-r`, `--border-bottom`            | None; the search bar draws its own border. Use `boxed` for the bordered variant                                |
+| `side-panel--shadow-left`, `side-panel--shadow-right`                                | None; panels float with their own radius and need no edge shadow                                               |
+
+## Moved import paths
+
+Components moved into their own folders. Imports from the package root are not affected; deep imports are. The old lowercase `avatar` paths may still resolve on a case-insensitive file system and then fail on Linux.
+
+| Old path                                                            | New path                                                           |
+| ------------------------------------------------------------------- | ------------------------------------------------------------------ |
+| `superdesk-ui-framework/react/components/ToastMessage`              | `superdesk-ui-framework/react/components/Toast/ToastMessage`       |
+| `superdesk-ui-framework/react/components/avatar/avatar`             | `superdesk-ui-framework/react/components/Avatar/Avatar`            |
+| `superdesk-ui-framework/react/components/avatar/avatar-placeholder` | `superdesk-ui-framework/react/components/Avatar/AvatarPlaceholder` |
+| `superdesk-ui-framework/react/components/TooltipV2`                 | `superdesk-ui-framework/react/components/Tooltip/TooltipV2`        |
 
 ## Visual changes to expect
 
@@ -166,6 +218,8 @@ A dash means there is no direct successor; the note says what to use instead. Wh
 | `--sd-colour-bg__button-nav-btn`             | `transparent`                            |                                                                                         |
 | `--sd-colour-bg__button-nav-btn--active`     | `--color-surface-deep`                   |                                                                                         |
 | `--sd-colour-bg__button-nav-btn--hover`      | `--color-surface-faded-translucent`      |                                                                                         |
+| `--sd-colour-bg__desk-select`                | None                                     | Was not used by the framework; `--color-interactive-default` matches the light theme    |
+| `--sd-colour-bg__desk-select--worspace`      | None                                     | No replacement                                                                          |
 | `--sd-colour-bg__grid-item--selected`        | `--grid-item-color-bg-selected`          |                                                                                         |
 | `--sd-colour-bg__photo-preview`              | `--color-surface-floating-dark`          |                                                                                         |
 | `--sd-colour-bg__searchbar`                  | `--color-surface-base`                   | In dropdowns use `--color-surface-floating-default`                                     |
@@ -341,6 +395,7 @@ A dash means there is no direct successor; the note says what to use instead. Wh
 | `--sd-colour-primary-l--90`                  | —                                        | HSL building block; use the semantic `--color-*` tokens                                 |
 | `--sd-colour-primary-translucent-10`         | `--color-primary-translucent-subtle`     |                                                                                         |
 | `--sd-colour-primary-translucent-25`         | `--color-primary-translucent-strong`     |                                                                                         |
+| `--sd-colour-quickbar-menu`                  | `--quickbar-menu-color-bg`               |                                                                                         |
 | `--sd-colour-secondary`                      | `--badge-color-bg-secondary`             |                                                                                         |
 | `--sd-colour-secondary--active`              | —                                        | No secondary family; the badge variant uses `--badge-color-bg-secondary`                |
 | `--sd-colour-secondary--hover`               | —                                        | No secondary family; the badge variant uses `--badge-color-bg-secondary`                |
