@@ -14,6 +14,8 @@ grep -rnE -- '--sd-colour|--sd-item__|--sd-card-header|--sd-shadow__item|--sd-sh
 
 Then look each hit up in the [replacement table](#replacement-table). Hits on `--sd-colour--locked-info` and `--sd-colour--locked-subnav` are superdesk-client-core's own tokens and are not affected. An old token that is no longer defined fails without an error, so the build will not catch it; check the result in the browser.
 
+Removed SCSS variables do fail the build. They are listed in [Removed SCSS variables](#removed-scss-variables).
+
 ## Component API changes
 
 - `Button`, `Label`, `IconLabel` and `StateLabel` no longer accept `type="sd-green"`. Use `type="primary"`.
@@ -435,3 +437,54 @@ A dash means there is no direct successor; the note says what to use instead. Wh
 | `--sd-shadow__subnav`                        | `--subnav-shadow`                        |                                                                                         |
 | `--sd-slugline-color`                        | `--color-text-slugline`                  |                                                                                         |
 | `--sd-time-schedule-color`                   | —                                        | No replacement                                                                          |
+
+## Removed SCSS variables
+
+The public SCSS variables in `variables/_colors.scss` and `variables/_dimensions.scss`, and the ones consumers picked up from `_modals.scss` and `dropdowns/_basic-dropdown.scss`, are gone. Use the CSS custom properties below instead. They follow the active theme and can be overridden on `:root` or on any element, which SCSS variables could not do.
+
+Find the old names with:
+
+```sh
+grep -rnE '\$(sd-background|mainListBackGround|subnav-background|sd-colour|sd-green|dropdown(Background|Link|MenuBorderRadius)|nav-height|subnav-height|sd-main-menu-width|sd-sidebarMenu-width|zindex|border-radius__base|shadow__|modal-box-shadow|font-size__|height__|padding-[xy]__)' src/
+```
+
+Sass math on a removed variable has to move to `calc()`, for example `$zindexDropdown + $zindexModal` becomes `calc(var(--z-index-dropdown) + var(--z-index-modal))`. Variables private to a single component partial are not listed. "None" means there is no token; use the old value directly.
+
+| Removed variable                                                                         | Use instead                                              | Notes                                                           |
+| ---------------------------------------------------------------------------------------- | -------------------------------------------------------- | --------------------------------------------------------------- |
+| `$sd-background`, `$sd-background-darkUI`, `$mainListBackGround`                         | `--color-surface-muted`                                  | One token for both themes                                       |
+| `$subnav-background`, `$subnav-background-darkUi`                                        | `--subnav-color-bg-muted`                                |                                                                 |
+| `$subnav-background-darker`                                                              | `--subnav-color-bg-subdued`                              |                                                                 |
+| `$subnav-background-blue-grey`                                                           | `--subnav-color-bg-emphasis-default`                     |                                                                 |
+| `$subnav-background-blue-grey-darker`, `$subnav-background-dark-blue-grey`               | `--subnav-color-bg-emphasis-strong`                      |                                                                 |
+| `$sd-colour-interactive`                                                                 | `--color-interactive-default`                            |                                                                 |
+| `$sd-colour--focus-shadow`                                                               | `--color-shadow-focus`                                   |                                                                 |
+| `$sd-green`                                                                              | `--color-primary-default`                                |                                                                 |
+| `$dropdownBackground`                                                                    | `--menu-color-bg`                                        |                                                                 |
+| `$dropdownLinkColor`, `$dropdownLinkColorHover`                                          | `--menu-item-color-text-default`                         |                                                                 |
+| `$dropdownLinkBackgroundHover`                                                           | `--menu-item-color-bg-hover`                             |                                                                 |
+| `$dropdownMenuBorderRadius`                                                              | `--menu-radius`                                          | 6px, was 3px                                                    |
+| `$nav-height`                                                                            | `--nav-height`                                           |                                                                 |
+| `$subnav-height`                                                                         | `--subnav-height`                                        |                                                                 |
+| `$sd-main-menu-width`                                                                    | `--main-menu-width`                                      |                                                                 |
+| `$sd-sidebarMenu-width`                                                                  | `--sidebar-menu-width`                                   |                                                                 |
+| `$height__modal-header`, `$height__modal-footer`                                         | `--modal-header-height`, `--modal-footer-height`         |                                                                 |
+| `$zindexDropdown`                                                                        | `--z-index-dropdown`                                     | 1000, was 2000                                                  |
+| `$zindexPopover`                                                                         | `--z-index-popover`                                      | 1010, was 2010                                                  |
+| `$zindexTooltip`                                                                         | `--z-index-tooltip`                                      | 1040, was 2040                                                  |
+| `$zindexModal`                                                                           | `--z-index-modal`                                        |                                                                 |
+| `$zindexModalBackdrop`                                                                   | `--z-index-modal-backdrop`                               |                                                                 |
+| `$zindexFixedNavbar`                                                                     | `--z-index-fixed-navbar`                                 |                                                                 |
+| `$border-radius__base--x-small`, `--small`, `--medium`, `--large`, `--x-large`, `--full` | `--radius-xs`, `-sm`, `-md`, `-lg`, `-xl`, `-full`       | Same values                                                     |
+| `$shadow__base--z1` to `$shadow__base--z4`                                               | `--shadow-z1` to `--shadow-z4`                           | Now include a 1px outline ring                                  |
+| `$shadow__dropdown--default`                                                             | `--menu-shadow`                                          |                                                                 |
+| `$shadow__modal--default`, `$modal-box-shadow`                                           | `--modal-shadow`                                         |                                                                 |
+| `$font-size__base`, `$font-size__base--`                                                 | `--font-size-base`                                       |                                                                 |
+| `$font-size__heading--1`                                                                 | `--text-size-sm`                                         |                                                                 |
+| `$font-size__editor_base`, `$font-size__editor_H1` to `_H6`                              | None                                                     | 1.6rem; headings 2em, 1.5em, 1.125em, 0.875em, 0.75em, 0.6875em |
+| `$font-size__button--small`, `--default`, `--large`                                      | `--button-font-size-small`, `-default`, `-large`         | 12, 14 and 16px, were 10, 12 and 14px                           |
+| `$height__button--small`, `--default`, `--large`, `--x-large`                            | `--button-height-small`, `-medium`, `-large`, `-x-large` | Same values                                                     |
+| `$height__icon-button--small`, `--default`                                               | `--icon-button-height-small`, `-medium`                  | Same values                                                     |
+| `$padding-x__button--small`, `--default`, `--large`                                      | `--button-padding-x-small`, `-default`, `-large`         | 8, 16 and 24px, were 8, 12 and 16px                             |
+| `$padding-x__label--default`, `--large`                                                  | `--label-padding-inline`, `--label-padding-inline-large` | Same values                                                     |
+| `$padding-y__label--large`                                                               | `--label-padding-block-large`                            | 4px, was 5px                                                    |

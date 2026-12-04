@@ -6,15 +6,6 @@
 
 // DROPDOWN MENUS : Basic : dropdowns/basic-dropdowns.scss
 
-// The rules below read the menu tokens directly. These variables are kept
-// because superdesk-client-core and superdesk-planning `@import` this file and
-// pick them up from its scope — they are consumed downstream, not here.
-// $dropdownBackground:            var(--menu-color-bg);
-// $dropdownLinkColor:             var(--menu-item-color-text-default);
-// $dropdownLinkColorHover:        var(--menu-item-color-text-default);
-// $dropdownLinkBackgroundHover:   colors.$sd-hover;
-// $dropdownMenuBorderRadius:      var(--menu-radius);
-
 $focus-box-shadow:              0 0 0 3px var(--color-shadow-focus);
 
 // Use the .menu class on any <li> element within the topbar or ul.tabs and you'll get some superfancy dropdowns
