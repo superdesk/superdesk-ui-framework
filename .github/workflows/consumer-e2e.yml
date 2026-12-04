@@ -9,10 +9,10 @@ on:
         inputs:
             client-core-ref:
                 description: 'superdesk-client-core branch to test against'
-                default: 'develop'
+                default: 'release/4.0'
             planning-ref:
                 description: 'superdesk-planning branch to test against'
-                default: 'develop'
+                default: 'release/4.0'
 
 permissions:
     contents: read
@@ -63,11 +63,11 @@ jobs:
         uses: superdesk/superdesk-client-core/.github/workflows/e2e.yml@develop
         with:
             ui-framework-artifact: ui-framework-package
-            ref: ${{ inputs.client-core-ref || 'develop' }}
+            ref: ${{ inputs.client-core-ref || 'release/4.0' }}
 
     planning:
         needs: pack
         uses: superdesk/superdesk-planning/.github/workflows/ci-e2e.yml@develop
         with:
             ui-framework-artifact: ui-framework-package
-            ref: ${{ inputs.planning-ref || 'develop' }}
+            ref: ${{ inputs.planning-ref || 'release/4.0' }}
