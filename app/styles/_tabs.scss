@@ -16,12 +16,13 @@ $nav-tab-active-link-border-color: var(--color-interactive-default);  // active 
 
 // Mixins
 @mixin nav-tabs-base {
+    --tabs-gap: var(--gap-1);
     height: var(--nav-height);
     display: flex;
     flex-shrink: 0;
-    padding-inline: 1rem 0;
+    padding-inline: var(--space-1-5) 0;
     box-shadow: 0 1px 0 0 var(--color-line-x-light);
-    gap: var(--gap-1);
+    gap: var(--tabs-gap);
 }
 
 @mixin nav-tab-link(
@@ -175,7 +176,7 @@ $nav-tab-active-link-border-color: var(--color-interactive-default);  // active 
     // Smaller nav tabs
     &.sd-nav-tabs--small {
         padding: 0 .4rem;
-        gap: var(--gap-0-5);
+        --tabs-gap: var(--gap-0-5);
 
         .sd-nav-tabs__tab {
             font-size: $nav-tabs-font-size-small;
@@ -187,7 +188,7 @@ $nav-tab-active-link-border-color: var(--color-interactive-default);  // active 
     // Bigger nav tabs
     &.sd-nav-tabs--big,
     &.sd-nav-tabs--large {
-        gap: var(--gap-1-5);
+        --tabs-gap: var(--gap-1-5);
 
         .sd-nav-tabs__tab {
             font-size: $nav-tabs-font-size-big;
