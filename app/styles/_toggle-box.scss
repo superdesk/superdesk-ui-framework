@@ -163,7 +163,7 @@ a.toggle-box__header {
 }
 
 .toggle-box__content {
-    padding-block-start: 1.8rem;
+    padding-block-start: var(--space-2);
     flex:1;
 }
 
