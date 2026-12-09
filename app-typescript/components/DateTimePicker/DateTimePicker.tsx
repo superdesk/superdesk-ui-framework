@@ -141,6 +141,7 @@ export class DateTimePicker extends React.PureComponent<IProps> {
                 invalid={this.props.error != null}
                 required={this.props.required}
                 disabled={this.props.disabled}
+                readonly={this.props.readonly}
                 info={this.props.info}
                 inlineLabel={this.props.inlineLabel}
                 labelHidden={this.props.labelHidden}
@@ -155,6 +156,7 @@ export class DateTimePicker extends React.PureComponent<IProps> {
                     <div style={{flexGrow: 1}}>
                         <DatePicker
                             disabled={this.props.disabled}
+                            readonly={this.props.readonly}
                             preview={this.props.preview}
                             required={this.props.required}
                             hideClearButton={true}
@@ -171,7 +173,10 @@ export class DateTimePicker extends React.PureComponent<IProps> {
                     <div style={{flexGrow: 0, color: 'var(--color-text-muted)'}}>@</div>
                     <div className="time-picker--date-time" style={{flexGrow: 1}}>
                         <TimePicker
-                            disabled={this.props.disabled || (timeRequiresDate && dateValue == null)}
+                            disabled={
+                                !this.props.readonly && (this.props.disabled || (timeRequiresDate && dateValue == null))
+                            }
+                            readonly={this.props.readonly}
                             preview={this.props.preview}
                             value={timeValue}
                             onChange={this.handleTimeChange}
@@ -185,7 +190,7 @@ export class DateTimePicker extends React.PureComponent<IProps> {
                             data-test-id="time-input"
                         />
                     </div>
-                    {this.props.preview !== true && (
+                    {this.props.preview !== true && this.props.readonly !== true && (
                         <Button
                             icon="remove-sign"
                             text="Clear"

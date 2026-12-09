@@ -31,6 +31,7 @@ const meta = {
         error: {control: 'text'},
         required: {control: 'boolean'},
         disabled: {control: 'boolean'},
+        readonly: {control: 'boolean', description: "Shows the value but can't be changed: dashed outline, no popup."},
         preview: {control: 'boolean'},
         fullWidth: {control: 'boolean'},
         onChange: {description: 'Called with the new value.'},
@@ -81,4 +82,17 @@ export const ObjectValue = {
             },
         },
     },
+} satisfies RenderStory;
+
+export const ReadOnly = {
+    render: () => (
+        <DateTimePicker
+            label="Date and time"
+            valueType="date"
+            dateFormat="YYYY-MM-DD"
+            value={new Date(2026, 11, 8, 14, 0)}
+            readonly
+            onChange={() => undefined}
+        />
+    ),
 } satisfies RenderStory;

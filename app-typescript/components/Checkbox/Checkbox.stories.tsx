@@ -26,6 +26,7 @@ const meta = {
         },
         checked: {control: 'boolean'},
         disabled: {control: 'boolean'},
+        readOnly: {control: 'boolean', description: 'Shows the value but does not let it change.'},
         required: {control: 'boolean'},
         tabindex: {control: 'number'},
         onChange: {description: 'Called with the new checked state.'},
@@ -57,6 +58,8 @@ export const States = {
             <Checkbox label={{text: 'Checked'}} checked onChange={() => undefined} />
             <Checkbox label={{text: 'Disabled'}} checked={false} disabled onChange={() => undefined} />
             <Checkbox label={{text: 'Disabled and checked'}} checked disabled onChange={() => undefined} />
+            <Checkbox label={{text: 'Read-only'}} checked={false} readOnly onChange={() => undefined} />
+            <Checkbox label={{text: 'Read-only and checked'}} checked readOnly onChange={() => undefined} />
         </>
     ),
     parameters: {

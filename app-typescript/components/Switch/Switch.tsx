@@ -13,6 +13,11 @@ interface IProps {
     label: ILabel;
     value: boolean;
     disabled?: boolean;
+    /**
+     * Shows the value at full contrast but doesn't let it change. Unlike `disabled`, the control
+     * can still be focused and is announced as read-only.
+     */
+    readOnly?: boolean;
     toolTipFlow?: 'top' | 'left' | 'right' | 'down';
     toolTipAppend?: boolean;
     onChange(nextValue: boolean): void;
@@ -30,7 +35,7 @@ export class Switch extends React.PureComponent<IProps> {
     htmlId = nextId('switch-');
 
     onClick() {
-        if (this.props.disabled) {
+        if (this.props.disabled || this.props.readOnly) {
             return;
         }
 
@@ -41,6 +46,7 @@ export class Switch extends React.PureComponent<IProps> {
         let classes = classNames('sd-switch', {
             checked: this.props.value,
             disabled: this.props.disabled,
+            readonly: this.props.readOnly,
         });
 
         const checkboxInput = (
@@ -50,6 +56,7 @@ export class Switch extends React.PureComponent<IProps> {
                 className={classes}
                 aria-checked={this.props.value}
                 aria-disabled={this.props.disabled}
+                aria-readonly={this.props.readOnly}
                 tabIndex={0}
                 onClick={this.onClick}
             >

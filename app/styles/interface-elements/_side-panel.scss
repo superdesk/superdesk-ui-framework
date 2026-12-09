@@ -529,6 +529,16 @@
     &.side-panel__container--full {
         box-sizing: border-box;
     }
+
+    // The inset only separates the panel from the page edge. On the inner edge the
+    // main content's own padding already does that, so the inset would double the gap.
+    &.side-panel__container--left {
+        padding-inline-end: 0;
+    }
+
+    &.side-panel__container--right {
+        padding-inline-start: 0;
+    }
 }
 
 .side-panel__container.panel-open,

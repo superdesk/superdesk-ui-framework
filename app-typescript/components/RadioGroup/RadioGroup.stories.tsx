@@ -33,6 +33,7 @@ const meta = {
             description: 'Side of the label relative to the radio.',
             table: {defaultValue: {summary: 'end'}},
         },
+        readOnly: {control: 'boolean', description: 'Shows the value but does not let it change.'},
         required: {control: 'boolean'},
         groupLabelledBy: {control: 'text', description: 'Id of the element that labels the group.'},
         tabindex: {control: 'number'},
@@ -86,6 +87,23 @@ export const LabelOnStart: Story = {
         docs: {
             description: {
                 story: 'Labels on the start go against Superdesk design standards; avoid them in general use.',
+            },
+        },
+    },
+};
+
+export const ReadOnly: Story = {
+    args: {
+        value: 'two',
+        readOnly: true,
+        options,
+        onChange: () => undefined,
+    },
+    parameters: {
+        controls: {disable: true},
+        docs: {
+            description: {
+                story: 'The chosen option looks as it does when editable; the others get a dashed ring.',
             },
         },
     },

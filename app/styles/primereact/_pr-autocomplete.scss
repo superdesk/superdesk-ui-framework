@@ -11,7 +11,8 @@
 .p-autocomplete-panel {
     @include pr-general.pr-dropdown-panel-base;
     margin-block-start: 16px;
-    padding: 1rem 0;
+    padding-block: var(--menu-padding-block);
+    padding-inline: var(--menu-padding-inline);
 
     .p-autocomplete-items {
         padding: 0;

@@ -2,8 +2,10 @@
 // superdesk-client-core.
 // Colours come from the editor theme tokens in _editor-themes.scss.
 
+@use "../form-elements/input-readonly";
+
 .Editor3-root {
-	border: 1px solid var(--sd-editor-colour__controls-border);
+	border: 1px solid var(--sd-editor-color-line-light);
 	border-radius: var(--radius-md);
 	transition: box-shadow 0.3s ease, border-color 0.3s ease;
 
@@ -13,7 +15,18 @@
 	}
 
 	.DraftEditor-root a {
-		color: var(--sd-editor-colour__txt--accent);
+		color: var(--sd-editor-color-text-interactive);
+	}
+}
+
+// Read-only: the shared read-only style, keeping the editor theme's border colour and showing
+// the theme's background through. The toolbar loses its fill and its separator is dashed too.
+.Editor3-root.read-only {
+	@include input-readonly.Input-readonly($border-color: var(--sd-editor-color-line-light));
+
+	.Editor3-controls {
+		@include input-readonly.Input-readonly-controls;
+		border-block-end-style: var(--input-border-style-readonly);
 	}
 }
 
@@ -45,18 +58,18 @@
 	padding-inline: 1em 0;
 	font-style: italic;
 	font-weight: 400;
-	box-shadow: calc(-1 * var(--space-0-5)) 0 0 var(--sd-editor-colour__quote-border);
+	box-shadow: calc(-1 * var(--space-0-5)) 0 0 var(--sd-editor-color-line-strong);
 }
 
 .Editor3-editor .Editor3-blockquote {
-	border-inline-start: 5px solid var(--sd-editor-colour__quote-border);
+	border-inline-start: 5px solid var(--sd-editor-color-line-strong);
 }
 
 .Editor3-editor .public-DraftStyleDefault-pre {
-	background-color: var(--sd-editor-colour__main-bg--alt);
+	background-color: var(--sd-editor-color-surface-muted);
 
 	pre.showCharacterLimit::after {
-		border-inline-end: 1px dotted var(--sd-editor-colour__hard-limit);
+		border-inline-end: 1px dotted var(--sd-editor-color-text-limit-hard);
 	}
 }
 
@@ -69,9 +82,9 @@
 }
 
 .Editor3-controls {
-	background-color: var(--sd-editor-colour__controls-bg);
-	color: var(--sd-editor-colour__txt);
-	border-block-end: 1px solid var(--sd-editor-colour__controls-border);
+	background-color: var(--sd-editor-color-surface-subdued);
+	color: var(--sd-editor-color-text-default);
+	border-block-end: 1px solid var(--sd-editor-color-line-light);
 	border-start-start-radius: var(--radius-md);
 	border-start-end-radius: var(--radius-md);
 }
@@ -82,10 +95,10 @@
 }
 
 .Editor3-root .link-toolbar {
-	border-block-start: 1px solid var(--sd-editor-colour__controls-border);
+	border-block-start: 1px solid var(--sd-editor-color-line-light);
 
 	a {
-		color: var(--sd-editor-colour__txt);
+		color: var(--sd-editor-color-text-default);
 
 		&:hover {
 			color: var(--color-interactive-default);
@@ -95,16 +108,16 @@
 }
 
 .Editor3-root .floating-char-count {
-	background-color: var(--sd-editor-colour__controls-bg);
-	border-block-start: 1px solid var(--sd-editor-colour__controls-border);
+	background-color: var(--sd-editor-color-surface-subdued);
+	border-block-start: 1px solid var(--sd-editor-color-line-light);
 	box-shadow: var(--shadow-z1);
 }
 
 // Embed and link dialogs that open over the toolbar
 .Editor3-controls .embed-dialog {
-	background-color: var(--sd-editor-colour__main-bg);
-	color: var(--sd-editor-colour__txt);
-	border: 1px solid var(--sd-editor-colour__controls-border);
+	background-color: var(--sd-editor-color-surface-main);
+	color: var(--sd-editor-color-text-default);
+	border: 1px solid var(--sd-editor-color-line-light);
 	box-shadow: var(--shadow-z2);
 
 	.embed-dialog__error {
@@ -141,8 +154,8 @@
 	.image-block__remove,
 	.embed-block__remove,
 	.embed-block__edit {
-		background-color: var(--sd-editor-colour__controls-bg) !important;
-		color: var(--sd-editor-colour__txt);
+		background-color: var(--sd-editor-color-surface-subdued) !important;
+		color: var(--sd-editor-color-text-default);
 		box-shadow: var(--shadow-z2) !important;
 	}
 
@@ -155,12 +168,12 @@
 		background-color: transparent;
 		color: inherit;
 		border: 1px solid transparent;
-		border-block-end-color: var(--sd-editor-colour__controls-border);
+		border-block-end-color: var(--sd-editor-color-line-light);
 		border-radius: 0;
 		box-shadow: none !important;
 
 		&:hover {
-			border-block-end-color: var(--sd-editor-colour__main-border);
+			border-block-end-color: var(--sd-editor-color-line-default);
 		}
 
 		&:focus {
@@ -177,18 +190,18 @@
 	}
 
 	.media-block .media-block__description {
-		color: var(--sd-editor-colour__txt);
+		color: var(--sd-editor-color-text-default);
 	}
 
 	.multi-line-quote {
-		border-inline-start: 5px solid var(--sd-editor-colour__quote-border);
+		border-inline-start: 5px solid var(--sd-editor-color-line-strong);
 	}
 
 	.table-block table {
-		border-block: 1px solid var(--sd-editor-colour__controls-border);
+		border-block: 1px solid var(--sd-editor-color-line-light);
 
 		td {
-			border: 1px solid var(--sd-editor-colour__controls-border);
+			border: 1px solid var(--sd-editor-color-line-light);
 		}
 	}
 
@@ -215,7 +228,7 @@
 
 .editor3-custom-block {
 	.table-block table td {
-		border: 1px solid var(--sd-editor-colour__controls-border) !important;
+		border: 1px solid var(--sd-editor-color-line-light) !important;
 		border-radius: 0 var(--radius-lg) var(--radius-lg);
 	}
 
@@ -225,7 +238,7 @@
 }
 
 .editor3-custom-block--drag-handle {
-	background-color: var(--sd-editor-colour__controls-border);
+	background-color: var(--sd-editor-color-line-light);
 	color: currentColor;
 	border-start-start-radius: var(--radius-md);
 	border-start-end-radius: var(--radius-md);
@@ -246,13 +259,13 @@
 .main-article .sd-editor__default-input {
 	background-color: transparent;
 	color: inherit;
-	border: 1px solid var(--sd-editor-colour__controls-border);
+	border: 1px solid var(--sd-editor-color-line-light);
 	border-radius: 0;
 	box-shadow: none !important;
 	outline: none;
 
 	&:hover {
-		border-block-end-color: var(--sd-editor-colour__main-border);
+		border-block-end-color: var(--sd-editor-color-line-default);
 	}
 
 	&:focus {
@@ -266,9 +279,13 @@
 	background-color: var(--menu-color-bg);
 	border-radius: var(--menu-radius);
 	box-shadow: var(--menu-shadow);
+	padding-block: var(--menu-padding-block);
+	padding-inline: var(--menu-padding-inline);
 
 	.item {
 		border: 2px solid transparent;
+		border-radius: var(--menu-item-radius);
+		min-height: var(--menu-item-min-height);
 
 		&:hover,
 		&.selected {
@@ -289,15 +306,20 @@
 	border-radius: var(--input-radius);
 	transition: var(--input-transition);
 
+	// Read-only uses the input tokens here, not the editor theme's
 	&.read-only {
-		opacity: 0.5;
+		@include input-readonly.Input-readonly;
+
+		.Editor3-controls {
+			@include input-readonly.Input-readonly-controls;
+		}
 	}
 
 	.public-DraftEditor-content {
 		transition: var(--input-transition);
 	}
 
-	&:focus-within {
+	&:not(.read-only):focus-within {
 		background-color: var(--input-color-bg-focus);
 		border-color: var(--input-color-border-focus);
 		box-shadow: none;

@@ -32,11 +32,18 @@
     --input-color-bg-hover: var(--color-surface-subdued-translucent);
     --input-color-bg-focus: var(--color-surface-base);
     --input-color-bg-disabled: var(--input-color-bg-default);
+    // a fainter fill than the default, so read-only fields still read as fields when scanning a
+    // form; surfaces that want no fill (the article body) set this to transparent
+    --input-color-bg-readonly: hsl(from var(--color-surface-muted-translucent) h s l / calc(alpha * 0.5));
+    // toolbars and other controls attached to a read-only field, e.g. the editor toolbar
+    --input-color-controls-bg-readonly: transparent;
 
     --input-color-border-default: var(--color-line-light);
     --input-color-border-hover: var(--color-line-strong);
     --input-color-border-focus: var(--color-interactive-default);
     --input-color-border-disabled: var(--color-line-light);
+    --input-color-border-readonly: var(--color-line-light);
+    --input-border-style-readonly: dashed;
 
     --input-color-text-default: var(--color-text-default);
     --input-color-text-placeholder: var(--color-text-subdued);
@@ -58,6 +65,7 @@
     --input-caret-color: var(--color-text-default);
     --input-caret-opacity-default: 0.6;
     --input-caret-opacity-hover: 1;
+    --input-caret-opacity-readonly: 0.25;
 
     --input-picker-icon-size: 16px;
 

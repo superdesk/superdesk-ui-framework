@@ -7,173 +7,179 @@
 :root,
 [data-theme="light-ui"],
 [data-theme="dark-ui"] {
-	--sd-editor-colour__main-bg: var(--color-surface-base);
-	--sd-editor-colour__main-bg--alt: var(--color-surface-muted);
-	--sd-editor-colour__main-border: var(--color-line-medium);
-	--sd-editor-colour__txt: var(--color-text-default);
-	--sd-editor-colour__txt--accent: var(--color-interactive-default);
-	--sd-editor-colour__quote-border: var(--color-line-strong);
-    --sd-editor-colour__controls-border: var(--color-line-light);
-    --sd-editor-colour__controls-bg: var(--color-surface-subdued);
+	--sd-editor-color-surface-main: var(--color-surface-base);
+	--sd-editor-color-surface-muted: var(--color-surface-muted);
+	--sd-editor-color-line-default: var(--color-line-medium);
+	--sd-editor-color-text-default: var(--color-text-default);
+	--sd-editor-color-text-muted: lch(from var(--sd-editor-color-text-default) l c h / 0.7);
+	--sd-editor-color-text-interactive: var(--color-interactive-default);
+	--sd-editor-color-line-strong: var(--color-line-strong);
+    --sd-editor-color-line-light: var(--color-line-light);
+    --sd-editor-color-surface-subdued: var(--color-surface-subdued);
 
-	--sd-editor-colour__button-bg--active: hsl(214 13% 96% / 0.2);
-	--sd-editor-colour__button-txt--active: var(--color-interactive-default);
+	--sd-editor-color-button-bg-active: hsl(214 13% 96% / 0.2);
+	--sd-editor-color-button-text-active: var(--color-interactive-default);
 
-	--sd-editor-colour__field-label-bg:  hsl(214 13% 4% / 0.5);
-	--sd-editor-colour__field-label-txt: hsl(214 13% 96% / 1);
+	--sd-editor-color-label-bg:  hsl(214 13% 4% / 0.5);
+	--sd-editor-color-label-text: hsl(214 13% 96% / 1);
 
-	--sd-editor-colour__comment-bg:     hsl(54 88% 55% / 0.35);
-	--sd-editor-colour__annotation:     hsl(91 100% 40% / 0.6);
-	--sd-editor-colour__removing:       var(--color-highlight-text);
-	--sd-editor-colour__removing-bg:    var(--color-highlight-translucent-subtle);
-	--sd-editor-colour__adding:         var(--color-success-text);
-	--sd-editor-colour__adding-bg:      var(--color-success-translucent-subtle);
+	--sd-editor-color-comment-bg:     hsl(54 88% 55% / 0.35);
+	--sd-editor-color-annotation-underline:     hsl(91 100% 40% / 0.6);
+	--sd-editor-color-removing-text:       var(--color-highlight-text);
+	--sd-editor-color-removing-bg:    var(--color-highlight-translucent-subtle);
+	--sd-editor-color-adding-text:         var(--color-success-text);
+	--sd-editor-color-adding-bg:      var(--color-success-translucent-subtle);
 
-	--sd-editor-colour__mark-people:    var(--sorcerer-blue-300);
-	--sd-editor-colour__mark-company:   var(--syrah-soil-200);
+	--sd-editor-color-mark-people:    var(--sorcerer-blue-300);
+	--sd-editor-color-mark-company:   var(--syrah-soil-200);
 
-	--sd-editor-colour__soft-limit:     var(--syrah-soil-400);
-	--sd-editor-colour__hard-limit:     var(--morocco-red-500);
+	--sd-editor-color-text-limit-soft:     var(--syrah-soil-400);
+	--sd-editor-color-text-limit-hard:     var(--morocco-red-500);
 	
 
 	// `default` has no override: it uses the tokens above and follows the global theme.
 
+	// Re-derived inside each theme, so it follows that theme's own text colour.
+	[class*="sd-editor--theme-"] {
+		--sd-editor-color-text-muted: lch(from var(--sd-editor-color-text-default) l c h / 0.7);
+	}
+
 	.sd-editor--theme-light {
 		--theme-color-base: hsl(0 0% 100%);
-		--sd-editor-colour__main-bg: var(--theme-color-base);
-		--sd-editor-colour__main-bg--alt: hsl(214 13% 96%);
-		--sd-editor-colour__main-border: hsl(214 13% 12% / 0.2);
-		--sd-editor-colour__txt: var(--color-text-onlight);
-		--sd-editor-colour__txt--accent: var(--color-interactive-default);
-		--sd-editor-colour__quote-border: hsl(214 13% 55% / 0.5);
-		--sd-editor-colour__controls-bg: hsl(214 13% 94%);
-		--sd-editor-colour__controls-border: hsl(214 13% 12% / 0.2);
-		--sd-editor-colour__button-bg--active: hsl(214 13% 99% / 0.9);
+		--sd-editor-color-surface-main: var(--theme-color-base);
+		--sd-editor-color-surface-muted: hsl(214 13% 96%);
+		--sd-editor-color-line-default: hsl(214 13% 12% / 0.2);
+		--sd-editor-color-text-default: var(--color-text-onlight);
+		--sd-editor-color-text-interactive: var(--color-interactive-default);
+		--sd-editor-color-line-strong: hsl(214 13% 55% / 0.5);
+		--sd-editor-color-surface-subdued: hsl(214 13% 94%);
+		--sd-editor-color-line-light: hsl(214 13% 12% / 0.2);
+		--sd-editor-color-button-bg-active: hsl(214 13% 99% / 0.9);
 
-		--sd-editor-colour__removing:       var(--blissful-berry-600);
-		--sd-editor-colour__removing-bg:    var(--blissful-berry-500-a12);
-		--sd-editor-colour__adding:         var(--green-brier-600);
-		--sd-editor-colour__adding-bg:      var(--green-brier-400-a12);
+		--sd-editor-color-removing-text:       var(--blissful-berry-600);
+		--sd-editor-color-removing-bg:    var(--blissful-berry-500-a12);
+		--sd-editor-color-adding-text:         var(--green-brier-600);
+		--sd-editor-color-adding-bg:      var(--green-brier-400-a12);
 
-		--sd-editor-colour__mark-people:       var(--sorcerer-blue-300);
-		--sd-editor-colour__mark-company:      var(--syrah-soil-200);
+		--sd-editor-color-mark-people:       var(--sorcerer-blue-300);
+		--sd-editor-color-mark-company:      var(--syrah-soil-200);
 
-		--sd-editor-colour__soft-limit:     var(--syrah-soil-400);
-		--sd-editor-colour__hard-limit:     var(--morocco-red-500);
+		--sd-editor-color-text-limit-soft:     var(--syrah-soil-400);
+		--sd-editor-color-text-limit-hard:     var(--morocco-red-500);
 	}
 
 	.sd-editor--theme-dark {
 		--theme-color-base: var(--buoyant-grey-925);
-		--sd-editor-colour__main-bg: var(--theme-color-base);
-		--sd-editor-colour__main-bg--alt: lch(from var(--theme-color-base) calc(l - 5) c h);
-		--sd-editor-colour__main-border: lch(from var(--theme-color-base) calc(l + 55) c h / 0.3);
-		--sd-editor-colour__txt: var(--color-text-ondark);
-		--sd-editor-colour__txt--accent: var(--color-interactive-text);
-		--sd-editor-colour__quote-border: lch(from var(--theme-color-base) calc(l + 55) c h / 0.5);
-		--sd-editor-colour__controls-bg: lch(from var(--theme-color-base) calc(l - 5) c h);
-		--sd-editor-colour__controls-border: lch(from var(--theme-color-base) calc(l + 65) c h / 0.2);
+		--sd-editor-color-surface-main: var(--theme-color-base);
+		--sd-editor-color-surface-muted: lch(from var(--theme-color-base) calc(l - 5) c h);
+		--sd-editor-color-line-default: lch(from var(--theme-color-base) calc(l + 55) c h / 0.3);
+		--sd-editor-color-text-default: var(--color-text-ondark);
+		--sd-editor-color-text-interactive: var(--color-interactive-text);
+		--sd-editor-color-line-strong: lch(from var(--theme-color-base) calc(l + 55) c h / 0.5);
+		--sd-editor-color-surface-subdued: lch(from var(--theme-color-base) calc(l - 5) c h);
+		--sd-editor-color-line-light: lch(from var(--theme-color-base) calc(l + 65) c h / 0.2);
 
-		--sd-editor-colour__field-label-bg: lch(from var(--theme-color-base) calc(l - 10) c h);
+		--sd-editor-color-label-bg: lch(from var(--theme-color-base) calc(l - 10) c h);
 
-		--sd-editor-colour__removing:       var(--blissful-berry-300);
-		--sd-editor-colour__removing-bg:    var(--blissful-berry-500-a24);
-		--sd-editor-colour__adding:         var(--green-brier-100);
-		--sd-editor-colour__adding-bg:      var(--green-brier-400-a12);
+		--sd-editor-color-removing-text:       var(--blissful-berry-300);
+		--sd-editor-color-removing-bg:    var(--blissful-berry-500-a24);
+		--sd-editor-color-adding-text:         var(--green-brier-100);
+		--sd-editor-color-adding-bg:      var(--green-brier-400-a12);
 
-		--sd-editor-colour__mark-company:      var(--syrah-soil-300);
+		--sd-editor-color-mark-company:      var(--syrah-soil-300);
 
-		--sd-editor-colour__soft-limit:     var(--syrah-soil-200);
-		--sd-editor-colour__hard-limit:     var(--morocco-red-400);
+		--sd-editor-color-text-limit-soft:     var(--syrah-soil-200);
+		--sd-editor-color-text-limit-hard:     var(--morocco-red-400);
 	}
 
 	.sd-editor--theme-blue {
 		--theme-color-base: hsl(212 91% 18%);
-		--sd-editor-colour__main-bg: var(--theme-color-base);
-		--sd-editor-colour__main-bg--alt: lch(from var(--theme-color-base) calc(l - 5) c h);
-		--sd-editor-colour__main-border: lch(from var(--theme-color-base) calc(l + 55) c h / 0.3);
-		--sd-editor-colour__txt: var(--color-text-ondark);
-		--sd-editor-colour__txt--accent: hsl(307 100% 50%);
-		--sd-editor-colour__quote-border: lch(from var(--theme-color-base) calc(l + 55) calc(c - 20) h / 0.5);
-		--sd-editor-colour__controls-bg: lch(from var(--theme-color-base) calc(l - 5) c h);
-		--sd-editor-colour__controls-border: lch(from var(--theme-color-base) calc(l + 65) calc(c - 50) h / 0.2);
+		--sd-editor-color-surface-main: var(--theme-color-base);
+		--sd-editor-color-surface-muted: lch(from var(--theme-color-base) calc(l - 5) c h);
+		--sd-editor-color-line-default: lch(from var(--theme-color-base) calc(l + 55) c h / 0.3);
+		--sd-editor-color-text-default: var(--color-text-ondark);
+		--sd-editor-color-text-interactive: hsl(307 100% 50%);
+		--sd-editor-color-line-strong: lch(from var(--theme-color-base) calc(l + 55) calc(c - 20) h / 0.5);
+		--sd-editor-color-surface-subdued: lch(from var(--theme-color-base) calc(l - 5) c h);
+		--sd-editor-color-line-light: lch(from var(--theme-color-base) calc(l + 65) calc(c - 50) h / 0.2);
 
-		--sd-editor-colour__field-label-bg: lch(from var(--theme-color-base) calc(l - 10) c h);
+		--sd-editor-color-label-bg: lch(from var(--theme-color-base) calc(l - 10) c h);
 
-		--sd-editor-colour__removing:       var(--blissful-berry-300);
-		--sd-editor-colour__removing-bg:    var(--blissful-berry-500-a24);
-		--sd-editor-colour__adding:         var(--green-brier-100);
-		--sd-editor-colour__adding-bg:      var(--green-brier-400-a12);
+		--sd-editor-color-removing-text:       var(--blissful-berry-300);
+		--sd-editor-color-removing-bg:    var(--blissful-berry-500-a24);
+		--sd-editor-color-adding-text:         var(--green-brier-100);
+		--sd-editor-color-adding-bg:      var(--green-brier-400-a12);
 
-		--sd-editor-colour__mark-company:      var(--syrah-soil-300);
+		--sd-editor-color-mark-company:      var(--syrah-soil-300);
 
-		--sd-editor-colour__soft-limit:     var(--syrah-soil-200);
-		--sd-editor-colour__hard-limit:     var(--morocco-red-400);
+		--sd-editor-color-text-limit-soft:     var(--syrah-soil-200);
+		--sd-editor-color-text-limit-hard:     var(--morocco-red-400);
 	}
 
 	.sd-editor--theme-turquoise {
 		--theme-color-base: hsl(179 49% 65%);
-		--sd-editor-colour__main-bg: var(--theme-color-base);
-		--sd-editor-colour__main-bg--alt: lch(from var(--theme-color-base) calc(l - 5) c h);
-		--sd-editor-colour__main-border: lch(from var(--theme-color-base) calc(l + 55) c h / 0.3);
-		--sd-editor-colour__txt: var(--color-text-onlight);
-		--sd-editor-colour__txt--accent: hsl(307 100% 50%);
-		--sd-editor-colour__quote-border: lch(from var(--theme-color-base) calc(l - 40) c h / 0.5);
-		--sd-editor-colour__controls-bg: lch(from var(--theme-color-base) calc(l + 3) c h);
-		--sd-editor-colour__controls-border: lch(from var(--theme-color-base) calc(l - 47) c h / 0.2);
+		--sd-editor-color-surface-main: var(--theme-color-base);
+		--sd-editor-color-surface-muted: lch(from var(--theme-color-base) calc(l - 5) c h);
+		--sd-editor-color-line-default: lch(from var(--theme-color-base) calc(l + 55) c h / 0.3);
+		--sd-editor-color-text-default: var(--color-text-onlight);
+		--sd-editor-color-text-interactive: hsl(307 100% 50%);
+		--sd-editor-color-line-strong: lch(from var(--theme-color-base) calc(l - 40) c h / 0.5);
+		--sd-editor-color-surface-subdued: lch(from var(--theme-color-base) calc(l + 3) c h);
+		--sd-editor-color-line-light: lch(from var(--theme-color-base) calc(l - 47) c h / 0.2);
 
-		--sd-editor-colour__comment-bg:     hsl(54 90% 80% / 0.5);
-		--sd-editor-colour__annotation:     hsl(91 100% 60% / 0.8);
-		--sd-editor-colour__removing:       var(--blissful-berry-600);
-		--sd-editor-colour__removing-bg:    var(--blissful-berry-500-a12);
-		--sd-editor-colour__adding:         var(--green-brier-600);
-		--sd-editor-colour__adding-bg:      var(--green-brier-400-a12);
+		--sd-editor-color-comment-bg:     hsl(54 90% 80% / 0.5);
+		--sd-editor-color-annotation-underline:     hsl(91 100% 60% / 0.8);
+		--sd-editor-color-removing-text:       var(--blissful-berry-600);
+		--sd-editor-color-removing-bg:    var(--blissful-berry-500-a12);
+		--sd-editor-color-adding-text:         var(--green-brier-600);
+		--sd-editor-color-adding-bg:      var(--green-brier-400-a12);
 
-		--sd-editor-colour__mark-people:       var(--sorcerer-blue-400);
-		--sd-editor-colour__mark-company:      var(--syrah-soil-300);
+		--sd-editor-color-mark-people:       var(--sorcerer-blue-400);
+		--sd-editor-color-mark-company:      var(--syrah-soil-300);
 
-		--sd-editor-colour__soft-limit:     var(--syrah-soil-500);
-		--sd-editor-colour__hard-limit:     var(--morocco-red-500);
+		--sd-editor-color-text-limit-soft:     var(--syrah-soil-500);
+		--sd-editor-color-text-limit-hard:     var(--morocco-red-500);
 	}
 
 	.sd-editor--theme-military {
 		--theme-color-base: hsl(69 25% 65%);
-		--sd-editor-colour__main-bg: var(--theme-color-base);
-		--sd-editor-colour__main-bg--alt: lch(from var(--theme-color-base) calc(l - 5) c h);
-		--sd-editor-colour__main-border: lch(from var(--theme-color-base) calc(l + 55) c h / 0.3);
-		--sd-editor-colour__txt: var(--color-text-onlight);
-		--sd-editor-colour__txt--accent: hsl(307 100% 50%);
-		--sd-editor-colour__quote-border: lch(from var(--theme-color-base) calc(l - 40) c h / 0.5);
-		--sd-editor-colour__controls-bg: lch(from var(--theme-color-base) calc(l + 3) c h);
-		--sd-editor-colour__controls-border: lch(from var(--theme-color-base) calc(l - 47) c h / 0.2);
+		--sd-editor-color-surface-main: var(--theme-color-base);
+		--sd-editor-color-surface-muted: lch(from var(--theme-color-base) calc(l - 5) c h);
+		--sd-editor-color-line-default: lch(from var(--theme-color-base) calc(l + 55) c h / 0.3);
+		--sd-editor-color-text-default: var(--color-text-onlight);
+		--sd-editor-color-text-interactive: hsl(307 100% 50%);
+		--sd-editor-color-line-strong: lch(from var(--theme-color-base) calc(l - 40) c h / 0.5);
+		--sd-editor-color-surface-subdued: lch(from var(--theme-color-base) calc(l + 3) c h);
+		--sd-editor-color-line-light: lch(from var(--theme-color-base) calc(l - 47) c h / 0.2);
 
-		--sd-editor-colour__comment-bg:     hsl(54 90% 80% / 0.5);
-		--sd-editor-colour__annotation:     hsl(91 100% 60% / 0.8);
-		--sd-editor-colour__removing:       var(--blissful-berry-600);
-		--sd-editor-colour__removing-bg:    var(--blissful-berry-500-a12);
-		--sd-editor-colour__adding:         var(--green-brier-600);
-		--sd-editor-colour__adding-bg:      var(--green-brier-400-a12);
+		--sd-editor-color-comment-bg:     hsl(54 90% 80% / 0.5);
+		--sd-editor-color-annotation-underline:     hsl(91 100% 60% / 0.8);
+		--sd-editor-color-removing-text:       var(--blissful-berry-600);
+		--sd-editor-color-removing-bg:    var(--blissful-berry-500-a12);
+		--sd-editor-color-adding-text:         var(--green-brier-600);
+		--sd-editor-color-adding-bg:      var(--green-brier-400-a12);
 
-		--sd-editor-colour__mark-people:       var(--sorcerer-blue-500);
-		--sd-editor-colour__mark-company:      var(--syrah-soil-400);
+		--sd-editor-color-mark-people:       var(--sorcerer-blue-500);
+		--sd-editor-color-mark-company:      var(--syrah-soil-400);
 
-		--sd-editor-colour__soft-limit:     var(--syrah-soil-500);
+		--sd-editor-color-text-limit-soft:     var(--syrah-soil-500);
 	}
 
 	.sd-editor--theme-natural {
 		--theme-color-base: hsl(51 50% 89%);
-		--sd-editor-colour__main-bg: var(--theme-color-base);
-		--sd-editor-colour__main-bg--alt: lch(from var(--theme-color-base) calc(l - 5) c h);
-		--sd-editor-colour__main-border: lch(from var(--theme-color-base) calc(l + 55) c h / 0.3);
-		--sd-editor-colour__txt: var(--color-text-onlight);
-		--sd-editor-colour__txt--accent: var(--color-interactive-text);
-		--sd-editor-colour__quote-border: lch(from var(--theme-color-base) calc(l - 40) c h / 0.5);
-		--sd-editor-colour__controls-bg: lch(from var(--theme-color-base) calc(l + 3) c h);
-		--sd-editor-colour__controls-border: lch(from var(--theme-color-base) calc(l - 69) c h / 0.2);
+		--sd-editor-color-surface-main: var(--theme-color-base);
+		--sd-editor-color-surface-muted: lch(from var(--theme-color-base) calc(l - 5) c h);
+		--sd-editor-color-line-default: lch(from var(--theme-color-base) calc(l + 55) c h / 0.3);
+		--sd-editor-color-text-default: var(--color-text-onlight);
+		--sd-editor-color-text-interactive: var(--color-interactive-text);
+		--sd-editor-color-line-strong: lch(from var(--theme-color-base) calc(l - 40) c h / 0.5);
+		--sd-editor-color-surface-subdued: lch(from var(--theme-color-base) calc(l + 3) c h);
+		--sd-editor-color-line-light: lch(from var(--theme-color-base) calc(l - 69) c h / 0.2);
 
-		--sd-editor-colour__removing:       var(--blissful-berry-600);
-		--sd-editor-colour__removing-bg:    var(--blissful-berry-500-a12);
-		--sd-editor-colour__adding:         var(--green-brier-600);
-		--sd-editor-colour__adding-bg:      var(--green-brier-400-a12);
+		--sd-editor-color-removing-text:       var(--blissful-berry-600);
+		--sd-editor-color-removing-bg:    var(--blissful-berry-500-a12);
+		--sd-editor-color-adding-text:         var(--green-brier-600);
+		--sd-editor-color-adding-bg:      var(--green-brier-400-a12);
 	}
 }
 
@@ -229,7 +235,7 @@ $body-font-size: (
 	font-size: 1rem;
 	white-space: nowrap;
 	font-weight: 400;
-	background-color: var(--sd-editor-colour__field-label-bg);
+	background-color: var(--sd-editor-color-label-bg);
 	color: colors.$white;
 	font-family: "Roboto";
 }
@@ -256,8 +262,8 @@ $body-font-size: (
 	height: $color-swatch-inner-size;
 	width: $color-swatch-inner-size;
 	border-radius: var(--radius-full);
-	background-color: var(--sd-editor-colour__main-bg);
-	color: var(--sd-editor-colour__txt);
+	background-color: var(--sd-editor-color-surface-main);
+	color: var(--sd-editor-color-text-default);
 	text-align: center;
 	font-size: 2rem;
 	line-height: $color-swatch-inner-size;
@@ -305,15 +311,15 @@ $body-font-size: (
 }
 
 .theme-editor {
-	background-color: var(--sd-editor-colour__main-bg);
-	color: var(--sd-editor-colour__txt);
+	background-color: var(--sd-editor-color-surface-main);
+	color: var(--sd-editor-color-text-default);
 }
 
 .theme-preview {
 	margin: 0 -2rem -2rem -2rem;
 	padding: 2rem;
-	background-color: var(--sd-editor-colour__main-bg);
-	color: var(--sd-editor-colour__txt);
+	background-color: var(--sd-editor-color-surface-main);
+	color: var(--sd-editor-color-text-default);
 
 	.theme-preview__label {
 		opacity: 0.7;
@@ -370,8 +376,8 @@ $body-font-size: (
 
 	.sd-checkbox--button-style,
 	.sd-checkbox--button-style:hover {
-		color: var(--sd-editor-colour__txt);
-		border-color: var(--sd-editor-colour__main-border);
+		color: var(--sd-editor-color-text-default);
+		border-color: var(--sd-editor-color-line-default);
 
 		&.checked {
 			border-color: var(--color-interactive-text) !important;
@@ -385,7 +391,7 @@ $body-font-size: (
 
 	.sd-checkbox--button-style label,
 	.sd-checkbox--button-style:hover label {
-		color: var(--sd-editor-colour__txt);
+		color: var(--sd-editor-color-text-default);
 	}
 }
 
@@ -398,7 +404,7 @@ $body-font-size: (
 	line-height: 140%;
 	color: inherit;
 	font-family: inherit;
-	border-block-end: 1px dotted var(--sd-editor-colour__main-border);
+	border-block-end: 1px dotted var(--sd-editor-color-line-default);
 	margin-block-end: 0.8rem;
 	padding: 1rem 0 0.5rem;
 	flex-direction: column;
@@ -425,8 +431,8 @@ $body-font-size: (
 // ------ THEME IN EDITOR ------ //
 
 .main-article {
-	background-color: var(--sd-editor-colour__main-bg);
-	color: var(--sd-editor-colour__txt);
+	background-color: var(--sd-editor-color-surface-main);
+	color: var(--sd-editor-color-text-default);
 }
 
 .main-article {

@@ -20,6 +20,7 @@ interface IProps {
     value: string;
     options: Array<ISegmentedOption>;
     disabled?: boolean;
+    readOnly?: boolean;
     required?: boolean;
     tabindex?: number;
     groupLabel?: string;
@@ -32,7 +33,7 @@ export function SegmentedRadioGroup(props: IProps) {
     const {listRef, indicatorRef} = useSegmentedIndicator(props.value, props.options.length);
 
     function handleChange(item: ISegmentedOption) {
-        if (props.disabled !== true && item.disabled !== true) {
+        if (props.disabled !== true && props.readOnly !== true && item.disabled !== true) {
             props.onChange(item.value);
         }
     }
@@ -46,6 +47,7 @@ export function SegmentedRadioGroup(props: IProps) {
             className="sd-segmented-control__list"
             id={props.groupLabel != null ? props.htmlId + 'group' : undefined}
             aria-labelledby={props.groupLabelledBy}
+            aria-readonly={props.readOnly}
         >
             <SegmentedIndicator ref={indicatorRef} />
             {props.options.map((item, index) => {
@@ -61,6 +63,8 @@ export function SegmentedRadioGroup(props: IProps) {
                             tabIndex={props.tabindex}
                             name={props.htmlId}
                             onChange={() => handleChange(item)}
+                            // a native radio ignores `readonly`; this cancels clicks and arrow keys
+                            onClick={props.readOnly ? (event) => event.preventDefault() : undefined}
                             disabled={props.disabled || item.disabled}
                             required={props.required}
                             checked={isActive}
@@ -96,7 +100,9 @@ export function SegmentedRadioGroup(props: IProps) {
         </div>
     );
 
-    const rootClasses = classNames('sd-segmented-control', 'sd-segmented-control--radio-button-group');
+    const rootClasses = classNames('sd-segmented-control', 'sd-segmented-control--radio-button-group', {
+        'sd-segmented-control--readonly': props.readOnly,
+    });
 
     return (
         <div

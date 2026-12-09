@@ -104,7 +104,8 @@
 .overflow-stack__popover {
     background-color: var(--menu-color-bg);
     border-radius: var(--menu-radius);
-    padding: var(--menu-padding-block);
+    padding-block: var(--menu-padding-block);
+    padding-inline: var(--menu-padding-inline);
     box-shadow: var(--menu-shadow);
     display: flex;
     flex-direction: column;
@@ -125,6 +126,7 @@
     padding-block: var(--menu-item-padding-block);
     padding-inline: var(--menu-item-padding-inline);
     border: 0;
+    border-radius: var(--menu-item-radius);
     background-color: var(--menu-item-color-bg-default);
     color: var(--menu-item-color-text-default);
     font-size: var(--menu-item-font-size);

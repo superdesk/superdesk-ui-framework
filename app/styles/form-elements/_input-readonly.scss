@@ -1,0 +1,23 @@
+// Read-only fields show their value at full contrast but can't be changed: a dashed outline on a
+// faint fill (clear in the article body), and no hover or focus change, so they read neither as editable nor as
+// unavailable. Shared by the framework inputs, Editor3, and the authoring fields in
+// superdesk-client-core, so every read-only field looks the same.
+//
+// Surfaces with their own colours (the editor themes) pass them in, so the theme still shows.
+@mixin Input-readonly(
+    $border-color: var(--input-color-border-readonly),
+    $background: var(--input-color-bg-readonly)
+) {
+    background-color: $background;
+    border-style: var(--input-border-style-readonly);
+    border-color: $border-color;
+    box-shadow: none;
+    // A native select has no read-only state, so a read-only one is `disabled`, which browsers fade.
+    opacity: 1;
+}
+
+// A toolbar or other controls attached to a read-only field. It only sets the background: which
+// edges carry a border differs per control, so the caller dashes its own separator.
+@mixin Input-readonly-controls {
+    background-color: var(--input-color-controls-bg-readonly);
+}

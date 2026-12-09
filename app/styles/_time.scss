@@ -116,3 +116,11 @@
         color: var(--color-text-ondark);
     }
 }
+
+// Read-only: a faint icon that doesn't react to hover, like the read-only select carets
+.sd-input--readonly .time-picker__input {
+    .time-picker__icon,
+    &:hover .time-picker__icon {
+        opacity: var(--input-caret-opacity-readonly);
+    }
+}

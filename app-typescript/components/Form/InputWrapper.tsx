@@ -73,6 +73,7 @@ export class InputWrapper extends React.Component<IProps, IState> {
             'sd-input--inline-label': this.props.inlineLabel,
             'sd-input--required': this.props.required,
             'sd-input--disabled': this.props.disabled,
+            'sd-input--readonly': this.props.readonly,
             'sd-input--full-width': fullWidth,
             'sd-input--content-width': !fullWidth,
             'sd-input--invalid': this.props.invalid,

@@ -745,6 +745,7 @@ export class TreeSelect<T> extends React.Component<IProps<T>, IState<T>> {
                 invalid={this.props.error != null}
                 required={this.props.required}
                 disabled={this.props.disabled}
+                readonly={this.props.readOnly}
                 info={this.props.info}
                 inlineLabel={this.props.inlineLabel}
                 labelHidden={this.props.labelHidden}
@@ -926,7 +927,7 @@ export class TreeSelect<T> extends React.Component<IProps<T>, IState<T>> {
                     >
                         <div className="autocomplete__header">
                             <div className="autocomplete__icon">
-                                <Icon name="search" className="search"></Icon>
+                                <IconV2 name="search" />
                             </div>
 
                             <div className="autocomplete__filter">

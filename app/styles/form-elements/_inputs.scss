@@ -6,6 +6,7 @@
 @use "../variables/typography";
 @use "../icon-mask";
 @use "input-caret";
+@use "input-readonly";
 
 // FORM ELEMENTS : Input and select : form-elements/inputs.scss
 
@@ -930,6 +931,35 @@ input[type="color" i].sd-input__color-input::-webkit-color-swatch {
         position: absolute;
         inset-block-start: -4px;
         inset-inline-end: -10px;
+    }
+}
+
+// Read-only: see `_input-readonly.scss`
+.sd-input--readonly {
+    .sd-input__input,
+    .sd-input__input:hover,
+    .sd-input__input:focus,
+    .sd-input__input:focus-within,
+    .sd-input__select,
+    .sd-input__select:hover,
+    .sd-input__select:focus,
+    .sd-input__duration-input,
+    .sd-input__duration-input:hover,
+    .sd-input__duration-input:focus-within {
+        @include input-readonly.Input-readonly;
+    }
+
+    .duration-input {
+        cursor: default;
+    }
+
+    // A faint caret that doesn't react to hover, as on the read-only TreeSelect, time and date
+    // pickers, so the field doesn't read as openable
+    .sd-input__select-caret-wrapper::after,
+    .sd-input__select-caret-wrapper:hover::after,
+    &.sd-input--is-select::after,
+    &.sd-input--is-select:hover::after {
+        opacity: var(--input-caret-opacity-readonly);
     }
 }
 

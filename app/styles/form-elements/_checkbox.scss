@@ -702,6 +702,46 @@
     }
 }
 
+// Read-only: the value shows at full contrast but can't be changed, with no hover or pointer.
+// An empty box or circle gets the dashed border read-only inputs use, so an unticked option
+// reads as locked rather than as one waiting to be ticked; a ticked one looks as it does when
+// editable.
+.sd-check-new__wrapper--readonly {
+    .sd-check-new__input,
+    label {
+        cursor: default;
+    }
+
+    input:hover:not(:checked) {
+        & ~ .sd-check-new,
+        & ~ .sd-radio-new {
+            border-color: var(--checkbox-color-border-default);
+        }
+    }
+
+    input:not(:checked) {
+        & ~ .sd-check-new,
+        & ~ .sd-radio-new {
+            border-style: var(--input-border-style-readonly);
+        }
+    }
+}
+
+// Read-only button-style checkboxes and radios: the selected button stays filled, the others
+// lose their hover.
+.sd-check-button--readonly {
+    cursor: default;
+
+    .sd-check-button__text-label {
+        cursor: default;
+    }
+
+    &:hover .sd-check-button__input:not(:checked) ~ .sd-check-button__text-label {
+        border-color: var(--checkbox-button-color-border-default);
+        box-shadow: none;
+    }
+}
+
 // ============================================================================
 // END NEW CHECKBOX & RADIO
 // ============================================================================

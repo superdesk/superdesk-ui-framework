@@ -24,6 +24,7 @@ const meta = {
         },
         value: {control: 'boolean', description: 'Whether the switch is on.'},
         disabled: {control: 'boolean'},
+        readOnly: {control: 'boolean', description: 'Shows the value but does not let it change.'},
         toolTipFlow: {
             control: 'select',
             options: ['top', 'right', 'down', 'left'],
@@ -59,6 +60,8 @@ export const States = {
             <Switch label={{content: 'On'}} value onChange={() => undefined} />
             <Switch label={{content: 'Disabled'}} value={false} disabled onChange={() => undefined} />
             <Switch label={{content: 'Disabled and on'}} value disabled onChange={() => undefined} />
+            <Switch label={{content: 'Read-only'}} value={false} readOnly onChange={() => undefined} />
+            <Switch label={{content: 'Read-only and on'}} value readOnly onChange={() => undefined} />
         </>
     ),
     parameters: {

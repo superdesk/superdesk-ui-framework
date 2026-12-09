@@ -1,5 +1,7 @@
 @use "sass:color";
 @use "../icon-mask";
+@use "../components/menu-bleed";
+@use "../components/menu-search";
 @use "../mixins";
 @use "../variables/colors";
 @use "../variables/typography";
@@ -115,7 +117,7 @@ $focus-box-shadow:              0 0 0 3px var(--color-shadow-focus);
     display: none; // none by default, but block on "open" of the menu
     min-width: var(--menu-min-width);
     padding-block: var(--menu-padding-block);
-    padding-inline: 0;
+    padding-inline: var(--menu-padding-inline);
     margin: 0; // override default ul
     list-style: none;
     background-color: var(--menu-color-bg);
@@ -137,8 +139,11 @@ $focus-box-shadow:              0 0 0 3px var(--color-shadow-focus);
             line-height: var(--l-height-sm);
             white-space: nowrap;
             width: 100%;
-            min-width: var(--menu-min-width);
+            // The menu's floor less its inset, so the inset doesn't widen the menu.
+            min-width: calc(var(--menu-min-width) - 2 * var(--menu-padding-inline));
+            min-height: var(--menu-item-min-height);
             position: relative;
+            border-radius: var(--menu-item-radius);
             color: var(--menu-item-color-text-default);
             background-color: var(--menu-item-color-bg-default);
             padding-block: var(--menu-item-padding-block);
@@ -204,7 +209,11 @@ $focus-box-shadow:              0 0 0 3px var(--color-shadow-focus);
 
     &.dropdown__menu--plain {
         li, .dropdown__menu-item {
+            display: flex;
+            align-items: center;
+            min-height: var(--menu-item-min-height);
             padding: .5rem .7rem;
+            border-radius: var(--menu-item-radius);
 
             &:hover {
                 background: var(--menu-item-color-bg-hover);
@@ -213,28 +222,21 @@ $focus-box-shadow:              0 0 0 3px var(--color-shadow-focus);
         }
     }
 
+    // The SearchBar's flush pill. The markup is a bare input, so there is no icon.
     .dropdown-filter, .dropdown__filter {
-        height: var(--form-element-height-default);
-        border: 1px solid var(--color-line-light);
-        border-radius: var(--radius-sm);
-        padding-inline-end: 5px;
-        padding-inline-start: 5px;
-        transition: all 0.2s ease;
+        @include menu-search.field;
         color: var(--color-text-default);
-        background-color: var(--color-surface-floating-default);
+        font-size: var(--searchbar-font-size);
 
-        &:hover {
-            border: 1px solid var(--color-line-strong);
-        }
-
-        &:focus {
-            border: 1px solid var(--color-interactive-translucent-strong);
-            box-shadow: inset 0 0 0 3px var(--color-interactive-translucent-subtle);
+        &::placeholder {
+            color: var(--color-text-subdued);
+            font-weight: 300;
+            letter-spacing: 0.03rem;
         }
 
         &[disabled] {
-            border-color: var(--color-line-x-light);
-            background-color: var(--color-surface-floating-default);
+            opacity: var(--searchbar-opacity-disabled);
+            cursor: not-allowed;
         }
     }
 }
@@ -243,16 +245,17 @@ $focus-box-shadow:              0 0 0 3px var(--color-shadow-focus);
     padding: 0;
 
     .dropdown__menu-label {
-        margin: 0.4rem 0;
+        margin-block: 0;
     }
 
     .dropdown__menu-header {
         flex: 0 0;
-        padding: 0.6rem 0;
+        padding-block: 0.6rem;
+        padding-inline: var(--menu-padding-inline);
         margin: 0;
 
         .dropdown__menu-label {
-            margin: 0.6rem 0 0.4rem;
+            margin-block: 0;
         }
     }
 
@@ -260,19 +263,21 @@ $focus-box-shadow:              0 0 0 3px var(--color-shadow-focus);
         overflow-y: auto;
         overflow-x: hidden;
         flex: 0 1;
-        padding: 0.6rem 0;
+        padding-block: 0.6rem;
+        padding-inline: var(--menu-padding-inline);
         max-height: var(--menu-max-height);
     }
 
     .dropdown__menu-body:first-child {
         .dropdown__menu-label {
-            margin: 0.6rem 0 0.4rem;
+            margin-block: 0;
         }
     }
 
     .dropdown__menu-footer {
         flex: 0 0;
-        padding: 0.6rem 0;
+        padding-block: 0.6rem;
+        padding-inline: var(--menu-padding-inline);
         margin: 0;
         
     }
@@ -286,7 +291,7 @@ $focus-box-shadow:              0 0 0 3px var(--color-shadow-focus);
 .dropdown__menu-divider {
     height: 1px;
     margin-block: var(--menu-separator-margin-block);
-    margin-inline: 0;
+    @include menu-bleed.bleed;
     overflow: hidden;
     background-color: var(--menu-separator-color);
 }
@@ -316,6 +321,9 @@ $focus-box-shadow:              0 0 0 3px var(--color-shadow-focus);
     }
 
     .dropdown__menu-item--no-link {
+        display: flex;
+        align-items: center;
+        min-height: var(--menu-item-min-height);
         font-weight: 400;
         line-height: 1.8rem;
         position: relative;
@@ -339,11 +347,16 @@ $focus-box-shadow:              0 0 0 3px var(--color-shadow-focus);
 
 .dropdown__menu-label {
     text-transform: uppercase;
-    font-size: 1.1rem;
+    font-size: var(--menu-group-label-font-size);
+    line-height: var(--l-height-md);
     color: var(--color-text-subdued);
     font-weight: 500;
-    padding-inline-start: 1.6rem;
-    margin-block-end: .6rem;
+    // Measured from the surface's edge rather than from its padding, and
+    // lined up with the content of the rows below.
+    margin-inline-start: calc(-1 * var(--menu-padding-inline));
+    padding-inline-start: calc(var(--menu-padding-inline) + var(--menu-item-padding-inline));
+    padding-block: var(--space-1);
+    margin-block-end: 0;
 
     .dropdown__menu-close {
         position: absolute;
