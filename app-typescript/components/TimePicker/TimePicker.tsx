@@ -65,6 +65,7 @@ export class TimePicker extends React.PureComponent<IProps, IState> {
                 invalid={this.props.error != null}
                 required={this.props.required}
                 disabled={this.props.disabled}
+                readonly={this.props.readonly}
                 info={this.props.info}
                 inlineLabel={this.props.inlineLabel}
                 labelHidden={this.props.labelHidden}
@@ -115,17 +116,25 @@ export class TimePicker extends React.PureComponent<IProps, IState> {
                 <div className="time-picker__input">
                     <input
                         style={{
-                            cursor: 'pointer',
+                            cursor: this.props.readonly ? 'default' : 'pointer',
                         }}
                         ref={this.timeInputRef}
                         value={this.props.value ?? ''}
                         type="time"
                         onClick={() => {
+                            if (this.props.readonly) {
+                                return;
+                            }
+
                             this.setState({
                                 popupOpen: !this.state.popupOpen,
                             });
                         }}
                         onKeyDown={(event) => {
+                            if (this.props.readonly) {
+                                return;
+                            }
+
                             if (event.key === ' ') {
                                 this.setState({
                                     popupOpen: !this.state.popupOpen,
@@ -137,13 +146,14 @@ export class TimePicker extends React.PureComponent<IProps, IState> {
                             }
                         }}
                         className={classNames('sd-input__input', {
-                            'sd-input__input--can-clear': this.props.value != null && canClear,
+                            'sd-input__input--can-clear': this.props.value != null && canClear && !this.props.readonly,
                         })}
                         id={this.htmlId}
                         aria-labelledby={this.htmlId + 'label'}
                         step={this.props.allowSeconds ? 1 : undefined}
                         required={this.props.required}
                         disabled={this.props.disabled}
+                        readOnly={this.props.readonly}
                         onChange={(event) => {
                             this.props.onChange(event.target.value);
                         }}
@@ -161,15 +171,17 @@ export class TimePicker extends React.PureComponent<IProps, IState> {
                     />
                     <div className="time-picker__icon-wrapper">
                         <Icon name="time" className="time-picker__icon" />
-                        <div className="clear-time-picker">
-                            <IconButton
-                                icon="remove-sign"
-                                size="small"
-                                ariaValue="Clear"
-                                toolTipFlow="left"
-                                onClick={() => this.props.onChange(null)}
-                            />
-                        </div>
+                        {!this.props.readonly && (
+                            <div className="clear-time-picker">
+                                <IconButton
+                                    icon="remove-sign"
+                                    size="small"
+                                    ariaValue="Clear"
+                                    toolTipFlow="left"
+                                    onClick={() => this.props.onChange(null)}
+                                />
+                            </div>
+                        )}
                     </div>
                 </div>
             </InputWrapper>

@@ -3,6 +3,8 @@
 @use "variables/colors";
 @use "primereact/pr-general";
 @use "form-elements/input-caret";
+@use "components/menu-bleed";
+@use "components/menu-search";
 
 sd-tag-input {
     display: block;
@@ -39,6 +41,7 @@ sd-tag-input {
         @include pr-general.pr-dropdown-panel-base;
         margin-block-start: var(--space-0-5);
         padding-block: var(--menu-padding-block);
+        padding-inline: var(--menu-padding-inline);
 
         .suggestion-item {
             @include pr-general.pr-menu-item-base;
@@ -345,7 +348,7 @@ tags-input,
 .autocomplete {
     position: absolute;
     padding-block: var(--menu-padding-block);
-    padding-inline: 0;
+    padding-inline: var(--menu-padding-inline);
     z-index: 999;
     width: 100%;
     background-color: var(--menu-color-bg);
@@ -362,7 +365,7 @@ tags-input,
     }
 
     .suggestion-list--multi-select {
-        padding: 4px 0 !important;
+        padding: 0 !important;
         min-height: 40px;
     }
 
@@ -380,6 +383,7 @@ tags-input,
 
     .suggestion-item {
         position: relative;
+        border-radius: var(--menu-item-radius);
         white-space: nowrap;
         overflow: hidden;
         text-overflow: ellipsis;
@@ -422,8 +426,11 @@ tags-input,
         align-items: center;
         cursor: pointer;
         width: 100%;
-        padding-block: var(--menu-item-padding-block);
+        // Tighter than other menu rows: the label inside carries its own block
+        // padding for the coloured pill.
+        padding-block: var(--space-0-5);
         padding-inline: var(--menu-item-padding-inline);
+        border-radius: var(--menu-item-radius);
 
         &:focus {
             background-color: var(--menu-item-color-bg-focus);
@@ -539,22 +546,38 @@ tags-input,
 
 .autocomplete {
     position: absolute;
-    padding: 0;
-    padding-block-start: 0.5rem;
-    padding-block-end: 0.5rem;
+    padding-block: var(--menu-padding-block);
+    padding-inline: var(--menu-padding-inline);
     z-index: 999;
     width: 100%;
     border-radius: var(--menu-radius);
     background-color: var(--menu-color-bg);
     box-shadow: var(--menu-shadow);
 
+    // The search field: the SearchBar's flush pill.
     .autocomplete__header {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        gap: var(--space-0-5);
-        border-block-end: 1px solid var(--color-line-light);
-        padding: var(--gap-0-5);
+        @include menu-search.field;
+        margin-block-end: var(--menu-search-gap);
+
+        .autocomplete__icon {
+            width: auto;
+            height: auto;
+            color: var(--color-text-default);
+            opacity: var(--searchbar-icon-opacity);
+
+            .sd-icon-v2 {
+                width: var(--searchbar-icon-size);
+                height: var(--searchbar-icon-size);
+            }
+        }
+
+        .autocomplete__filter {
+            height: 100%;
+        }
+
+        .autocomplete__input {
+            @include menu-search.input;
+        }
     }
 
     .autocomplete__category-header {
@@ -563,7 +586,11 @@ tags-input,
         justify-content: center;
         gap: var(--gap-0-5);
         border-block-end: 1px solid var(--color-line-x-light);
-        padding: var(--gap-0-5);
+        padding-block: var(--gap-0-5);
+        // Bled to the surface's edges, so the content takes the inset back.
+        padding-inline: calc(var(--gap-0-5) + var(--menu-padding-inline));
+        margin-block-end: var(--space-0-5);
+        @include menu-bleed.bleed;
     }
 
     .autocomplete__icon {
@@ -663,7 +690,6 @@ tags-input,
 }
 
 .autocomplete--multi-select {
-    padding: 0 !important;
     margin-block-start: 0;
 }
 
@@ -698,6 +724,14 @@ tags-input,
         &::after {
             opacity: var(--input-caret-opacity-hover);
         }
+    }
+}
+
+// Read-only: a faint caret that doesn't react to hover, so the field doesn't read as openable
+.sd-input--readonly .tags-input--single-select {
+    &::after,
+    &:hover::after {
+        opacity: var(--input-caret-opacity-readonly);
     }
 }
 

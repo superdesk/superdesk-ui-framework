@@ -96,6 +96,7 @@ Components moved into their own folders. Imports from the package root are not a
 - `PanelHeader color="emphasis"` (formerly `blueGrey`) now paints its blue-grey background. It used to switch the header to the dark theme without giving it a background of its own.
 - In the dark theme, modals, the left navigation and forms sit on the page surface instead of a lighter one.
 - The theme-invariant dark surfaces (login screen, photo preview) use `--color-surface-floating-dark` and `--color-surface-inverted-medium`.
+- Backdrops behind media (image, video and audio previews, crops, grid item thumbnails) use `--color-surface-media`: dark in both themes, darker in the dark one.
 
 ## Replacement table
 

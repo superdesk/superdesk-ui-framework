@@ -98,12 +98,12 @@
         flex-grow: 0;
         margin: 0;
         padding-inline-end: var(--space-1);
-        font-size: var(--text-size-xs);
-        font-weight: 500;
+        font-size: var(--form-label-font-size);
+        font-weight: var(--form-label-font-weight);
+        letter-spacing: var(--form-label-letter-spacing);
         line-height: 1;
         text-transform: uppercase;
-        color: inherit;
-        opacity: 0.65;
+        color: var(--form-label-color-text-default);
     }
 
     .simple-list__item-data {

@@ -284,6 +284,22 @@
     }
 }
 
+// Read-only keeps full contrast: the field shows its value, it isn't unavailable.
+// The dashed outline comes from `.sd-input--readonly` on the wrapper; the calendar icon
+// stays faint and doesn't react to hover, like the read-only select carets.
+.sd-input--readonly .p-calendar {
+    .p-inputtext.p-disabled,
+    .p-datepicker-trigger.p-disabled {
+        opacity: 1;
+        cursor: default;
+    }
+
+    .date-picker-trigger-icon,
+    &:hover .date-picker-trigger-icon {
+        opacity: var(--input-caret-opacity-readonly);
+    }
+}
+
 .p-datepicker-calendar {
     margin-block-end: 8px;
 }

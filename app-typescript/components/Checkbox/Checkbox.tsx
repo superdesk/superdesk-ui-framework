@@ -8,6 +8,11 @@ interface IProps {
     };
     checked?: boolean;
     disabled?: boolean;
+    /**
+     * Shows the value at full contrast but doesn't let it change. Unlike `disabled`, the control
+     * can still be focused and is announced as read-only.
+     */
+    readOnly?: boolean;
     required?: boolean;
     tabindex?: number;
     onChange(nextValue: boolean): void;
@@ -21,7 +26,7 @@ export class Checkbox extends React.Component<IProps> {
     }
 
     handleChange(event: React.ChangeEvent<HTMLInputElement>) {
-        if (!this.props.disabled) {
+        if (!this.props.disabled && !this.props.readOnly) {
             this.props.onChange(event.target.checked);
         }
     }
@@ -29,7 +34,11 @@ export class Checkbox extends React.Component<IProps> {
     render() {
         return (
             <span
-                className="sd-check-new__wrapper"
+                className={
+                    this.props.readOnly
+                        ? 'sd-check-new__wrapper sd-check-new__wrapper--readonly'
+                        : 'sd-check-new__wrapper'
+                }
                 label-position={this.props.label.side || null}
                 tabIndex={this.props.tabindex === undefined ? undefined : -1}
             >
@@ -40,6 +49,9 @@ export class Checkbox extends React.Component<IProps> {
                     tabIndex={this.props.tabindex}
                     checked={this.props.checked}
                     onChange={this.handleChange}
+                    // a native checkbox ignores `readonly`, so the click that would toggle it is cancelled
+                    onClick={this.props.readOnly ? (event) => event.preventDefault() : undefined}
+                    aria-readonly={this.props.readOnly}
                     disabled={this.props.disabled}
                     required={this.props.required}
                 />

@@ -14,10 +14,16 @@
     --menu-radius:                 var(--radius-lg);
 
     --menu-padding-block:          var(--space-1);
+    --menu-padding-inline:         var(--space-1);
     --menu-min-width:              20rem;
     --menu-max-height:             32rem;
 
+    // Search field at the top of a menu: the SearchBar's flush pill, sized
+    // down to sit above menu rows. Colours come from the --searchbar-* tokens.
+    --menu-search-height:          var(--form-element-height-md);
+    --menu-search-gap:             var(--space-1);
+
     // Separator between item groups
-    --menu-separator-color:        var(--color-line-light);
+    --menu-separator-color:        var(--color-line-x-light);
     --menu-separator-margin-block: var(--space-1);
 }

@@ -1,0 +1,83 @@
+@use "../icon-mask";
+
+// The search field at the top of a menu — TreeSelect, TreeMenu, the PrimeReact
+// select filters and the Angular `.dropdown__filter`. It is the SearchBar's flush
+// pill, so it reads its colours from the --searchbar-* tokens and its size from
+// --menu-search-*.
+//
+// Mixins only: this file emits no CSS of its own.
+
+// The bordered pill. Put it on the element that wraps the input, or on a bare
+// input that has no wrapper.
+@mixin field {
+    display: flex;
+    align-items: center;
+    gap: var(--space-0-5);
+    box-sizing: border-box;
+    width: 100%;
+    height: var(--menu-search-height);
+    min-height: var(--menu-search-height);
+    padding-block: 0;
+    padding-inline: var(--space-1-5);
+    border-radius: var(--searchbar-radius);
+    background-color: var(--searchbar-color-bg-default);
+    border: var(--searchbar-border-width) solid var(--searchbar-color-border-default);
+    box-shadow: none;
+    transition: var(--searchbar-transition);
+
+    &:hover {
+        background-color: var(--searchbar-color-bg-hover);
+        border-color: var(--searchbar-color-border-hover);
+    }
+
+    &:focus-within {
+        outline: none;
+        background-color: var(--searchbar-color-bg-focus);
+        border-color: var(--searchbar-color-border-focus);
+        box-shadow: var(--searchbar-shadow-focus);
+    }
+}
+
+// The leading magnifier, drawn as a pseudo-element for markup that has no icon
+// of its own. Call it inside the selector of the pill's wrapper.
+@mixin icon-before {
+    &::before {
+        @include icon-mask.icon-mask(search);
+        flex-shrink: 0;
+        width: var(--searchbar-icon-size);
+        height: var(--searchbar-icon-size);
+        color: var(--color-text-default);
+        opacity: var(--searchbar-icon-opacity);
+    }
+}
+
+// The input inside the pill: no surface of its own.
+@mixin input {
+    flex: 1 1 auto;
+    min-width: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background-color: transparent;
+    box-shadow: none;
+    outline: none;
+    color: var(--color-text-default);
+    font-size: var(--searchbar-font-size);
+
+    &:hover,
+    &:focus {
+        border: 0;
+        background-color: transparent;
+        box-shadow: none;
+        outline: none;
+    }
+
+    &::placeholder {
+        color: var(--color-text-subdued);
+        font-weight: 300;
+        letter-spacing: 0.03rem;
+    }
+}

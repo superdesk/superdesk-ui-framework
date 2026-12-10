@@ -86,6 +86,15 @@
     }
 }
 
+// Read-only: the selected segment stays marked, the others lose their hover.
+.sd-segmented-control--readonly .sd-segmented-control__item {
+    cursor: default;
+
+    &:hover:not([data-segmented-active="true"]) {
+        color: var(--segmented-item-color-text);
+    }
+}
+
 .sd-segmented-control__item:disabled,
 .sd-segmented-control__input:disabled + .sd-segmented-control__item {
     opacity: 0.5;

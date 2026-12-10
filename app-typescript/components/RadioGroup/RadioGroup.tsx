@@ -12,6 +12,11 @@ interface IProps {
     value?: IOption['value'];
     options: Array<IOption>;
     labelSide?: 'start' | 'end'; // defaults to 'end' (right)
+    /**
+     * Shows the value at full contrast but doesn't let it change. Unlike `disabled`, the control
+     * can still be focused and is announced as read-only.
+     */
+    readOnly?: boolean;
     required?: boolean;
     buttonStyle?: boolean;
     orientation?: 'horizontal' | 'vertical';
@@ -29,7 +34,7 @@ export class RadioGroup extends React.Component<IProps> {
     }
 
     handleChange(item: any) {
-        if (!item.disabled) {
+        if (!item.disabled && !this.props.readOnly) {
             this.props.onChange(item.value);
         }
     }
@@ -40,10 +45,17 @@ export class RadioGroup extends React.Component<IProps> {
         });
 
         return (
-            <div className={classes} aria-labelledby={this.props.groupLabelledBy}>
+            <div
+                role="radiogroup"
+                className={classes}
+                aria-labelledby={this.props.groupLabelledBy}
+                aria-readonly={this.props.readOnly}
+            >
                 {this.props.options.map((item: any, index: number) => (
                     <span
-                        className="sd-check-new__wrapper"
+                        className={classNames('sd-check-new__wrapper', {
+                            'sd-check-new__wrapper--readonly': this.props.readOnly,
+                        })}
                         key={index}
                         label-position={this.props.labelSide || null}
                         tabIndex={this.props.tabindex === undefined ? undefined : -1}
@@ -55,6 +67,8 @@ export class RadioGroup extends React.Component<IProps> {
                             tabIndex={this.props.tabindex}
                             name={this.htmlId}
                             onChange={() => this.handleChange(item)}
+                            // a native radio ignores `readonly`; this cancels clicks and arrow keys
+                            onClick={this.props.readOnly ? (event) => event.preventDefault() : undefined}
                             disabled={item.disabled}
                             required={this.props.required}
                             checked={item.value === this.props.value}

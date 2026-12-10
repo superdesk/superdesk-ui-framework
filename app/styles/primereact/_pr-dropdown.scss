@@ -4,6 +4,7 @@
 @use "pr-general";
 @use "../icon-mask";
 @use "../form-elements/input-caret";
+@use "../components/menu-search";
 
 .p-dropdown {
     @include pr-general.pr-input-item-base;
@@ -63,28 +64,26 @@
     @include pr-general.pr-dropdown-panel-base;
 }
 
-.p-dropdown-filter-container,
-.p-multiselect-filter-container {
-    border-radius: var(--radius-sm) var(--radius-sm) 0 0;
-    padding: 8px;
-    box-shadow: 0 1px 0 var(--color-line-light);
+.p-dropdown-items,
+.p-multiselect-items {
+    padding-block: var(--menu-padding-block);
+    padding-inline: var(--menu-padding-inline);
 }
 
-.p-dropdown-filter,
-.p-multiselect-filter {
-    border: 1px solid var(--color-line-strong);
-    box-shadow: inset 0px 1px 1px rgba(0, 0, 0, 0.12);
-    border-radius: var(--radius-sm);
-    padding-inline-end: 20px;
-    padding: 4px;
-    height: 28px;
-    transition: all ease 0.2s;
-    background-color: var(--color-surface-floating-default);
-    color: colors.$sd-text;
+// The filter: the SearchBar's flush pill, inset like the rows below it.
+.p-dropdown-header {
+    padding-block: var(--menu-padding-block) 0;
+    padding-inline: var(--menu-padding-inline);
+}
 
-    &:focus {
-        border: 1px solid var(--color-interactive-default);
-        box-shadow: inset var(--color-interactive-translucent-subtle) 0px 0px 0px 0.2rem;
+.p-dropdown-filter-container,
+.p-multiselect-filter-container {
+    @include menu-search.field;
+    @include menu-search.icon-before;
+
+    .p-dropdown-filter,
+    .p-multiselect-filter {
+        @include menu-search.input;
     }
 }
 
@@ -196,10 +195,13 @@
     }
 }
 
-.p-multiselect-header,
 .p-multiselect-item {
-    padding: 0.75rem 1.25rem;
+    min-height: var(--menu-item-min-height);
+    padding-block: 0.75rem;
+    padding-inline: var(--menu-item-padding-inline);
     margin: 0;
+    margin-block-end: var(--menu-item-margin-block-end);
+    border-radius: var(--menu-item-radius);
     display: flex;
     align-items: center;
 
@@ -209,7 +211,12 @@
 }
 
 .p-multiselect-header {
-    box-shadow: 0 1px 0 var(--color-line-light);
+    display: flex;
+    align-items: center;
+    gap: var(--space-1);
+    margin: 0;
+    padding-block: var(--menu-padding-block) 0;
+    padding-inline: var(--menu-padding-inline);
 }
 
 .p-multiselect-filter-icon {
@@ -220,9 +227,6 @@
     display: none;
 }
 
-.p-multiselect-filter-container {
-    box-shadow: none;
-}
 
 .p-multiselect-items {
     li.p-highlight {

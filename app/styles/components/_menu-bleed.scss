@@ -1,0 +1,18 @@
+// Lets a divider or a ruled row inside a menu run to the surface's edges while
+// the rows around it stay inset by --menu-padding-inline.
+//
+// It only works on a surface that keeps that padding. A menu that sets its own
+// `padding-inline: 0` must also set `--menu-padding-inline: 0`, or the element
+// overhangs the surface.
+//
+// Mixins only: this file emits no CSS of its own.
+
+// $full-width: pass true for an element that sets `width: 100%`, which a negative
+// margin alone would only shift sideways.
+@mixin bleed($full-width: false) {
+    margin-inline: calc(-1 * var(--menu-padding-inline));
+
+    @if $full-width {
+        width: calc(100% + 2 * var(--menu-padding-inline));
+    }
+}
