@@ -2,7 +2,7 @@ import * as React from 'react';
 import classNames from 'classnames';
 interface IProps {
     text?: string;
-    type?: 'default' | 'primary' | 'success' | 'warning' | 'alert' | 'highlight' | 'light';
+    type?: 'default' | 'primary' | 'success' | 'warning' | 'alert' | 'highlight' | 'info' | 'light';
     color?: string; // https://ui-framework.superdesk.org/#/components/colors
     shape?: 'round' | 'square'; // defaults to 'round'
     children?: React.ReactNode;
