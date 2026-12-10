@@ -1,4 +1,3 @@
-@use "../variables/dimensions";
 
 // ========== Outer Editor Layout (Frame) ========== //
 
@@ -20,14 +19,14 @@
     display: grid;
     grid-template-rows: 1fr;
     grid-template-columns: 1fr;
-    width: dimensions.$sd-sidebarMenu-width;
+    width: var(--sidebar-menu-width);
     overflow-y: auto;
 }
 
 .sd-editor-grid__editor-content {
     grid-column: editorContent;
     grid-row: editorContent;
-    background-color: #D4CED0;
+    background-color: var(--color-surface-base);
     position: relative;
     overflow-y: auto;
 }
@@ -58,6 +57,12 @@
         width: auto;
         max-height: 100%;
     }
+
+    // Only while open: closed, the box is 0 wide and would still draw a line.
+    &.sidetab-content-pinned--pinned,
+    &.sidetab-content-pinned--open {
+        border-inline-start: 1px solid var(--color-line-x-light);
+    }
 }
 
 .sd-editor-grid__sidetabs-content-overlay {
@@ -70,7 +75,7 @@
     grid-template-columns: 1fr;
     grid-template-rows: 1fr;
     width: 0;
-    background-color: var(--sd-colour-panel-bg--000);
+    background-color: var(--color-surface-base);
     z-index: 10;
 
     .sidetabs-content-overlay__inner {
@@ -82,7 +87,12 @@
         inset-block-end: 0;
         inset-inline-end: -320px;
         transition: width 0.2s ease-in-out, opacity 0.2s ease;
-        box-shadow: -2px 0 12px hsla(0, 0%, 0%, 0), -3px 0 0 0px hsla(214, 13%, 60%, 0);
+        box-shadow: none;
+
+        // The shadow is drawn here, so this box takes the panel's start corners, or the shadow
+        // outlines square corners around the rounded panel.
+        border-start-start-radius: var(--panel-floating-radius);
+        border-end-start-radius: var(--panel-floating-radius);
         display: grid;
         grid-template-columns: 1fr;
         grid-template-rows: 1fr;
@@ -98,9 +108,31 @@
             position: absolute;
             overflow: hidden;
             inset-inline-end: 0;
-            box-shadow: -2px 0 12px hsla(0, 0%, 0%, 0.4), -3px 0 0 0px hsla(214, 13%, 60%, 1);
+
+            // Includes `--sd-shadow-outline`, a line that only shows in dark mode.
+            box-shadow: var(--shadow-z3);
         }
     }
+}
+
+// A side panel opened from the side tabs sits flush against the tabs bar, so it drops the
+// floating inset.
+.sd-editor-grid__sidetabs-content-pinned,
+.sd-editor-grid__sidetabs-content-overlay .sidetabs-content-overlay__inner {
+    > .side-panel__container {
+        padding: 0;
+    }
+}
+
+// Pinned, the panel is a column of the editor, so it is square. Its edge is the border above.
+.sd-editor-grid__sidetabs-content-pinned > .side-panel__container > .side-panel {
+    border-radius: 0;
+}
+
+// The overlay floats over the editor, so it keeps its rounded corners on the start side only.
+.sd-editor-grid__sidetabs-content-overlay .sidetabs-content-overlay__inner > .side-panel__container > .side-panel {
+    border-start-end-radius: 0;
+    border-end-end-radius: 0;
 }
 
 .sd-editor-grid__sidetabs-bar {
@@ -109,7 +141,7 @@
     grid-template-columns: 1fr;
     grid-column: sideTabsBar;
     grid-row: editorContent;
-    width: dimensions.$sd-sidebarMenu-width;
+    width: var(--sidebar-menu-width);
     overflow-y: auto;
     z-index: 11;
 }
@@ -138,10 +170,10 @@
 .sd-editor-content__toolbar {
     grid-column: editorMain;
     grid-row: editorToolbar;
-    height: dimensions.$nav-height;
+    height: var(--nav-height);
     position: relative;
     padding: 4px 20px;
-    background-color: var(--sd-colour-panel-bg--000);
+    background-color: var(--color-surface-base);
     z-index: 3;
     transition: all 0.5s;
     display: flex;
@@ -158,11 +190,11 @@
 }
 
 .sd-editor-content__save-bar {
-    height: dimensions.$nav-height;
+    height: var(--nav-height);
     position: relative;
     padding: 4px 20px;
-    //background-color: var(--sd-colour-panel-bg--000);
-    background-color: var(--sd-colour-interactive);
+    //background-color: var(--color-surface-base);
+    background-color: var(--color-interactive-default);
     z-index: 3;
     transition: all 0.5s;
     display: flex;
@@ -179,10 +211,10 @@
 }
 
 .sd-editor-content__toolbar-inner {
-    height: dimensions.$nav-height;
+    height: var(--nav-height);
     position: relative;
     padding: 4px 20px;
-    background-color: var(--sd-colour-panel-bg--000);
+    background-color: var(--color-surface-base);
     z-index: 3;
     transition: all 0.5s;
     display: flex;
@@ -221,10 +253,10 @@
     grid-row: authoringHeader;
     display: flex;
     flex-direction: column;
-    background-color: var(--sd-colour-panel-bg--100);
+    background-color: var(--color-surface-muted);
     position: relative;
     margin: 0;
-    padding: dimensions.$sd-base-increment * 3 dimensions.$sd-base-increment * 1.5;
+    padding: var(--space-3) var(--space-1-5);
     z-index: 2;
     box-shadow: 0px 1px 4px -1px rgba(0, 0, 0, 0.25);
     transition: max-height 0.12s ease-in;
@@ -236,12 +268,12 @@
         transition: opacity 0.4s 0.1s;
         margin: 0 auto;
         width: 100%;
-        max-width: var(--width__container--xxx-large);
+        max-width: var(--width-container-3xl);
     }
 
     &.authoring-header--collapsed {
         max-height: 0;
-        padding: 0 dimensions.$sd-base-increment * 1.5 !important;
+        padding: 0 var(--space-1-5) !important;
 
         .authoring-header__toggle {
             i {
@@ -265,15 +297,15 @@
     }
 
     &.authoring-header--padding-small {
-        padding: dimensions.$sd-base-increment * 3 dimensions.$sd-base-increment * 1.5;
+        padding: var(--space-3) var(--space-1-5);
     }
 
     &.authoring-header--padding-medium {
-        padding: dimensions.$sd-base-increment * 3 dimensions.$sd-base-increment * 3;
+        padding: var(--space-3) var(--space-3);
     }
 
     &.authoring-header--padding-large {
-        padding: dimensions.$sd-base-increment * 3 dimensions.$sd-base-increment * 4;
+        padding: var(--space-3) var(--space-4);
     }
 }
 
@@ -287,11 +319,11 @@
     margin-inline-start: -18.5px;
     margin-block-start: -18.5px;
     inset-block-end: -25px;
-    background-color: var(--sd-colour-panel-bg--100);
+    background-color: var(--color-surface-muted);
     z-index: 3;
     line-height: 0;
     border-radius: 0 0 22px 22px;
-    box-shadow: 0 -2px 0 0 var(--sd-colour-panel-bg--100), 0 1px 3px 0 rgba(0, 0, 0, 0.3);
+    box-shadow: 0 -2px 0 0 var(--color-surface-muted), 0 1px 3px 0 rgba(0, 0, 0, 0.3);
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -319,7 +351,7 @@
     grid-column: mainContent;
     grid-row: authoringBody;
 
-    background-color: var(--sd-colour-panel-bg--000);
+    background-color: var(--color-surface-base);
 }
 
 .sd-editor-content__authoring-body-padding {
@@ -329,8 +361,8 @@
 .sd-editor-content__authoring-bookmark-bar {
     grid-column: bookmarkBar;
     grid-row: authoringBody;
-    width: dimensions.$sd-sidebarMenu-width;
-    background-color: var(--sd-colour-panel-bg--000);
+    width: var(--sidebar-menu-width);
+    background-color: var(--color-surface-base);
     display: grid;
     grid-template-rows: 1fr;
     grid-template-columns: 1fr;
@@ -346,7 +378,7 @@
         font-size: 1.2rem;
 
         &:not(:first-child) {
-            border-inline-start: 1px solid var(--sd-colour-line--light);
+            border-inline-start: 1px solid var(--color-line-light);
             padding-inline-start: 8px;
         }
     }
@@ -367,26 +399,13 @@
     position: relative;
 
     ::-webkit-scrollbar {
-        width: 4px;
-        height: 4px;
-        margin: -1px 0;
-        position: absolute;
-        inset-block-end: 0;
+        width: var(--scrollbar-size-compact);
+        height: var(--scrollbar-size-compact);
     }
 
+    // too narrow for a track highlight to read as one
     ::-webkit-scrollbar:hover {
-        background-color: var(--sd-colour__webkit-scrollbar--hover);
         background-color: transparent;
-        cursor: pointer;
-    }
-
-    ::-webkit-scrollbar-thumb {
-        background: var(--sd-colour__webkit-scrollbar-thumb);
-    }
-
-    ::-webkit-scrollbar-thumb:hover {
-        background: var(--sd-colour__webkit-scrollbar-thumb--hover);
-        cursor: pointer;
     }
 }
 
@@ -399,6 +418,7 @@
     min-width: 0;
     max-width: 0;
     transition: all ease-in-out 0.2s;
+    overflow: auto;
 }
 
 .sd-editor__container {
@@ -423,6 +443,7 @@
     .sd-editor__container {
         opacity: 1;
         overflow-y: auto;
+        display: contents;
 
         &.sd-editor__container--large {
             min-width: 52vw;
@@ -440,25 +461,26 @@
     -moz-appearance: none;
     appearance: none;
     width: 100%;
-    color: var(--color-text);
-    border: 0;
-    border: 2px solid var(--color-input-border);
-    font-size: 3.2rem;
+    color: var(--input-color-text-default);
+    border: var(--input-border-width) solid var(--input-color-border-default);
+    font-size: var(--input-font-size-xl);
     font-weight: 500;
-    background-color: transparent;
-    transition: all ease 0.3s;
-    padding: 0 1.6rem;
-    min-height: 5.6rem;
-    border-radius: var(--b-radius--large);
+    background-color: var(--input-color-bg-default);
+    transition: var(--input-transition);
+    padding-inline: var(--input-padding-inline-xl);
+    min-height: var(--input-height-xl);
+    border-radius: var(--input-radius);
     display: block;
 
     &:hover {
-        border-color: var(--color-input-border-hover);
+        background-color: var(--input-color-bg-hover);
+        border-color: var(--input-color-border-hover);
     }
 
     &:focus {
         outline: none;
-        border-color: var(--sd-colour-interactive--alpha-50);
-        box-shadow: inset 0 0 0 4px var(--sd-colour-interactive--alpha-20);
+        background-color: var(--input-color-bg-focus);
+        border-color: var(--input-color-border-focus);
+        box-shadow: var(--input-shadow-focus);
     }
 }

@@ -31,17 +31,14 @@ export default class IconButtonDoc extends React.Component {
                             <IconButton icon="close-small" ariaValue="Close" onClick={() => false} />
                         </div>
                         <p className="docs-page__paragraph">// Small</p>
-                        <div className="docs-page__content-row docs-page__content-row--white sd-d-flex ">
+                        <div className="docs-page__content-row docs-page__content-row--white d-flex ">
                             <IconButton size="small" icon="plus-large" ariaValue="Add" onClick={() => false} />
-                            <span className="sd-margin-x--auto"></span>
+                            <span className="mx-auto"></span>
                             <IconButton size="small" icon="close-small" ariaValue="Close" onClick={() => false} />
                         </div>
 
                         <p className="docs-page__paragraph">// Xtra large, 'outline' style</p>
-                        <Container
-                            gap="large"
-                            className="sd-radius--medium sd-panel-bg--000 sd-shadow--z2 sd-padding--3 sd-margin-b--3"
-                        >
+                        <Container gap="large" className="radius-md sd-panel-bg--000 shadow--z2 p-3 mb-3">
                             <ButtonGroup align="center" spaces="loose">
                                 <IconButton
                                     style="outline"
@@ -75,7 +72,7 @@ export default class IconButtonDoc extends React.Component {
                         </p>
                         <div
                             style={{background: 'hsla(214, 13%, 12%, 1)'}}
-                            className="sd-container sd-container--flex sd-container--gap-large sd-radius--medium sd-shadow--z2 sd-padding--3"
+                            className="sd-container sd-container--flex sd-container--gap-large radius-md shadow--z2 p-3"
                         >
                             <ButtonGroup align="center" spaces="loose">
                                 <IconButton
@@ -169,6 +166,13 @@ export default class IconButtonDoc extends React.Component {
                         type="boolean"
                         default="false"
                         description="Disables the Button, preventing mouse events."
+                    />
+                    <Prop
+                        name="className"
+                        isRequired={false}
+                        type="string"
+                        default="/"
+                        description="Extra classes for the button element."
                     />
                     <Prop
                         name="toolTipFlow"

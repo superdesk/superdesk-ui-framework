@@ -1,0 +1,36 @@
+// The top menu is a single always-dark bar that looks the same in both themes,
+// so these tokens link straight to primitives. Dark theme darkens the bar; that
+// value is keyed to the app-level theme so `data-theme="dark-ui"` descendants in
+// light theme keep the light value.
+
+:root {
+    --top-menu-color-bg:                     var(--buoyant-grey-900);
+    --top-menu-color-text:                   var(--color-text-ondark);
+
+    // Collapse / action button
+    --top-menu-button-color-bg-default:      transparent;
+    --top-menu-button-color-bg-hover:        var(--buoyant-grey-950);
+    --top-menu-button-color-bg-active:       transparent;
+    --top-menu-button-color-bg-active-hover: transparent;
+
+    --top-menu-header-color-text:            var(--buoyant-grey-300);
+}
+
+:root,
+[data-theme="light-ui"] {
+    // Desk selector dropdown colors
+    --top-menu-workspace-select-color-bg-desk: var(--color-interactive-default);
+    --top-menu-workspace-select-color-bg-custom: var(--color-highlight-default);
+}
+// App-level dark theme only.
+:root[data-theme="dark-ui"],
+body[data-theme="dark-ui"] {
+    --top-menu-color-bg:                     var(--buoyant-grey-900);
+    --top-menu-button-color-bg-hover:        var(--buoyant-grey-925);
+}
+
+[data-theme="dark-ui"] {
+    // Desk selector dropdown colors
+    --top-menu-workspace-select-color-bg-desk: var(--color-interactive-translucent-strong);
+    --top-menu-workspace-select-color-bg-custom: var(--color-highlight-translucent-strong);
+}

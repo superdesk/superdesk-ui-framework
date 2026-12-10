@@ -1,5 +1,4 @@
 import * as React from 'react';
-import * as Markup from '../../../js/react';
 
 class TextUtilitiesDoc extends React.Component {
     render() {
@@ -12,7 +11,7 @@ class TextUtilitiesDoc extends React.Component {
                     <p className="docs-page__paragraph">
                         The root (HTML) font size is conveniently set to 10px, which makes 1rem equal to 10px by
                         default. This approach simplifies the calculation of font sizes rem units. Font size helpers
-                        classes are calculated based on the <code>--text-size--base</code> variable, with a value of
+                        classes are calculated based on the <code>--text-size-base</code> variable, with a value of
                         1rem.
                     </p>
                     <div className="utilities-table__container">
@@ -27,49 +26,49 @@ class TextUtilitiesDoc extends React.Component {
                                 <tr>
                                     <td>text-2xs</td>
                                     <td>
-                                        {'font-size: var(--text-size-xx-small);'}{' '}
+                                        {'font-size: var(--text-size-2xs);'}{' '}
                                         <span className="doc-text--highlight">/* 10px */</span>
                                     </td>
                                 </tr>
                                 <tr>
                                     <td>text-xs</td>
                                     <td>
-                                        {'font-size: var(--text-size-x-small);'}{' '}
+                                        {'font-size: var(--text-size-xs);'}{' '}
                                         <span className="doc-text--highlight">/* 12px */</span>
                                     </td>
                                 </tr>
                                 <tr>
                                     <td>text-sm</td>
                                     <td>
-                                        {'font-size: var(--text-size-small);'}{' '}
+                                        {'font-size: var(--text-size-sm);'}{' '}
                                         <span className="doc-text--highlight">/* 14px */</span>
                                     </td>
                                 </tr>
                                 <tr>
                                     <td>text-md</td>
                                     <td>
-                                        {'font-size: var(--text-size-medium);'}{' '}
+                                        {'font-size: var(--text-size-md);'}{' '}
                                         <span className="doc-text--highlight">/* 16px */</span>
                                     </td>
                                 </tr>
                                 <tr>
                                     <td>text-lg</td>
                                     <td>
-                                        {'font-size: var(--text-size-large;'}{' '}
+                                        {'font-size: var(--text-size-lg;'}{' '}
                                         <span className="doc-text--highlight">/* 20px */</span>
                                     </td>
                                 </tr>
                                 <tr>
                                     <td>text-xl</td>
                                     <td>
-                                        {'font-size: var(--text-size-x-large);'}{' '}
+                                        {'font-size: var(--text-size-xl);'}{' '}
                                         <span className="doc-text--highlight">/* 24px */</span>
                                     </td>
                                 </tr>
                                 <tr>
                                     <td>text-2xl</td>
                                     <td>
-                                        {'font-size: var(--text-size-xx-large);'}{' '}
+                                        {'font-size: var(--text-size-2xl);'}{' '}
                                         <span className="doc-text--highlight">/* 32px */</span>
                                     </td>
                                 </tr>
@@ -322,65 +321,6 @@ class TextUtilitiesDoc extends React.Component {
                                 <tr>
                                     <td>text-justify</td>
                                     <td>{'text-align: justify;'}</td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-
-                <div className="docs-page__container-block--text-color">
-                    <h3 className="docs-page__h3">Text Color</h3>
-                    <div className="utilities-table__container">
-                        <table className="table utilities-table">
-                            <thead>
-                                <tr>
-                                    <th>Class</th>
-                                    <th>Properties</th>
-                                    <th></th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr>
-                                    <td>text-color-normal</td>
-                                    <td>{'color: var(--color-text) !important'}</td>
-                                    <td>
-                                        <span className="text-color-normal">Aa</span>
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td>text-color-muted</td>
-                                    <td>{'color: var(--color-text-muted) !important;'}</td>
-                                    <td>
-                                        <span className="text-color-muted">Aa</span>
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td>text-color-subdued</td>
-                                    <td>{'color: var(--color-text-subdued) !important;'}</td>
-                                    <td>
-                                        <span className="text-color-subdued">Aa</span>
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td>text-color-inverse</td>
-                                    <td>{'color: var(--color-text-inverse) !important;'}</td>
-                                    <td style={{backgroundColor: 'var(--color-text-subdued)'}}>
-                                        <span className="text-color-inverse">Aa</span>
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td>text-color-on-dark</td>
-                                    <td>{'color: var(--color-text-ondark) !important;'}</td>
-                                    <td style={{backgroundColor: 'var(--color-surface-dark)'}}>
-                                        <span className="text-color-on-dark">Aa</span>
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td>text-color-on-light</td>
-                                    <td>{'color: var(--color-text-onlight) !important;'}</td>
-                                    <td style={{backgroundColor: 'var(--buoyant-grey-050)'}}>
-                                        <span className="text-color-on-light">Aa</span>
-                                    </td>
                                 </tr>
                             </tbody>
                         </table>

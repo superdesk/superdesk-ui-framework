@@ -45,6 +45,8 @@ class MainMenuContent extends React.PureComponent<IPropsContent> {
 interface IPropsFooter {
     children?: React.ReactNode;
     poweredBy?: string;
+    /** Rendered under the logo, for a link such as "About Superdesk". */
+    about?: React.ReactNode;
     footerContent?: boolean;
 }
 class MainMenuFooter extends React.PureComponent<IPropsFooter> {
@@ -53,6 +55,7 @@ class MainMenuFooter extends React.PureComponent<IPropsFooter> {
             <div className="sd-main-menu__footer">
                 {this.props.poweredBy && <div className="sd-main-menu__footer-info">{this.props.poweredBy}</div>}
                 <div className="sd-main-menu__footer-logo"></div>
+                {this.props.about && <div className="sd-main-menu__footer-about">{this.props.about}</div>}
                 {this.props.footerContent && <div className="sd-main-menu__footer-content">{this.props.children}</div>}
             </div>
         );
@@ -65,6 +68,7 @@ interface IProps {
     children?: React.ReactNode;
     headerTitle?: string;
     poweredBy?: string;
+    about?: React.ReactNode;
     footerContent?: boolean;
 }
 
@@ -75,7 +79,11 @@ export default class MainMenu extends React.PureComponent<IProps> {
                 <MainMenuHeader headerTitle={this.props.headerTitle}>{this.props.header}</MainMenuHeader>
                 <MainMenuContent>{this.props.children}</MainMenuContent>
                 {this.props.footer && (
-                    <MainMenuFooter footerContent={this.props.footerContent} poweredBy={this.props.poweredBy}>
+                    <MainMenuFooter
+                        footerContent={this.props.footerContent}
+                        poweredBy={this.props.poweredBy}
+                        about={this.props.about}
+                    >
                         {this.props.footer}
                     </MainMenuFooter>
                 )}

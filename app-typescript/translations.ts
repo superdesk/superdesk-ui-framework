@@ -6,6 +6,7 @@
 export const translations = {
     Close: 'Close',
     Search: 'Search',
+    Clear: 'Clear',
     Copy: 'Copy',
     'Copied to clipboard': 'Copied to clipboard',
     'No results found': 'No results found',

@@ -1,7 +1,6 @@
 @use "sass:math";
 @use "variables";
 @use "variables/colors";
-@use "variables/dimensions";
 
 // Re-export variables for global availability when this file is imported
 @forward "variables";
@@ -111,44 +110,37 @@
     inset-inline-start: 0;
     inset-inline-end: 0;
     z-index: 3;
-    padding: 0 dimensions.$sd-base-increment * 2;
-    color: colors.$sd-colour-text__base;
+    padding-inline: var(--sliding-toolbar-padding-inline);
     animation: dropOut2 .3s cubic-bezier(.695,.105,.285,1.275) 1;
-    background-color: var(--sd-colour-bg__sliding-toolbar);
-    box-shadow: var(--sd-shadow__sliding-toolbar);
-    gap: dimensions.$sd-base-increment;
-    height: dimensions.$nav-height;
+    background-color: var(--sliding-toolbar-color-bg);
+    box-shadow: var(--shadow-z2);
+    border-radius: var(--sliding-toolbar-radius);
+    // Drawn inside the edge so it rings the bar without adding to its box.
+    outline: 1px solid var(--sliding-toolbar-color-outline);
+    outline-offset: -1px;
+    gap: var(--space-1);
+    height: var(--sliding-toolbar-height);
 
-    &--right {
-        text-align: end;
-        justify-content: flex-end;
-    }
-
-    .sliding-toolbar__inner {
-        flex-grow: 1;
+    // Trailing group. Takes the width the leading content leaves and may shrink below its own
+    // content, so an overflow menu inside it measures the space it actually has.
+    .sliding-toolbar__right {
         display: flex;
         align-items: center;
-        gap: dimensions.$sd-base-increment;
-
-        &--right {
-            text-align: end;
-        }
+        justify-content: flex-end;
+        flex: 1 1 auto;
+        min-inline-size: 0;
+        gap: var(--space-1);
     }
 
     .sliding-toolbar__info-text {
         font-weight: 400;
         opacity: 0.75;
-        font-size: 1.4rem;
+        font-size: var(--text-size-sm);
     }
 }
 
 .sliding-toolbar {
     @include sliding-toolbar();
-
-    &--static {
-        position: static;
-        animation: none;
-    }
 }
 
 // User select

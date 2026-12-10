@@ -25,12 +25,13 @@ interface IProps {
     leftPanel?: React.ReactNode;
     rightPanelOpen?: boolean;
     overlayPanel?: React.ReactNode;
+    theme?: string;
 }
 
 export class AuthoringFrame extends React.PureComponent<IProps> {
     render() {
         return (
-            <AuthoringFrameContainer>
+            <AuthoringFrameContainer theme={this.props.theme}>
                 {this.props.header && <AuthoringFrameNavBar>{this.props.header}</AuthoringFrameNavBar>}
                 {this.props.leftPanel && <AuthoringFrameLeftBar>{this.props.leftPanel}</AuthoringFrameLeftBar>}
                 {this.props.main && <AuthoringFrameMain>{this.props.main}</AuthoringFrameMain>}

@@ -1,0 +1,12 @@
+// Cross-component size roles. Sets with variants keep their category prefix,
+// unlike the app-shell singletons in _semantic-layout.scss.
+
+:root {
+    // FORM ELEMENTS
+    --form-element-height-sm: var(--space-3);
+    --form-element-height-md: var(--space-4);
+    --form-element-height-lg: var(--space-5);
+    // BACKUP FOR OLD NAMES (keep for backwards compatibility)
+    --form-element-height-medium: var(--space-4);
+    --form-element-height-default: var(--form-element-height-medium);
+}

@@ -45,6 +45,7 @@ interface IState {
     value319?: string;
     value320?: string;
     value321?: string;
+    value400?: string;
 }
 
 export default class RadioGroupDoc extends React.Component<{}, IState> {
@@ -84,6 +85,7 @@ export default class RadioGroupDoc extends React.Component<{}, IState> {
             value319: undefined,
             value320: undefined,
             value321: undefined,
+            value400: 'light',
         };
     }
     render() {
@@ -487,6 +489,66 @@ export default class RadioGroupDoc extends React.Component<{}, IState> {
                     </Markup.ReactMarkupCode>
                 </Markup.ReactMarkup>
 
+                <h3 className="docs-page__h3">Segmented variant</h3>
+                <p className="docs-page__paragraph">
+                    Add <code>variant='segmented'</code> to render a pill-style segmented control with a sliding active
+                    indicator. In this variant, use the <code>iconV2</code> option field (an{' '}
+                    <a className="link" href="#/components/iconV2" target="blank">
+                        IconV2
+                    </a>{' '}
+                    sprite name) instead of the legacy <code>icon</code> field. The indicator animates to the selected
+                    segment and adapts to unequal segment widths automatically. A <code>group.groupLabel</code> can be
+                    combined with the segmented variant.
+                </p>
+                <Markup.ReactMarkup>
+                    <Markup.ReactMarkupPreview>
+                        <p className="docs-page__paragraph docs-page__paragraph--topMarginL">// Segmented with icons</p>
+                        <div className="form__group">
+                            <RadioButtonGroup
+                                variant="segmented"
+                                options={[
+                                    {value: 'light', label: 'Light', iconV2: 'sun'},
+                                    {value: 'dark', label: 'Dark', iconV2: 'moon'},
+                                    {value: 'black', label: 'Black', iconV2: 'star'},
+                                ]}
+                                value={this.state.value400 ?? 'light'}
+                                onChange={(value) => this.setState(() => ({value400: value}))}
+                            />
+                        </div>
+                        <p className="docs-page__paragraph docs-page__paragraph--topMarginL">// Segmented with label</p>
+                        <div className="form__group">
+                            <RadioButtonGroup
+                                variant="segmented"
+                                group={{groupLabel: 'Theme'}}
+                                options={[
+                                    {value: 'light', label: 'Light', iconV2: 'sun'},
+                                    {value: 'dark', label: 'Dark', iconV2: 'moon'},
+                                    {value: 'black', label: 'Black', iconV2: 'star'},
+                                ]}
+                                value={this.state.value400 ?? 'light'}
+                                onChange={(value) => this.setState(() => ({value400: value}))}
+                            />
+                        </div>
+                    </Markup.ReactMarkupPreview>
+                    <Markup.ReactMarkupCode>
+                        {`
+                        // Segmented with icons
+                        <RadioButtonGroup variant='segmented' options={[
+                            {value:'light', label:'Light', iconV2:'sun'},
+                            {value:'dark', label:'Dark', iconV2:'moon'},
+                            {value:'black', label:'Black', iconV2:'star'},
+                        ]} value={value400} onChange={(value) => this.setState(() => ({ value400: value }))} />
+
+                        // Segmented with label
+                        <RadioButtonGroup variant='segmented' group={{groupLabel: 'Theme'}} options={[
+                            {value:'light', label:'Light', iconV2:'sun'},
+                            {value:'dark', label:'Dark', iconV2:'moon'},
+                            {value:'black', label:'Black', iconV2:'star'},
+                        ]} value={value400} onChange={(value) => this.setState(() => ({ value400: value }))} />
+                    `}
+                    </Markup.ReactMarkupCode>
+                </Markup.ReactMarkup>
+
                 <h3 className="docs-page__h3">Props</h3>
                 <p className="docs-page__paragraph">RadioGroup</p>
                 <PropsList>
@@ -585,6 +647,13 @@ export default class RadioGroupDoc extends React.Component<{}, IState> {
                         description="Array of RadioButton options."
                     />
                     <Prop
+                        name="variant"
+                        isRequired={false}
+                        type="default | segmented"
+                        default="default"
+                        description="'segmented' renders a pill-style segmented control with a sliding active indicator."
+                    />
+                    <Prop
                         name="tabindex"
                         isRequired={false}
                         type="number"
@@ -624,7 +693,14 @@ export default class RadioGroupDoc extends React.Component<{}, IState> {
                         isRequired={false}
                         type="string"
                         default="/"
-                        description="Icon class name without the icon- part."
+                        description="Legacy icon-font class name without the icon- part (default variant)."
+                    />
+                    <Prop
+                        name="option iconV2"
+                        isRequired={false}
+                        type="string"
+                        default="/"
+                        description="IconV2 sprite name, used by the segmented variant."
                     />
                     <Prop
                         name="group orientation"

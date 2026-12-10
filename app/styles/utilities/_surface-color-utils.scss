@@ -1,0 +1,64 @@
+// Neutral
+.surface-color-base {
+    background-color: var(--color-surface-base) !important;
+}
+.surface-color-muted {
+    background-color: var(--color-surface-muted) !important;
+}
+.surface-color-subdued {
+    background-color: var(--color-surface-subdued) !important;
+}
+.surface-color-faded {
+    background-color: var(--color-surface-faded) !important;
+}
+.surface-color-dimmed {
+    background-color: var(--color-surface-dimmed) !important;
+}
+
+// Primary
+.surface-color-primary {
+    background-color: var(--color-primary-default);
+}
+.surface-color-primary-translucent {
+    background-color: var(--color-primary-translucent-subtle);
+}
+
+// Success
+.surface-color-success {
+    background-color: var(--color-success-default);
+}
+.surface-color-success-translucent {
+    background-color: var(--color-success-translucent-subtle);
+}
+
+// Warning
+.surface-color-warning {
+    background-color: var(--color-warning-default);
+}
+.surface-color-warning-translucent {
+    background-color: var(--color-warning-translucent-subtle);
+}
+
+// Alert
+.surface-color-alert {
+    background-color: var(--color-alert-default);
+}
+.surface-color-alert-translucent {
+    background-color: var(--color-alert-translucent-subtle);
+}
+
+// Highlight
+.surface-color-highlight {
+    background-color: var(--color-highlight-default);
+}
+.surface-color-highlight-translucent {
+    background-color: var(--color-highlight-translucent-subtle);
+}
+
+// Info
+.surface-color-info {
+    background-color: var(--color-info-default);
+}
+.surface-color-info-translucent {
+    background-color: var(--color-info-translucent-subtle);
+}

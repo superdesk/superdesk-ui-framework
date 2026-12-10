@@ -1,22 +1,6 @@
-@use "variables/colors";
-@use "variables/dimensions";
+@use "icon-mask";
 
 /// @group sd-alert
-
-/// Default padding inside sd-alerts.
-$sd-alert-lineheight-large: 1;
-
-$sd-alert-padding-x: 2rem 3rem !default;
-$sd-alert-padding-y: 1.8rem !default;
-$sd-alert-padding-x-small: 1.2rem 2.4rem;
-$sd-alert-padding-y-small: 0.7rem;
-
-/// Default radius of sd-alerts.
-$sd-alert-radius: var(--b-radius--medium) !default;
-
-/// Default shadow for sd-alerts.
-$sd-alert-shadow: 0 1px 4px rgba(0,0,0,.2), 0 0 1px rgba(0,0,0,.1);
-$sd-alert-shadow-small: 0 1px 2px rgba(0,0,0,.12), 0 0 1px rgba(0,0,0,.08);
 
 /// Transition between normal and hidden state
 $sd-alert-transition: font-size ease-out 300ms, padding ease-out 300ms, max-width ease-out 200ms, max-height ease-out 300ms, opacity ease-out 200ms;
@@ -25,23 +9,24 @@ $sd-alert-transition-small: font-size ease-out 20ms, padding ease-out 200ms, max
 @mixin sd-alert {
     max-height: 20rem;
     max-width: 100%;
-    height:auto;
+    height: auto;
     transition: all linear 100ms;
     display: flex;
-    padding-block-start: $sd-alert-padding-y;
-    padding-block-end: $sd-alert-padding-y;
-    padding-inline: $sd-alert-padding-x;
+    padding-block-start: var(--alert-padding-block);
+    padding-block-end: var(--alert-padding-block);
+    padding-inline-start: var(--alert-padding-inline-start);
+    padding-inline-end: var(--alert-padding-inline-end);
     vertical-align: middle;
-    border-radius: $sd-alert-radius;
+    border-radius: var(--alert-radius);
     line-height: 1.4em;
     font-size: 1.4rem;
     border: 1px solid transparent;
     font-weight: 400;
     position: relative;
-    box-shadow: $sd-alert-shadow;
+    box-shadow: var(--alert-shadow);
     background-color: var(--sd-alert-bg);
     display: flex;
-    gap: dimensions.$sd-base-increment * 2;
+    gap: var(--gap-2);
 
     & strong {
         font-weight: 500;
@@ -51,20 +36,21 @@ $sd-alert-transition-small: font-size ease-out 20ms, padding ease-out 200ms, max
         opacity: 0;
         max-height: 0.1rem;
         max-width: 10%;
-        padding:0;
-        overflow:hidden;
+        padding: 0;
+        overflow: hidden;
         font-size: 0.1rem;
         transition: $sd-alert-transition;
     }
 
     &--small {
         font-size: 1.3rem;
-        padding-block-start: $sd-alert-padding-y-small;
-        padding-block-end: $sd-alert-padding-y-small;
-        padding-inline: $sd-alert-padding-x-small;
-        box-shadow: $sd-alert-shadow-small;
+        padding-block-start: var(--alert-padding-block-small);
+        padding-block-end: var(--alert-padding-block-small);
+        padding-inline-start: var(--alert-padding-inline-start-small);
+        padding-inline-end: var(--alert-padding-inline-end-small);
+        box-shadow: var(--alert-shadow-small);
         transition: $sd-alert-transition-small;
-        gap: dimensions.$sd-base-increment * 1;
+        gap: var(--gap-1);
     }
 
     &--marg-b12 {
@@ -101,10 +87,6 @@ $sd-alert-transition-small: font-size ease-out 20ms, padding ease-out 200ms, max
 @mixin sd-alert-hollow {
     border: 1px solid var(--sd-alert-border);
     background-color: var(--sd-alert-bg);
-    --sd-alert-hs: 214, 13%;
-    --sd-alert-l: var(--sd-alert-hs), 50%;
-    --sd-alert-txt: hsla(var(--sd-alert-l), 1);
-    --sd-alert-bg: hsla(var(--sd-alert-l), 0.05);
 
     [class^="icon-"], [class*=" icon-"] {
         color: var(--sd-alert-color);
@@ -115,7 +97,7 @@ $sd-alert-transition-small: font-size ease-out 20ms, padding ease-out 200ms, max
 .sd-alert {
     @include sd-alert;
     color: var(--color-text-muted);
-    --sd-alert-bg: var(--sd-colour-alert-bg-neutral);
+    --sd-alert-bg: var(--alert-color-bg-neutral);
 
     p {
         font-size: 1.4rem;
@@ -128,65 +110,60 @@ $sd-alert-transition-small: font-size ease-out 20ms, padding ease-out 200ms, max
     }
 
     &.sd-alert--hollow {
-        --sd-alert-hs: 214, 13%;
-        --sd-alert-border: var(--sd-colour-line--strong);
-        --sd-alert-color: var(--color-text-muted);
+        --sd-alert-border: var(--alert-color-border-hollow-neutral);
+        --sd-alert-color: var(--alert-color-text-hollow-neutral);
+        --sd-alert-bg: var(--alert-color-bg-hollow-neutral);
         @include sd-alert-hollow;
 
         &.sd-alert--primary {
-            --sd-alert-hs: var(--sd-colour-info-hs);
-            --sd-alert-border: var(--sd-colour-info);
-            --sd-alert-color: var(--sd-colour-info);
+            --sd-alert-border: var(--alert-color-border-hollow-info);
+            --sd-alert-bg: var(--alert-color-bg-hollow-info);
+            --sd-alert-color: var(--alert-color-text-hollow-info);
             color: var(--sd-alert-color);
         }
-        
+
         &.sd-alert--success {
-            --sd-alert-hs: var(--sd-colour-success-hs);
-            --sd-alert-border: var(--sd-colour-success);
-            --sd-alert-color: var(--sd-colour-success);
+            --sd-alert-border: var(--alert-color-border-hollow-success);
+            --sd-alert-bg: var(--alert-color-bg-hollow-success);
+            --sd-alert-color: var(--alert-color-text-hollow-success);
             color: var(--sd-alert-color);
         }
-        
+
         &.sd-alert--warning {
-            --sd-alert-hs: var(--sd-colour-warning-hs);
-            --sd-alert-border: var(--sd-colour-warning);
-            --sd-alert-color: var(--sd-colour-warning);
+            --sd-alert-border: var(--alert-color-border-hollow-warning);
+            --sd-alert-bg: var(--alert-color-bg-hollow-warning);
+            --sd-alert-color: var(--alert-color-text-hollow-warning);
             color: var(--sd-alert-color);
         }
-    
+
         &.sd-alert--alert {
-            --sd-alert-hs: var(--sd-colour-alert-hs);
-            --sd-alert-border: var(--sd-colour-alert);
-            --sd-alert-color: var(--sd-colour-alert);
+            --sd-alert-border: var(--alert-color-border-hollow-alert);
+            --sd-alert-bg: var(--alert-color-bg-hollow-alert);
+            --sd-alert-color: var(--alert-color-text-hollow-alert);
             color: var(--sd-alert-color);
         }
-    
+
         &.sd-alert--highlight {
-            --sd-alert-hs: var(--sd-colour-highlight-hs);
-            --sd-alert-border: var(--sd-colour-highlight);
-            --sd-alert-color: var(--sd-colour-highlight);
+            --sd-alert-border: var(--alert-color-border-hollow-highlight);
+            --sd-alert-bg: var(--alert-color-bg-hollow-highlight);
+            --sd-alert-color: var(--alert-color-text-hollow-highlight);
             color: var(--sd-alert-color);
         }
-    
-        &.sd-alert--sd-green {
-            --sd-alert-hs: var(--sd-colour-superdesk-hs);
-            --sd-alert-border: var(--sd-colour-superdesk);
-            --sd-alert-color: var(--sd-colour-superdesk);
-            color: var(--sd-alert-color);
-        }
+
     }
 
     .sd-alert__icon {
         display: flex;
         align-items: center;
         justify-content: center;
-        width: 3.2rem;
-        height: 3.2rem;
+        width: var(--alert-icon-size);
+        height: var(--alert-icon-size);
 
-        [class^="icon-"], [class*=" icon-"] {
-            width: 3.2rem;
-            height: 3.2rem;
-            font-size: 3.2rem;
+        [class^="icon-"], [class*=" icon-"],
+        .sd-icon-v2 {
+            width: var(--alert-icon-size);
+            height: var(--alert-icon-size);
+            font-size: var(--alert-icon-size);
             line-height: 1;
             color: currentColor;
         }
@@ -195,46 +172,48 @@ $sd-alert-transition-small: font-size ease-out 20ms, padding ease-out 200ms, max
     &.sd-alert--small {
         .sd-alert__icon {
             margin-block-start: 0px;
-            [class^="icon-"], [class*=" icon-"] {
-                width: 2.4rem;
-                height: 2.4rem;
-                font-size: 2.4rem;
+            [class^="icon-"], [class*=" icon-"],
+            .sd-icon-v2 {
+                width: var(--alert-icon-size-small);
+                height: var(--alert-icon-size-small);
+                font-size: var(--alert-icon-size-small);
             }
         }
     }
 }
 
-.sd-alert--primary, .sd-alert--info, .sd-alert--success, .sd-alert--warning, .sd-alert--alert, .sd-alert--highlight, .sd-alert--sd-green {
-    color: colors.$white;
+.sd-alert--primary, .sd-alert--info, .sd-alert--success, .sd-alert--warning, .sd-alert--alert, .sd-alert--highlight {
+    color: var(--alert-color-text-solid);
 }
 
 .sd-alert--primary, .sd-alert--info {
-    --sd-alert-bg: var(--sd-colour-info);
+    --sd-alert-bg: var(--alert-color-bg-info);
 }
 
 .sd-alert--success {
-    --sd-alert-bg: var(--sd-colour-success);
+    --sd-alert-bg: var(--alert-color-bg-success);
 }
 
 .sd-alert--warning {
-    --sd-alert-bg: var(--sd-colour-warning);
+    --sd-alert-bg: var(--alert-color-bg-warning);
 }
 
 .sd-alert--alert {
-    --sd-alert-bg: var(--sd-colour-alert);
+    --sd-alert-bg: var(--alert-color-bg-alert);
 }
 
 .sd-alert--highlight {
-    --sd-alert-bg: var(--sd-colour-highlight);
+    --sd-alert-bg: var(--alert-color-bg-highlight);
 }
 
-.sd-alert--sd-green {
-    --sd-alert-bg: var(--sd-colour-superdesk);
-}
 
 .sd-alert__content {
     display: flex;
-    align-items: center;
+    flex-direction: column;
+    gap: var(--gap-0-5);
+    p {
+        margin: 0;
+    }
 }
 
 .sd-alert__close {
@@ -248,33 +227,27 @@ $sd-alert-transition-small: font-size ease-out 20ms, padding ease-out 200ms, max
     opacity: .2;
     line-height: 2.1rem;
     color: inherit;
-    border-radius: dimensions.$border-radius__base--full;
+    border-radius: var(--radius-full);
 
     &::after {
-        font-family: sd_icons;
-        font-size: 16px;
-        content: "\e647";
+        @include icon-mask.icon-mask(x);
         width: 16px;
-        height:16px;
+        height: 16px;
         position: absolute;
-        inset-block-start:0;
-        inset-inline-start: 0.3rem;
-        line-height: inherit;
+        inset: 0;
+        margin: auto;
         color: inherit;
-        font-style: normal;
-        font-weight: 400;
-        font-variant: normal;
-        text-transform: none;
-        -webkit-font-smoothing: antialiased;
     }
 
     &:hover {
         opacity: .8;
+        // TODO: no semantic token for translucent white overlay on solid-colour alert backgrounds
         background-color: hsla(0, 0%, 100%, 0.3);
     }
 
     &:active {
         opacity: 1;
+        // TODO: no semantic token for translucent white overlay on solid-colour alert backgrounds
         background-color: hsla(0, 0%, 100%, 0.5);
     }
 }
@@ -295,7 +268,7 @@ $sd-alert-transition-small: font-size ease-out 20ms, padding ease-out 200ms, max
 
 .sd-alert__info-btn {
     cursor: pointer;
-    height: 2.2rem; 
+    height: 2.2rem;
     width: 2.2rem;
     font-family: 'Merriweather', Georgia, 'Times New Roman', Times, serif;
     font-weight: 500;
@@ -303,79 +276,74 @@ $sd-alert-transition-small: font-size ease-out 20ms, padding ease-out 200ms, max
     line-height: 2.4rem;
     font-size: 1.4rem;
     letter-spacing: 0.1rem;
-    color:white;
+    color: var(--alert-color-text-solid);
     text-align: center;
     display: inline-block;
-    border-radius: dimensions.$border-radius__base--full;
+    border-radius: var(--radius-full);
     flex-grow: 0;
     flex-shrink: 1;
     transition: all linear 100ms 0.2s, background-color ease-in 200ms;
-    background-color: var(--sd-colour-neutral);
+    background-color: var(--color-text-subdued);
 
-    & [class^="icon-"], & [class*=" icon-"] {
-        color:inherit;
+    & [class^="icon-"], & [class*=" icon-"],
+    .sd-icon-v2 {
+        color: inherit;
         margin-block-start: 0.3rem;
     }
 
     &:hover {
-        background-color: var(--sd-colour-neutral--hover);
+        background-color: var(--color-text-muted);
     }
 }
 
 .sd-alert__info-btn--hidden {
     opacity: 0;
-    height:1px;
-    width:1px;
+    height: 1px;
+    width: 1px;
     flex-shrink: 1;
     transition: all linear 100ms;
 }
 
 .sd-alert__info-btn--primary, .sd-alert__info-btn--info {
-    background-color: var(--sd-colour-info);
+    background-color: var(--alert-color-bg-info);
 
     &:hover {
-        background-color: var(--sd-colour-info--hover);
+        background-color: var(--alert-color-bg-info-btn-info-hover);
     }
 }
 
 .sd-alert__info-btn--success {
-    background-color: var(--sd-colour-success);
+    background-color: var(--alert-color-bg-success);
 
     &:hover {
-        background-color: var(--sd-colour-success--hover);
+        background-color: var(--alert-color-bg-info-btn-success-hover);
     }
 }
 
 .sd-alert__info-btn--warning {
-    background-color: var(--sd-colour-warning);
+    background-color: var(--alert-color-bg-warning);
 
     &:hover {
-        background-color: var(--sd-colour-warning--hover);
+        background-color: var(--alert-color-bg-info-btn-warning-hover);
     }
 }
 
 .sd-alert__info-btn--alert {
-    background-color: var(--sd-colour-alert);
+    background-color: var(--alert-color-bg-alert);
+
     &:hover {
-        background-color: var(--sd-colour-alert--hover);
+        background-color: var(--alert-color-bg-info-btn-alert-hover);
     }
 }
 
 .sd-alert__info-btn--highlight {
-    background-color: var(--sd-colour-highlight);
+    background-color: var(--alert-color-bg-highlight);
 
     &:hover {
-        background-color: var(--sd-colour-highlight--hover);
+        background-color: var(--alert-color-bg-info-btn-highlight-hover);
     }
 }
 
-.sd-alert__info-btn--sd-green {
-    background-color: var(--sd-colour-superdesk);
-    
-    &:hover {
-        background-color: var(--sd-colour-superdesk--hover);
-    }
-}
 
 .sd-alert__container {
     .sd-alert {

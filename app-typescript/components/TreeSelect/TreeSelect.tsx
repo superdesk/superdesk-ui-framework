@@ -17,6 +17,7 @@ import {DragDropContext, Droppable, Draggable, DropResult} from '@hello-pangea/d
 import {getNextZIndex} from '../../zIndex';
 import {arrayMove} from '@sourcefabric/common';
 import {gettext} from '../../translations';
+import {IconV2} from '../IconV2';
 
 interface IState<T> {
     value: Array<T>;
@@ -782,7 +783,7 @@ export class TreeSelect<T> extends React.Component<IProps<T>, IState<T>> {
                                     aria-haspopup="tree"
                                     aria-expanded={this.state.openDropdown}
                                 >
-                                    <i className="icon-plus-large"></i>
+                                    <IconV2 name="plus" />
                                 </button>
                             )}
 

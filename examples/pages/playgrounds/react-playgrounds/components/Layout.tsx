@@ -8,7 +8,7 @@ interface IProps {
 
 export const Layout = ({header, children, theme}: IProps) => {
     return (
-        <div className="sd-page-grid--test docs-page__full-width-helper" data-theme={theme}>
+        <div className="sd-app-shell" data-theme={theme}>
             <div className="sd-main-menu">
                 <div className="sd-main-menu__inner"></div>
             </div>

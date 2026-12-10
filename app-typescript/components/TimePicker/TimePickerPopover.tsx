@@ -162,15 +162,15 @@ export class TimePickerPopover extends React.PureComponent<IProps, IState> {
         };
 
         return (
-            <div className="sd-shadow--z2 radius-md">
+            <div className="shadow--z2 radius-md">
                 <Spacer
                     v
                     gap="0"
                     style={{
                         minWidth: 200,
                         maxWidth: 'max-content',
-                        backgroundColor: 'var(--color-dropdown-menu-Bg)',
-                        borderRadius: 'var(--b-radius--small)',
+                        backgroundColor: 'var(--color-surface-floating-default)',
+                        borderRadius: 'var(--radius-sm)',
                     }}
                 >
                     {this.props.headerTemplate && (

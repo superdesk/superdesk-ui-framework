@@ -8,26 +8,35 @@ interface IProps {
     style?: 'normal' | 'italic';
     align?: 'start' | 'end' | 'center' | 'justify';
     size?: 'x-small' | 'small' | 'medium' | 'large';
-    color?: 'normal' | 'light' | 'lighter';
+    color?: 'default' | 'muted' | 'subdued'; // defaults to 'default'
     fontStyle?: 'sans' | 'serif';
     noMargin?: boolean;
 }
 
 export class Text extends React.PureComponent<IProps> {
     render() {
+        const weightClass: Record<string, string> = {
+            light: 'font-light',
+            normal: 'font-normal',
+            medium: 'font-medium',
+            strong: 'font-bold',
+        };
+        const alignClass: Record<string, string> = {end: 'text-end', center: 'text-center', justify: 'text-justify'};
+        const sizeClass: Record<string, string> = {'x-small': 'text-xs', medium: 'text-md', large: 'text-lg'};
+        const colorClass: Record<string, string> = {muted: 'text-color-muted', subdued: 'text-color-subdued'};
+
         let classes = classNames(
             'sd-text',
             {
-                'sd-text--italic': this.props.style === 'italic',
-                'sd-text--normal': this.props.weight === undefined,
-                [`sd-text--${this.props.weight}`]: this.props.weight || this.props.weight !== undefined,
-                'sd-text-align--left': this.props.align === undefined,
-                [`sd-text-align--${this.props.align}`]: this.props.align && this.props.align !== 'start',
-                [`sd-font-size--${this.props.size}`]: this.props.size && this.props.size !== 'small',
-                'sd-text--sans': this.props.fontStyle === undefined,
-                [`sd-text--${this.props.fontStyle}`]: this.props.fontStyle && this.props.fontStyle !== 'sans',
-                '': this.props.color === undefined,
-                [`sd-text-color--${this.props.color}`]: this.props.color && this.props.color !== 'normal',
+                italic: this.props.style === 'italic',
+                'font-normal': this.props.weight === undefined,
+                [weightClass[this.props.weight!] ?? '']: !!this.props.weight,
+                'text-start': this.props.align === undefined,
+                [alignClass[this.props.align!] ?? '']: this.props.align && this.props.align !== 'start',
+                [sizeClass[this.props.size!] ?? '']: this.props.size && this.props.size !== 'small',
+                'font-primary': this.props.fontStyle === undefined,
+                'font-secondary': this.props.fontStyle === 'serif',
+                [colorClass[this.props.color!] ?? '']: this.props.color && this.props.color !== 'default',
             },
             this.props.className,
         );

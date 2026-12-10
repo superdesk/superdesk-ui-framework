@@ -1,13 +1,14 @@
 import * as React from 'react';
-import {Icon} from '../../../../../app-typescript/components/Icon';
+import {IconV2} from '../../../../../app-typescript/components/IconV2';
+import type {IIconV2Props} from '../../../../../app-typescript/components/IconV2';
 
 interface IProps {
     items: Array<IItem | 'divider'>;
 }
 
 interface IItem {
-    icon: string;
-    size: 'small' | 'big'; // defaults to 'small'
+    icon: string; // sprite symbol name, see IconV2
+    size?: IIconV2Props['size']; // defaults to 'medium'
     tooltip?: string;
     active?: boolean;
 }
@@ -47,12 +48,12 @@ export class SidebarMenu extends React.PureComponent<IProps, IState> {
                             return <li key={index} className="sd-sidebar-menu__spacer"></li>;
                         } else {
                             return (
-                                <li key={index} data-sd-tooltip={item['tooltip']} data-flow="right">
+                                <li key={index} data-sd-tooltip={item.tooltip} data-flow="right">
                                     <a
                                         className={
                                             'sd-sidebar-menu__btn' +
                                             (index === this.state.closeIndex ? ' sd-sidebar-menu__btn--closed ' : '') +
-                                            (item['active']
+                                            (item.active
                                                 ? ' sd-sidebar-menu__btn--active'
                                                 : index === this.state.index
                                                   ? ' sd-sidebar-menu__btn--active'
@@ -60,10 +61,18 @@ export class SidebarMenu extends React.PureComponent<IProps, IState> {
                                         }
                                         onClick={() => this.handleClick(index)}
                                     >
-                                        <span className="sd-sidebar-menu__main-icon ">
-                                            <Icon size={item['size']} name={item['icon']} />
+                                        <span className="sd-sidebar-menu__main-icon">
+                                            <IconV2
+                                                name={item.icon}
+                                                size={item.size ?? 'medium'}
+                                                ariaLabel={item.tooltip}
+                                            />
                                         </span>
-                                        <i className="sd-sidebar-menu__helper-icon big-icon--chevron-left"></i>
+                                        <IconV2
+                                            name="chevron-left"
+                                            size="medium"
+                                            className="sd-sidebar-menu__helper-icon"
+                                        />
                                     </a>
                                 </li>
                             );

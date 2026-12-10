@@ -1,138 +1,10 @@
 // DESIGN TOKENS
 
 :root {
-    // GENERAL
-    --base-increment: 0.8rem; // 8px
-
-    // SPACE
-    // NEW NAMES
-    --space-0: 0; // 0px
-    --space-0-5: calc(0.5 * var(--base-increment)); // 4px
-    --space-1: calc(1 * var(--base-increment)); // 8px
-    --space-1-5: calc(1.5 * var(--base-increment)); // 12px
-    --space-2: calc(2 * var(--base-increment)); // 16px
-    --space-3: calc(3 * var(--base-increment)); // 24px
-    --space-4: calc(4 * var(--base-increment)); // 32px
-    --space-5: calc(5 * var(--base-increment)); // 40px;
-    --space-6: calc(6 * var(--base-increment)); // 48px;
-    --space-7: calc(7 * var(--base-increment)); // 56px;
-    --space-8: calc(8 * var(--base-increment)); // 64px;
-    // BACKUP FOR OLD NAMES (keep for backwards compatibility)
-    --space--0: 0; // 0px
-    --space--0-5: calc(0.5 * var(--base-increment)); // 4px
-    --space--1: calc(1 * var(--base-increment)); // 8px
-    --space--1-5: calc(1.5 * var(--base-increment)); // 12px
-    --space--2: calc(2 * var(--base-increment)); // 16px
-    --space--3: calc(3 * var(--base-increment)); // 24px;
-    --space--4: calc(4 * var(--base-increment)); // 32px;
-    --space--5: calc(5 * var(--base-increment)); // 40px;
-    --space--6: calc(6 * var(--base-increment)); // 48px;
-    --space--7: calc(7 * var(--base-increment)); // 56px;
-    --space--8: calc(8 * var(--base-increment)); // 64px;
-
-    // GAP
-    // NEW NAMES
-    --gap-0: 0;
-    --gap-0-5: calc(0.5 * var(--base-increment)); // 4px
-    --gap-1: calc(1 * var(--base-increment)); // 8px
-    --gap-1-5: calc(1.5 * var(--base-increment)); // 12px
-    --gap-2: calc(2 * var(--base-increment)); // 16px
-    --gap-3: calc(3 * var(--base-increment)); // 24px
-    --gap-4: calc(4 * var(--base-increment)); // 32px
-    --gap-5: calc(5 * var(--base-increment)); // 40px;
-    // BACKUP FOR OLD NAMES (keep for backwards compatibility)
-    --gap--none: 0; // 0px
-    --gap--x-small: calc(0.5 * var(--base-increment)); // 4px
-    --gap--small: calc(1 * var(--base-increment)); // 8px
-    --gap--medium-small: calc(1.5 * var(--base-increment)); // 12px
-    --gap--medium: calc(2 * var(--base-increment)); // 16px
-    --gap--large: calc(3 * var(--base-increment)); // 24px;
-    --gap--x-large: calc(4 * var(--base-increment)); // 32px;
-    --gap--xx-large: calc(5 * var(--base-increment)); // 40px;
-    --gap--auto: auto;
-
-    // BORDER RADIUS
-    // NEW NAMES
-    --radius-xs: 2px;
-    --radius-sm: 3px;
-    --radius-md: 4px;
-    --radius-lg: 6px;
-    --radius-xl: 8px;
-    --radius-full: 9999px;
-    // BACKUP FOR OLD NAMES (keep for backwards compatibility)
-    --b-radius--x-small: 2px;
-    --b-radius--small: 3px;
-    --b-radius--medium: 4px;
-    --b-radius--large: 6px;
-    --b-radius--x-large: 8px;
-    --b-radius--full: 9999px;
-
-    // WIDTHS
-    --width__container--xxx-small: 20rem;
-    --width__container--xx-small: 24rem;
-    --width__container--x-small: 32rem;
-    --width__container--small: 40rem;
-    --width__container--medium: 48rem;
-    --width__container--large: 56rem;
-    --width__container--x-large: 72rem;
-    --width__container--xx-large: 80rem;
-    --width__container--xxx-large: 120rem;
-    --width__container--full: 100vw;
-
-    // MODAL SIZES
-    --width__modal--small: 40rem;
-    --width__modal--medium: 64rem;
-    --width__modal--large: 80rem;
-    --width__modal--x-large: 80vw;
-
-    // TEXT SIZE
-    // NEW NAMES
-    --text-size-base: 1rem;
-    --text-size-xxs: calc(var(--text-size-base) * 1); // 10px;
-    --text-size-xs: calc(var(--text-size-base) * 1.2); // 12px;
-    --text-size-sm: calc(var(--text-size-base) * 1.4); // 14px;
-    --text-size-md: calc(var(--text-size-base) * 1.6); // 16px;
-    --text-size-lg: calc(var(--text-size-base) * 2); // 20px;
-    --text-size-xl: calc(var(--text-size-base) * 2.4); // 24px;
-    --text-size-xxl: calc(var(--text-size-base) * 3.2); // 32px;
-    // BACKUP FOR OLD NAMES (keep for backwards compatibility)    
-    --text-size--base: 1rem;
-    --text-size-xx-small: calc(var(--text-size--base) * 1); // 10px;
-    --text-size-x-small: calc(var(--text-size--base) * 1.2); // 12px;
-    --text-size-small: calc(var(--text-size--base) * 1.4); // 14px;
-    --text-size-medium: calc(var(--text-size--base) * 1.6); // 16px;
-    --text-size-large: calc(var(--text-size--base) * 2); // 20px;
-    --text-size-x-large: calc(var(--text-size--base) * 2.4); // 24px;
-    --text-size-xx-large: calc(var(--text-size--base) * 3.2); // 32px;
-
-    // LINE HEIGHT
-    --l-height-none: 1;
-    --l-height-xs: 1.1;    
-    --l-height-sm: 1.2;
-    --l-height-md: 1.4;
-    --l-height-lg: 1.5;
-
-    // SHADOW
-    --sd-shadow--z1: 0 0 0 1px var(--sd-shadow-outline), 0 1px 3px hsla(0, 0%, 0%, 0.16), 0 0 1px hsla(0, 0%, 0%, 0.1);
-    --sd-shadow--z2: 0 0 0 1px var(--sd-shadow-outline), 0 1px 4px hsla(0, 0%, 0%, 0.16), 0 2px 6px hsla(0, 0%, 0%, 0.12), 0 0 1px hsla(0, 0%, 0%, 0.1);
-    --sd-shadow--z3: 0 0 0 1px var(--sd-shadow-outline), 0 1px 6px hsla(0, 0%, 0%, 0.16), 0 3px 8px hsla(0, 0%, 0%, 0.24), 0 0 1px hsla(0, 0%, 0%, 0.1);
-    --sd-shadow--z4: 0 0 0 1px var(--sd-shadow-outline), 0 2px 10px hsla(0, 0%, 0%, 0.2), 0 6px 16px hsla(0, 0%, 0%, 0.3), 0 0 1px hsla(0, 0%, 0%, 0.1);
-
-    // DROP-SHADOW Filter
-    --sd-drop-shadow--z1: drop-shadow(0 0 0 var(--sd-shadow-outline)) drop-shadow(0 1px 3px hsla(0, 0%, 0%, 0.18)) drop-shadow(0 0 1px hsla(0, 0%, 0%, 0.12));
-    --sd-drop-shadow--z2: drop-shadow(0 0 0 var(--sd-shadow-outline)) drop-shadow(0 1px 4px hsla(0, 0%, 0%, 0.18)) drop-shadow(0 2px 6px hsla(0, 0%, 0%, 0.14)) drop-shadow(0 0 1px hsla(0, 0%, 0%, 0.1));
-    --sd-drop-shadow--z3: drop-shadow(0 0 0 var(--sd-shadow-outline)) drop-shadow(0 1px 6px hsla(0, 0%, 0%, 0.18)) drop-shadow(0 3px 8px hsla(0, 0%, 0%, 0.26)) drop-shadow(0 0 1px hsla(0, 0%, 0%, 0.1));
-    --sd-drop-shadow--z4: drop-shadow(0 0 0 var(--sd-shadow-outline)) drop-shadow(0 2px 10px hsla(0, 0%, 0%, 0.24)) drop-shadow(0 6px 16px hsla(0, 0%, 0%, 0.32)) drop-shadow(0 0 1px hsla(0, 0%, 0%, 0.1));
-    --sd-drop-shadow--none: drop-shadow(0 0 0 transparent);
-
-    // FORM ELEMENTS
-    // Size
-    --form-element-height-sm: var(--space--3);
-    --form-element-height-md: var(--space--4);
-    --form-element-height-lg: var(--space--5);
-    
-    --form-element-height-medium: var(--space--4);
-    --form-element-height-default: var(--form-element-height-medium);
+    // MOTION
+    --duration-fast: 150ms;
+    --duration-medium: 200ms;
+    --easing-standard: cubic-bezier(0.4, 0, 0.2, 1);
 
     // TRANSITIONS
     --transition__menu-item: background-color ease 0.1s
@@ -141,35 +13,46 @@
 
 :root,
 [data-theme="light-ui"] {
+    // SHADOW
+    --shadow-z1: 0 0 0 1px var(--sd-shadow-outline), 0 1px 3px hsla(0, 0%, 0%, 0.16), 0 0 1px hsla(0, 0%, 0%, 0.1);
+    --shadow-z2: 0 0 0 1px var(--sd-shadow-outline), 0 1px 4px hsla(0, 0%, 0%, 0.16), 0 2px 6px hsla(0, 0%, 0%, 0.12), 0 0 1px hsla(0, 0%, 0%, 0.1);
+    --shadow-z3: 0 0 0 1px var(--sd-shadow-outline), 0 1px 6px hsla(0, 0%, 0%, 0.16), 0 3px 8px hsla(0, 0%, 0%, 0.24), 0 0 1px hsla(0, 0%, 0%, 0.1);
+    --shadow-z4: 0 0 0 1px var(--sd-shadow-outline), 0 2px 10px hsla(0, 0%, 0%, 0.2), 0 6px 16px hsla(0, 0%, 0%, 0.3), 0 0 1px hsla(0, 0%, 0%, 0.1);
+
+    // DROP-SHADOW Filter
+    --drop-shadow-z1: drop-shadow(0 0 0 var(--sd-shadow-outline)) drop-shadow(0 1px 3px hsla(0, 0%, 0%, 0.18)) drop-shadow(0 0 1px hsla(0, 0%, 0%, 0.12));
+    --drop-shadow-z2: drop-shadow(0 0 0 var(--sd-shadow-outline)) drop-shadow(0 1px 4px hsla(0, 0%, 0%, 0.18)) drop-shadow(0 2px 6px hsla(0, 0%, 0%, 0.14)) drop-shadow(0 0 1px hsla(0, 0%, 0%, 0.1));
+    --drop-shadow-z3: drop-shadow(0 0 0 var(--sd-shadow-outline)) drop-shadow(0 1px 6px hsla(0, 0%, 0%, 0.18)) drop-shadow(0 3px 8px hsla(0, 0%, 0%, 0.26)) drop-shadow(0 0 1px hsla(0, 0%, 0%, 0.1));
+    --drop-shadow-z4: drop-shadow(0 0 0 var(--sd-shadow-outline)) drop-shadow(0 2px 10px hsla(0, 0%, 0%, 0.24)) drop-shadow(0 6px 16px hsla(0, 0%, 0%, 0.32)) drop-shadow(0 0 1px hsla(0, 0%, 0%, 0.1));
+    --drop-shadow-none: drop-shadow(0 0 0 transparent);
+
     --sd-shadow-outline: hsla(0, 0%, 0%, 0);
     --sd-shadow-outline--2: hsl(214, 13%, 0%, 0.06);
     --sd-shadow__dropdown: 0 0 0 1px var(--sd-shadow-outline), 0 2px 10px hsla(0, 0%, 0%, 0.4), 0 3px 1px -2px hsla(0, 0%, 0%, 0.1);
-    --sd-shadow__modal: 0 0 0 1px var(--sd-shadow-outline), 0 0 8px 2px hsla(0, 0%, 0%, 0.3);
-    --sd-shadow__toast: 0 0 0 1px var(--sd-shadow-outline--2), 0 2px 4px hsla(0, 0%, 0%, 0.12), 0 8px 12px hsla(0, 0%, 0%, 0.16);
+    --modal-shadow: 0 0 0 1px var(--sd-shadow-outline), 0 0 8px 2px hsla(0, 0%, 0%, 0.3);
     --sd-shadow__sliding-toolbar: 0 2px 4px -1px hsla(0, 0%, 0%, 0.2), 0 1px 0 0 hsla(0, 0%, 0%, 0.1);
-    --sd-shadow__menu-item--focus-inner: inset 0 0 0 4px var(--sd-colour-interactive--alpha-20), inset 0 0 0 1px var(--sd-colour-interactive--alpha-50);
+    --sd-shadow__menu-item--focus-inner: inset 0 0 0 4px var(--color-interactive-translucent-subtle), inset 0 0 0 1px var(--color-interactive-translucent-strong);
 }
 
 [data-theme="dark-ui"],
 .dark-ui {
-    --sd-shadow-outline: hsl(214, 13%, 60%, 0.28);
+    --sd-shadow-outline: hsl(214, 13%, 60%, 0.20);
     --sd-shadow-outline--2: hsl(214, 13%, 60%, 0.1);
     --sd-shadow__dropdown: 0 0 0 1px var(--sd-shadow-outline), 0 2px 10px hsla(0, 0%, 0%, 0.6), 0 3px 1px -2px hsla(0, 0%, 0%, 0.2);
-    --sd-shadow__modal: 0 0 0 1px var(--sd-shadow-outline), 0 0 8px 2px hsla(0, 0%, 0%, 0.4);
-    --sd-shadow__toast: 0 0 0 1px var(--sd-shadow-outline--2), 0 2px 4px hsla(0, 0%, 0%, 0.24), 0 8px 12px hsla(0, 0%, 0%, 0.26);
-    --sd-shadow__menu-item--focus-inner: inset 0 0 0 4px var(--sd-colour-interactive--alpha-20), inset 0 0 0 1px var(--sd-colour-interactive--alpha-50);
+    --modal-shadow: 0 0 0 1px var(--sd-shadow-outline), 0 0 8px 2px hsla(0, 0%, 0%, 0.4);
+    --sd-shadow__menu-item--focus-inner: inset 0 0 0 4px var(--color-interactive-translucent-subtle), inset 0 0 0 1px var(--color-interactive-translucent-strong);
 
     // SHADOW
-    --sd-shadow--z1: 0 0 0 1px var(--sd-shadow-outline), 0 1px 3px hsla(0, 0%, 0%, 0.36), 0 0 1px hsla(0, 0%, 0%, 0.2);
-    --sd-shadow--z2: 0 0 0 1px var(--sd-shadow-outline), 0 1px 4px hsla(0, 0%, 0%, 0.36), 0 2px 6px hsla(0, 0%, 0%, 0.24), 0 0 1px hsla(0, 0%, 0%, 0.2);
-    --sd-shadow--z3: 0 0 0 1px var(--sd-shadow-outline), 0 1px 6px hsla(0, 0%, 0%, 0.36), 0 3px 8px hsla(0, 0%, 0%, 0.48), 0 0 1px hsla(0, 0%, 0%, 0.2);
-    --sd-shadow--z4: 0 0 0 1px var(--sd-shadow-outline), 0 2px 10px hsla(0, 0%, 0%, 0.4), 0 6px 16px hsla(0, 0%, 0%, 0.6), 0 0 1px hsla(0, 0%, 0%, 0.2);
+    --shadow-z1: 0 0 0 1px var(--sd-shadow-outline), 0 1px 3px hsla(0, 0%, 0%, 0.36), 0 0 1px hsla(0, 0%, 0%, 0.2);
+    --shadow-z2: 0 0 0 1px var(--sd-shadow-outline), 0 1px 4px hsla(0, 0%, 0%, 0.36), 0 2px 6px hsla(0, 0%, 0%, 0.24), 0 0 1px hsla(0, 0%, 0%, 0.2);
+    --shadow-z3: 0 0 0 1px var(--sd-shadow-outline), 0 1px 6px hsla(0, 0%, 0%, 0.36), 0 3px 8px hsla(0, 0%, 0%, 0.48), 0 0 1px hsla(0, 0%, 0%, 0.2);
+    --shadow-z4: 0 0 0 1px var(--sd-shadow-outline), 0 2px 10px hsla(0, 0%, 0%, 0.4), 0 6px 16px hsla(0, 0%, 0%, 0.6), 0 0 1px hsla(0, 0%, 0%, 0.2);
 
     // DROP-SHADOW Filter
-    --sd-drop-shadow--z1: drop-shadow(0 0 0 var(--sd-shadow-outline)) drop-shadow(0 1px 3px hsla(0, 0%, 0%, 0.38)) drop-shadow(0 0 1px hsla(0, 0%, 0%, 0.2));
-    --sd-drop-shadow--z2: drop-shadow(0 0 0 var(--sd-shadow-outline)) drop-shadow(0 1px 4px hsla(0, 0%, 0%, 0.38)) drop-shadow(0 2px 6px hsla(0, 0%, 0%, 0.28)) drop-shadow(0 0 1px hsla(0, 0%, 0%, 0.2));
-    --sd-drop-shadow--z3: drop-shadow(0 0 0 var(--sd-shadow-outline)) drop-shadow(0 1px 6px hsla(0, 0%, 0%, 0.38)) drop-shadow(0 3px 8px hsla(0, 0%, 0%, 0.50)) drop-shadow(0 0 1px hsla(0, 0%, 0%, 0.2));
-    --sd-drop-shadow--z4: drop-shadow(0 0 0 var(--sd-shadow-outline)) drop-shadow(0 2px 10px hsla(0, 0%, 0%, 0.44)) drop-shadow(0 6px 16px hsla(0, 0%, 0%, 0.64)) drop-shadow(0 0 1px hsla(0, 0%, 0%, 0.2));
+    --drop-shadow-z1: drop-shadow(0 0 0 var(--sd-shadow-outline)) drop-shadow(0 1px 3px hsla(0, 0%, 0%, 0.38)) drop-shadow(0 0 1px hsla(0, 0%, 0%, 0.2));
+    --drop-shadow-z2: drop-shadow(0 0 0 var(--sd-shadow-outline)) drop-shadow(0 1px 4px hsla(0, 0%, 0%, 0.38)) drop-shadow(0 2px 6px hsla(0, 0%, 0%, 0.28)) drop-shadow(0 0 1px hsla(0, 0%, 0%, 0.2));
+    --drop-shadow-z3: drop-shadow(0 0 0 var(--sd-shadow-outline)) drop-shadow(0 1px 6px hsla(0, 0%, 0%, 0.38)) drop-shadow(0 3px 8px hsla(0, 0%, 0%, 0.50)) drop-shadow(0 0 1px hsla(0, 0%, 0%, 0.2));
+    --drop-shadow-z4: drop-shadow(0 0 0 var(--sd-shadow-outline)) drop-shadow(0 2px 10px hsla(0, 0%, 0%, 0.44)) drop-shadow(0 6px 16px hsla(0, 0%, 0%, 0.64)) drop-shadow(0 0 1px hsla(0, 0%, 0%, 0.2));
 
 }
 
@@ -177,7 +60,6 @@
 #top-menu {
     .navbtn,
     .sd-navbtn {
-        --color-navbutton-border: hsla(214, 13%, 70%, 0.2) !important;
-        --sd-colour-line--x-light: hsla(214, 13%, 70%, 0.2) !important;
+        --color-line-x-light: hsla(214, 13%, 70%, 0.2) !important;
     }
 }

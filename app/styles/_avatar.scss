@@ -2,35 +2,43 @@
 @use "variables/dimensions";
 
 .sd-avatar {
+    --avatar-icon-size: var(--avatar-icon-size-medium);
+    --avatar-icon-glyph-size: var(--avatar-icon-glyph-size-medium);
+    --avatar-icon-glyph-stroke-width: var(--avatar-icon-glyph-stroke-width-medium);
+    --avatar-icon-border-width: var(--avatar-icon-border-width-medium);
+    --avatar-status-dot-size: var(--avatar-status-dot-size-medium);
+    --avatar-status-dot-offset-block: var(--avatar-status-dot-offset-block-medium);
+    --avatar-status-dot-offset-inline: var(--avatar-status-dot-offset-inline-medium);
     display: block;
+    container-type: inline-size;
     position: relative; // required for absolutely positioned indicators
     flex-shrink: 0;
     flex-grow: 0;
 
     &.sd-avatar--indicator-status--offline {
         .sd-avatar-content {
-            outline: 2px solid var(--sd-colour-avatar-outline--offline);
+            outline: 2px solid var(--avatar-color-outline-offline);
             outline-offset: 2px;
         }
 
         &.sd-avatar--x-small,
         &.sd-avatar--small {
             .sd-avatar-content {
-                outline: 1px solid var(--sd-colour-avatar-outline--offline);
+                outline: 1px solid var(--avatar-color-outline-offline);
             }
         }
     }
 
     &.sd-avatar--indicator-status--online {
         .sd-avatar-content {
-            outline: 2px solid var(--sd-colour-avatar-outline--online);
+            outline: 2px solid var(--avatar-color-outline-online);
             outline-offset: 2px;
         }
 
         &.sd-avatar--x-small,
         &.sd-avatar--small {
             .sd-avatar-content {
-                outline: 1px solid var(--sd-colour-avatar-outline--online);
+                outline: 1px solid var(--avatar-color-outline-online);
             }
         }
     }
@@ -41,8 +49,8 @@
         height: 100%;
         align-items: center;
         justify-content: center;
-        border-radius: dimensions.$border-radius__base--full;
-        color: colors.$white;
+        border-radius: var(--radius-full);
+        color: var(--color-text-ondark);
         text-transform: uppercase;
         letter-spacing: -0.03em;
         overflow: hidden;
@@ -52,9 +60,9 @@
         }
 
         &.sd-avatar-content--add-item {
-            background-color: var(--sd-colour-avatar-bg--light);
-            border: 1px dashed var(--sd-colour-avatar-border--light);
-            background-image: linear-gradient(var(--sd-colour-avatar-add) 0 0), linear-gradient(var(--sd-colour-avatar-add) 0 0);
+            background-color: var(--avatar-color-bg-light);
+            border: 1px dashed var(--avatar-color-border-light);
+            background-image: linear-gradient(var(--avatar-color-add) 0 0), linear-gradient(var(--avatar-color-add) 0 0);
             background-position:center;
             background-size: 50% 2px,2px 50%; /*thickness = 2px, length = 50% (25px)*/
             background-repeat:no-repeat;
@@ -65,38 +73,38 @@
 
         &.sd-avatar-content--add-item--clickable {
             &:hover {
-                background-image: linear-gradient(var(--sd-colour-avatar-add--hover) 0 0), linear-gradient(var(--sd-colour-avatar-add--hover) 0 0);
+                background-image: linear-gradient(var(--avatar-color-add-hover) 0 0), linear-gradient(var(--avatar-color-add-hover) 0 0);
                 cursor: pointer;
-                outline: 1px solid var(--sd-colour-interactive);
+                outline: 1px solid var(--color-interactive-default);
                 outline-offset: 2px;
             }
             &:active {
-                background-image: linear-gradient(var(--sd-colour-avatar-add) 0 0), linear-gradient(var(--sd-colour-avatar-add) 0 0);
+                background-image: linear-gradient(var(--avatar-color-add) 0 0), linear-gradient(var(--avatar-color-add) 0 0);
                 cursor: pointer;
-                outline: 2px solid var(--sd-colour-interactive);
+                outline: 2px solid var(--color-interactive-default);
             }
         }
 
         &.sd-avatar-content--number {
-            background-color: var(--sd-colour-avatar-bg--light);
+            background-color: var(--avatar-color-bg-light);
             color: var(--color-text-muted);
             outline: 1px solid transparent;
             outline-offset: 0px;
             transition: all 0.2s ease;
             &:hover {
                 cursor: pointer;
-                outline: 1px solid var(--sd-colour-interactive);
+                outline: 1px solid var(--color-interactive-default);
                 outline-offset: 2px;
             }
             &:active {
                 cursor: pointer;
-                outline: 2px solid var(--sd-colour-interactive);
+                outline: 2px solid var(--color-interactive-default);
             }
         }
     }
 
     .sd-avatar-content--text {
-        background-color: var(--sd-colour-avatar-bg);
+        background-color: var(--avatar-color-bg);
         cursor: default;
         span {
             pointer-events: none;
@@ -104,7 +112,7 @@
     }
 
     .sd-avatar-content--dummy-img {
-        background-color: var(--sd-colour-avatar-bg--empty);
+        background-color: var(--avatar-color-bg-empty);
         background-image: url('~../../images/avatar_dummy.svg');
         background-repeat: no-repeat;
         background-size: cover;
@@ -113,8 +121,8 @@
 
     &.sd-avatar--empty-light {
         .sd-avatar-content--dummy-img {
-            background-color: var(--sd-colour-avatar-bg--light);
-            border: 1px dashed var(--sd-colour-avatar-border--light);
+            background-color: var(--avatar-color-bg-light);
+            border: 1px dashed var(--avatar-color-border-light);
             svg {
                 opacity: 0.25;
             }
@@ -126,86 +134,99 @@
         display: flex;
         align-items: center;
         justify-content: center;
+        box-sizing: border-box;
         z-index: 1;
-        inset-block-end: -4px;
-        inset-inline-end: -4px;
-        opacity: 1;
-        color: var(--color-text-subdued);
+        // 14.64cqi puts the badge centre on the avatar circle at 45°
+        inset-block-end: calc(14.64cqi - var(--avatar-icon-size) / 2);
+        inset-inline-end: calc(14.64cqi - var(--avatar-icon-size) / 2);
+        inline-size: var(--avatar-icon-size);
+        block-size: var(--avatar-icon-size);
+        border: var(--avatar-icon-border-width) solid var(--avatar-icon-color-border);
+        border-radius: var(--radius-full);
+        background-color: var(--avatar-icon-color-bg);
+        color: var(--avatar-icon-color-text);
         pointer-events: none;
+
         [class^="icon-"], [class*=" icon-"] {
+            --icon-base-size: var(--avatar-icon-glyph-size);
             color: inherit;
-            text-shadow: -1px 1px 0 var(--sd-item__main-Bg), 1px 1px 0 var(--sd-item__main-Bg), 1px -1px 0 var(--sd-item__main-Bg), -1px -1px 0 var(--sd-item__main-Bg);
         }
 
+        .sd-icon-v2 {
+            --icon-stroke-width: var(--avatar-icon-glyph-stroke-width);
+            inline-size: var(--avatar-icon-glyph-size);
+            block-size: var(--avatar-icon-glyph-size);
+        }
     }
+
     .sd-avatar__coverage-state {
-        --dot-size: 6px;
-        display: flex;
-        height: var(--dot-size);
-        width: var(--dot-size);
         position: absolute;
-        background-color: var(--sd-colour-coverage-state--default);
+        display: flex;
         z-index: 2;
-        border-radius: var(--b-radius--full);
-        inset-block-end: -3px;
-        inset-inline-end: 3px;
-        box-shadow: 0 0 0 1px var(--sd-item__main-Bg);
+        inset-block-end: calc(var(--avatar-status-dot-offset-block) - var(--avatar-icon-border-width));
+        inset-inline-start: calc(var(--avatar-status-dot-offset-inline) - var(--avatar-icon-border-width));
+        inline-size: var(--avatar-status-dot-size);
+        block-size: var(--avatar-status-dot-size);
+        border-radius: var(--radius-full);
+        background-color: var(--color-text-subdued);
+        box-shadow: 0 0 0 var(--avatar-icon-border-width) var(--avatar-icon-color-border);
         pointer-events: none;
     }
 
     &.sd-avatar--x-small {
-        .sd-avatar__icon {
-            inset-block-end: -4px;
-            inset-inline-end: -10px;
-        }
+        --avatar-icon-size: var(--avatar-icon-size-x-small);
+        --avatar-icon-glyph-size: var(--avatar-icon-glyph-size-x-small);
+        --avatar-icon-glyph-stroke-width: var(--avatar-icon-glyph-stroke-width-x-small);
+        --avatar-icon-border-width: var(--avatar-icon-border-width-x-small);
+        --avatar-status-dot-size: var(--avatar-status-dot-size-x-small);
+        --avatar-status-dot-offset-block: var(--avatar-status-dot-offset-block-x-small);
+        --avatar-status-dot-offset-inline: var(--avatar-status-dot-offset-inline-x-small);
     }
 
     &.sd-avatar--small {
-        .sd-avatar__icon {
-            inset-block-end: -4px;
-            inset-inline-end: -8px;
-        }
-    }
-
-    &.sd-avatar--medium {
-        .sd-avatar__icon {
-            inset-block-end: -3px;
-            inset-inline-end: -6px;
-        }
+        --avatar-icon-size: var(--avatar-icon-size-small);
+        --avatar-icon-glyph-size: var(--avatar-icon-glyph-size-small);
+        --avatar-icon-glyph-stroke-width: var(--avatar-icon-glyph-stroke-width-small);
+        --avatar-icon-border-width: var(--avatar-icon-border-width-small);
+        --avatar-status-dot-size: var(--avatar-status-dot-size-small);
+        --avatar-status-dot-offset-block: var(--avatar-status-dot-offset-block-small);
+        --avatar-status-dot-offset-inline: var(--avatar-status-dot-offset-inline-small);
     }
 
     &.sd-avatar--large {
-        .sd-avatar__icon {
-            inset-block-end: -1px;
-            inset-inline-end: -4px;
-        }
+        --avatar-icon-size: var(--avatar-icon-size-large);
+        --avatar-icon-glyph-size: var(--avatar-icon-glyph-size-large);
+        --avatar-icon-glyph-stroke-width: var(--avatar-icon-glyph-stroke-width-large);
+        --avatar-icon-border-width: var(--avatar-icon-border-width-large);
+        --avatar-status-dot-size: var(--avatar-status-dot-size-large);
+        --avatar-status-dot-offset-block: var(--avatar-status-dot-offset-block-large);
+        --avatar-status-dot-offset-inline: var(--avatar-status-dot-offset-inline-large);
     }
 
     &.sd-avatar--x-large {
-        .sd-avatar__icon {
-            inset-block-end: -2px;
-            inset-inline-end: -4px;
-            [class^="icon-"], [class*=" icon-"] {
-                --icon-base-size: 32px;
-                text-shadow: -2px 2px 0 var(--sd-item__main-Bg), 2px 2px 0 var(--sd-item__main-Bg), 2px -2px 0 var(--sd-item__main-Bg), -2px -2px 0 var(--sd-item__main-Bg);
-            }
-        }
+        --avatar-icon-size: var(--avatar-icon-size-x-large);
+        --avatar-icon-glyph-size: var(--avatar-icon-glyph-size-x-large);
+        --avatar-icon-glyph-stroke-width: var(--avatar-icon-glyph-stroke-width-x-large);
+        --avatar-icon-border-width: var(--avatar-icon-border-width-x-large);
+        --avatar-status-dot-size: var(--avatar-status-dot-size-x-large);
+        --avatar-status-dot-offset-block: var(--avatar-status-dot-offset-block-x-large);
+        --avatar-status-dot-offset-inline: var(--avatar-status-dot-offset-inline-x-large);
     }
 
     &.sd-avatar--xx-large {
-        .sd-avatar__icon {
-            inset-block-end: -1px;
-            inset-inline-end: -2px;
-            [class^="icon-"], [class*=" icon-"] {
-                --icon-base-size: 32px;
-                text-shadow: -2px 2px 0 var(--sd-item__main-Bg), 2px 2px 0 var(--sd-item__main-Bg), 2px -2px 0 var(--sd-item__main-Bg), -2px -2px 0 var(--sd-item__main-Bg);
-            }
-        }
+        --avatar-icon-size: var(--avatar-icon-size-xx-large);
+        --avatar-icon-glyph-size: var(--avatar-icon-glyph-size-xx-large);
+        --avatar-icon-glyph-stroke-width: var(--avatar-icon-glyph-stroke-width-xx-large);
+        --avatar-icon-border-width: var(--avatar-icon-border-width-xx-large);
+        --avatar-status-dot-size: var(--avatar-status-dot-size-xx-large);
+        --avatar-status-dot-offset-block: var(--avatar-status-dot-offset-block-xx-large);
+        --avatar-status-dot-offset-inline: var(--avatar-status-dot-offset-inline-xx-large);
     }
 }
 
 .sd-avatar--indicator-admin {
-    border-radius: dimensions.$border-radius__base--full;
+    display: flex; // a span around the sprite gear; without it the line box adds height
+    border-radius: var(--radius-full);
     position: absolute;
     inset-block-start: -4px;
     inset-inline-start: -4px;
@@ -219,18 +240,18 @@
         position: absolute;
         inset-block-start: 4px;
         inset-inline-start: 4px;
-        background: var(--sd-colour-background__base--00);
+        background: var(--color-surface-base);
         width: 8px;
         height: 8px;
         z-index: -1;
-        border-radius: dimensions.$border-radius__base--full;
+        border-radius: var(--radius-full);
     }
 }
 
 .sd-avatar--x-small {
     height: 20px;
     width: 20px;
-    font-size: 1rem;
+    //font-size: 1rem;
 
     .sd-avatar--indicator-admin {
         inset-block-start: -4px;
@@ -241,7 +262,7 @@
 .sd-avatar--small {
     height: 24px;
     width: 24px;
-    font-size: 1rem;
+    //font-size: 1rem;
 
     .sd-avatar--indicator-admin {
         inset-block-start: -4px;
@@ -252,13 +273,13 @@
 .sd-avatar--medium {
     height: 30px;
     width: 30px;
-    font-size: 1.4rem;
+    //font-size: 1.4rem;
 }
 
 .sd-avatar--large {
     height: 48px;
     width: 48px;
-    font-size: 1.8rem;
+    //font-size: 1.8rem;
 
     .sd-avatar--indicator-status--offline,
     .sd-avatar--indicator-status--online {
@@ -279,7 +300,7 @@
 .sd-avatar--x-large {
     height: 96px;
     width: 96px;
-    font-size: 3.2rem;
+    //font-size: 3.2rem;
 
     .sd-avatar--indicator-status--offline,
     .sd-avatar--indicator-status--online {
@@ -307,7 +328,7 @@
 .sd-avatar--xx-large {
     height: 120px;
     width: 120px;
-    font-size: 4rem;
+    //font-size: 4rem;
 
     .sd-avatar--indicator-status--offline,
     .sd-avatar--indicator-status--online {
@@ -343,9 +364,9 @@
 
         > .sd-avatar,
         > .d-contents .sd-avatar {
-            margin: 0 calc(-1 * var(--space--1)) 0 0;
+            margin: 0 calc(-1 * var(--space-1)) 0 0;
             .sd-avatar-content {
-                --avatar-shadow: var(--sd-item__main-Bg);
+                --avatar-shadow: var(--color-item-bg-default);
                 box-shadow: 0 0 0 2px var(--avatar-shadow);
             }
             &:hover {
@@ -355,7 +376,7 @@
 
         > .sd-avatar--large,
         > .d-contents .sd-avatar--large {
-            margin: 0 calc(-1 * var(--space--1-5)) 0 0;
+            margin: 0 calc(-1 * var(--space-1-5)) 0 0;
         }
 
         &.sd-avatar-group--stacked--gap-small {
@@ -392,12 +413,31 @@
     }
 }
 
+// Button that opens the avatar group popover: the "+n" avatar, or the whole group.
+.avatar-group-trigger {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    cursor: pointer;
+    border-radius: var(--radius-full);
+
+    .sd-avatar-content {
+        cursor: inherit;
+    }
+
+    &:focus-visible {
+        outline: 2px solid var(--color-interactive-default);
+        outline-offset: 2px;
+    }
+}
+
 .avatar-popup {
-    background-color: var(--color-dropdown-menu-Bg);
-    border-radius: var(--b-radius--large);
-    padding-block: var(--space--2);
-    padding-inline-start: var(--space--1-5);
-    padding-inline-end: var(--space--3);
+    background-color: var(--color-surface-floating-default);
+    border-radius: var(--radius-lg);
+    padding-block: var(--space-2);
+    padding-inline-start: var(--space-1-5);
+    padding-inline-end: var(--space-3);
     box-shadow: var(--sd-shadow__dropdown);
     display: flex;
     flex-direction: column;
@@ -412,10 +452,10 @@
     gap: var(--gap-1);
     vertical-align: middle;
     background-color: var(--color-surface-faded);
-    border-radius: var(--b-radius--full);
+    border-radius: var(--radius-full);
 
     .sd-avatar--inline__text {
-        color: var(--color-text);
+        color: var(--color-text-default);
         font-size: var(--name-font-size);
         line-height: 1;
         white-space: nowrap;
@@ -426,42 +466,42 @@
     &:has(.sd-avatar--x-small) {
         gap: var(--gap-0-5);
         .sd-avatar--inline__text {
-            --name-font-size: var(--text-size-xx-small);
+            --name-font-size: var(--text-size-2xs);
             padding-inline-end: 1em;
         }
     }
     &:has(.sd-avatar--small) {
         gap: var(--gap-0-5);
         .sd-avatar--inline__text {
-            --name-font-size: var(--text-size-x-small);
+            --name-font-size: var(--text-size-xs);
             padding-inline-end: 1em;
         }
     }
     &:has(.sd-avatar--medium) {
         gap: var(--gap-1);
         .sd-avatar--inline__text {
-            --name-font-size: var(--text-size-small);
+            --name-font-size: var(--text-size-sm);
             padding-inline-end: 1em;
         }
     }
     &:has(.sd-avatar--large) {
         gap: var(--gap-1);
         .sd-avatar--inline__text {
-            --name-font-size: var(--text-size-small);
+            --name-font-size: var(--text-size-sm);
             padding-inline-end: 1.5em;
         }
     }
     &:has(.sd-avatar--x-large) {
         gap: var(--gap-2);
         .sd-avatar--inline__text {
-            --name-font-size: var(--text-size-medium);
+            --name-font-size: var(--text-size-md);
             padding-inline-end: 2.25em;
         }
     }
     &:has(.sd-avatar--xx-large) {
         gap: var(--gap-3);
         .sd-avatar--inline__text {
-            --name-font-size: var(--text-size-large);
+            --name-font-size: var(--text-size-lg);
             padding-inline-end: 2.25em;
         }
     }
@@ -522,4 +562,16 @@
             }
         }
     }
+}
+
+// Font size based on container size
+.sd-avatar-content--text span[data-len="1"],
+.sd-avatar-content--text span[data-len="2"] {
+    font-size: clamp(0.8rem, 42cqi, 6.4rem);
+}
+.sd-avatar-content--text span[data-len="3"] {
+    font-size: clamp(0.7rem, 33cqi, 4.8rem);
+}
+.sd-avatar-content--number {
+    font-size: clamp(1rem, 33cqi, 2.4rem);
 }

@@ -9,7 +9,7 @@ $label-icon-background: transparent !default;
 $label-icon-background-translucent: hsla(0, 0%, 48%, 0.16);
 
 /// Default text color for icon labels.
-$label-icon-color: var(--color-label-text);
+$label-icon-color: var(--color-text-muted);
 
 /// Alternate text color for icon labels.
 $label-icon-color-alt: colors.$white !default;
@@ -40,25 +40,27 @@ $icon-size--small: 1.2rem;
     cursor: default;
     line-height: 1;
 
-    [class^="icon-"], & [class*=" icon-"] {
-        color: $label-icon-color;
+    [class^="icon-"], & [class*=" icon-"],
+    .sd-icon-v2 {
+        color: inherit;
         margin-inline-end: .4rem;
         opacity: 1 !important;
     }
-    
 }
 
 @mixin label-icon-translucent {
     font-size: 12px;
     height: $label-height--default;
-    border-radius: dimensions.$border-radius__base--full;
+    border-radius: var(--radius-full);
     padding-inline: 1.2rem;
     gap: 4px;
 
-    [class^="icon-"], & [class*=" icon-"] {
+    [class^="icon-"], & [class*=" icon-"],
+    .sd-icon-v2 {
         margin-inline-end: .2rem;
         margin-inline-start: -4px;
         line-height: 1;
+        color: inherit;
     }
 }
 
@@ -89,7 +91,8 @@ $icon-size--small: 1.2rem;
         }
 
         &.label-icon--large {
-            [class^="icon-"], & [class*=" icon-"] {
+            [class^="icon-"], & [class*=" icon-"],
+            .sd-icon-v2 {
                 margin-inline-start: -4px;
                 height: $icon-size--large;
                 width: $icon-size--large;
@@ -99,7 +102,8 @@ $icon-size--small: 1.2rem;
         }
 
         &.label-icon--small {
-            [class^="icon-"], & [class*=" icon-"] {
+            [class^="icon-"], & [class*=" icon-"],
+            .sd-icon-v2 {
                 margin-inline-start: -3px;
                 height: $icon-size--small;
                 width: $icon-size--small;
@@ -110,16 +114,16 @@ $icon-size--small: 1.2rem;
     }
 
     &.label-icon--large {
-        height: dimensions.$sd-base-increment * 4;
-        padding: 0 dimensions.$sd-base-increment * 2;
+        height: var(--space-4);
+        padding: 0 var(--space-2);
         font-size: 1.4rem;
         font-weight: 500;
         line-height: inherit;
     }
 
     &.label-icon--small{
-        height: dimensions.$sd-base-increment * 2;
-        padding: 0 dimensions.$sd-base-increment * 1;
+        height: var(--space-2);
+        padding: 0 var(--space-1);
         font-size: 1rem;
         font-weight: 600;
         line-height: inherit;

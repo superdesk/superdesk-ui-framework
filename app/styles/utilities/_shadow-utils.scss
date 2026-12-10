@@ -1,0 +1,31 @@
+.shadow--z1 {
+    box-shadow: var(--shadow-z1);
+}
+.shadow--z2 {
+    box-shadow: var(--shadow-z2);  
+}
+.shadow--z3 {
+    box-shadow: var(--shadow-z3);
+}
+.shadow--z4 {
+    box-shadow: var(--shadow-z4);
+}
+.shadow--none {
+    box-shadow: none;
+}
+
+.drop-shadow--z1 {
+    filter: var(--drop-shadow-z1);
+}
+.drop-shadow--z2 {
+    filter: var(--drop-shadow-z2);  
+}
+.drop-shadow--z3 {
+    filter: var(--drop-shadow-z3);
+}
+.drop-shadow--z4 {
+    filter: var(--drop-shadow-z4);
+}
+.drop-shadow--none {
+    filter: var(--drop-shadow-none);
+}

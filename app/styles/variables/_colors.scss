@@ -2,47 +2,9 @@
 @use "sass:color";
 @use "sass:math";
 
-// variables/colors.scss
-
-// Refernce Colours
-// $ref-color-primary:         hsla(198, 50%, 50%, 1);
-// $ref-color-success:         hsla(120, 40%, 50%, 1);
-// $ref-color-alert:           hsla(358, 79%, 50%, 1);
-// $ref-color-warning:         hsla(35, 100%, 50%, 1);
-// $ref-color-highlight:       hsla(291, 64%, 50%, 1);
-// $ref-color-neutral:         hsla(0,    0%, 50%, 1);
-
-// Refernce Colours -- DARK BGs & Lines
-// $ref-color-cool-grey--00:   hsl(214, 13%, 12%);
-// $ref-color-cool-grey--01:   hsl(214, 13%, 16%);
-// $ref-color-cool-grey--02:   hsl(214, 13%, 20%);
-// $ref-color-cool-grey--03:   hsl(214, 13%, 25%);
-// $ref-color-cool-grey--04:   hsl(214, 13%, 30%);
-
-// Refernce Colours -- LIGHT BGs & Lines
-// $ref-color-light-grey--00:  hsl(214, 13%, 100%);
-// $ref-color-light-grey--01:  hsl(214, 13%, 96%);
-// $ref-color-light-grey--02:  hsl(214, 13%, 92%);
-// $ref-color-light-grey--03:  hsl(214, 13%, 85%);
-// $ref-color-light-grey--04:  hsl(214, 13%, 80%);
-// $ref-color-light-grey--05:  hsl(214, 13%, 75%);
-// $ref-color-light-grey--06:  hsl(214, 13%, 70%);
-// $ref-color-light-grey--07:  hsl(214, 13%, 65%);
-// $ref-color-light-grey--08:  hsl(214, 13%, 60%);
 
 ///// =====================================================================
 
-$sd-colour-interactive: var(--sd-colour-interactive);
-$sd-colour--focus-shadow: var(--sd-colour-interactive--alpha-40);
-
-$mainListBackGround: var(--sd-colour-panel-bg--100);
-$subnav-background: var(--sd-colour-panel-bg--100);
-$subnav-background-darker: var(--sd-colour-panel-bg--200);
-
-$subnav-background-blue-grey: var(--color-subnav-bg--blueGrey-00);
-$subnav-background-blue-grey-darker: var(--color-subnav-bg--blueGrey-10);
-$subnav-background-dark-blue-grey: var(--color-subnav-bg--blueGrey-10);
-$subnav-background-darkUi: var(--color-subnav-bg--00);
 
 // NEWLY DEFINED COLOURS
 // =========================================================================
@@ -53,19 +15,19 @@ $sd-colour-brand__base--supedesk: hsla(152, 71%, 40%, 1);
 $sd-colour-brand__base--primary: hsla(165, 59%, 49%, 1);
 $sd-colour-brand__base--secondary: hsla(185, 33%, 57%, 1);
 
-$sd-colour-text__base: var(--color-text);
+$sd-colour-text__base: var(--color-text-default);
 $sd-colour-text__base--light: var(--color-text-muted);
-$sd-colour-text__slugline: var(--sd-slugline-color);
+$sd-colour-text__slugline: var(--color-text-slugline);
 
-$sd-colour-background__sliding-toolbar: var(--sd-colour-bg__sliding-toolbar);
+$sd-colour-background__sliding-toolbar: var(--color-item-bg-selected);
 
 $sd-colour-background__menu-item: transparent;
-$sd-colour-background__menu-item--hover: var(--sd-colour-interactive--alpha-20);
-$sd-colour-background__menu-item--active: var(--sd-colour-interactive--alpha-30);
+$sd-colour-background__menu-item--hover: var(--color-interactive-translucent-subtle);
+$sd-colour-background__menu-item--active: var(--color-interactive-translucent-strong);
 
-$sd-colour-background__button-primary--normal: var(--sd-colour-interactive);
-$sd-colour-background__button-primary--hover: var(--sd-colour-interactive--hover);
-$sd-colour-background__button-primary--active: var(--sd-colour-interactive--active);
+$sd-colour-background__button-primary--normal: var(--color-interactive-default);
+$sd-colour-background__button-primary--hover: var(--color-interactive-highlight);
+$sd-colour-background__button-primary--active: var(--color-interactive-default);
 
 // ==========================================================================
 
@@ -73,7 +35,6 @@ $sd-colour-background__button-primary--active: var(--sd-colour-interactive--acti
 $sd-blue: hsla(198, 49%, 58%, 1);
 $sd-blueMedium: hsla(198, 49%, 47%, 1);
 $sd-blueDark: hsla(197, 100%, 25%, 1);
-$sd-green: hsla(152, 71%, 40%, 1);
 
 $green: hsla(120, 40%, 46%, 1);
 $red: hsla(358, 79%, 50%, 1);
@@ -115,21 +76,13 @@ $darkMagenta: hsla(300, 100%, 27%, 1);
 $darkViolet: hsla(280, 100%, 34%, 1);
 $navy: hsla(240, 100%, 25%, 1);
 
-// Panel backgrounds
-// $panel-bg--00:          #fff;
-// $panel-bg--01:          #f8f8f8;
-// $panel-bg--02:          #f5f5f5;
-// $panel-bg--03:          #ededed;
-// $panel-bg--04:          #dedede;
-// $panel-bg--05:          #a1a1a1;
-
 // Text specific colors
 //Subnav colours
 
-$sd-text: var(--color-text);
+$sd-text: var(--color-text-default);
 $sd-text-light: var(--color-text-muted);
 $sd-text-lighter: var(--color-text-subdued);
-$sd-slugline: var(--sd-slugline-color);
+$sd-slugline: var(--color-text-slugline);
 $sd-slugline-darkUI: hsl(196, 19%, 50%);
 
 // Light border color that works well on white and dark backgrounds
@@ -137,8 +90,6 @@ $neutral-border-color: color.scale($grayNeutral, $alpha: -50%);
 
 // Misc
 $avatarBG: hsla(168, 31%, 55%, 1);
-$sd-background: hsla(0, 0%, 97%, 1);
-$sd-background-darkUI: hsla(0, 0%, 23%, 1);
 $sd-filters-bg: hsla(0, 0%, 93%, 1);
 $sd-filters-darkUI-bg: hsla(0, 0%, 20%, 1);
 
@@ -162,7 +113,6 @@ $sd-basic-palette: (
 	warning: $orange,
 	alert: $red,
 	highlight: $purple,
-	sd-green: $sd-green,
 );
 
 $sd-extended-palette: (
@@ -181,7 +131,6 @@ $sd-extended-palette: (
 	highlight3: $darkMagenta,
 	highlight4: $darkViolet,
 	darkBlue2: $navy,
-	sd-green: $sd-green,
 );
 
 $sd-basic-palette-ui-dark: (
@@ -191,7 +140,6 @@ $sd-basic-palette-ui-dark: (
 	warning: $orange,
 	alert: $red,
 	highlight: #bf00e0,
-	sd-green: $sd-green,
 );
 
 // Dark UI

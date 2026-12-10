@@ -21,36 +21,23 @@
 	--font-size-large: 1.5rem;
 
 	--color-accessible-text: hsla(0, 0%, 7%, 1);
-	--sd-slugline-color: hsla(241, 100%, 50%, 1);
+	--color-text-slugline: hsla(241, 100%, 50%, 1);
 
-	--color-input-bg: hsla(0, 0%, 0%, 0.05);
-	--color-input-bg--hover: hsla(0, 0%, 0%, 0.08);
-	--color-input-bg--focus: hsla(198, 49%, 58%, 0.14);
-	--color-label-text: hsla(0, 0%, 25%, 1);
+	--input-color-bg-default: hsla(0, 0%, 0%, 0.05);
+	--input-color-bg-hover: hsla(0, 0%, 0%, 0.08);
+	--input-color-bg-focus: hsla(198, 49%, 58%, 0.14);
+	--form-label-color-text-default: hsla(0, 0%, 25%, 1);
 
-	--color-input-border: hsla(0, 0%, 0%, 0.35);
-	--color-input-border-hover: hsla(0, 0%, 0%, 0.8);
-
-	--color-form-bg: hsla(0, 0%, 100%, 0);
-	--color-text: hsla(0, 0%, 0%, 1);
-
-	--color-selected-bg: hsla(196, 35%, 94%, 1);
-	--color-selected-bg--hover: hsl(198, 36%, 91%, 1);
-
-	--color-bg-00: hsla(0, 0%, 100%, 1);
-	--color-bg-50: hsla(0, 0%, 97%, 1);
-	--color-bg-100: hsla(0, 0%, 93%, 1);
-	--color-bg-150: hsla(0, 0%, 87%, 1);
-	--color-bg-200: hsla(0, 0%, 63%, 1);
-
-	--color-bg-800: hsla(0, 0%, 17%, 1);
+	--input-color-border-default: hsla(0, 0%, 0%, 0.35);
+	--input-color-border-hover: hsla(0, 0%, 0%, 0.8);
 
 	--color-accessible-primary: hsla(241, 100%, 50%, 1);
 
 	[class^="icon-"],
 	[class*=" icon-"],
 	[class^="big-icon--"],
-	[class*=" big-icon--"] {
+	[class*=" big-icon--"],
+	.sd-icon-v2 {
 		color: hsla(0, 0%, 0%, 1);
 	}
 
@@ -144,18 +131,20 @@
 		}
 
 		&.side-panel--dark-ui {
-			background-color: var(--color-bg-800);
+			background-color: var(--color-surface-dark);
 			color: colors.$white;
 
-			i[class^="icon-"] {
+			i[class^="icon-"],
+			.sd-icon-v2 {
 				color: colors.$white;
 			}
 
 			.side-panel__header {
-				background-color: var(--color-bg-800);
+				background-color: var(--color-surface-dark);
 				color: colors.$white !important;
 
-				i[class^="icon-"] {
+				i[class^="icon-"],
+				.sd-icon-v2 {
 					color: colors.$white !important;
 				}
 
@@ -198,7 +187,8 @@
 		color: #111;
 
 		[class^="icon-"],
-		[class*=" icon-"] {
+		[class*=" icon-"],
+		.sd-icon-v2 {
 			color: currentColor;
 		}
 	}
@@ -233,12 +223,14 @@
 		background: var(--color-accessible-primary);
 		color: colors.$white;
 
-		>i[class^="icon-"] {
+		>i[class^="icon-"],
+		.sd-icon-v2 {
 			color: colors.$white;
 		}
 	}
 
-	.dropdown.open .navbtn>i {
+	.dropdown.open .navbtn>i,
+	.dropdown.open .navbtn>.sd-icon-v2 {
 		color: var(--color-accessible-primary);
 	}
 
@@ -255,7 +247,7 @@
 
 	.toggle-box__label {
 		font-size: 1.4rem;
-		color: var(--color-label-text);
+		color: var(--form-label-color-text-default);
 		font-weight: 500;
 	}
 

@@ -1,5 +1,4 @@
 @use "variables/colors";
-@use "variables/dimensions";
 
 // Toggle box aka collapsible panel
 
@@ -13,19 +12,27 @@
         grid-template-rows: auto 0fr auto;
         transition: grid-template-rows 0.2s ease;
         .toggle-box__chevron {
-            i {
+            i,
+            svg {
                 transform: rotate(0);
             }
         }
         .toggle-box__chevron--circle {
-            background-color: var(--sd-colour-btn-bg-neutral);
-            i {
+            background-color: var(--toggle-box-color-bg-chevron);
+            i,
+            svg {
                 color: var(--color-text-muted);
             }
         }
         .toggle-box__content-wraper {
             transition: all ease-out .5s;
             overflow: hidden;
+        }
+
+        // Hidden after the collapse, so closed content can't take focus.
+        .toggle-box__content {
+            visibility: hidden;
+            transition: visibility 0s var(--duration-medium);
         }
     }
 
@@ -36,10 +43,11 @@
     // Stylings
     &.toggle-box--circle {
         .toggle-box__chevron {
-            background-color: var(--sd-colour-btn-bg-neutral);
+            background-color: var(--toggle-box-color-bg-chevron);
 
-            i {
-                color: var(--sd-colour-btn-txt-neutral);
+            i,
+            svg {
+                color: var(--toggle-box-color-text-chevron);
             }
         }
     }
@@ -47,14 +55,14 @@
         .toggle-box__header,
         a.toggle-box__header  {
             .toggle-box__label {
-                font-size: var(--text-size-medium);
-                color: var(--color-text);
+                font-size: var(--text-size-md);
+                color: var(--color-text-default);
                 text-transform: none;
                 font-weight: 500;
             }
             &:hover {
                 .toggle-box__label {
-                    color: var(--sd-colour-interactive);
+                    color: var(--color-interactive-default);
                 }
             }
         }
@@ -67,13 +75,13 @@
         margin-block-end: 0;
     }
     &.toggle-box--margin-small {
-        margin-block-end: dimensions.$sd-base-increment * 2;
+        margin-block-end: var(--space-2);
     }
     &.toggle-box--margin-normal {
-        margin-block-end: dimensions.$sd-base-increment * 3;
+        margin-block-end: var(--space-3);
     }
     &.toggle-box--margin-large {
-        margin-block-end: dimensions.$sd-base-increment * 4;
+        margin-block-end: var(--space-4);
     }
 }
 
@@ -84,7 +92,7 @@
     align-items: center;
     justify-content: center;
     text-align: center;
-    border-radius: var(--b-radius--full);
+    border-radius: var(--radius-full);
 }
 
 .toggle-box__header,
@@ -96,15 +104,16 @@ a.toggle-box__header {
     text-decoration: none !important;
     align-self: flex-start;
     .toggle-box__chevron {
-        i {
+        i,
+        svg {
             transition: all .3s;
             transform: rotate(90deg);
         }
     }
 
     .toggle-box__label {
-        font-size: var(--text-size-x-small);
-        padding: 0 var(--space--2) 0 var(--space--1);
+        font-size: var(--text-size-xs);
+        padding: 0 var(--space-2) 0 var(--space-1);
         color: var(--color-text-muted);
         text-transform: uppercase;
         transition: color 0.2s ease;
@@ -114,13 +123,13 @@ a.toggle-box__header {
         flex: 1;
         height: 1px;
         margin: auto 0.4rem auto 0;
-        background: var(--sd-colour-line--light);
+        background: var(--color-line-light);
     }
 
     &:hover {
         .toggle-box__label,
          {
-            color: var(--sd-colour-interactive);
+            color: var(--color-interactive-default);
             text-decoration: none !important;
         }
     }
@@ -131,10 +140,10 @@ a.toggle-box__header {
 
     &:focus-visible {
         .toggle-box__chevron {
-            box-shadow: 0 0 0 3px colors.$sd-colour--focus-shadow;
+            box-shadow: 0 0 0 3px var(--color-shadow-focus);
         }
         .toggle-box__label {
-            color: var(--sd-colour-interactive);
+            color: var(--color-interactive-default);
         }
     }
 

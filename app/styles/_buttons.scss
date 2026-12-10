@@ -1,52 +1,29 @@
-@use "variables/colors";
-@use "variables/dimensions";
-
-
-$button-margin: 0 !default;
-$button-opacity-disabled: 0.60 !default;
-$icn-button-opacity-disabled: 0.40 !default;
-
-// /// transitions for buttons.
-$button-transition: all 0.2s ease, color 0.1s ease !default;
-$button-focus-box-shadow: 0 0 0 3px colors.$sd-colour--focus-shadow;
-$icn-button-focus-box-shadow: 0 0 0 2px colors.$sd-colour--focus-shadow;
-
 ////////////////////////////// NEW BUTTONS //////////////////////////////
-
-:root {
-    --new-button-hover-shadow: inset 0 0 0 3px hsla(0, 0%, 0%, 0.24);
-    --new-button-active-shadow: inset 0 0 0 5px hsla(0, 0%, 0%, 0.24);
-}
-
-[data-theme="dark-ui"], .dark-ui {
-    --new-button-hover-shadow: inset 0 0 0 3px hsla(0, 0%, 100%, 0.24);
-    --new-button-active-shadow: inset 0 0 0 5px hsla(0, 0%, 100%, 0.32);
-}
 
 @mixin new-button-base {
     display: inline-flex;
     align-items: center;
     vertical-align: middle;
     justify-content: center;
-    margin: $button-margin;
+    margin: var(--button-margin);
     padding-block-start: 0;
     padding-block-end: 0;
-    padding-inline: dimensions.$padding-x__button--default;
-    height: dimensions.$height__button--default;
-    font-size: dimensions.$font-size__button--default;
+    padding-inline: var(--button-padding-x-default);
+    height: var(--button-height-medium);
+    font-size: var(--button-font-size-default);
     -webkit-appearance: none;
     border: none;
-    border-radius: var(--b-radius--small);
-    transition: $button-transition;
-    text-transform: uppercase;
+    border-radius: var(--button-radius);
+    transition: var(--button-transition);
+    //text-transform: uppercase;
     line-height: 1;
     font-weight: 400;
-    letter-spacing: 0.1em;
+    //letter-spacing: 0.1em;
     text-align: center;
     text-decoration: none;
     cursor: pointer;
     position: relative;
-    background-color: var(--sd-btn-bg);
+    background-color: var(--btn-bg);
     box-shadow: inset 0 0 0 0 var(--new-button-hover-shadow);
     gap: 0.6rem;
 
@@ -61,131 +38,128 @@ $icn-button-focus-box-shadow: 0 0 0 2px colors.$sd-colour--focus-shadow;
 
     &:not(:disabled) {
         &:focus-visible {
-            outline: 2px solid var(--color-interactive-highlight);
+            outline: var(--button-outline-focus);
             outline-offset: 1px;
         }
     }
 
-    [class^="icon-"], [class*=" icon-"] {
+    [class^="icon-"], [class*=" icon-"], .sd-icon-v2 {
         color: currentColor;
+    }
+
+    .sd-icon-v2 {
+        flex-shrink: 0; // keep the svg square when the button is narrower than the icon box
     }
 }
 
 @mixin new-button-hollow {
-    border: 1px solid var(--sd-btn-border);
+    border: 1px solid var(--btn-border);
     background-color: transparent !important;
-    box-shadow: inset 0 0 0 0 var(--sd-btn-shadow);
+    box-shadow: inset 0 0 0 0 var(--btn-shadow);
 
-    [class^="icon-"], [class*=" icon-"] {
-        color: var(--sd-btn-color);
+    [class^="icon-"], [class*=" icon-"], .sd-icon-v2 {
+        color: var(--btn-color);
     }
 
     &:hover {
-        box-shadow: inset 0 0 0 3px var(--sd-btn-shadow);
+        box-shadow: inset 0 0 0 3px var(--btn-shadow);
     }
 
     &:active {
-        box-shadow: inset 0 0 0 5px var(--sd-btn-shadow);
+        box-shadow: inset 0 0 0 5px var(--btn-shadow);
     }
 
     &:focus-visible {
-        outline: $button-focus-box-shadow;
+        outline: var(--button-outline-focus);
         outline-offset: 1px;
     }
 }
 
 @mixin new-button-text-only {
-    --sd-btn-shadow: var(--color-surface-faded-translucent);
-    --sd-btn-txt: var(--color-text-muted);
-    --sd-btn-bg--hover: var(--color-neutral-light-default);
+    --btn-shadow: var(--color-surface-faded-translucent);
+    --btn-txt: var(--color-text-default);
+    --btn-bg-hover: var(--color-neutral-light-default);
     border: none;
     background-color: transparent;
-    box-shadow: inset 0 0 0 0 var(--sd-btn-shadow);
+    box-shadow: inset 0 0 0 0 var(--btn-shadow);
 
-    [class^="icon-"], [class*=" icon-"] {
+    [class^="icon-"], [class*=" icon-"], .sd-icon-v2 {
         color: currentColor;
     }
 
     &:hover {
-        background-color: var(--sd-btn-bg--hover);
-        box-shadow: inset 0 0 0 0 var(--sd-btn-bg--shadow);
+        background-color: var(--btn-bg-hover);
+        box-shadow: inset 0 0 0 0 var(--btn-shadow);
     }
 
     &:active {
-        background-color: var(--sd-btn-bg--hover);
-        box-shadow: inset 0 0 0 4px var(--sd-btn-shadow);
+        background-color: var(--btn-bg-hover);
+        box-shadow: inset 0 0 0 4px var(--btn-shadow);
     }
 
     &:focus-visible {
-        box-shadow: $button-focus-box-shadow;
+        box-shadow:var(--button-shadow-focus);
     }
 }
 
 .btn {
-    --sd-btn-bg: var(--sd-colour-btn-bg-neutral);
-    --sd-btn-bg--hover: var(--sd-colour-btn-bg-neutral--hover);
-    --sd-btn-bg--active: var(--sd-colour-btn-bg-neutral--active);
-    color: var(--sd-colour-btn-txt-neutral);
+    --btn-bg: var(--button-color-bg-default);
+    --btn-bg-hover: var(--button-color-bg-hover);
+    --btn-bg--active: var(--button-color-bg-active);
+    color: var(--color-text-default);
     @include new-button-base;
 
-    [class^="icon-"], [class*=" icon-"] {
+    [class^="icon-"], [class*=" icon-"], .sd-icon-v2 {
         margin-inline-start: -0.3rem;
     }
 
     // Hollow style
     &.btn--hollow {
-        --sd-btn-border: var(--color-line-strong);
-        --sd-btn-color: var(--color-text-muted);
-        --sd-btn-shadow: var(--color-line-light);
-        color: var(--sd-btn-color);
+        --btn-border: var(--color-line-strong);
+        --btn-color: var(--color-text-muted);
+        --btn-shadow: var(--color-line-light);
+        color: var(--btn-color);
         @include new-button-hollow;
 
         &.btn--primary {
-            --sd-btn-border: var(--sd-colour-interactive);
-            --sd-btn-color: var(--sd-colour-interactive--text);
-            --sd-btn-shadow: var(--sd-colour-interactive-translucent-25);
+            --btn-border: var(--color-interactive-default);
+            --btn-color: var(--color-interactive-text);
+            --btn-shadow: var(--color-interactive-translucent-subtle);
         }
 
         &.btn--success {
-            --sd-btn-border: var(--color-success-default);
-            --sd-btn-color: var(--color-success-text);
-            --sd-btn-shadow: var(--color-success-translucent);
+            --btn-border: var(--color-success-default);
+            --btn-color: var(--color-success-text);
+            --btn-shadow: var(--color-success-translucent-subtle);
         }
 
         &.btn--warning {
-            --sd-btn-border: var(--color-warning-default);
-            --sd-btn-color: var(--color-warning-text);
-            --sd-btn-shadow: var(--color-warning-translucent);
+            --btn-border: var(--color-warning-default);
+            --btn-color: var(--color-warning-text);
+            --btn-shadow: var(--color-warning-translucent-subtle);
         }
 
         &.btn--alert {
-            --sd-btn-border: var(--color-alert-default);
-            --sd-btn-color: var(--color-alert-text);
-            --sd-btn-shadow: var(--color-alert-translucent);
+            --btn-border: var(--color-alert-default);
+            --btn-color: var(--color-alert-text);
+            --btn-shadow: var(--color-alert-translucent-subtle);
         }
 
         &.btn--highlight {
-            --sd-btn-border: var(--color-highlight-default);
-            --sd-btn-color: var(--color-highlight-text);
-            --sd-btn-shadow: var(--color-highlight-translucent);
-        }
-
-        &.btn--sd-green {
-            --sd-btn-border: var(--sd-colour-superdesk-btn-border);
-            --sd-btn-color: var(--sd-colour-superdesk);
-            --sd-btn-shadow: var(--sd-colour-superdesk--translucent);
+            --btn-border: var(--color-highlight-default);
+            --btn-color: var(--color-highlight-text);
+            --btn-shadow: var(--color-highlight-translucent-subtle);
         }
 
         &.btn--primary,
         &.btn--success,
         &.btn--warning,
         &.btn--alert,
-        &.btn--highlight,
-        &.btn--sd-green {
-            color: var(--sd-btn-color);
+        &.btn--highlight {
+            color: var(--btn-color);
 
             .sd-spinner__path {
-                stroke: var(--sd-btn-color);
+                stroke: var(--btn-color);
             }
         }
     }
@@ -195,83 +169,78 @@ $icn-button-focus-box-shadow: 0 0 0 2px colors.$sd-colour--focus-shadow;
         @include new-button-text-only;
 
         &.btn--primary {
-            --sd-btn-shadow: var(--color-primary-translucent);
-            --sd-btn-txt: var(--color-primary-text);
-            --sd-btn-bg--hover: var(--color-primary-translucent);
+            --btn-shadow: var(--color-interactive-translucent-subtle);
+            --btn-txt: var(--color-interactive-text);
+            --btn-bg-hover: var(--color-interactive-translucent-subtle);
         }
 
         &.btn--success {
-            --sd-btn-shadow: var(--color-success-translucent);
-            --sd-btn-txt: var(--color-success-text);
-            --sd-btn-bg--hover: var(--color-success-translucent);
+            --btn-shadow: var(--color-success-translucent-subtle);
+            --btn-txt: var(--color-success-text);
+            --btn-bg-hover: var(--color-success-translucent-subtle);
         }
 
         &.btn--warning {
-            --sd-btn-shadow: var(--color-warning-translucent);
-            --sd-btn-txt: var(--color-warning-text);
-            --sd-btn-bg--hover: var(--color-warning-translucent);
+            --btn-shadow: var(--color-warning-translucent-subtle);
+            --btn-txt: var(--color-warning-text);
+            --btn-bg-hover: var(--color-warning-translucent-subtle);
         }
 
         &.btn--alert {
-            --sd-btn-shadow: var(--color-alert-translucent);
-            --sd-btn-txt: var(--color-alert-text);
-            --sd-btn-bg--hover: var(--color-alert-translucent);
+            --btn-shadow: var(--color-alert-translucent-subtle);
+            --btn-txt: var(--color-alert-text);
+            --btn-bg-hover: var(--color-alert-translucent-subtle);
         }
 
         &.btn--highlight {
-            --sd-btn-shadow: var(--color-highlight-translucent);
-            --sd-btn-txt: var(--color-highlight-text);
-            --sd-btn-bg--hover: var(--color-highlight-translucent);
-        }
-
-        &.btn--sd-green {
-            --sd-btn-hs: var(--sd-colour-superdesk-hs);
+            --btn-shadow: var(--color-highlight-translucent-subtle);
+            --btn-txt: var(--color-highlight-text);
+            --btn-bg-hover: var(--color-highlight-translucent-subtle);
         }
 
         &.btn--primary,
         &.btn--success,
         &.btn--warning,
         &.btn--alert,
-        &.btn--highlight,
-        &.btn--sd-green {
-            color: var(--sd-btn-txt);
+        &.btn--highlight {
+            color: var(--btn-txt);
 
             .sd-spinner__path {
-                stroke: var(--sd-btn-txt);
+                stroke: var(--btn-txt);
             }
         }
     }
 
     &.btn--icon-only {
-        padding-inline: var(--space--1);
-        [class^="icon-"], [class*=" icon-"] {
+        padding-inline: var(--space-1);
+        [class^="icon-"], [class*=" icon-"], .sd-icon-v2 {
             margin: 0;
         }
         &.btn--small {
-            padding-inline: var(--space--0-5);
+            padding-inline: var(--space-0-5);
         }
 
         &.btn--large {
-            padding-inline: var(--space--1-5);
+            padding-inline: var(--space-1-5);
         }
 
         &.btn--icon-only-circle {
-            border-radius: dimensions.$border-radius__base--full;
+            border-radius: var(--radius-full);
             padding: 0;
-            width: dimensions.$height__button--default;
+            width: var(--button-height-medium);
 
             &.btn--small {
-                width: dimensions.$height__button--small;
+                width: var(--button-height-small);
             }
 
             &.btn--large {
-                width: dimensions.$height__button--large;
+                width: var(--button-height-large);
             }
         }
     }
 
     &.btn--disabled, &[disabled] {
-        opacity: $button-opacity-disabled;
+        opacity: var(--button-opacity-disabled);
         cursor: not-allowed;
 
         :not(.no-disable) {
@@ -288,15 +257,15 @@ $icn-button-focus-box-shadow: 0 0 0 2px colors.$sd-colour--focus-shadow;
 
 // Sizes
 .btn--small {
-    padding: dimensions.$padding-x__button--small;
-    height: dimensions.$height__button--small;
-    font-size: dimensions.$font-size__button--small;
+    padding: var(--button-padding-x-small);
+    height: var(--button-height-small);
+    font-size: var(--button-font-size-small);
 }
 
 .btn--large {
-    padding: dimensions.$padding-x__button--large;
-    height: dimensions.$height__button--large;
-    font-size: dimensions.$font-size__button--large;
+    padding: var(--button-padding-x-large);
+    height: var(--button-height-large);
+    font-size: var(--button-font-size-large);
 }
 
 .btn--expanded {
@@ -306,10 +275,10 @@ $icn-button-focus-box-shadow: 0 0 0 2px colors.$sd-colour--focus-shadow;
 }
 
 // Colours
-.btn--primary, .btn--success, .btn--warning, .btn--alert, .btn--highlight, .btn--sd-green {
+.btn--primary, .btn--success, .btn--warning, .btn--alert, .btn--highlight {
     color: var(--color-text-ondark);
 
-    [class^="icon-"], [class*=" icon-"] {
+    [class^="icon-"], [class*=" icon-"], .sd-icon-v2 {
         color: var(--color-text-ondark);
     }
 
@@ -319,39 +288,33 @@ $icn-button-focus-box-shadow: 0 0 0 2px colors.$sd-colour--focus-shadow;
 }
 
 .btn--primary {
-    --sd-btn-bg: var(--sd-colour-primary);
-    --sd-btn-bg--hover: var(--sd-colour-primary--hover);
-    --sd-btn-bg--active: var(--sd-colour-primary--active);
+    --btn-bg: var(--color-interactive-default);
+    --btn-bg-hover: var(--color-interactive-default);
+    --btn-bg--active: var(--color-interactive-default);
 }
 
 .btn--success {
-    --sd-btn-bg: var(--color-success-default);
-    --sd-btn-bg--hover: var(--color-success-default);
-    --sd-btn-bg--active: var(--color-success-default);
+    --btn-bg: var(--color-success-default);
+    --btn-bg-hover: var(--color-success-default);
+    --btn-bg--active: var(--color-success-default);
 }
 
 .btn--warning {
-    --sd-btn-bg: var(--color-warning-default);
-    --sd-btn-bg--hover: var(--color-warning-default);
-    --sd-btn-bg--active: var(--color-warning-default);
+    --btn-bg: var(--color-warning-default);
+    --btn-bg-hover: var(--color-warning-default);
+    --btn-bg--active: var(--color-warning-default);
 }
 
 .btn--alert {
-    --sd-btn-bg: var(--color-alert-default);
-    --sd-btn-bg--hover: var(--color-alert-default);
-    --sd-btn-bg--active: var(--color-alert-default);
+    --btn-bg: var(--color-alert-default);
+    --btn-bg-hover: var(--color-alert-default);
+    --btn-bg--active: var(--color-alert-default);
 }
 
 .btn--highlight {
-    --sd-btn-bg: var(--color-highlight-default);
-    --sd-btn-bg--hover: var(--color-highlight-default);
-    --sd-btn-bg--active: var(--color-highlight-default);
-}
-
-.btn--sd-green {
-    --sd-btn-bg: var(--sd-colour-superdesk);
-    --sd-btn-bg--hover: var(--sd-colour-superdesk);
-    --sd-btn-bg--active: var(--sd-colour-superdesk);
+    --btn-bg: var(--color-highlight-default);
+    --btn-bg-hover: var(--color-highlight-default);
+    --btn-bg--active: var(--color-highlight-default);
 }
 
 ////////////////////////////// END NEW BUTTONS /////////////////////////////
@@ -362,62 +325,64 @@ $icn-button-focus-box-shadow: 0 0 0 2px colors.$sd-colour--focus-shadow;
     align-items: center;
     justify-content: center;
     font-size: 1.6rem;
-    transition: background-color .2s ease-out, color .1s ease-out, opacity .1s ease-out;
-    height: dimensions.$height__button--default;
-    width: dimensions.$height__button--default;
-    border-radius: dimensions.$border-radius__base--full;
+    transition: all .2s ease;
+    height: var(--icon-button-height-medium);
+    width: var(--icon-button-height-medium);
+    border-radius: var(--radius-full);
     background-color: transparent;
-    opacity: 0.75;
-    background-color: hsla(214, 13%, 55%, 0);
-    color: var(--color-icon-default);
+    color: var(--color-text-default);
     text-decoration: none;
     cursor: pointer;
     flex-shrink: 0;
 
     [class^="icon-"], [class*=" icon-"] {
-        color: var(--color-icon-default) !important;
+        color: var(--color-text-default) !important;
+        vertical-align: baseline !important;
+        pointer-events: none;
+    }
+    .sd-icon-v2 {
+        color: inherit;
         vertical-align: baseline !important;
         pointer-events: none;
     }
 
+    .sd-icon-v2 {
+        flex-shrink: 0; // keep the svg square when the button is narrower than the icon box
+    }
+
     &:hover {
-        opacity: 1;
         text-decoration: none;
-        background-color: hsla(214, 13%, 55%, 0.2);
+        background-color: var(--color-surface-faded-translucent);
     }
 
     &:focus-visible {
         opacity: 1;
-        background-color: hsla(214, 13%, 55%, 0.2);
-        box-shadow: $icn-button-focus-box-shadow;
-        outline: none;
-
-        [class^="icon-"], [class*=" icon-"] {
-            opacity: 1;
-        }
+        background-color: var(--color-surface-faded-translucent);
+        outline: 1px solid var(--color-interactive-highlight);
     }
 
     &:active {
-        opacity: 1;
-        background-color: hsla(214, 13%, 55%, 0.3);
 
-        [class^="icon-"], [class*=" icon-"] {
-            color: colors.$sd-colour-interactive;
+        background-color: var(--color-surface-faded-translucent);
+        box-shadow: inset 0 0 0 3px var(--color-surface-deep);
+
+        [class^="icon-"], [class*=" icon-"], .sd-icon-v2 {
+            color: var(--color-interactive-default);
             opacity: 1;
         }
     }
 
     &--disabled,
     &:disabled {
-        opacity: $icn-button-opacity-disabled;
+        opacity: var(--icn-button-opacity-disabled);
         pointer-events: none;
 
         &:hover, &:active, &:focus-visible {
             background-color: transparent !important;
             cursor: not-allowed;
-            opacity: $icn-button-opacity-disabled;
+            opacity: var(--icn-button-opacity-disabled);
 
-            [class^="icon-"], [class*=" icon-"] {
+            [class^="icon-"], [class*=" icon-"], .sd-icon-v2 {
                 opacity: 1;
                 color: inherit !important;
             }
@@ -435,15 +400,30 @@ $icn-button-focus-box-shadow: 0 0 0 2px colors.$sd-colour--focus-shadow;
 }
 
 .icn-btn--small {
-    height: dimensions.$height__button--small;
-    width: dimensions.$height__button--small;
+    height: var(--icon-button-height-small);
+    width: var(--icon-button-height-small);
+}
+
+.icn-btn--large {
+    height: var(--icon-button-height-large);
+    width: var(--icon-button-height-large);
+
+    [class^="icon-"], [class*=" icon-"],
+    .sd-icon-v2 {
+        vertical-align: baseline !important;
+        font-size: 2.4rem;
+        height: 2.4rem;
+        width: 2.4rem;
+        line-height: 2.4rem;
+    }
 }
 
 .icn-btn--x-large {
-    height: dimensions.$height__button--x-large;
-    width: dimensions.$height__button--x-large;
+    height: var(--icon-button-height-x-large);
+    width: var(--icon-button-height-x-large);
 
-    [class^="icon-"], [class*=" icon-"] {
+    [class^="icon-"], [class*=" icon-"],
+    .sd-icon-v2 {
         vertical-align: baseline !important;
         font-size: 2.4rem;
         height: 2.4rem;
@@ -454,10 +434,10 @@ $icn-button-focus-box-shadow: 0 0 0 2px colors.$sd-colour--focus-shadow;
 }
 
 .icn-btn--outline {
-    border: 1px solid currentColor;
+    border: 1px solid var(--color-line-strong);
 
     &:active:not(.icn-btn--disabled) {
-        border-color: var(--sd-colour-interactive);
+        border-color: currentColor;
     }
 }
 
@@ -465,7 +445,7 @@ $icn-button-focus-box-shadow: 0 0 0 2px colors.$sd-colour--focus-shadow;
     color: hsla(214, 13%, 95%, 0.8) !important;
     border: 1px solid currentColor;
 
-    [class^="icon-"], [class*=" icon-"] {
+    [class^="icon-"], [class*=" icon-"], .sd-icon-v2 {
         color: hsla(214, 13%, 95%, 0.8) !important;
     }
 
@@ -473,21 +453,21 @@ $icn-button-focus-box-shadow: 0 0 0 2px colors.$sd-colour--focus-shadow;
         color: hsla(214, 13%, 95%, 1) !important;
         border-color: hsla(214, 13%, 95%, 1);
         background-color: hsla(0, 0%, 0%, 0.4);
-        [class^="icon-"], [class*=" icon-"] {
+        [class^="icon-"], [class*=" icon-"], .sd-icon-v2 {
             color: hsla(214, 13%, 95%, 1) !important;
         }
     }
 
     &:active:not(.icn-btn--disabled) {
-        border-color: var(--sd-colour-interactive);
+        border-color: var(--color-interactive-default);
         background-color: hsla(0, 0%, 0%, 0.6);
     }
 }
 
 .p-dialog-header-close {
     @include icn-btn-style;
-    height: dimensions.$height__button--small;
-    width: dimensions.$height__button--small;
+    height: var(--button-height-small);
+    width: var(--button-height-small);
 
     &:hover {
         opacity: 1;
@@ -506,11 +486,11 @@ $icn-button-focus-box-shadow: 0 0 0 2px colors.$sd-colour--focus-shadow;
   display: flex;
   flex-direction: row;
   align-content: center;
-  gap: dimensions.$sd-base-increment;
+  gap: var(--gap-1);
 }
 
 .button-nav__btn {
-    color: var(--color-text);
+    color: var(--color-text-default);
     display: inline-block;
     vertical-align: middle;
     margin: 0;
@@ -520,21 +500,21 @@ $icn-button-focus-box-shadow: 0 0 0 2px colors.$sd-colour--focus-shadow;
     background: transparent;
     -webkit-appearance: none;
     border: none;
-    border-radius: dimensions.$border-radius__base--full;
-    transition: $button-transition;
+    border-radius: var(--radius-full);
+    transition: var(--button-transition);
     font-size: 1.4rem;
     line-height: 1;
     text-align: center;
     text-decoration: none;
     cursor: pointer;
-    background-color: var(--sd-colour-bg__button-nav-btn);
+    background-color: transparent;
 
     &:hover {
-        background-color: var(--sd-colour-bg__button-nav-btn--hover);
+        background-color: var(--color-surface-faded-translucent);
     }
 
     &:active, &--active, &--active:hover {
-        background-color: var(--sd-colour-bg__button-nav-btn--active);
+        background-color: var(--color-surface-deep);
         box-shadow: inset 0 2px 0 0 hsla(0, 0%, 0%, 0.25);
     }
 }
@@ -556,7 +536,7 @@ $icn-button-focus-box-shadow: 0 0 0 2px colors.$sd-colour--focus-shadow;
     display: flex;
     flex-direction: row;
     align-items: center;
-    gap: dimensions.$sd-base-increment;
+    gap: var(--gap-1);
 
     .btn {
         margin: 0;
@@ -566,27 +546,27 @@ $icn-button-focus-box-shadow: 0 0 0 2px colors.$sd-colour--focus-shadow;
 .button-group--left, .button-group--start {
     margin-inline-end: auto;
 
-    .sd-navbtn {
-        border-inline-width: 0 1px;
-    }
+    // .sd-navbtn {
+    //     border-inline-width: 0 1px;
+    // }
 
     &.button-group--compact {
-        gap: 0.5 * dimensions.$sd-base-increment;
+        gap: var(--gap-0-5);
     }
 
     .button-group--inline {
-        .sd-navbtn {
-            border-inline-width: 0 1px;
-        }
+        // .sd-navbtn {
+        //     border-inline-width: 0 1px;
+        // }
     }
 }
 
 .button-group--inline {
     margin-inline-end: 0;
 
-    .sd-navbtn {
-        border-inline-width: 0 1px;
-    }
+    // .sd-navbtn {
+    //     border-inline-width: 0 1px;
+    // }
 }
 
 .button-group--right, .button-group--end {
@@ -598,12 +578,12 @@ $icn-button-focus-box-shadow: 0 0 0 2px colors.$sd-colour--focus-shadow;
     margin-inline-start: auto;
     margin-inline-end: auto;
 
-    .sd-navbtn {
-        border-inline-width: 0 1px;
-        &:first-child {
-            border-inline-width: 1px 1px;
-        }
-    }
+    // .sd-navbtn {
+    //     border-inline-width: 0 1px;
+    //     &:first-child {
+    //         border-inline-width: 1px 1px;
+    //     }
+    // }
 }
 
 .button-group--vertical {
@@ -614,15 +594,15 @@ $icn-button-focus-box-shadow: 0 0 0 2px colors.$sd-colour--focus-shadow;
 }
 
 .button-group--comfort {
-    gap: dimensions.$sd-base-increment;
+    gap: var(--gap-1);
 }
 
 .button-group--loose {
-    gap: dimensions.$sd-base-increment * 2;
+    gap: var(--gap-2);
 }
 
 .button-group--compact {
-    gap: dimensions.$sd-base-increment * 0.5;
+    gap: var(--gap-0-5);
 }
 
 .button-group--no-space {
@@ -630,13 +610,13 @@ $icn-button-focus-box-shadow: 0 0 0 2px colors.$sd-colour--focus-shadow;
 }
 
 .button-group--padded {
-    padding-inline-start: dimensions.$sd-base-increment * 2;
-    padding-inline-end: dimensions.$sd-base-increment * 2;
+    padding-inline-start: var(--space-2);
+    padding-inline-end: var(--space-2);
 }
 
 .button-group__divider {
     width: 1px;
-    height: dimensions.$sd-base-increment * 3;
+    height: var(--space-3);
 }
 
 .button-group__divider--mini {
@@ -646,47 +626,47 @@ $icn-button-focus-box-shadow: 0 0 0 2px colors.$sd-colour--focus-shadow;
 }
 
 .button-group__divider--small {
-    margin-inline: var(--space--0-5);
+    margin-inline: var(--space-0-5);
 }
 
 .button-group__divider--medium {
-    margin-inline: var(--space--1);
+    margin-inline: var(--space-1);
 }
 
 .button-group__divider--large {
-    margin-inline: var(--space--1-5);
+    margin-inline: var(--space-1-5);
 }
 
 .button-group__divider--border {
-    border-inline-start: 1px dotted var(--sd-colour-line--strong);
+    border-inline-start: 1px dotted var(--color-line-strong);
 }
 
 .button-group--vertical {
     .button-group__divider {
         height: 1px;
         width: auto;
-        margin-inline: var(--space--0);
+        margin-inline: var(--space-0);
 
         &.button-group__divider--mini {
-            padding-block-start: var(--space--1-5);
+            padding-block-start: var(--space-1-5);
         }
 
         &.button-group__divider--small {
-            margin-block: var(--space--0-5);
+            margin-block: var(--space-0-5);
         }
 
         &.button-group__divider--medium {
-            margin-block: var(--space--1);
+            margin-block: var(--space-1);
         }
 
         &.button-group__divider--large {
-            margin-block: var(--space--1-5);
+            margin-block: var(--space-1-5);
         }
     }
 
     .button-group__divider--border {
         border-inline-start: none;
-        border-block-start: 1px dotted var(--sd-colour-line--strong);
+        border-block-start: 1px dotted var(--color-line-strong);
     }
 }
 
@@ -702,8 +682,9 @@ $icn-button-focus-box-shadow: 0 0 0 2px colors.$sd-colour--focus-shadow;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    border: 0 solid var(--sd-colour-line--x-light);
-    border-inline-width: 1px 0;
+    border: none;
+    border-radius: var(--radius-lg);
+    color: var(--color-text-ondark);
 
     .circle {
         display: inline-block;
@@ -713,8 +694,8 @@ $icn-button-focus-box-shadow: 0 0 0 2px colors.$sd-colour--focus-shadow;
         margin: 0;
         padding: 0;
         border-radius: 50%;
-        background-color: var(--sd-colour-interactive);
-        color: hsl(0, 0%, 100%);
+        background-color: var(--color-interactive-default);
+        color: var(--color-text-ondark);
         position: relative;
         transition: all 0.2s ease;
     }
@@ -736,19 +717,27 @@ $icn-button-focus-box-shadow: 0 0 0 2px colors.$sd-colour--focus-shadow;
             transition: all 0.05s ease;
         }
     }
-
-    i {
+    i, .sd-icon-v2 {
         position: absolute;
         z-index: 1;
         display: block;
-        inset-block-start: 50%;
-        margin-block-start: -0.8rem;
-        inset-inline-start: 50%;
+        width: var(--icon-size);
+        height: var(--icon-size);
+        inset-block-start: calc(50% - var(--icon-size) / 2);
+        inset-inline-start: calc(50% - var(--icon-size) / 2);
         inset-inline-end: auto;
-        margin-inline-start: -0.8rem;
         opacity: 1 !important;
-        color: hsl(0, 0%, 100%) !important;
-        line-height: 1.6rem !important;
+        color: var(--color-text-ondark);
+    }
+    i {
+        --icon-size: 16px;
+        line-height: var(--icon-size) !important;
+        &[class^=icon-] {
+            color: var(--color-text-ondark);
+        }
+    }
+    .sd-icon-v2 {
+        --icon-size: 20px;
     }
 }
 
@@ -808,30 +797,30 @@ $icn-button-focus-box-shadow: 0 0 0 2px colors.$sd-colour--focus-shadow;
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: var(--space--1);
-    border-radius: var(--b-radius--large);
-    border: 1px solid var(--sd-colour-line--light);
-    padding-inline: var(--space--2);
-    padding-block-start: var(--space--2);
-    padding-block-end: var(--space--1-5);
-    box-shadow: inset var(--sd-colour-interactive--alpha-30) 0 0 0 0, hsla(0, 0%, 0%, 0.16) 0 6px 12px -6px, hsla(0, 0%, 0%, 0.40) 0 2px 8px -8px;
+    gap: var(--space-1);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--color-line-light);
+    padding-inline: var(--space-2);
+    padding-block-start: var(--space-2);
+    padding-block-end: var(--space-1-5);
+    box-shadow: inset var(--color-interactive-translucent-strong) 0 0 0 0, hsla(0, 0%, 0%, 0.16) 0 6px 12px -6px, hsla(0, 0%, 0%, 0.40) 0 2px 8px -8px;
     transition: all 0.2s ease;
     &:hover {
-        border: 1px solid var(--sd-colour-line--strong);
-        box-shadow: inset var(--sd-colour-interactive--alpha-30) 0 0 0 0, hsla(0, 0%, 0%, 0.24) 0 6px 12px -6px, hsla(0, 0%, 0%, 0.60) 0 2px 8px -8px;
+        border: 1px solid var(--color-line-strong);
+        box-shadow: inset var(--color-interactive-translucent-strong) 0 0 0 0, hsla(0, 0%, 0%, 0.24) 0 6px 12px -6px, hsla(0, 0%, 0%, 0.60) 0 2px 8px -8px;
     }
     &:active {
-        border: 1px solid var(--sd-colour-interactive);
-        box-shadow: inset var(--sd-colour-interactive--alpha-30) 0 0 0 4px;
+        border: 1px solid var(--color-interactive-default);
+        box-shadow: inset var(--color-interactive-translucent-strong) 0 0 0 4px;
     }
     &:focus-visible {
-        outline: 2px solid var(--sd-colour-interactive--alpha-60);
+        outline: 2px solid var(--color-interactive-translucent-strong);
         outline-offset: 1px;
     }
     &:disabled,
     &.illustration-button--disabled {
         box-shadow: none;
-        border: 1px solid var(--sd-colour-line--light);
+        border: 1px solid var(--color-line-light);
         pointer-events: none;
         opacity: 0.6;
     }
@@ -842,7 +831,7 @@ $icn-button-focus-box-shadow: 0 0 0 2px colors.$sd-colour--focus-shadow;
     display: inline-block;
 }
 .illustration-button__text-label {
-    font-size: var(--text-size-small);
+    font-size: var(--text-size-sm);
     font-weight: 500;
     line-height: 1.2;
     text-align: center;
@@ -862,7 +851,7 @@ $icn-button-focus-box-shadow: 0 0 0 2px colors.$sd-colour--focus-shadow;
     &:hover,
     &:focus-visible {
         cursor: pointer;
-        outline-color: var(--sd-colour-interactive);
+        outline-color: var(--color-interactive-default);
         outline-offset: 1px;
     }
     &:active {

@@ -15,16 +15,27 @@ interface IProps {
     colSpan?: 1 | 2 | 3 | 4;
 
     /**
+     * Defaults to `false`. For content that lays out its own labels, like a list of inputs
+     * under a shared header: it isn't pushed down to line up with neighbouring inputs.
+     */
+    composite?: boolean;
+
+    /**
      * Additional CSS class names to apply to the form group item.
      */
     className?: string;
+
+    'data-test-id'?: string;
 }
 
-export const FormGroupItem: React.FC<IProps> = React.memo(({children, autoWidth, colSpan, className}) => {
+export const FormGroupItem: React.FC<IProps> = React.memo((props) => {
+    const {children, autoWidth, colSpan, composite, className} = props;
+
     const classes = classNames(
         'form-group-item',
         {
             'form-group-item--auto-width': autoWidth,
+            'form-group-item--composite': composite,
             'form-group-item--span-1': colSpan === 1,
             'form-group-item--span-2': colSpan === 2,
             'form-group-item--span-3': colSpan === 3,
@@ -33,5 +44,9 @@ export const FormGroupItem: React.FC<IProps> = React.memo(({children, autoWidth,
         className,
     );
 
-    return <div className={classes}>{children}</div>;
+    return (
+        <div className={classes} data-test-id={props['data-test-id']}>
+            {children}
+        </div>
+    );
 });

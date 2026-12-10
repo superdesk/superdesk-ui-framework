@@ -58,13 +58,13 @@
         <div id="leftContent"  ng-init="darkUI = true; gridView = true" class="sd-page-content__content-block sd-page-content__content-block--main" ng-class="{'open-filters': leftFilterOpen, 'open-preview': leftPreviewOpen}">
             <!-- left content -->
             <div class="subnav">
-                <div class="subnav__sliding-toolbar" ng-show="select1 || select2 || select3 || select4 || select5 || select6 || select7 || select8">
-                    <div class="sliding-toolbar__inner">
-                        <a class="btn" ng-click="select1 = false; select2 = false; select3 = false; select4 = false; select5 = false; select6 = false; select7 = false; select8 = false">Cancel</a>
-                        <span class="sliding-toolbar__info-text">1 item selected</span>
+                <div class="sliding-toolbar" ng-show="select1 || select2 || select3 || select4 || select5 || select6 || select7 || select8">
+                    <a class="btn" ng-click="select1 = false; select2 = false; select3 = false; select4 = false; select5 = false; select6 = false; select7 = false; select8 = false">Cancel</a>
+                    <span class="sliding-toolbar__info-text">1 item selected</span>
+                    <div class="sliding-toolbar__right">
+                        <a class="btn btn--primary" ng-click="openModal('imageModal'); multiEdit = true; select1 = false; select2 = false; select3 = false; select4 = false; select5 = false; select6 = false; select7 = false; select8 = false; select11 = true; select12 = true; select13 = true; select14 = true">Edit metadata</a>
+                        <a class="btn btn--alert"><i class="icon-trash"></i>Delete</a>
                     </div>
-                    <a class="btn btn--primary" ng-click="openModal('imageModal'); multiEdit = true; select1 = false; select2 = false; select3 = false; select4 = false; select5 = false; select6 = false; select7 = false; select8 = false; select11 = true; select12 = true; select13 = true; select14 = true">Edit metadata</a>
-                    <a class="btn btn--alert"><i class="icon-trash"></i>Delete</a>
                 </div>
                 
                 <div class="dropdown" dropdown>
@@ -261,7 +261,7 @@
                         <span class="sd-list-header__name">Friday September 15, 2017</span>
                     </div>
                     <!-- Grid item view -->
-                    <div class="sd-grid-list sd-margin--3" ng-hide="!gridView">
+                    <div class="sd-grid-list m-3" ng-hide="!gridView">
                         <!-- item 1 -->
                         <div class="sd-grid-item sd-grid-item--with-click locked" ng-class="{'sd-grid-item--selected' : select1, 'sd-grid-item--activated' : selectThis1}">
                             <div class="sd-grid-item__thumb">
@@ -284,10 +284,10 @@
                                 
                             </div>
                             <div class="sd-grid-item__footer" ng-click="leftPreviewOpen = !leftPreviewOpen; selectThis1 = !selectThis1">
-                                <div class="sd-grid-item__footer-block sd-grid-item__footer-block--multi-l">
+                                <div class="sd-grid-item__footer-block sd-grid-item__footer-block--left">
                                     <i class="icon-photo sd-grid-item__type-icn sd-grid-item__footer-block-item"></i><span class="badge badge--success sd-grid-item__footer-block-item">1</span><span class="badge badge--warning badge--square sd-grid-item__footer-block-item">3</span>
                                 </div>
-                                <div class="sd-grid-item__footer-block sd-grid-item__footer-block--single-r">
+                                <div class="sd-grid-item__footer-block">
                                     <a class="icn-btn sd-grid-item__actions">
                                         <i class="icon-dots-vertical"></i>
                                     </a>
@@ -316,10 +316,10 @@
                                 </div>
                             </div>
                             <div class="sd-grid-item__footer">
-                                <div class="sd-grid-item__footer-block sd-grid-item__footer-block--multi-l">
+                                <div class="sd-grid-item__footer-block sd-grid-item__footer-block--left">
                                     <i class="icon-photo sd-grid-item__type-icn sd-grid-item__footer-block-item"></i><span class="badge badge--primary sd-grid-item__footer-block-item">2</span><span class="badge badge--alert badge--square sd-grid-item__footer-block-item">4</span>
                                 </div>
-                                <div class="sd-grid-item__footer-block sd-grid-item__footer-block--single-r">
+                                <div class="sd-grid-item__footer-block">
                                     <a class="icn-btn sd-grid-item__actions">
                                         <i class="icon-dots-vertical"></i>
                                     </a>
@@ -348,10 +348,10 @@
                                 </div>
                             </div>
                             <div class="sd-grid-item__footer">
-                                <div class="sd-grid-item__footer-block sd-grid-item__footer-block--multi-l">
+                                <div class="sd-grid-item__footer-block sd-grid-item__footer-block--left">
                                     <i class="icon-photo sd-grid-item__type-icn sd-grid-item__footer-block-item"></i><span class="badge badge--highlight sd-grid-item__footer-block-item">3</span><span class="badge badge--light badge--square sd-grid-item__footer-block-item">&nbsp;</span>
                                 </div>
-                                <div class="sd-grid-item__footer-block sd-grid-item__footer-block--single-r">
+                                <div class="sd-grid-item__footer-block">
                                     <a class="icn-btn sd-grid-item__actions">
                                         <i class="icon-dots-vertical"></i>
                                     </a>
@@ -381,10 +381,10 @@
                                 </div>
                             </div>
                             <div class="sd-grid-item__footer">
-                                <div class="sd-grid-item__footer-block sd-grid-item__footer-block--multi-l">
+                                <div class="sd-grid-item__footer-block sd-grid-item__footer-block--left">
                                     <i class="icon-photo sd-grid-item__type-icn sd-grid-item__footer-block-item"></i><span class="badge badge--primary sd-grid-item__footer-block-item">2</span><span class="badge badge--warning badge--square sd-grid-item__footer-block-item">3</span>
                                 </div>
-                                <div class="sd-grid-item__footer-block sd-grid-item__footer-block--single-r">
+                                <div class="sd-grid-item__footer-block">
                                     <a class="icn-btn sd-grid-item__actions">
                                         <i class="icon-dots-vertical"></i>
                                     </a>
@@ -413,10 +413,10 @@
                                 </div>
                             </div>
                             <div class="sd-grid-item__footer">
-                                <div class="sd-grid-item__footer-block sd-grid-item__footer-block--multi-l">
+                                <div class="sd-grid-item__footer-block sd-grid-item__footer-block--left">
                                     <i class="icon-photo sd-grid-item__type-icn sd-grid-item__footer-block-item"></i><span class="badge badge--light sd-grid-item__footer-block-item">&nbsp;</span><span class="badge badge--square sd-grid-item__footer-block-item">5</span>
                                 </div>
-                                <div class="sd-grid-item__footer-block sd-grid-item__footer-block--single-r">
+                                <div class="sd-grid-item__footer-block">
                                     <a class="icn-btn sd-grid-item__actions">
                                         <i class="icon-dots-vertical"></i>
                                     </a>
@@ -445,10 +445,10 @@
                                 </div>
                             </div>
                             <div class="sd-grid-item__footer">
-                                <div class="sd-grid-item__footer-block sd-grid-item__footer-block--multi-l">
+                                <div class="sd-grid-item__footer-block sd-grid-item__footer-block--left">
                                     <i class="icon-photo sd-grid-item__type-icn sd-grid-item__footer-block-item"></i><span class="badge badge--highlight sd-grid-item__footer-block-item">3</span><span class="badge badge--light badge--square sd-grid-item__footer-block-item">&nbsp;</span>
                                 </div>
-                                <div class="sd-grid-item__footer-block sd-grid-item__footer-block--single-r">
+                                <div class="sd-grid-item__footer-block">
                                     <a class="icn-btn sd-grid-item__actions">
                                         <i class="icon-dots-vertical"></i>
                                     </a>
@@ -466,7 +466,7 @@
                                     <sd-check ng-model="select7"></sd-check>
                                 </div>
                                 <!-- <img src="/bush_1.jpg" alt="test"> -->
-                                <i class="sd-grid-item__type-icon icon-audio"></i>
+                                <svg width="48" height="48" focusable="false" class="sd-icon-v2 sd-grid-item__type-icon" aria-hidden="true"><use href="#icon-volume-2"></use></svg>
                             </div>
                             <div class="sd-grid-item__content">
                                 <time title="20.11.2017">20.11.2017</time>
@@ -479,10 +479,10 @@
                                 </div>
                             </div>
                             <div class="sd-grid-item__footer">
-                                <div class="sd-grid-item__footer-block sd-grid-item__footer-block--multi-l">
+                                <div class="sd-grid-item__footer-block sd-grid-item__footer-block--left">
                                     <i class="icon-photo sd-grid-item__type-icn sd-grid-item__footer-block-item"></i><span class="badge badge--success sd-grid-item__footer-block-item">1</span><span class="badge badge--highlight badge--square sd-grid-item__footer-block-item">2</span>
                                 </div>
-                                <div class="sd-grid-item__footer-block sd-grid-item__footer-block--single-r">
+                                <div class="sd-grid-item__footer-block">
                                     <a class="icn-btn sd-grid-item__actions">
                                         <i class="icon-dots-vertical"></i>
                                     </a>
@@ -511,10 +511,10 @@
                                 </div>
                             </div>
                             <div class="sd-grid-item__footer">
-                                <div class="sd-grid-item__footer-block sd-grid-item__footer-block--multi-l">
+                                <div class="sd-grid-item__footer-block sd-grid-item__footer-block--left">
                                     <i class="icon-photo sd-grid-item__type-icn sd-grid-item__footer-block-item"></i><span class="badge badge--primary sd-grid-item__footer-block-item">2</span><span class="badge badge--square sd-grid-item__footer-block-item">5</span>
                                 </div>
-                                <div class="sd-grid-item__footer-block sd-grid-item__footer-block--single-r">
+                                <div class="sd-grid-item__footer-block">
                                     <a class="icn-btn sd-grid-item__actions">
                                         <i class="icon-dots-vertical"></i>
                                     </a>
@@ -528,7 +528,7 @@
                 
                     <div class="sd-list-item-group sd-list-item-group--space-between-items" ng-show="!gridView">
                         <!-- list item  1 -->
-                        <div class="sd-list-item sd-shadow--z1 locked" ng-class="{'sd-list-item--selected' : select1, 'sd-list-item--activated' : selectThis1}">
+                        <div class="sd-list-item shadow--z1 locked" ng-class="{'sd-list-item--selected' : select1, 'sd-list-item--activated' : selectThis1}">
                             <div class="sd-list-item__border"></div>
                             <div class="sd-list-item__column sd-list-item__column--has-check" ng-class="{'sd-list-item__column--checked' : select1}">
                                 <div class="sd-list-item__checkbox-container">
@@ -546,7 +546,7 @@
                             </div>
                             <div class="sd-list-item__column sd-list-item__column--grow sd-list-item__column--no-border" ng-click="leftPreviewOpen = !leftPreviewOpen; selectThis1 = !selectThis1">
                                 <div class="sd-list-item__row">
-                                    <span class="sd-overflow-ellipsis sd-list-item--element-grow"><span class="sd-list-item__slugline">This is a slugline</span>Fusce risus nisl, viverra et, tempor et, pretium in, sapien. Praesent nonummy mi in odio.</span>
+                                    <span class="text-ellipsis sd-list-item--element-grow"><span class="sd-list-item__slugline">This is a slugline</span>Fusce risus nisl, viverra et, tempor et, pretium in, sapien. Praesent nonummy mi in odio.</span>
                                     <time title="March 22, 2017 11:08 AM">20.11.2017</time>
                                 </div>
                             </div>
@@ -557,7 +557,7 @@
                             </div>
                         </div>
                         <!-- list item  2 -->
-                        <div class="sd-list-item sd-shadow--z1 actioning" ng-class="{'sd-list-item--selected' : select2}">
+                        <div class="sd-list-item shadow--z1 actioning" ng-class="{'sd-list-item--selected' : select2}">
                             <div class="sd-list-item__border"></div>
                             <div class="sd-list-item__column sd-list-item__column--has-check" ng-class="{'sd-list-item__column--checked' : select2}">
                                 <div class="sd-list-item__checkbox-container">
@@ -575,7 +575,7 @@
                             </div>
                             <div class="sd-list-item__column sd-list-item__column--grow sd-list-item__column--no-border">
                                 <div class="sd-list-item__row">
-                                    <span class="sd-overflow-ellipsis sd-list-item--element-grow"><span class="sd-list-item__slugline">This is a slugline</span>In ac dui quis mi consectetuer lacinia. Aenean tellus metus, bibendum sed, posuere ac, mattis non, nunc.</span>
+                                    <span class="text-ellipsis sd-list-item--element-grow"><span class="sd-list-item__slugline">This is a slugline</span>In ac dui quis mi consectetuer lacinia. Aenean tellus metus, bibendum sed, posuere ac, mattis non, nunc.</span>
                                     <time title="March 22, 2017 11:08 AM">20.11.2017</time>
                                 </div>
                             </div>
@@ -586,7 +586,7 @@
                             </div>
                         </div>
                         <!-- list item  3 -->
-                        <div class="sd-list-item sd-shadow--z1 archived" ng-class="{'sd-list-item--selected' : select3}">
+                        <div class="sd-list-item shadow--z1 archived" ng-class="{'sd-list-item--selected' : select3}">
                             <div class="sd-list-item__border"></div>
                             <div class="sd-list-item__column sd-list-item__column--has-check" ng-class="{'sd-list-item__column--checked' : select3}">
                                 <div class="sd-list-item__checkbox-container">
@@ -604,7 +604,7 @@
                             </div>
                             <div class="sd-list-item__column sd-list-item__column--grow sd-list-item__column--no-border">
                                 <div class="sd-list-item__row">
-                                    <span class="sd-overflow-ellipsis sd-list-item--element-grow"><span class="sd-list-item__slugline">This is a slugline</span>Vestibulum ante ipsum primis in faucibus orci luctus et ultrices posuere cubilia Curae. Aenean tellus metus, bibendum sed...</span>
+                                    <span class="text-ellipsis sd-list-item--element-grow"><span class="sd-list-item__slugline">This is a slugline</span>Vestibulum ante ipsum primis in faucibus orci luctus et ultrices posuere cubilia Curae. Aenean tellus metus, bibendum sed...</span>
                                     <time title="March 22, 2017 11:08 AM">20.11.2017</time>
                                 </div>
                             </div>
@@ -615,7 +615,7 @@
                             </div>
                         </div>
                         <!-- list item  4 -->
-                        <div class="sd-list-item sd-shadow--z1" ng-class="{'sd-list-item--selected' : select4}">
+                        <div class="sd-list-item shadow--z1" ng-class="{'sd-list-item--selected' : select4}">
                             <div class="sd-list-item__border"></div>
                             <div class="sd-list-item__column sd-list-item__column--has-check" ng-class="{'sd-list-item__column--checked' : select4}">
                                 <div class="sd-list-item__checkbox-container">
@@ -633,7 +633,7 @@
                             </div>
                             <div class="sd-list-item__column sd-list-item__column--grow sd-list-item__column--no-border">
                                 <div class="sd-list-item__row">
-                                    <span class="sd-overflow-ellipsis sd-list-item--element-grow"><span class="sd-list-item__slugline">This is a slugline</span>Sed consequat, leo eget bibendum sodales, augue velit cursus nunc, quis gravida magna mi a libero.</span>
+                                    <span class="text-ellipsis sd-list-item--element-grow"><span class="sd-list-item__slugline">This is a slugline</span>Sed consequat, leo eget bibendum sodales, augue velit cursus nunc, quis gravida magna mi a libero.</span>
                                     <time title="March 22, 2017 11:08 AM">20.11.2017</time>
                                 </div>
                             </div>
@@ -645,7 +645,7 @@
                         </div>
 
                         <!-- list item  5 -->
-                        <div class="sd-list-item sd-shadow--z1" ng-class="{'sd-list-item--selected' : select5}">
+                        <div class="sd-list-item shadow--z1" ng-class="{'sd-list-item--selected' : select5}">
                             <div class="sd-list-item__border"></div>
                             <div class="sd-list-item__column sd-list-item__column--has-check" ng-class="{'sd-list-item__column--checked' : select5}">
                                 <div class="sd-list-item__checkbox-container">
@@ -663,7 +663,7 @@
                             </div>
                             <div class="sd-list-item__column sd-list-item__column--grow sd-list-item__column--no-border">
                                 <div class="sd-list-item__row">
-                                    <span class="sd-overflow-ellipsis sd-list-item--element-grow"><span class="sd-list-item__slugline">This is a slugline</span>Pellentesque auctor neque nec urna. Vestibulum turpis sem, aliquet eget lobortis...</span>
+                                    <span class="text-ellipsis sd-list-item--element-grow"><span class="sd-list-item__slugline">This is a slugline</span>Pellentesque auctor neque nec urna. Vestibulum turpis sem, aliquet eget lobortis...</span>
                                     <time title="March 22, 2017 11:08 AM">20.11.2017</time>
                                 </div>
                             </div>
@@ -674,7 +674,7 @@
                             </div>
                         </div>
                         <!-- list item  6 -->
-                        <div class="sd-list-item sd-shadow--z1" ng-class="{'sd-list-item--selected' : select6}">
+                        <div class="sd-list-item shadow--z1" ng-class="{'sd-list-item--selected' : select6}">
                             <div class="sd-list-item__border"></div>
                             <div class="sd-list-item__column sd-list-item__column--has-check" ng-class="{'sd-list-item__column--checked' : select6}">
                                 <div class="sd-list-item__checkbox-container">
@@ -692,7 +692,7 @@
                             </div>
                             <div class="sd-list-item__column sd-list-item__column--grow sd-list-item__column--no-border">
                                 <div class="sd-list-item__row">
-                                    <span class="sd-overflow-ellipsis sd-list-item--element-grow"><span class="sd-list-item__slugline">This is a slugline</span>Vestibulum turpis sem, aliquet eget lobortis...</span>
+                                    <span class="text-ellipsis sd-list-item--element-grow"><span class="sd-list-item__slugline">This is a slugline</span>Vestibulum turpis sem, aliquet eget lobortis...</span>
                                     <time title="March 22, 2017 11:08 AM">20.11.2017</time>
                                 </div>
                             </div>
@@ -703,7 +703,7 @@
                             </div>
                         </div>
                         <!-- list item  7 -->
-                        <div class="sd-list-item sd-shadow--z1" ng-class="{'sd-list-item--selected' : select7}">
+                        <div class="sd-list-item shadow--z1" ng-class="{'sd-list-item--selected' : select7}">
                             <div class="sd-list-item__border"></div>
                             <div class="sd-list-item__column sd-list-item__column--has-check" ng-class="{'sd-list-item__column--checked' : select7}">
                                 <div class="sd-list-item__checkbox-container">
@@ -721,7 +721,7 @@
                             </div>
                             <div class="sd-list-item__column sd-list-item__column--grow sd-list-item__column--no-border">
                                 <div class="sd-list-item__row">
-                                    <span class="sd-overflow-ellipsis sd-list-item--element-grow"><span class="sd-list-item__slugline">This is a slugline</span>Vivamus in erat ut urna cursus vestibulum. Sed consequat, leo eget bibendum sodales...</span>
+                                    <span class="text-ellipsis sd-list-item--element-grow"><span class="sd-list-item__slugline">This is a slugline</span>Vivamus in erat ut urna cursus vestibulum. Sed consequat, leo eget bibendum sodales...</span>
                                     <time title="March 22, 2017 11:08 AM">20.11.2017</time>
                                 </div>
                             </div>
@@ -732,7 +732,7 @@
                             </div>
                         </div>
                         <!-- list item  8 -->
-                        <div class="sd-list-item sd-shadow--z1" ng-class="{'sd-list-item--selected' : select8}">
+                        <div class="sd-list-item shadow--z1" ng-class="{'sd-list-item--selected' : select8}">
                             <div class="sd-list-item__border"></div>
                             <div class="sd-list-item__column sd-list-item__column--has-check" ng-class="{'sd-list-item__column--checked' : select8}">
                                 <div class="sd-list-item__checkbox-container">
@@ -750,7 +750,7 @@
                             </div>
                             <div class="sd-list-item__column sd-list-item__column--grow sd-list-item__column--no-border">
                                 <div class="sd-list-item__row">
-                                    <span class="sd-overflow-ellipsis sd-list-item--element-grow"><span class="sd-list-item__slugline">This is a slugline</span>Mauris sollicitudin fermentum libero, vestibulum et, tempor auctor, justo...</span>
+                                    <span class="text-ellipsis sd-list-item--element-grow"><span class="sd-list-item__slugline">This is a slugline</span>Mauris sollicitudin fermentum libero, vestibulum et, tempor auctor, justo...</span>
                                     <time title="March 22, 2017 11:08 AM">20.11.2017</time>
                                 </div>
                             </div>
@@ -827,7 +827,7 @@
                                     </div>
                                 </div>
                                 <h3 class="side-panel__heading side-panel__heading--big" ng-hide="multiEdit">Related items</h3>
-                                <div class="sd-grid-list sd-grid-list--x-small sd-margin-y--2" ng-hide="multiEdit">
+                                <div class="sd-grid-list sd-grid-list--x-small my-2" ng-hide="multiEdit">
                                     <!-- related item 1 -->
                                     <div class="sd-grid-item sd-grid-item--small sd-grid-item--with-click">
                                         <div class="sd-grid-item__thumb">
@@ -919,9 +919,10 @@
     <div sd-modal data-model="imageModal" class="modal--fullscreen" ng-init="showMetadata = true" data-theme="dark-ui">
         <div class="modal__header modal__header--flex">
             <div class="modal__sliding-toolbar" ng-show="!contentChanged">
-                <div class="sliding-toolbar__inner"></div>
-                <a class="btn" ng-click="contentChanged = true">Cancel</a>
-                <a class="btn btn--primary" ng-click="contentChanged = true">Save</a>
+                <div class="sliding-toolbar__right">
+                    <a class="btn" ng-click="contentChanged = true">Cancel</a>
+                    <a class="btn btn--primary" ng-click="contentChanged = true">Save</a>
+                </div>
             </div>
             <h3 class="modal__heading modal__heading--no-grow">Details</h3>
             <div class="modal__header-buttons  modal__header-buttons--center modal__header-element-grow button-nav" ng-init="nav = 'view'">
@@ -961,10 +962,10 @@
                                         <span class="sd-grid-item__slugline">This is a slugline</span>
                                     </div>
                                     <div class="sd-grid-item__footer">
-                                        <div class="sd-grid-item__footer-block sd-grid-item__footer-block--multi-l">
+                                        <div class="sd-grid-item__footer-block sd-grid-item__footer-block--left">
                                             <i class="icon-photo sd-grid-item__type-icn sd-grid-item__footer-block-item"></i>
                                         </div>
-                                        <div class="sd-grid-item__footer-block sd-grid-item__footer-block--single-r">
+                                        <div class="sd-grid-item__footer-block">
                                             <a class="icn-btn sd-grid-item__actions">
                                                 <i class="icon-dots-vertical"></i>
                                             </a>
@@ -981,10 +982,10 @@
                                         <span class="sd-grid-item__slugline">This is a slugline</span>
                                     </div>
                                     <div class="sd-grid-item__footer">
-                                        <div class="sd-grid-item__footer-block sd-grid-item__footer-block--multi-l">
+                                        <div class="sd-grid-item__footer-block sd-grid-item__footer-block--left">
                                             <i class="icon-photo sd-grid-item__type-icn sd-grid-item__footer-block-item"></i>
                                         </div>
-                                        <div class="sd-grid-item__footer-block sd-grid-item__footer-block--single-r">
+                                        <div class="sd-grid-item__footer-block">
                                             <a class="icn-btn sd-grid-item__actions">
                                                 <i class="icon-dots-vertical"></i>
                                             </a>
@@ -1001,10 +1002,10 @@
                                         <span class="sd-grid-item__slugline">This is a slugline</span>
                                     </div>
                                     <div class="sd-grid-item__footer">
-                                        <div class="sd-grid-item__footer-block sd-grid-item__footer-block--multi-l">
+                                        <div class="sd-grid-item__footer-block sd-grid-item__footer-block--left">
                                             <i class="icon-photo sd-grid-item__type-icn sd-grid-item__footer-block-item"></i>
                                         </div>
-                                        <div class="sd-grid-item__footer-block sd-grid-item__footer-block--single-r">
+                                        <div class="sd-grid-item__footer-block">
                                             <a class="icn-btn sd-grid-item__actions">
                                                 <i class="icon-dots-vertical"></i>
                                             </a>
@@ -1021,10 +1022,10 @@
                                         <span class="sd-grid-item__slugline">This is a slugline</span>
                                     </div>
                                     <div class="sd-grid-item__footer">
-                                        <div class="sd-grid-item__footer-block sd-grid-item__footer-block--multi-l">
+                                        <div class="sd-grid-item__footer-block sd-grid-item__footer-block--left">
                                             <i class="icon-photo sd-grid-item__type-icn sd-grid-item__footer-block-item"></i>
                                         </div>
-                                        <div class="sd-grid-item__footer-block sd-grid-item__footer-block--single-r">
+                                        <div class="sd-grid-item__footer-block">
                                             <a class="icn-btn sd-grid-item__actions">
                                                 <i class="icon-dots-vertical"></i>
                                             </a>
@@ -1131,7 +1132,7 @@
                                     <span ng-model="contentChanged" sd-switch></span><label>For publication</label>
                                 </div>
                                 <h3 class="sd-slide-in-panel__heading" ng-hide="multiEdit">Related items</h3>
-                                <div class="sd-grid-list sd-grid-list--x-small sd-margin-y--2" ng-hide="multiEdit">
+                                <div class="sd-grid-list sd-grid-list--x-small my-2" ng-hide="multiEdit">
                                     <!-- related item 1 -->
                                     <div class="sd-grid-item sd-grid-item--small sd-grid-item--with-click">
                                         <div class="sd-grid-item__thumb">
@@ -1245,10 +1246,10 @@
                                         </div>
                                     </div>
                                     <div class="sd-grid-item__footer">
-                                        <div class="sd-grid-item__footer-block sd-grid-item__footer-block--multi-l">
+                                        <div class="sd-grid-item__footer-block sd-grid-item__footer-block--left">
                                             <i class="icon-photo sd-grid-item__type-icn sd-grid-item__footer-block-item"></i>
                                         </div>
-                                        <div class="sd-grid-item__footer-block sd-grid-item__footer-block--single-r">
+                                        <div class="sd-grid-item__footer-block">
                                             <a class="icn-btn sd-grid-item__actions">
                                                 <i class="icon-dots-vertical"></i>
                                             </a>
@@ -1273,10 +1274,10 @@
                                         </div>
                                     </div>
                                     <div class="sd-grid-item__footer">
-                                        <div class="sd-grid-item__footer-block sd-grid-item__footer-block--multi-l">
+                                        <div class="sd-grid-item__footer-block sd-grid-item__footer-block--left">
                                             <i class="icon-photo sd-grid-item__type-icn sd-grid-item__footer-block-item"></i>
                                         </div>
-                                        <div class="sd-grid-item__footer-block sd-grid-item__footer-block--single-r">
+                                        <div class="sd-grid-item__footer-block">
                                             <a class="icn-btn sd-grid-item__actions">
                                                 <i class="icon-dots-vertical"></i>
                                             </a>
@@ -1304,10 +1305,10 @@
                                         </div>
                                     </div>
                                     <div class="sd-grid-item__footer">
-                                        <div class="sd-grid-item__footer-block sd-grid-item__footer-block--multi-l">
+                                        <div class="sd-grid-item__footer-block sd-grid-item__footer-block--left">
                                             <i class="icon-photo sd-grid-item__type-icn sd-grid-item__footer-block-item"></i>
                                         </div>
-                                        <div class="sd-grid-item__footer-block sd-grid-item__footer-block--single-r">
+                                        <div class="sd-grid-item__footer-block">
                                             <a class="icn-btn sd-grid-item__actions">
                                                 <i class="icon-dots-vertical"></i>
                                             </a>
@@ -1335,10 +1336,10 @@
                                         </div>
                                     </div>
                                     <div class="sd-grid-item__footer">
-                                        <div class="sd-grid-item__footer-block sd-grid-item__footer-block--multi-l">
+                                        <div class="sd-grid-item__footer-block sd-grid-item__footer-block--left">
                                             <i class="icon-photo sd-grid-item__type-icn sd-grid-item__footer-block-item"></i>
                                         </div>
-                                        <div class="sd-grid-item__footer-block sd-grid-item__footer-block--single-r">
+                                        <div class="sd-grid-item__footer-block">
                                             <a class="icn-btn sd-grid-item__actions">
                                                 <i class="icon-dots-vertical"></i>
                                             </a>

@@ -12,32 +12,32 @@ import {
     Text,
 } from '../../../app-typescript';
 import {ToggleBox} from './../../../app-typescript/components/ToggleBox/index';
-import {IAvatarInGroup} from '../../../app-typescript/components/avatar/avatar-group';
+import {IAvatarInGroup} from '../../../app-typescript/components/Avatar/AvatarGroup';
 
 const avatars: Array<IAvatarInGroup> = [
     {
         imageUrl: null,
         initials: 'VS',
         displayName: 'Vladimir Stefanovic',
-        icon: {name: 'text', color: 'var(--sd-colour-highlight)'},
+        icon: {name: 'text', color: 'var(--color-highlight-default)'},
     },
     {
         imageUrl: null,
         initials: 'JL',
         displayName: 'Jeffrey Lebowski',
-        icon: {name: 'photo', color: 'var(--sd-colour-highlight)'},
+        icon: {name: 'photo', color: 'var(--color-highlight-default)'},
     },
     {
         imageUrl: null,
         initials: 'WS',
         displayName: 'Walter Sobchak',
-        icon: {name: 'video', color: 'var(--sd-colour-highlight)'},
+        icon: {name: 'video', color: 'var(--color-highlight-default)'},
     },
     {
         imageUrl: null,
         initials: 'ML',
         displayName: 'Maude Lebowski',
-        icon: {name: 'file', color: 'var(--sd-colour-highlight)'},
+        icon: {name: 'file', color: 'var(--color-highlight-default)'},
     },
 ];
 
@@ -113,7 +113,7 @@ const ToggleboxDocs = () => {
                                         </div>
                                         <div className="sd-list-item__row sd-list-item__row--overflow-visible me-1 mb-1-5">
                                             <Label text="draft" style="translucent" />
-                                            <span className="sd-margin-s--auto">
+                                            <span className="ms-auto">
                                                 <AvatarGroup size="x-small" items={avatars} />
                                             </span>
                                         </div>
@@ -168,7 +168,7 @@ const ToggleboxDocs = () => {
                                     </div>
                                     <div className="sd-list-item__row sd-list-item__row--overflow-visible me-1 mb-1-5">
                                         <Label text='draft' style='translucent'/>
-                                        <span className="sd-margin-s--auto">
+                                        <span className="ms-auto">
                                         <AvatarGroup
                                             size="x-small"
                                             items={avatars}
@@ -266,6 +266,13 @@ const ToggleboxDocs = () => {
                     type="boolean"
                     default="false"
                     description="This option will increase the size of the title. Always use a circled chevron (circledChevron) in combination with this option."
+                />
+                <Prop
+                    name="scrollInView"
+                    isRequired={false}
+                    type="boolean"
+                    default="false"
+                    description="Scrolls the togglebox into view each time it opens. Useful for a box at the bottom of a scrolling panel, whose content would otherwise open out of sight."
                 />
             </PropsList>
 

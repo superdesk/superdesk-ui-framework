@@ -1,22 +1,22 @@
-@use "sass:color";
-@use "sass:math";
-@use "../mixins";
 @use "../variables/colors";
-@use "../variables/dimensions";
 
 // SUBNAV
 
 .subnav {
-    @include mixins.transition(all, 0.3s, ease);
+    transition: var(--subnav-transition);
     position: relative;
     display: flex;
-    height: dimensions.$subnav-height;
-    background: colors.$subnav-background;
+    height: var(--subnav-height);
+    margin-inline: var(--subnav-margin-inline);
+    margin-block: var(--subnav-margin-block);
+    padding-inline: var(--subnav-padding-inline);
+    border-radius: var(--subnav-radius);
+    background: var(--subnav-color-bg-default);
     border-block-end: 0px;
-    box-shadow: var(--sd-shadow__subnav);
-    z-index: 3;
+    box-shadow: var(--subnav-shadow);
+    z-index: var(--subnav-z-index);
     align-items: center;
-    color: colors.$sd-text;
+    color: var(--subnav-color-text-default);
     flex-shrink: 0;
 
     .sd-check__group {
@@ -27,38 +27,67 @@
     }
 }
 
+// Detaches the bar from the surrounding layout: inline and block margins plus a
+// radius, and no bottom edge line to run under the rounded corners.
+.subnav--boxed {
+    --subnav-margin-inline: var(--space-1);
+    --subnav-margin-block: var(--space-1);
+    --subnav-radius: var(--radius-lg);
+    --subnav-shadow: none;
+}
+
 .subnav--padded {
     padding: 10px 20px;
 }
 
-.subnav--darker {
-    background: colors.$subnav-background-darker !important;
+.subnav--base {
+    background: var(--subnav-color-bg-base) !important;
 }
 
-.subnav--dark-blue-grey, .subnav--blueGreyDarker {
-    background: colors.$subnav-background-dark-blue-grey !important;
-    color: colors.$white;
+.subnav--muted {
+    background: var(--subnav-color-bg-muted) !important;
+}
+
+// `--darker` is the legacy class name, written by hand in client-core and
+// planning; keep it resolving alongside the `color` prop's own class.
+.subnav--subdued, .subnav--darker {
+    background: var(--subnav-color-bg-subdued) !important;
+}
+
+.subnav--faded {
+    background: var(--subnav-color-bg-faded) !important;
+}
+
+.subnav--transparent {
+    background: var(--subnav-color-bg-transparent) !important;
+    box-shadow: none;
+}
+
+.subnav--emphasis-strong, .subnav--dark-blue-grey, .subnav--blueGreyDarker {
+    background: var(--subnav-color-bg-emphasis-strong) !important;
+    color: var(--subnav-color-text-emphasis);
 
     .navbtn:hover {
         background: rgba(255, 255, 255, 0.20);
     }
 }
 
-.subnav--mid-blue-grey, .subnav--blueGrey {
-    background: colors.$subnav-background-blue-grey !important;
-    color: colors.$white;
+.subnav--emphasis, .subnav--mid-blue-grey, .subnav--blueGrey {
+    background: var(--subnav-color-bg-emphasis-default) !important;
+    color: var(--subnav-color-text-emphasis);
 }
 
 .subnav--absolute {
     position: absolute;
-    inset-block-start:48px;
+    // Clearing a top menu is the page layout's job, not the component's.
+    inset-block-start: 0;
     inset-inline-start:0;
     inset-inline-end:0;
 }
 
 .subnav + .subnav,
 .subnav--lower-z-index {
-    z-index: 2;
+    z-index: var(--subnav-z-index-stacked);
 }
 
 .subnav__element-grow {
@@ -66,12 +95,14 @@
 }
 
 .subnav__page-title {
-    @include mixins.text-overflow();
-    @include mixins.text-normal();
-    padding: 0 1.6rem;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    font-weight: 400;
+    padding: 0 var(--space-2);
     color: inherit;
-    font-size: 1.8rem;
-    line-height: 2.8rem;
+    font-size: var(--text-size-md);
+    line-height: var(--l-height-sm);
     flex-grow: 1;
 }
 
@@ -89,19 +120,19 @@
 }
 
 .subnav__divider--small {
-    width: dimensions.$sd-base-increment * 1.5;
+    width: var(--subnav-divider-width-sm);
 }
 
 .subnav__divider--medium {
-    width: dimensions.$sd-base-increment * 2;
+    width: var(--subnav-divider-width-md);
 }
 
 .subnav__divider--large {
-    width: dimensions.$sd-base-increment * 3;
+    width: var(--subnav-divider-width-lg);
 }
 
 .subnav__divider--x-large {
-    width: dimensions.$sd-base-increment * 4;
+    width: var(--subnav-divider-width-xl);
 }
 
 .subnav {
@@ -109,7 +140,7 @@
         position: absolute;
         inset-block-start:0;
         inset-inline-start: 0;
-        z-index: 2;
+        z-index: var(--subnav-z-index-stacked);
         box-shadow: none;
     }
 
@@ -118,38 +149,35 @@
     }
 }
 
-.subnav__sliding-toolbar {
-    @include mixins.sliding-toolbar; // See mixins.scss for details
-}
-
 
 // NEW NAVBUTTONS
 
-$navbutton-transition: all 0.2s ease-out, color 0.1s ease-out;
-$navbutton-focus-box-shadow: inset 0 0 0 1px var(--sd-colour-interactive--alpha-70), inset 0 0 0 3px var(--sd-colour-interactive--alpha-40);
-
 @mixin navbutton-base {
     position: relative;
-    height: dimensions.$subnav-height;
-    width: 4.8rem;
+    height: var(--navbutton-size);
+    width: var(--navbutton-size);
     display: inline-flex;
     flex-direction: row;
     align-items: center;
     justify-content: center;
-    background: transparent;
-    color: var(--color-text);
+    background: var(--navbutton-color-bg-default);
+    color: var(--navbutton-color-text-default);
     text-align: center;
     text-decoration: none;
-    border: 0;
-    border: 0px solid var(--sd-colour-line--x-light);
-    border-inline-width: 1px 0;
+    border: none;
     cursor: pointer;
-    transition: $navbutton-transition;
+    transition: var(--navbutton-transition);
+    border-radius: var(--navbutton-radius);
 
-    i {
+    i, .sd-icon-v2 {
         opacity: 0.75;
         vertical-align: baseline !important;
         transition: opacity 0.2s ease-out;
+    }
+    .sd-icon-v2 {
+        --sprite-size: var(--navbutton-icon-size);
+        height: var(--sprite-size);
+        width: var(--sprite-size);
     }
 
     [class^="big-icon--"], [class*=" big-icon--"],
@@ -158,26 +186,29 @@ $navbutton-focus-box-shadow: inset 0 0 0 1px var(--sd-colour-interactive--alpha-
     }
 
     &:hover {
-        background: var(--color-navbutton-bg-hover);
+        background: var(--navbutton-color-bg-hover);
 
-        > i {
+        > i,
+        > .sd-icon-v2 {
             opacity: 1;
         }
     }
 
     &:active {
-        background: transparent;
-        box-shadow: inset 0 0 0 4px var(--color-navbutton-shadow-active);
+        background: var(--navbutton-color-bg-default);
+        box-shadow: var(--navbutton-shadow-active);
 
-        > i {
+        > i,
+        > .sd-icon-v2 {
             opacity: 1;
         }
     }
 
     &:focus-visible {
-        box-shadow: $navbutton-focus-box-shadow;
+        box-shadow: var(--navbutton-shadow-focus);
 
-        > i {
+        > i,
+        > .sd-icon-v2 {
             opacity: 1;
         }
     }
@@ -187,90 +218,80 @@ $navbutton-focus-box-shadow: inset 0 0 0 1px var(--sd-colour-interactive--alpha-
     @include navbutton-base;
 
     &.sd-navbtn--highlight {
-        background: var(--sd-colour-highlight);
-        border-color: var(--sd-colour-highlight);
-        color: colors.$white;
+        background: var(--navbutton-color-bg-highlight-default);
+        color: var(--navbutton-color-text-solid);
 
         &:hover {
-            background-color: var(--sd-colour-highlight--hover);
-            border-color: var(--sd-colour-highlight--hover);
+            background-color: var(--navbutton-color-bg-highlight-hover);
         }
 
         &:active {
-            background: var(--sd-colour-highlight);
-            border-color: var(--sd-colour-highlight);
+            background: var(--navbutton-color-bg-highlight-active);
         }
     }
 
     &.sd-navbtn--darker {
-        background: var(--color-navbutton-bg-100);
+        background: var(--navbutton-color-bg-muted-default);
 
         &:hover {
-            background-color: var(--color-navbutton-bg-100-hover);
+            background-color: var(--navbutton-color-bg-muted-hover);
         }
 
         &:active {
-            background: var(--color-navbutton-bg-100);
+            background: var(--navbutton-color-bg-muted-default);
         }
     }
 
     &.sd-navbtn--dark {
-        background: var(--color-navbutton-bg-dark);
-        color: colors.$white;
+        background: var(--navbutton-color-bg-emphasis-default);
+        color: var(--navbutton-color-text-solid);
 
         &:hover {
-            background-color: var(--color-navbutton-bg-dark-hover);
+            background-color: var(--navbutton-color-bg-emphasis-hover);
         }
 
         &:active {
-            background: var(--color-navbutton-bg-dark);
+            background: var(--navbutton-color-bg-emphasis-default);
         }
     }
 
     &.sd-navbtn--primary,
     &.sd-navbtn--active {
-        background: var(--sd-colour-interactive);
-        border-color: var(--sd-colour-interactive);
-        color: colors.$white;
+        background: var(--navbutton-color-bg-primary-default);
+        color: var(--navbutton-color-text-solid);
 
         &:hover {
-            background-color:  var(--sd-colour-interactive--hover);
-            border-color:  var(--sd-colour-interactive--hover);
+            background-color: var(--navbutton-color-bg-primary-hover);
         }
 
         &:active {
-            background: var(--sd-colour-interactive);
-            border-color: var(--sd-colour-interactive);
+            background: var(--navbutton-color-bg-primary-default);
         }
     }
 
     .badge {
         position: absolute;
-        inset-block-start: math.div(dimensions.$sd-base-increment, 2);
-        inset-inline-end: math.div(dimensions.$sd-base-increment, 2);
+        inset-block-start: var(--space-0-5);
+        inset-inline-end: var(--space-0-5);
         z-index: 1;
     }
 }
 
-.sd-navbtn--left {
-    border-width: 0 1px 0 0;
-}
-
 .sd-navbtn--textual {
-    padding-inline: var(--space--1);
+    padding-inline: var(--navbutton-padding-inline-textual);
     width: auto;
 
     .sd-navbtn__text {
-        margin-inline: var(--space--0-5);
+        margin-inline: var(--space-0-5);
         display: inline-flex;
-        font-size: 1.4rem;
+        font-size: var(--navbutton-font-size);
         position: relative;
-        margin-inline-end: math.div(dimensions.$sd-base-increment, 2);
-        margin-inline-start: dimensions.$sd-base-increment;
+        margin-inline-end: var(--space-0-5);
+        margin-inline-start: var(--space-1);
     }
 
     i {
-        margin-inline-start: math.div(dimensions.$sd-base-increment, 2);
+        margin-inline-start: var(--space-0-5);
     }
 }
 
@@ -296,7 +317,7 @@ $navbutton-focus-box-shadow: inset 0 0 0 1px var(--sd-colour-interactive--alpha-
                     border-inline-end: 4px solid transparent;
                     border-block-start:   4px solid currentColor;
                     opacity: .75;
-                    @include mixins.transition(all, 0.1s, ease-in);
+                    transition: all 0.1s ease-in;
                 }
             }
         }
@@ -305,20 +326,19 @@ $navbutton-focus-box-shadow: inset 0 0 0 1px var(--sd-colour-interactive--alpha-
 
 .dropdown.open {
     .sd-navbtn {
-        background-color: var(--color-dropdown-menu-Bg);
+        background-color: var(--navbutton-color-bg-open);
         position: relative;
-        box-shadow: 0 8px 0 0px var(--color-dropdown-menu-Bg), -2px -1px 8px -2px rgba(0, 0, 0, 0.24), 3px -1px 8px -2px rgba(0, 0, 0, 0.24);
         border-color: transparent !important;
-        z-index: 2001;
+        z-index: calc(var(--z-index-dropdown) + 1);
 
         i {
             opacity: 1;
-            color: colors.$sd-colour-interactive;
+            color: var(--navbutton-color-icon-open);
         }
 
         &.sd-navbtn--textual {
             .sd-navbtn__text {
-                color: colors.$sd-colour-interactive;
+                color: var(--navbutton-color-text-open);
 
                 &::after {
                     opacity: 1;
@@ -328,11 +348,10 @@ $navbutton-focus-box-shadow: inset 0 0 0 1px var(--sd-colour-interactive--alpha-
     }
 
     .sd-create-btn {
-        background-color: var(--color-dropdown-menu-Bg);
+        background-color: var(--color-surface-floating-default);
         position: relative;
-        box-shadow: 0 8px 0 0px var(--color-dropdown-menu-Bg), -2px -1px 8px -2px rgba(0, 0, 0, 0.24), 3px -1px 8px -2px rgba(0, 0, 0, 0.24);
-        border-color: transparent !important;
-        z-index: 1001;
+        box-shadow: 0 8px 0 0px var(--color-surface-floating-default), -2px -1px 8px -2px rgba(0, 0, 0, 0.24), 3px -1px 8px -2px rgba(0, 0, 0, 0.24);
+        z-index: calc(var(--z-index-dropdown) + 1);
     }
 }
 
@@ -342,30 +361,33 @@ $navbutton-focus-box-shadow: inset 0 0 0 1px var(--sd-colour-interactive--alpha-
     flex-direction: row;
     align-items: center;
     justify-content: center;
-    height: dimensions.$subnav-height;
-    width: 4.8rem;
+    height: var(--subnav-height);
+    width: var(--subnav-height);
     padding: 0;
     background: transparent;
-    color: colors.$sd-text;
+    color: var(--color-text-default);
     text-align: center;
     text-decoration: none;
-    border: 0px solid transparent;
-    border-color: var(--sd-colour-line--x-light);
-    border-inline-width: 1px 0;
+    border: none;
     cursor:pointer;
     background: transparent;
     transition: background-color 0.2s ease-out, color 0.1s ease-out;
+    border-radius: var(--radius-lg);
 
-    i {
-        opacity: 0.75;
+    i, .sd-icon-v2 {
         vertical-align: baseline !important;
         transition: opacity 0.2s ease-out;
+    }
+
+    .sd-icon-v2 {
+        width: var(--navbutton-icon-size);
+        height: var(--navbutton-icon-size);
     }
 
     [class^="big-icon--"],
     [class*=" big-icon--"] {
         line-height: 1;
-        color: colors.$sd-text;
+        color: var(--color-text-default);
         display: block;
     }
 
@@ -375,94 +397,97 @@ $navbutton-focus-box-shadow: inset 0 0 0 1px var(--sd-colour-interactive--alpha-
 
     [class^="icon-"],
     [class*=" icon-"] {
-        color: colors.$sd-text;
+        color: var(--color-text-default);
     }
 
     &:hover {
-        background: var(--color-navbutton-bg-hover);
+        background: var(--color-surface-muted-translucent);
 
-        > i {
+        > i,
+        > .sd-icon-v2 {
             opacity: 1;
         }
     }
 
-    &.navbtn--left {
-        border-inline-width: 0 1px;
-    }
 
     &.navbtn--blue {
-        background: colors.$sd-colour-interactive;
-        border-color: var(--sd-colour-interactive--lighten-10);
-        color: colors.$white;
+        background: var(--color-interactive-default);
+        color: var(--color-text-ondark);
 
         &.disabled {
-            background: var(--sd-colour-interactive--lighten-30);
+            background: transparent;
+            opacity: 0.5;
         }
     }
 
     &.navbtn--text-only {
         width: auto;
-        line-height: dimensions.$subnav-height;
-        padding: 0 20px;
-        border-inline-width: 0 1px;
-        font-size: 1.5rem;
+        line-height: var(--l-height-xs);
+        padding: 0 var(--space-2);
+        font-size: var(--text-size-sm);
     }
 
-    &.navbtn--border-r {
-        border-inline-end: 1px !important;
-    }
 
     &.navbtn--highlighted {
-        background-color: colors.$purple !important;
-        transition: all 0.3s;
-        padding: 0 0 0 9px;
-        color: colors.$white;
+        background-color: var(--color-highlight-default);
+        transition: all 0.3s ease;
+        padding: 0;
+        color: var(--color-text-ondark);
 
-        &:hover {
-            background-color: color.adjust(colors.$purple, $lightness: -10%);
-        }
-    }
+            &:hover {
+                background-color: var(--color-highlight-highlight);
+            }
 
-    &.navbtn--darker {
-        background-color: rgba(0, 0, 0, 0.05);
+            &:active {
+                background-color: var(--color-highlight-highlight);
+            }
     }
 
     &.navbtn--active {
-        background-color: colors.$sd-colour-interactive;
+        background-color: var(--color-interactive-default);
 
-        > i {
+        > i,
+        > .sd-icon-v2 {
             opacity: 1;
-            color: colors.$white;
+            color: var(--color-text-ondark);
         }
     }
 
     &.navbtn--publish {
         background-color: rgba(0, 0, 0, 0.05);
     }
+
+    &.navbtn--darker {
+        background: var(--navbutton-color-bg-muted-default);
+
+        &:hover {
+            background-color: var(--navbutton-color-bg-muted-hover);
+        }
+    }
 }
 
 .dropdown.open {
     .navbtn {
-        background: var(--color-dropdown-menu-Bg);
-        color: colors.$sd-colour-interactive;
-        box-shadow: -2px -1px 5px -2px rgba(0, 0, 0, 0.2), 3px -1px 5px -2px rgba(0, 0, 0, 0.2);
-        z-index: dimensions.$zindexDropdown + 1;
+        background: var(--color-surface-floating-default);
+        color: var(--color-interactive-default);
+        z-index: calc(var(--z-index-dropdown) + 1);
 
-        > i {
+        > i,
+        > .sd-icon-v2 {
             opacity: 1;
-            color: colors.$sd-colour-interactive;
+            color: var(--color-interactive-default);
         }
     }
 
     .sd-create-btn {
         i {
-            color: colors.$white;
+            color: var(--color-text-ondark);
         }
     }
 }
 
 .subnav__stretch-bar {
-    margin-inline: var(--space--1-5);
+    margin-inline: var(--space-1-5);
     display: flex;
     flex-grow: 1;
     flex-shrink: 1;
@@ -475,7 +500,7 @@ $navbutton-focus-box-shadow: inset 0 0 0 1px var(--sd-colour-interactive--alpha-
 }
 
 .subnav__content-bar {
-    margin-inline: var(--space--1-5);
+    margin-inline: var(--space-1-5);
     display: flex;
     flex-direction: row;
     flex-grow: 0;
@@ -490,15 +515,15 @@ $navbutton-focus-box-shadow: inset 0 0 0 1px var(--sd-colour-interactive--alpha-
 
 .subnav__spacer {
     width: 1px;
-    height: dimensions.$subnav-height;
+    height: var(--subnav-height);
     flex-grow: 0;
-    border-inline-start: 1px solid rgba(0,0,0,.1);
+    border-inline-start: 1px solid var(--color-line-light);
     margin: auto 2rem;
 }
 
 .subnav__spacer--dotted {
-    border-inline-start: 1px dotted rgba(0,0,0,.3);
-    height: math.div(dimensions.$subnav-height, 2);
+    border-inline-start: 1px dotted var(--color-line-medium);
+    height: calc(var(--subnav-height) / 2);
 }
 
 .subnav__spacer--no-r-margin {
@@ -534,8 +559,6 @@ $navbutton-focus-box-shadow: inset 0 0 0 1px var(--sd-colour-interactive--alpha-
 .subnav__button-stack--custom-buttons {
     margin: 0 auto;
     padding: 10px 12px;
-    border: 1px solid rgba(0,0,0,0.1);
-    border-width: 0 1px;
     box-sizing: border-box;
     display: flex;
     max-width: 100%;
@@ -657,6 +680,7 @@ $navbutton-focus-box-shadow: inset 0 0 0 1px var(--sd-colour-interactive--alpha-
             position: absolute;
             inset-block-start: 50%;
             inset-inline-end: 1rem;
+            translate: 0 -50%;
         }
     }
 

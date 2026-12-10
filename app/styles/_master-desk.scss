@@ -1,8 +1,7 @@
-@use "sass:math";
 @use "variables/colors";
-@use "variables/dimensions";
+@use "icon-mask";
 
-$board-header-border-color: var(--color-kanban-border);
+$board-header-border-color: var(--color-line-x-strong);
 
 .sd-board {
     display: grid;
@@ -10,7 +9,7 @@ $board-header-border-color: var(--color-kanban-border);
 }
 
 .sd-board__header {
-    padding-block-end: var(--space--0-5);
+    padding-block-end: var(--space-0-5);
     grid-row: 1/2;
     position: relative;
     min-height: 2rem;
@@ -25,7 +24,7 @@ $board-header-border-color: var(--color-kanban-border);
     cursor: pointer;
 
     &:hover {
-       border-bottom-color: colors.$sd-colour-interactive;
+       border-bottom-color: var(--color-interactive-default);
     }
 }
 
@@ -35,7 +34,7 @@ $board-header-border-color: var(--color-kanban-border);
     letter-spacing: .08em;
     font-weight: 500;
     flex-grow: 1;
-    color: var(--color-text);
+    color: var(--color-text-default);
 }
 
 .sd-board__content {
@@ -43,9 +42,9 @@ $board-header-border-color: var(--color-kanban-border);
 }
 
 .sd-board__content-block {
-    box-shadow: var(--sd-shadow--z2);
-    border-radius: dimensions.$border-radius__base--x-small;
-    background-color: var(--sd-item__main-Bg);
+    box-shadow: var(--shadow-z2);
+    border-radius: var(--radius-xs);
+    background-color: var(--color-item-bg-default);
     display: flex;
     flex-direction: column;
 }
@@ -55,8 +54,8 @@ $board-header-border-color: var(--color-kanban-border);
     cursor: pointer;
 
     &:hover {
-       box-shadow: var(--sd-shadow--z3);
-       outline: 1px solid var(--sd-colour-interactive--alpha-50);
+       box-shadow: var(--shadow-z3);
+       outline: 1px solid var(--color-interactive-translucent-strong);
     }
 }
 
@@ -66,9 +65,9 @@ $board-header-border-color: var(--color-kanban-border);
 }
 
 .sd-board__list-item {
-    padding-inline: var(--space--1-5);
-    padding-block: var(--space--1);
-    border-block-end: 1px solid var(--sd-colour-line--light);
+    padding-inline: var(--space-1-5);
+    padding-block: var(--space-1);
+    border-block-end: 1px solid var(--color-line-light);
     display: flex;
     flex-direction: row;
     align-items: center;
@@ -85,15 +84,15 @@ $board-header-border-color: var(--color-kanban-border);
     color: var(--color-text-muted);
 
     &.sd-board__list-item-title--to-do {
-        color: var(--color-assignment-to-do);
+        color: var(--color-alert-text);
     }
 
     &.sd-board__list-item-title--progress {
-        color: var(--color-assignment-progress);
+        color: var(--color-warning-text);
     }
 
     &.sd-board__list-item-title--completed {
-        color: var(--color-assignment-completed);
+        color: var(--color-success-text);
     }
 
     &.sd-board__list-item-title--to-do,
@@ -104,11 +103,11 @@ $board-header-border-color: var(--color-kanban-border);
 }
 
 .sd-board__list-item-badge {
-    margin-inline-end: var(--space--0-5);
+    margin-inline-end: var(--space-0-5);
 }
 
 .sd-board__item-count--large {
-    margin-inline-end: var(--space--1);
+    margin-inline-end: var(--space-1);
     color: var(--color-text-muted);
     font-size: 3.6rem;
     font-weight: 300;
@@ -120,12 +119,12 @@ $board-header-border-color: var(--color-kanban-border);
     line-height: 1.4;
     text-transform: uppercase;
     font-weight: 400;
-    color: var(--sd-colour-bg--10);
+    color: var(--color-text-subdued);
     max-width: 10rem;
 
     strong {
         font-weight: 500;
-        color: var(--sd-colour-bg--07);
+        color: var(--color-text-muted);
         font-size: 1.3rem;
     }
 }
@@ -144,7 +143,7 @@ $board-header-border-color: var(--color-kanban-border);
     flex-shrink: 0;
     flex-grow: 0;
     margin-inline-start: auto;
-    margin-inline-end: - math.div(dimensions.$sd-base-increment, 2);
+    margin-inline-end: calc(var(--space-0-5) * -1);
 }
 
 .sd-board__doughnut-chart-number {
@@ -165,26 +164,26 @@ $board-header-border-color: var(--color-kanban-border);
     display: flex;
     align-items: stretch;
     position: relative;
-    background-color: var(--color-inset-search-bg);
+    background-color: var(--color-surface-base);
     border-radius: 3px;
     transition: all 0.2s ease-out;
     height: 4rem;
-    border: 1px solid var(--sd-colour-line--medium);
+    border: 1px solid var(--color-line-medium);
     color: inherit;
     box-shadow: inset 0 1px 2px 0 rgba(0,0,0,0.12);
 
     &:hover {
-        border-color: var(--sd-colour-line--strong);
+        border-color: var(--color-line-strong);
         box-shadow: inset 0 1px 3px 0 hsla(0, 0%, 0%, 0.18);
     }
 
     &:focus-within {
-        border-color: var(--sd-colour-interactive);
-        box-shadow: inset 0 0 0 3px var(--sd-colour-interactive--alpha-30);
+        border-color: var(--color-interactive-default);
+        box-shadow: inset 0 0 0 3px var(--color-interactive-translucent-strong);
     }
 
     &::before {
-        content: "\e618";
+        @include icon-mask.icon-mask(search);
         z-index: 1;
         pointer-events: none;
         position: absolute;
@@ -192,9 +191,6 @@ $board-header-border-color: var(--color-kanban-border);
         inset-inline-start: 0.8rem;
         width: 16px;
         height: 16px;
-        line-height: 16px;
-        font-size: 16px;
-        font-family: 'sd_icons';
         opacity: 0.4;
     }
 }
@@ -254,7 +250,7 @@ input.sd-inset-search__input {
 }
 
 .sd-board__subheader {
-    padding-block-end: var(--space--0-5);
+    padding-block-end: var(--space-0-5);
     position: relative;
     min-height: 2rem;
     display: flex;
@@ -267,7 +263,7 @@ input.sd-inset-search__input {
     cursor: pointer;
 
     &:hover {
-       border-bottom-color: colors.$sd-colour-interactive;
+       border-bottom-color: var(--color-interactive-default);
     }
 }
 
@@ -277,12 +273,12 @@ input.sd-inset-search__input {
     letter-spacing: .08em;
     font-weight: 500;
     flex-grow: 1;
-    color: var(--color-text);
+    color: var(--color-text-default);
     opacity: 0.75;
 }
 
 .sd-list-item-group + .sd-board__subheader {
-    margin-block-start: var(--space--2);
+    margin-block-start: var(--space-2);
 }
 
 .sd-kanban-list {

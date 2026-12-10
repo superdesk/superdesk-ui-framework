@@ -574,9 +574,9 @@ export default class ButtonsDoc extends React.Component {
                     <Prop
                         name="type"
                         isRequired={false}
-                        type="primary | secondary | tertiary | default | success | warning | alert | highlight | sd-green"
+                        type="primary | secondary | tertiary | default | success | warning | alert | highlight"
                         default="secondary"
-                        description="Three levels are advised: Primary, Secondary, and Tertiary. Other semantic variations (success, warning, alert, highlight, sd-green) are deprecated and will be removed in future versions."
+                        description="Three levels are advised: Primary, Secondary, and Tertiary. Other semantic variations (success, warning, alert, highlight) are deprecated and will be removed in future versions."
                     />
                     <Prop
                         name="theme"

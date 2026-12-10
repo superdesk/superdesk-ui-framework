@@ -1,3 +1,5 @@
+@use "../icon-mask";
+
 // Nested dropdowns
 
 .dropdown {
@@ -10,20 +12,13 @@
                 padding-inline-end: 2.4rem;
 
                 &::after {
+                    @include icon-mask.icon-mask(chevron-right);
                     position: absolute;
                     inset-inline-end: 0.8rem;
                     inset-block-start: 22%;
                     display: block;
                     width: 1.6rem;
                     height: 1.6rem; 
-                    line-height: 1.6rem;
-                    font-family: 'sd_icons';
-                    content: "\e643";
-                    font-size: 1.6rem;
-                    font-style: normal;
-                    font-weight: normal;
-                    font-variant: normal;
-                    text-transform: none;
                     opacity: .4;
                 }
             }
@@ -86,7 +81,7 @@
             li .dropdown {
                 .dropdown__toggle {
                     &::after {
-                        content: "\e642";
+                        @include icon-mask.icon-mask-image(chevron-left);
                     }
                 }
             }

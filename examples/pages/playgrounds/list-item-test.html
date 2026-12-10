@@ -54,13 +54,13 @@
                 <!-- left content -->
                 <div class="subnav">
     
-                    <div class="subnav__sliding-toolbar" ng-show="editMode">
-                        <div class="sliding-toolbar__inner">
-                            <a class="btn" ng-click="editMode = false">Cancel</a>
-                            <span class="sliding-toolbar__info-text">1 item selected</span>
+                    <div class="sliding-toolbar" ng-show="editMode">
+                        <a class="btn" ng-click="editMode = false">Cancel</a>
+                        <span class="sliding-toolbar__info-text">1 item selected</span>
+                        <div class="sliding-toolbar__right">
+                            <a class="btn btn--primary">Create Planning item</a>
+                            <a class="btn btn--alert"><i class="icon-trash"></i>Spike</a>
                         </div>
-                        <a class="btn btn--primary">Create Planning item</a>
-                        <a class="btn btn--alert"><i class="icon-trash"></i>Spike</a>
                     </div>
                     <div class="dropdown" dropdown="">
                         <button class="dropdown__toggle navbtn navbtn--text-only dropdown-toggle" dropdown-toggle="" aria-haspopup="true" aria-expanded="false">Monitoring<span class="dropdown__caret"></span></button>
@@ -168,7 +168,7 @@
                         <div class="sd-list-header">
                             <span class="sd-list-header__name"><a href="">List items</a> / <a href="">Option one</a></span>
                         </div>
-                        <div class="sd-list-item-group sd-shadow--z2" >
+                        <div class="sd-list-item-group shadow--z2" >
                             <!-- list item  -->
                             <div class="sd-list-item" ng-class="{'sd-list-item--activated':itemActive2}">
                                 <div class="sd-list-item__border"></div>
@@ -182,15 +182,15 @@
                                 </div>
                                 <div class="sd-list-item__column sd-list-item__column--grow sd-list-item__column--no-border">
                                     <div class="sd-list-item__row">
-                                        <span class="sd-overflow-ellipsis sd-list-item--element-grow"><span class="sd-list-item__slugline">it's a Slug!</span>Feugiat nulla facilisis at vero eros et luptatum zzril delenit augue duis dolore te feugait nulla facilisi.</span>
+                                        <span class="text-ellipsis sd-list-item--element-grow"><span class="sd-list-item__slugline">it's a Slug!</span>Feugiat nulla facilisis at vero eros et luptatum zzril delenit augue duis dolore te feugait nulla facilisi.</span>
                                         <time title="March 22, 2017 11:08 AM">12:23, 18.01.2019</time>
                                     </div>
                                     <div class="sd-list-item__row">
-                                        <span class="label">article</span><span class="label label--primary label--hollow">fetched</span><span class="sd-overflow-ellipsis sd-list-item--element-grow"><span class="sd-overflow-ellipsis sd-list-item__inline-text">Reuters</span><span class="sd-list-item__text-label">desk:</span><span class="sd-overflow-ellipsis sd-list-item__text-strong">Politics</span></span>
-                                        <span class="sd-text-icon sd-text-icon--aligned-r"><i class="icon-graphic sd-opacity--40"></i>2</span>
-                                        <span class="sd-text-icon sd-text-icon--aligned-r"><i class="icon-photo sd-opacity--40"></i>6</span>
-                                        <span class="sd-text-icon sd-text-icon--aligned-r"><i class="icon-audio sd-opacity--40"></i>1</span>
-                                        <span class="sd-text-icon sd-text-icon--aligned-r"><i class="icon-video sd-opacity--40"></i>3</span>
+                                        <span class="label">article</span><span class="label label--primary label--hollow">fetched</span><span class="text-ellipsis sd-list-item--element-grow"><span class="text-ellipsis sd-list-item__inline-text">Reuters</span><span class="sd-list-item__text-label">desk:</span><span class="text-ellipsis sd-list-item__text-strong">Politics</span></span>
+                                        <span class="sd-text-icon sd-text-icon--aligned-r"><i class="icon-graphic opacity-40"></i>2</span>
+                                        <span class="sd-text-icon sd-text-icon--aligned-r"><i class="icon-photo opacity-40"></i>6</span>
+                                        <span class="sd-text-icon sd-text-icon--aligned-r"><i class="icon-audio opacity-40"></i>1</span>
+                                        <span class="sd-text-icon sd-text-icon--aligned-r"><i class="icon-video opacity-40"></i>3</span>
                                     </div>
                                 </div>
                                 <div class="sd-list-item__action-menu">
@@ -212,13 +212,13 @@
                                 </div>
                                 <div class="sd-list-item__column sd-list-item__column--grow sd-list-item__column--no-border">
                                     <div class="sd-list-item__row">
-                                        <span class="sd-overflow-ellipsis sd-list-item--element-grow"><span class="sd-list-item__slugline">Slugline lorem</span>Facilisis at vero eros et luptatum zzril delenit augue duis dolore te feugait nulla facilisi.</span>
+                                        <span class="text-ellipsis sd-list-item--element-grow"><span class="sd-list-item__slugline">Slugline lorem</span>Facilisis at vero eros et luptatum zzril delenit augue duis dolore te feugait nulla facilisi.</span>
                                         <time title="March 22, 2017 11:08 AM">12:18, 18.01.2019</time>
                                     </div>
                                     <div class="sd-list-item__row">
-                                        <span class="label">story</span><span class="label label--yellow2 label--hollow">in progress</span><span class="sd-overflow-ellipsis sd-list-item--element-grow"><span class="sd-overflow-ellipsis sd-list-item__inline-text">Reuters</span><span class="sd-list-item__text-label">desk:</span><span class="sd-overflow-ellipsis sd-list-item__text-strong">Politics</span></span>
-                                        <span class="sd-text-icon sd-text-icon--aligned-r"><i class="icon-photo sd-opacity--40"></i>3</span>
-                                        <span class="sd-text-icon sd-text-icon--aligned-r"><i class="icon-video sd-opacity--40"></i>3</span>
+                                        <span class="label">story</span><span class="label label--yellow2 label--hollow">in progress</span><span class="text-ellipsis sd-list-item--element-grow"><span class="text-ellipsis sd-list-item__inline-text">Reuters</span><span class="sd-list-item__text-label">desk:</span><span class="text-ellipsis sd-list-item__text-strong">Politics</span></span>
+                                        <span class="sd-text-icon sd-text-icon--aligned-r"><i class="icon-photo opacity-40"></i>3</span>
+                                        <span class="sd-text-icon sd-text-icon--aligned-r"><i class="icon-video opacity-40"></i>3</span>
                                     </div>
                                 </div>
                                 <div class="sd-list-item__action-menu">
@@ -240,14 +240,14 @@
                                 </div>
                                 <div class="sd-list-item__column sd-list-item__column--grow sd-list-item__column--no-border">
                                     <div class="sd-list-item__row">
-                                        <span class="sd-overflow-ellipsis sd-list-item--element-grow"><span class="sd-list-item__slugline">Slugipsum lorem</span>Luptatum zzril delenit augue duis dolore te feugait nulla facilisi dolore eu feugiat nulla facilisis.</span>
+                                        <span class="text-ellipsis sd-list-item--element-grow"><span class="sd-list-item__slugline">Slugipsum lorem</span>Luptatum zzril delenit augue duis dolore te feugait nulla facilisi dolore eu feugiat nulla facilisis.</span>
                                         <time title="March 22, 2017 11:08 AM">12:15, 18.01.2019</time>
                                     </div>
                                     <div class="sd-list-item__row">
-                                        <span class="label">article</span><span class="label label--yellow2 label--hollow">in progress</span><span class="sd-overflow-ellipsis sd-list-item--element-grow"><span class="sd-overflow-ellipsis sd-list-item__inline-text">Reuters</span><span class="sd-list-item__text-label">desk:</span><span class="sd-overflow-ellipsis sd-list-item__text-strong">Politics</span></span>
-                                        <span class="sd-text-icon sd-text-icon--aligned-r"><i class="icon-graphic sd-opacity--40"></i>2</span>
-                                        <span class="sd-text-icon sd-text-icon--aligned-r"><i class="icon-photo sd-opacity--40"></i>2</span>
-                                        <span class="sd-text-icon sd-text-icon--aligned-r"><i class="icon-video sd-opacity--40"></i>1</span>
+                                        <span class="label">article</span><span class="label label--yellow2 label--hollow">in progress</span><span class="text-ellipsis sd-list-item--element-grow"><span class="text-ellipsis sd-list-item__inline-text">Reuters</span><span class="sd-list-item__text-label">desk:</span><span class="text-ellipsis sd-list-item__text-strong">Politics</span></span>
+                                        <span class="sd-text-icon sd-text-icon--aligned-r"><i class="icon-graphic opacity-40"></i>2</span>
+                                        <span class="sd-text-icon sd-text-icon--aligned-r"><i class="icon-photo opacity-40"></i>2</span>
+                                        <span class="sd-text-icon sd-text-icon--aligned-r"><i class="icon-video opacity-40"></i>1</span>
                                     </div>
                                 </div>
                                 <div class="sd-list-item__action-menu">
@@ -261,7 +261,7 @@
                         <div class="sd-list-header">
                             <span class="sd-list-header__name"><a href="">List items</a> / <a href="">Option two</a></span>
                         </div>
-                        <div class="sd-list-item-group sd-shadow--z2" >
+                        <div class="sd-list-item-group shadow--z2" >
                             <!-- list item  -->
                             <div class="sd-list-item" ng-class="{'sd-list-item--activated':itemActive2}">
                                 <div class="sd-list-item__border"></div>
@@ -272,12 +272,12 @@
                                 </div>
                                 <div class="sd-list-item__column sd-list-item__column--grow sd-list-item__column--no-border">
                                     <div class="sd-list-item__row">
-                                        <span class="sd-overflow-ellipsis sd-list-item--element-grow"><span class="sd-list-item__slugline">Some Slugline</span>Dolore eu feugiat nulla facilisis at vero eros et luptatum zzril delenit augue duis dolore te feugait nulla facilisi.</span>
+                                        <span class="text-ellipsis sd-list-item--element-grow"><span class="sd-list-item__slugline">Some Slugline</span>Dolore eu feugiat nulla facilisis at vero eros et luptatum zzril delenit augue duis dolore te feugait nulla facilisi.</span>
                                         <time title="March 22, 2017 11:08 AM">12:23, 18.01.2019</time>
                                     </div>
                                     <div class="sd-list-item__row">
-                                        <span class="label">article</span><span class="label label--yellow2 label--hollow">in progress</span><span class="sd-overflow-ellipsis sd-list-item--element-grow"><span class="sd-overflow-ellipsis sd-list-item__inline-text">Reuters</span><span class="sd-list-item__text-label">desk:</span><span class="sd-overflow-ellipsis sd-list-item__text-strong">Politics</span></span>
-                                        <span class="sd-text-icon sd-text-icon--aligned-r"><i class="icon-photo sd-opacity--40"></i>5</span>
+                                        <span class="label">article</span><span class="label label--yellow2 label--hollow">in progress</span><span class="text-ellipsis sd-list-item--element-grow"><span class="text-ellipsis sd-list-item__inline-text">Reuters</span><span class="sd-list-item__text-label">desk:</span><span class="text-ellipsis sd-list-item__text-strong">Politics</span></span>
+                                        <span class="sd-text-icon sd-text-icon--aligned-r"><i class="icon-photo opacity-40"></i>5</span>
                                     </div>
                                 </div>
                                 <div class="sd-list-item__column sd-list-item__column--no-border">
@@ -299,14 +299,14 @@
                                 </div>
                                 <div class="sd-list-item__column sd-list-item__column--grow sd-list-item__column--no-border">
                                     <div class="sd-list-item__row">
-                                        <span class="sd-overflow-ellipsis sd-list-item--element-grow"><span class="sd-list-item__slugline">Lorem ipsum Slug</span>Luptatum zzril delenit augue duis dolore te feugait nulla facilisi.</span>
+                                        <span class="text-ellipsis sd-list-item--element-grow"><span class="sd-list-item__slugline">Lorem ipsum Slug</span>Luptatum zzril delenit augue duis dolore te feugait nulla facilisi.</span>
                                         <time title="March 22, 2017 11:08 AM">12:18, 18.01.2019</time>
                                     </div>
                                     <div class="sd-list-item__row">
-                                        <span class="label">article</span><span class="label label--hollow">draft</span><span class="sd-overflow-ellipsis sd-list-item--element-grow"><span class="sd-overflow-ellipsis sd-list-item__inline-text">Reuters</span><span class="sd-list-item__text-label">desk:</span><span class="sd-overflow-ellipsis sd-list-item__text-strong">Politics</span></span>
-                                        <span class="sd-text-icon sd-text-icon--aligned-r"><i class="icon-video sd-opacity--40"></i>1</span>
-                                        <span class="sd-text-icon sd-text-icon--aligned-r"><i class="icon-photo sd-opacity--40"></i>8</span>
-                                        <span class="sd-text-icon sd-text-icon--aligned-r"><i class="icon-audio sd-opacity--40"></i>2</span>
+                                        <span class="label">article</span><span class="label label--hollow">draft</span><span class="text-ellipsis sd-list-item--element-grow"><span class="text-ellipsis sd-list-item__inline-text">Reuters</span><span class="sd-list-item__text-label">desk:</span><span class="text-ellipsis sd-list-item__text-strong">Politics</span></span>
+                                        <span class="sd-text-icon sd-text-icon--aligned-r"><i class="icon-video opacity-40"></i>1</span>
+                                        <span class="sd-text-icon sd-text-icon--aligned-r"><i class="icon-photo opacity-40"></i>8</span>
+                                        <span class="sd-text-icon sd-text-icon--aligned-r"><i class="icon-audio opacity-40"></i>2</span>
                                     </div>
                                 </div>
                                 <div class="sd-list-item__column sd-list-item__column--no-border">
@@ -328,13 +328,13 @@
                                 </div>
                                 <div class="sd-list-item__column sd-list-item__column--grow sd-list-item__column--no-border">
                                     <div class="sd-list-item__row">
-                                        <span class="sd-overflow-ellipsis sd-list-item--element-grow"><span class="sd-list-item__slugline">Slugline dolor</span>Nulla facilisis at vero eros et luptatum zzril delenit augue duis dolore te feugait nulla.</span>
+                                        <span class="text-ellipsis sd-list-item--element-grow"><span class="sd-list-item__slugline">Slugline dolor</span>Nulla facilisis at vero eros et luptatum zzril delenit augue duis dolore te feugait nulla.</span>
                                         <time title="March 22, 2017 11:08 AM">12:15, 18.01.2019</time>
                                     </div>
                                     <div class="sd-list-item__row">
-                                        <span class="label">article</span><span class="label label--yellow2 label--hollow">in progress</span><span class="sd-overflow-ellipsis sd-list-item--element-grow"><span class="sd-overflow-ellipsis sd-list-item__inline-text">Reuters</span><span class="sd-list-item__text-label">desk:</span><span class="sd-overflow-ellipsis sd-list-item__text-strong">Politics</span></span>
-                                        <span class="sd-text-icon sd-text-icon--aligned-r"><i class="icon-graphic sd-opacity--40"></i>2</span>
-                                        <span class="sd-text-icon sd-text-icon--aligned-r"><i class="icon-photo sd-opacity--40"></i>6</span>
+                                        <span class="label">article</span><span class="label label--yellow2 label--hollow">in progress</span><span class="text-ellipsis sd-list-item--element-grow"><span class="text-ellipsis sd-list-item__inline-text">Reuters</span><span class="sd-list-item__text-label">desk:</span><span class="text-ellipsis sd-list-item__text-strong">Politics</span></span>
+                                        <span class="sd-text-icon sd-text-icon--aligned-r"><i class="icon-graphic opacity-40"></i>2</span>
+                                        <span class="sd-text-icon sd-text-icon--aligned-r"><i class="icon-photo opacity-40"></i>6</span>
                                     </div>
                                 </div>
                                 <div class="sd-list-item__column sd-list-item__column--no-border">
@@ -351,7 +351,7 @@
                         <div class="sd-list-header">
                             <span class="sd-list-header__name"><a href="">List items</a> / <a href="">Option three</a></span>
                         </div>
-                        <div class="sd-list-item-group sd-shadow--z2">
+                        <div class="sd-list-item-group shadow--z2">
                             <!-- list item  -->
                             <div class="sd-list-item" ng-class="{'sd-list-item--activated':itemActive2}">
                                 <div class="sd-list-item__border"></div>
@@ -362,14 +362,14 @@
                                 </div>
                                 <div class="sd-list-item__column sd-list-item__column--grow sd-list-item__column--no-border">
                                     <div class="sd-list-item__row">
-                                        <span class="sd-overflow-ellipsis sd-list-item--element-grow"><span class="sd-list-item__slugline">Lorem Slugline ipsum</span>Dolore vero eros et luptatum zzril delenit augue duis dolore te feugait nulla facilisi.</span>
+                                        <span class="text-ellipsis sd-list-item--element-grow"><span class="sd-list-item__slugline">Lorem Slugline ipsum</span>Dolore vero eros et luptatum zzril delenit augue duis dolore te feugait nulla facilisi.</span>
                                         <time title="March 22, 2017 11:08 AM">12:21, 18.01.2019</time>
                                         <figure class="avatar avatar--small avatar--on-right">vs</figure>
                                     </div>
                                     <div class="sd-list-item__row">
-                                        <span class="label">article</span><span class="label label--hollow">draft</span><span class="sd-overflow-ellipsis sd-list-item--element-grow"><span class="sd-overflow-ellipsis sd-list-item__inline-text">Reuters</span><span class="sd-list-item__text-label">desk:</span><span class="sd-overflow-ellipsis sd-list-item__text-strong">Politics</span></span>
-                                        <span class="sd-text-icon sd-text-icon--aligned-r"><i class="icon-video sd-opacity--40"></i>1</span>
-                                        <span class="sd-text-icon sd-text-icon--aligned-r"><i class="icon-photo sd-opacity--40"></i>10</span>
+                                        <span class="label">article</span><span class="label label--hollow">draft</span><span class="text-ellipsis sd-list-item--element-grow"><span class="text-ellipsis sd-list-item__inline-text">Reuters</span><span class="sd-list-item__text-label">desk:</span><span class="text-ellipsis sd-list-item__text-strong">Politics</span></span>
+                                        <span class="sd-text-icon sd-text-icon--aligned-r"><i class="icon-video opacity-40"></i>1</span>
+                                        <span class="sd-text-icon sd-text-icon--aligned-r"><i class="icon-photo opacity-40"></i>10</span>
                                     </div>
                                 </div>
                                 <div class="sd-list-item__action-menu">
@@ -388,13 +388,13 @@
                                 </div>
                                 <div class="sd-list-item__column sd-list-item__column--grow sd-list-item__column--no-border">
                                     <div class="sd-list-item__row">
-                                        <span class="sd-overflow-ellipsis sd-list-item--element-grow"><span class="sd-list-item__slugline">This is a Slugline</span>Eros et luptatum zzril delenit augue duis dolore te feugait nulla facilisi.</span>
+                                        <span class="text-ellipsis sd-list-item--element-grow"><span class="sd-list-item__slugline">This is a Slugline</span>Eros et luptatum zzril delenit augue duis dolore te feugait nulla facilisi.</span>
                                         <time title="March 22, 2017 11:08 AM">12:16, 18.01.2019</time>
                                         <figure class="avatar avatar--small avatar--on-right">ap</figure>
                                     </div>
                                     <div class="sd-list-item__row">
-                                        <span class="label">story</span><span class="label label--primary label--hollow">fetched</span><span class="sd-overflow-ellipsis sd-list-item--element-grow"><span class="sd-overflow-ellipsis sd-list-item__inline-text">Reuters</span><span class="sd-list-item__text-label">desk:</span><span class="sd-overflow-ellipsis sd-list-item__text-strong">Politics</span></span>
-                                        <span class="sd-text-icon sd-text-icon--aligned-r"><i class="icon-video sd-opacity--40"></i>3</span>
+                                        <span class="label">story</span><span class="label label--primary label--hollow">fetched</span><span class="text-ellipsis sd-list-item--element-grow"><span class="text-ellipsis sd-list-item__inline-text">Reuters</span><span class="sd-list-item__text-label">desk:</span><span class="text-ellipsis sd-list-item__text-strong">Politics</span></span>
+                                        <span class="sd-text-icon sd-text-icon--aligned-r"><i class="icon-video opacity-40"></i>3</span>
                                     </div>
                                 </div>
                                 <div class="sd-list-item__action-menu">
@@ -413,15 +413,15 @@
                                 </div>
                                 <div class="sd-list-item__column sd-list-item__column--grow sd-list-item__column--no-border">
                                     <div class="sd-list-item__row">
-                                        <span class="sd-overflow-ellipsis sd-list-item--element-grow"><span class="sd-list-item__slugline">Lorem ipsum slug</span>Vero eros et luptatum zzril delenit augue duis dolore te feugait nulla facilisi.</span>
+                                        <span class="text-ellipsis sd-list-item--element-grow"><span class="sd-list-item__slugline">Lorem ipsum slug</span>Vero eros et luptatum zzril delenit augue duis dolore te feugait nulla facilisi.</span>
                                         <time title="March 22, 2017 11:08 AM">12:09, 18.01.2019</time>
                                         <figure class="avatar avatar--small avatar--on-right">rs</figure>
                                     </div>
                                     <div class="sd-list-item__row">
-                                        <span class="label">article</span><span class="label label--yellow2 label--hollow">in progress</span><span class="sd-overflow-ellipsis sd-list-item--element-grow"><span class="sd-overflow-ellipsis sd-list-item__inline-text">Reuters</span><span class="sd-list-item__text-label">desk:</span><span class="sd-overflow-ellipsis sd-list-item__text-strong">Politics</span></span>
-                                        <span class="sd-text-icon sd-text-icon--aligned-r"><i class="icon-graphic sd-opacity--40"></i>3</span>
-                                        <span class="sd-text-icon sd-text-icon--aligned-r"><i class="icon-audio sd-opacity--40"></i>2</span>
-                                        <span class="sd-text-icon sd-text-icon--aligned-r"><i class="icon-photo sd-opacity--40"></i>7</span>
+                                        <span class="label">article</span><span class="label label--yellow2 label--hollow">in progress</span><span class="text-ellipsis sd-list-item--element-grow"><span class="text-ellipsis sd-list-item__inline-text">Reuters</span><span class="sd-list-item__text-label">desk:</span><span class="text-ellipsis sd-list-item__text-strong">Politics</span></span>
+                                        <span class="sd-text-icon sd-text-icon--aligned-r"><i class="icon-graphic opacity-40"></i>3</span>
+                                        <span class="sd-text-icon sd-text-icon--aligned-r"><i class="icon-audio opacity-40"></i>2</span>
+                                        <span class="sd-text-icon sd-text-icon--aligned-r"><i class="icon-photo opacity-40"></i>7</span>
                                     </div>
                                 </div>
                                 <div class="sd-list-item__action-menu">
@@ -440,13 +440,13 @@
                                 </div>
                                 <div class="sd-list-item__column sd-list-item__column--grow sd-list-item__column--no-border">
                                     <div class="sd-list-item__row">
-                                        <span class="sd-overflow-ellipsis sd-list-item--element-grow"><span class="sd-list-item__slugline">This is a Slugline</span>Dolore eu feugiat nulla facilisis at vero eros et luptatum zzril delenit augue duis dolore te feugait nulla facilisi.</span>
+                                        <span class="text-ellipsis sd-list-item--element-grow"><span class="sd-list-item__slugline">This is a Slugline</span>Dolore eu feugiat nulla facilisis at vero eros et luptatum zzril delenit augue duis dolore te feugait nulla facilisi.</span>
                                         <time title="March 22, 2017 11:08 AM">11:08, 22.03.2017</time>
                                         <figure class="avatar avatar--small avatar--on-right">op</figure>
                                     </div>
                                     <div class="sd-list-item__row">
-                                        <span class="label">article</span><span class="label label--yellow2 label--hollow">in progress</span><span class="sd-overflow-ellipsis sd-list-item--element-grow"><span class="sd-overflow-ellipsis sd-list-item__inline-text">Reuters</span><span class="sd-list-item__text-label">desk:</span><span class="sd-overflow-ellipsis sd-list-item__text-strong">National</span></span>
-                                        <span class="sd-overflow-ellipsis sd-list-item__inline-text">Related:</span> <span class="sd-text-icon sd-text-icon--aligned-r"><i class="icon-text sd-opacity--40"></i>3</span><span class="sd-text-icon sd-text-icon--aligned-r"><i class="icon-photo sd-opacity--40"></i>4</span>
+                                        <span class="label">article</span><span class="label label--yellow2 label--hollow">in progress</span><span class="text-ellipsis sd-list-item--element-grow"><span class="text-ellipsis sd-list-item__inline-text">Reuters</span><span class="sd-list-item__text-label">desk:</span><span class="text-ellipsis sd-list-item__text-strong">National</span></span>
+                                        <span class="text-ellipsis sd-list-item__inline-text">Related:</span> <span class="sd-text-icon sd-text-icon--aligned-r"><i class="icon-text opacity-40"></i>3</span><span class="sd-text-icon sd-text-icon--aligned-r"><i class="icon-photo opacity-40"></i>4</span>
                                     </div>
                                 </div>
                                 <figure class="sd-list-item__thumbnail">
@@ -468,13 +468,13 @@
                                 </div>
                                 <div class="sd-list-item__column sd-list-item__column--grow sd-list-item__column--no-border">
                                     <div class="sd-list-item__row">
-                                        <span class="sd-overflow-ellipsis sd-list-item--element-grow"><span class="sd-list-item__slugline">This is also a Slugline</span>Delenit augue duis dolore te feugait nulla facilisi dolore eu feugiat nulla facilisis at vero eros et luptatum zzril delenit augue duis.</span>
+                                        <span class="text-ellipsis sd-list-item--element-grow"><span class="sd-list-item__slugline">This is also a Slugline</span>Delenit augue duis dolore te feugait nulla facilisi dolore eu feugiat nulla facilisis at vero eros et luptatum zzril delenit augue duis.</span>
                                         <time title="March 22, 2017 11:08 AM">11:12, 21.03.2017</time>
                                         <figure class="avatar avatar--small avatar--on-right">vs</figure>
                                     </div>
                                     <div class="sd-list-item__row">
-                                        <span class="label">article</span><span class="label label--success label--hollow">published</span><span class="sd-overflow-ellipsis sd-list-item--element-grow"><span class="sd-overflow-ellipsis sd-list-item__inline-text">Reuters</span><span class="sd-list-item__text-label">desk:</span><span class="sd-overflow-ellipsis sd-list-item__text-strong">Politics</span></span>
-                                        <span class="sd-overflow-ellipsis sd-list-item__inline-text">Related:</span> <span class="sd-text-icon sd-text-icon--aligned-r"><i class="icon-text sd-opacity--40"></i>4</span><span class="sd-text-icon sd-text-icon--aligned-r"><i class="icon-photo sd-opacity--40"></i>6</span>
+                                        <span class="label">article</span><span class="label label--success label--hollow">published</span><span class="text-ellipsis sd-list-item--element-grow"><span class="text-ellipsis sd-list-item__inline-text">Reuters</span><span class="sd-list-item__text-label">desk:</span><span class="text-ellipsis sd-list-item__text-strong">Politics</span></span>
+                                        <span class="text-ellipsis sd-list-item__inline-text">Related:</span> <span class="sd-text-icon sd-text-icon--aligned-r"><i class="icon-text opacity-40"></i>4</span><span class="sd-text-icon sd-text-icon--aligned-r"><i class="icon-photo opacity-40"></i>6</span>
                                     </div>
                                 </div>
                                 <figure class="sd-list-item__thumbnail">
@@ -491,7 +491,7 @@
                         <div class="sd-list-header">
                             <span class="sd-list-header__name"><a href="">List items</a> / <a href="">Option four</a></span>
                         </div>
-                        <div class="sd-list-item-group sd-shadow--z2">
+                        <div class="sd-list-item-group shadow--z2">
                             <!-- list item  -->
                             <div class="sd-list-item" ng-class="{'sd-list-item--activated':itemActive2}">
                                 <div class="sd-list-item__border"></div>
@@ -503,13 +503,13 @@
                                 <div class="sd-list-item__column sd-list-item__column--grow sd-list-item__column--no-border">
                                     <div class="sd-list-item__row">
                                         <figure class="avatar avatar--small">tr</figure>
-                                        <span class="sd-overflow-ellipsis sd-list-item--element-grow"><span class="sd-list-item__slugline">Slugline Lorem</span>Feugiat nulla facilisis at vero eros et luptatum zzril delenit augue duis dolore te feugait.</span>
+                                        <span class="text-ellipsis sd-list-item--element-grow"><span class="sd-list-item__slugline">Slugline Lorem</span>Feugiat nulla facilisis at vero eros et luptatum zzril delenit augue duis dolore te feugait.</span>
                                         <time title="March 22, 2017 11:08 AM">12:23, 18.01.2019</time>
                                     </div>
                                     <div class="sd-list-item__row">
-                                        <span class="label">story</span><span class="label label--success label--hollow">published</span><span class="sd-overflow-ellipsis sd-list-item--element-grow"><span class="sd-overflow-ellipsis sd-list-item__inline-text">ANSA</span><span class="sd-list-item__text-label">desk:</span><span class="sd-overflow-ellipsis sd-list-item__text-strong">Politics</span></span>
-                                        <span class="sd-text-icon sd-text-icon--aligned-r"><i class="icon-graphic sd-opacity--40"></i>1</span>
-                                        <span class="sd-text-icon sd-text-icon--aligned-r"><i class="icon-photo sd-opacity--40"></i>3</span>
+                                        <span class="label">story</span><span class="label label--success label--hollow">published</span><span class="text-ellipsis sd-list-item--element-grow"><span class="text-ellipsis sd-list-item__inline-text">ANSA</span><span class="sd-list-item__text-label">desk:</span><span class="text-ellipsis sd-list-item__text-strong">Politics</span></span>
+                                        <span class="sd-text-icon sd-text-icon--aligned-r"><i class="icon-graphic opacity-40"></i>1</span>
+                                        <span class="sd-text-icon sd-text-icon--aligned-r"><i class="icon-photo opacity-40"></i>3</span>
                                     </div>
                                 </div>
                                 <div class="sd-list-item__action-menu">
@@ -529,14 +529,14 @@
                                 <div class="sd-list-item__column sd-list-item__column--grow sd-list-item__column--no-border">
                                     <div class="sd-list-item__row">
                                         <figure class="avatar avatar--small">bl</figure>
-                                        <span class="sd-overflow-ellipsis sd-list-item--element-grow"><span class="sd-list-item__slugline">Lipsum Slugline</span>Nulla facilisis at vero eros delenit augue duis dolore te feugait nulla facilisi.</span>
+                                        <span class="text-ellipsis sd-list-item--element-grow"><span class="sd-list-item__slugline">Lipsum Slugline</span>Nulla facilisis at vero eros delenit augue duis dolore te feugait nulla facilisi.</span>
                                         <time title="March 22, 2017 11:08 AM">12:17, 18.01.2019</time>
                                     </div>
                                     <div class="sd-list-item__row">
-                                        <span class="label">article</span><span class="label label--yellow2 label--hollow">in progress</span><span class="sd-overflow-ellipsis sd-list-item--element-grow"><span class="sd-overflow-ellipsis sd-list-item__inline-text">Reuters</span><span class="sd-list-item__text-label">desk:</span><span class="sd-overflow-ellipsis sd-list-item__text-strong">Politics</span></span>
-                                        <span class="sd-text-icon sd-text-icon--aligned-r"><i class="icon-video sd-opacity--40"></i>2</span>
-                                        <span class="sd-text-icon sd-text-icon--aligned-r"><i class="icon-photo sd-opacity--40"></i>5</span>
-                                        <span class="sd-text-icon sd-text-icon--aligned-r"><i class="icon-audio sd-opacity--40"></i>1</span>
+                                        <span class="label">article</span><span class="label label--yellow2 label--hollow">in progress</span><span class="text-ellipsis sd-list-item--element-grow"><span class="text-ellipsis sd-list-item__inline-text">Reuters</span><span class="sd-list-item__text-label">desk:</span><span class="text-ellipsis sd-list-item__text-strong">Politics</span></span>
+                                        <span class="sd-text-icon sd-text-icon--aligned-r"><i class="icon-video opacity-40"></i>2</span>
+                                        <span class="sd-text-icon sd-text-icon--aligned-r"><i class="icon-photo opacity-40"></i>5</span>
+                                        <span class="sd-text-icon sd-text-icon--aligned-r"><i class="icon-audio opacity-40"></i>1</span>
                                     </div>
                                 </div>
                                 <div class="sd-list-item__action-menu">
@@ -556,13 +556,13 @@
                                 <div class="sd-list-item__column sd-list-item__column--grow sd-list-item__column--no-border">
                                     <div class="sd-list-item__row">
                                         <figure class="avatar avatar--small">op</figure>
-                                        <span class="sd-overflow-ellipsis sd-list-item--element-grow"><span class="sd-list-item__slugline">My Slugline</span>Dolore eu feugiat nulla facilisis at vero eros et luptatum zzril delenit augue duis dolore te feugait nulla facilisi.</span>
+                                        <span class="text-ellipsis sd-list-item--element-grow"><span class="sd-list-item__slugline">My Slugline</span>Dolore eu feugiat nulla facilisis at vero eros et luptatum zzril delenit augue duis dolore te feugait nulla facilisi.</span>
                                         <time title="March 22, 2017 11:08 AM">12:11, 18.01.2019</time>
                                     </div>
                                     <div class="sd-list-item__row">
-                                        <span class="label">article</span><span class="label label--hollow">draft</span><span class="sd-overflow-ellipsis sd-list-item--element-grow"><span class="sd-overflow-ellipsis sd-list-item__inline-text">Reuters</span><span class="sd-list-item__text-label">desk:</span><span class="sd-overflow-ellipsis sd-list-item__text-strong">Politics</span></span>
-                                        <span class="sd-text-icon sd-text-icon--aligned-r"><i class="icon-audio sd-opacity--40"></i>2</span>
-                                        <span class="sd-text-icon sd-text-icon--aligned-r"><i class="icon-photo sd-opacity--40"></i>2</span>
+                                        <span class="label">article</span><span class="label label--hollow">draft</span><span class="text-ellipsis sd-list-item--element-grow"><span class="text-ellipsis sd-list-item__inline-text">Reuters</span><span class="sd-list-item__text-label">desk:</span><span class="text-ellipsis sd-list-item__text-strong">Politics</span></span>
+                                        <span class="sd-text-icon sd-text-icon--aligned-r"><i class="icon-audio opacity-40"></i>2</span>
+                                        <span class="sd-text-icon sd-text-icon--aligned-r"><i class="icon-photo opacity-40"></i>2</span>
                                     </div>
                                 </div>
                                 <div class="sd-list-item__action-menu">
@@ -753,17 +753,17 @@
                 <div class="side-panel__content-block side-panel__content-block--right">
                     <div sd-toggle-box data-title="Web publishing" data-style="circle" data-open="true">
                         <!-- website 1 -->
-                        <div class="sd-collapse-box sd-shadow--z2" ng-class="{'sd-collapse-box--open' : isOpen0}">
+                        <div class="sd-collapse-box shadow--z2" ng-class="{'sd-collapse-box--open' : isOpen0}">
                             <div class="sd-collapse-box__header" ng-click="isOpen0 = !isOpen0">
                                 <!-- list item  -->
                                 <div class="sd-list-item">
                                     <div class="sd-list-item__border"></div>
                                     <div class="sd-list-item__column sd-list-item__column--grow sd-list-item__column--no-border">
                                         <div class="sd-list-item__row">
-                                            <span class="sd-overflow-ellipsis sd-list-item--element-grow"><span class="sd-list-item__text-strong">www.sourcefabric.org</span></span>
+                                            <span class="text-ellipsis sd-list-item--element-grow"><span class="sd-list-item__text-strong">www.sourcefabric.org</span></span>
                                         </div>
                                         <div class="sd-list-item__row">
-                                            <span class="sd-list-item__text-label">Publish to:</span><span class="sd-overflow-ellipsis">news</span>
+                                            <span class="sd-list-item__text-label">Publish to:</span><span class="text-ellipsis">news</span>
                                         </div>
                                     </div>
                                 </div>
@@ -773,9 +773,10 @@
                                 <div class="sd-collapse-box__content">
                                     <div class="sd-collapse-box__sliding-toolbar-wrapper" ng-show="!contentChanged0">
                                         <div class="sd-collapse-box__sliding-toolbar">
-                                            <div class="sliding-toolbar__inner"></div>
-                                            <a class="btn btn--hollow btn--ui-dark" ng-click="contentChanged0 = true; isOpen0 = false">Cancel</a>
-                                            <a class="btn btn--primary" ng-click="contentChanged0 = true; isOpen0 = false">Save</a>
+                                            <div class="sliding-toolbar__right">
+                                                <a class="btn btn--hollow btn--ui-dark" ng-click="contentChanged0 = true; isOpen0 = false">Cancel</a>
+                                                <a class="btn btn--primary" ng-click="contentChanged0 = true; isOpen0 = false">Save</a>
+                                            </div>
                                         </div>
                                     </div>
                                     <div class="sd-collapse-box__tools sd-collapse-box__tools--flex">
@@ -788,11 +789,11 @@
                                         <div class="sd-list-item sd-list-item--no-bg sd-list-item--no-hover">
                                             <div class="sd-list-item__column sd-list-item__column--grow sd-list-item__column--no-border">
                                                 <div class="sd-list-item__row">
-                                                    <span class="sd-overflow-ellipsis sd-list-item--element-grow sd-list-item__text-strong">www.sourcefabric.org</span>
+                                                    <span class="text-ellipsis sd-list-item--element-grow sd-list-item__text-strong">www.sourcefabric.org</span>
                                                     <a class="icn-btn" sd-tooltip="Preview" flow="left"><i class="icon-external"></i></a>
                                                 </div>
                                                 <div class="sd-list-item__row">
-                                                    <span class="sd-list-item__text-label sd-overflow-ellipsis">Automatically:</span><span class="sd-overflow-ellipsis">news</span>
+                                                    <span class="sd-list-item__text-label text-ellipsis">Automatically:</span><span class="text-ellipsis">news</span>
                                                 </div>
                                             </div>
                                         </div>
@@ -818,17 +819,17 @@
                             </div>
                         </div>
                         <!-- website 2 -->
-                        <div class="sd-collapse-box sd-shadow--z2" ng-class="{'sd-collapse-box--open' : isOpen1}">
+                        <div class="sd-collapse-box shadow--z2" ng-class="{'sd-collapse-box--open' : isOpen1}">
                             <div class="sd-collapse-box__header" ng-click="isOpen1 = !isOpen1">
                                 <!-- list item  -->
                                 <div class="sd-list-item">
                                     <div class="sd-list-item__border"></div>
                                     <div class="sd-list-item__column sd-list-item__column--grow sd-list-item__column--no-border">
                                         <div class="sd-list-item__row">
-                                            <span class="sd-overflow-ellipsis sd-list-item--element-grow"><span class="sd-list-item__text-strong">www.superdesk.org</span></span>
+                                            <span class="text-ellipsis sd-list-item--element-grow"><span class="sd-list-item__text-strong">www.superdesk.org</span></span>
                                         </div>
                                         <div class="sd-list-item__row">
-                                            <span class="sd-list-item__text-label">Publish to:</span><span class="sd-overflow-ellipsis">news, facebook</span>
+                                            <span class="sd-list-item__text-label">Publish to:</span><span class="text-ellipsis">news, facebook</span>
                                         </div>
                                     </div>
                                 </div>
@@ -838,9 +839,10 @@
                                 <div class="sd-collapse-box__content">
                                     <div class="sd-collapse-box__sliding-toolbar-wrapper" ng-show="!contentChanged1">
                                         <div class="sd-collapse-box__sliding-toolbar">
-                                            <div class="sliding-toolbar__inner"></div>
-                                            <a class="btn btn--hollow btn--ui-dark" ng-click="contentChanged1 = true; isOpen1 = false">Cancel</a>
-                                            <a class="btn btn--primary" ng-click="contentChanged1 = true; isOpen1 = false">Save</a>
+                                            <div class="sliding-toolbar__right">
+                                                <a class="btn btn--hollow btn--ui-dark" ng-click="contentChanged1 = true; isOpen1 = false">Cancel</a>
+                                                <a class="btn btn--primary" ng-click="contentChanged1 = true; isOpen1 = false">Save</a>
+                                            </div>
                                         </div>
                                     </div>
                                     <div class="sd-collapse-box__tools sd-collapse-box__tools--flex">
@@ -853,11 +855,11 @@
                                         <div class="sd-list-item sd-list-item--no-bg sd-list-item--no-hover">
                                             <div class="sd-list-item__column sd-list-item__column--grow sd-list-item__column--no-border">
                                                 <div class="sd-list-item__row">
-                                                    <span class="sd-overflow-ellipsis sd-list-item--element-grow sd-list-item__text-strong">www.superdesk.org</span>
+                                                    <span class="text-ellipsis sd-list-item--element-grow sd-list-item__text-strong">www.superdesk.org</span>
                                                     <a class="icn-btn" sd-tooltip="Preview" flow="left"><i class="icon-external"></i></a>
                                                 </div>
                                                 <div class="sd-list-item__row">
-                                                    <span class="sd-list-item__text-label sd-overflow-ellipsis">Automatically:</span><span class="sd-overflow-ellipsis">news, facebook</span>
+                                                    <span class="sd-list-item__text-label text-ellipsis">Automatically:</span><span class="text-ellipsis">news, facebook</span>
                                                 </div>
                                             </div>
                                         </div>

@@ -1,7 +1,5 @@
-@use "sass:math";
 @use "mixins";
 @use "variables/colors";
-@use "variables/dimensions";
 
 // TABS
 
@@ -13,17 +11,17 @@ $nav-tabs-font-size-big: 1.6rem;
 
 $nav-tab-link-color: colors.$sd-text-light; // default text color
 $nav-tab-active-link-color: colors.$sd-text; // active state text color
-$nav-tab-link-border-color: var(--sd-colour-line--strong); // hover state, border bottom color
-$nav-tab-active-link-border-color: colors.$sd-colour-interactive;  // active state border bottom color
+$nav-tab-link-border-color: var(--color-line-strong); // hover state, border bottom color
+$nav-tab-active-link-border-color: var(--color-interactive-default);  // active state border bottom color
 
 // Mixins
 @mixin nav-tabs-base {
-    height: dimensions.$nav-height;
+    height: var(--nav-height);
     display: flex;
     flex-shrink: 0;
     padding-inline: 1rem 0;
-    box-shadow: 0 1px 0 0 var(--color-border-line--light);
-    gap: dimensions.$sd-base-increment;
+    box-shadow: 0 1px 0 0 var(--color-line-x-light);
+    gap: var(--gap-1);
 }
 
 @mixin nav-tab-link(
@@ -34,7 +32,7 @@ $nav-tab-active-link-border-color: colors.$sd-colour-interactive;  // active sta
     margin: 0;
     padding: 0;
     padding-inline: $nav-tabs-padding;
-    height: dimensions.$nav-height;
+    height: var(--nav-height);
     line-height: 30px;
     font-size: $nav-tabs-font-size;
     color: $link-color;
@@ -68,7 +66,7 @@ $nav-tab-active-link-border-color: colors.$sd-colour-interactive;  // active sta
     margin: 0;
     padding: 0;
     padding-inline: $nav-tabs-padding;
-    height: dimensions.$nav-height;
+    height: var(--nav-height);
     align-items: center;
     justify-content: center;
     font-size: $nav-tabs-font-size;
@@ -177,7 +175,7 @@ $nav-tab-active-link-border-color: colors.$sd-colour-interactive;  // active sta
     // Smaller nav tabs
     &.sd-nav-tabs--small {
         padding: 0 .4rem;
-        gap: math.div(dimensions.$sd-base-increment, 2);
+        gap: var(--gap-0-5);
 
         .sd-nav-tabs__tab {
             font-size: $nav-tabs-font-size-small;
@@ -189,44 +187,10 @@ $nav-tab-active-link-border-color: colors.$sd-colour-interactive;  // active sta
     // Bigger nav tabs
     &.sd-nav-tabs--big,
     &.sd-nav-tabs--large {
-        gap: dimensions.$sd-base-increment * 1.5;
+        gap: var(--gap-1-5);
 
         .sd-nav-tabs__tab {
             font-size: $nav-tabs-font-size-big;
-        }
-    }
-
-    // Segmented control look, for switching between views of the same content
-    &.sd-nav-tabs--segmented {
-        display: inline-flex;
-        flex-grow: 0;
-        height: auto;
-        padding: var(--space--0-5);
-        gap: var(--space--0-5);
-        box-shadow: none;
-        border-radius: var(--b-radius--small);
-        background-color: var(--color-surface-dimmed);
-
-        .sd-nav-tabs__tab {
-            height: 3.2rem;
-            padding-inline: var(--space--1-5);
-            border: 0;
-            border-radius: var(--b-radius--small);
-
-            span {
-                margin: 0;
-            }
-
-            &:hover {
-                color: colors.$sd-text;
-            }
-        }
-
-        .sd-nav-tabs__tab--active,
-        .sd-nav-tabs__tab--active:hover {
-            background-color: var(--color-surface-base);
-            color: var(--color-primary-text);
-            box-shadow: 0 1px 2px hsla(0, 0%, 0%, 0.16);
         }
     }
 }

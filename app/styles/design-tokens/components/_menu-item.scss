@@ -1,0 +1,42 @@
+// The row inside a floating surface (dropdown, select, context menu,
+// autocomplete, tag input). The surface itself is in _menu.scss.
+//
+// `default` and `disabled` are transparent so the surface shows through.
+// `hover`, `focus` and `active` (pressed) are translucent tints over it.
+// `selected` is opaque, so it has its own hover step.
+// Icons inherit the row's text colour; there are no icon tokens.
+
+:root,
+[data-theme="light-ui"],
+[data-theme="dark-ui"],
+.dark-ui {
+    --menu-item-min-height:              calc(var(--base-increment) * 4);
+    --menu-item-padding-block:           0.6rem;
+    --menu-item-padding-inline:          var(--space-2);
+    --menu-item-gap:                     var(--space-1);
+    --menu-item-margin-block-end:        0.2rem;
+    --menu-item-font-size:               1.3rem;
+    --menu-item-line-height:             1.2;
+    --menu-item-adornment-gap:           2rem;
+    --menu-item-shortcut-font-size:      var(--text-size-xs);
+
+    --menu-group-label-padding-block:    var(--space-0-5);
+    --menu-group-label-font-size:        1.1rem;
+
+    --menu-item-transition:              background-color ease 0.1s;
+
+    --menu-item-color-bg-default:        transparent;
+    --menu-item-color-bg-hover:          var(--color-interactive-translucent-subtle);
+    --menu-item-color-bg-focus:          var(--color-interactive-translucent-subtle);
+    --menu-item-color-bg-active:         var(--color-interactive-translucent-strong);
+    --menu-item-color-bg-disabled:       transparent;
+    --menu-item-color-bg-selected:       var(--color-interactive-default);
+    --menu-item-color-bg-selected-hover: var(--color-interactive-highlight);
+
+    --menu-item-color-text-default:      var(--color-text-default);
+    --menu-item-color-text-disabled:     var(--color-text-subdued);
+    --menu-item-color-text-selected:     var(--color-text-ondark);
+    --menu-item-color-text-secondary:    var(--color-text-subdued);
+
+    --menu-item-shadow-focus:            inset 0 0 0 1px var(--color-interactive-highlight);
+}

@@ -8,12 +8,12 @@ import {
     ButtonGroup,
     Button,
     IconButton,
-    ContentDivider,
     CreateButton,
     BoxedList,
     BoxedListItem,
     Tag,
 } from '../../../app-typescript';
+import type {ISearchBarHandle} from '../../../app-typescript';
 
 interface IProps {
     children?: React.ReactNode;
@@ -28,7 +28,7 @@ interface IState {
 }
 
 export default class SearchBarDoc extends React.Component<IProps, IState> {
-    private searchBarRef: React.RefObject<SearchBar>;
+    private searchBarRef: React.RefObject<ISearchBarHandle>;
 
     constructor(props: IProps) {
         super(props);
@@ -62,13 +62,18 @@ export default class SearchBarDoc extends React.Component<IProps, IState> {
                     <Markup.ReactMarkupPreview>
                         <p className="docs-page__paragraph">// Flat (default; for use within a SubNav component)</p>
                         <div className="docs-page__content-row mb-1">
-                            <SubNav color="darker" className="ps-1">
+                            <SubNav boxed={true} color="faded" className="ps-1">
                                 <ButtonGroup align="start" className="me-1">
-                                    <IconButton icon="filter-large" onClick={() => false} ariaValue="Filter" />
+                                    <IconButton
+                                        size="medium"
+                                        iconV2="funnel"
+                                        onClick={() => false}
+                                        ariaValue="Filter"
+                                    />
                                 </ButtonGroup>
-                                <ContentDivider margin="none" orientation="vertical" border={true} />
                                 <SearchBar
                                     placeholder="Search for something..."
+                                    className="me-0-5"
                                     onSubmit={(value) =>
                                         this.setState({
                                             searchResult2: value ?? '',
@@ -105,7 +110,7 @@ export default class SearchBarDoc extends React.Component<IProps, IState> {
                     <Markup.ReactMarkupCode>
                         {`
                         // Flat (default; for use within a SubNav component)
-                        <SubNav color='darker' className='ps-1'>
+                        <SubNav color='subdued' className='ps-1'>
                             <ButtonGroup align='start' className='me-1'>
                                 <IconButton icon='filter-large' onClick={()=> false} ariaValue='Filter' />
                             </ButtonGroup>
@@ -325,7 +330,7 @@ export default class SearchBarDoc extends React.Component<IProps, IState> {
                         isRequired={false}
                         type="string"
                         default="/"
-                        description="Initial value for the search input. The component manages its own state internally, so this prop is typically not needed."
+                        description="Text shown in the input. Changing it replaces what is currently there, so a parent that clears or restores a search from outside the bar stays in sync. While it stays the same the input follows the user's typing. Omit it to let the component own the value entirely."
                     />
                     <Prop
                         name="type"
@@ -333,13 +338,6 @@ export default class SearchBarDoc extends React.Component<IProps, IState> {
                         type="'expanded' | 'collapsed'"
                         default="'expanded'"
                         description="Display mode of the search bar."
-                    />
-                    <Prop
-                        name="focused"
-                        isRequired={false}
-                        type="boolean"
-                        default="false"
-                        description="Auto-focus the input on mount."
                     />
                     <Prop
                         name="boxed"
@@ -376,6 +374,13 @@ export default class SearchBarDoc extends React.Component<IProps, IState> {
                         default="300"
                         description="Delay in milliseconds for debouncing the automatic search when searchOnType is enabled. Lower values trigger search more frequently, higher values wait longer after typing stops."
                     />
+                    <Prop
+                        name="minLength"
+                        isRequired={false}
+                        type="number"
+                        default="3"
+                        description="Shortest term that triggers a search while typing. Clearing the input always searches, so results reset when the term is emptied. Submitting explicitly — Enter, the search button, or the search() method — is never subject to it."
+                    />
                 </PropsList>
 
                 <h3 className="docs-page__h3">Public Methods (via Ref)</h3>
@@ -385,7 +390,14 @@ export default class SearchBarDoc extends React.Component<IProps, IState> {
                         isRequired={false}
                         type="() => void"
                         default="/"
-                        description="Focuses the search input programmatically."
+                        description="Focuses the search input programmatically. Safe to call repeatedly, including when the bar is already focused."
+                    />
+                    <Prop
+                        name="search()"
+                        isRequired={false}
+                        type="() => void"
+                        default="/"
+                        description="Submits the current value immediately, superseding any pending type-ahead search."
                     />
                 </PropsList>
             </section>

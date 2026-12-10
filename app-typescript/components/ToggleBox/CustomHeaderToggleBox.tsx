@@ -1,7 +1,7 @@
 import * as React from 'react';
 import classNames from 'classnames';
 import nextId from 'react-id-generator';
-import {IPropsCustomHeader} from '../ToggleBox/index';
+import {IPropsCustomHeader} from './ToggleBox';
 
 interface IState {
     isOpen: boolean;
@@ -73,7 +73,7 @@ export class CustomHeaderToggleBox extends React.PureComponent<IPropsCustomHeade
     };
 
     render() {
-        const classes = classNames('sd-shadow--z1 new-collapse-box', {
+        const classes = classNames('shadow--z1 new-collapse-box', {
             'new-collapse-box--open': this.state.isOpen,
         });
         const {isOpen} = this.state;

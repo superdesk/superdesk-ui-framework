@@ -1,6 +1,7 @@
 @use "buttons";
 @use "variables/colors";
 @use "variables/dimensions";
+@use "icon-mask";
 
 // Modal for onboarding pages. Includes support for slider and pagination.
 
@@ -27,7 +28,7 @@
 }
 
 .sd-carousel__content {
-    background: var(--color-modal-Bg);
+    background: var(--color-surface-base);
     background-clip: padding-box;
     outline: 0;
     box-shadow: 0 4px 24px hsla(0, 0%, 0%, 0.2), 0 10px 28px hsla(0, 0%, 0%, 0.35);
@@ -117,11 +118,11 @@
 }
 
 @mixin modalNavButton-style(
-    $background: var(--sd-item__main-Bg),
-    $background-hover: var(--sd-item__main-Bg--hover),
-    $background-active: var(--sd-item__main-Bg--alternate)
+    $background: var(--color-item-bg-default),
+    $background-hover: var(--color-item-bg-hover),
+    $background-active: var(--color-item-bg-hover)
 ) {
-    border-radius: dimensions.$border-radius__base--full;
+    border-radius: var(--radius-full);
     cursor: pointer;
     height: 5.6rem;
     line-height: 5.6rem;
@@ -129,8 +130,8 @@
     inset-block-start: calc(50% - 2.8rem);
     width: 5.6rem;
     box-shadow: 0 4px 24px rgba(0,0,0,.20), 0 10px 28px rgba(0,0,0,.35);
-    color: colors.$sd-green;
-    transition: buttons.$button-transition;
+    color: var(--color-interactive-default);
+    transition: var(--button-transition);
     background-color: $background;
 
     &:hover {
@@ -142,17 +143,11 @@
     }
 
     &::after {
-        content: " ";
-        font-family: 'sd_icons';
-        -webkit-font-smoothing: antialiased;
-        -moz-osx-font-smoothing: grayscale;
+        @include icon-mask.icon-mask-base(2.4rem);
         position: absolute;
-        inset-block-start:0;
-        text-align: center;
+        inset: 0;
         z-index: 2;
-        color: colors.$sd-green;
-        width: 5.6rem;
-        font-size: 2.4rem; 
+        color: var(--color-interactive-default);
     }
 }
 
@@ -165,7 +160,7 @@
     color: inherit;
 
     &::after {
-        content: "\e643";
+        @include icon-mask.icon-mask-image(chevron-right);
     }
 }
 
@@ -174,25 +169,25 @@
     color: inherit;
 
     &::after {
-        content: "\e642";
+        @include icon-mask.icon-mask-image(chevron-left);
     }
 }
 
 .sd-carousel__nav-button--end {
     inset-inline-end: -88px;
-    background-color: var(--sd-colour-success);
+    background-color: var(--color-success-default);
 
     &::after {
-        content: "\e61d";
+        @include icon-mask.icon-mask-image(check);
         color: colors.$white;
     }
 
     &:hover {
-        background-color: var(--sd-colour-success--hover);
+        background-color: var(--color-success-highlight);
     }
 
     &:active {
-        background-color: var(--sd-colour-success--active);
+        background-color: var(--color-success-default);
     }
 }
 
@@ -207,13 +202,13 @@
 .sd-carousel__page-indicator {
     background-color: rgba(255,255,255,.2);
     border: 1px solid rgba(0,0,0,.4);
-    border-radius: dimensions.$border-radius__base--full;
+    border-radius: var(--radius-full);
     cursor: pointer;
     display: inline-block;
     height: 1.4rem;
     width: 1.4rem;
     margin: 0.6rem;
-    transition: buttons.$button-transition;
+    transition: var(--button-transition);
 }
 
 .sd-carousel__page-indicator--selected {

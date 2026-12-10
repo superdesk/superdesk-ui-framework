@@ -1,8 +1,7 @@
-@use "sass:math";
 @use "../mixins";
 @use "../variables/colors";
-@use "../variables/dimensions";
 @use "../variables/typography";
+@use "../icon-mask";
 
 // CHECKBOX & RADIO BUTTONS
 
@@ -26,17 +25,11 @@
     border-radius: var(--checkbox-radius);
 
     &::after {
+        @include icon-mask.icon-mask(check);
         opacity: 0;
         transition: all 0.2s ease-in;
-        font-family: 'sd_icons';
-        content:'\e61d';
-        font-weight: 400;
-        font-size: 1.2rem;
-        line-height: 1.2rem;
         height: 1.2rem;
         width: 1.2rem;
-        -webkit-font-smoothing: antialiased;
-        -moz-osx-font-smoothing: grayscale;
         color: lch(100 0 0);
         position: absolute;
         inset-block-start: 0;
@@ -70,6 +63,7 @@
     border-radius: var(--radius-full);
 
     &::after {
+        mask: none;
         height: 0.8rem;
         width: 0.8rem;
         border-radius: var(--radius-full);
@@ -127,7 +121,8 @@
         line-height: 16px;
         font-family: inherit;
 
-        [class^="icon-"], [class*=" icon-"] {
+        [class^="icon-"], [class*=" icon-"],
+        .sd-icon-v2 {
             vertical-align: middle;
         }
     }
@@ -136,9 +131,10 @@
         color: currentColor;
     }
 
-    i + label {
-        margin-inline-start: var(--space--1);
-        font-size: var(--text-size-small);
+    i + label,
+    .sd-icon-v2 + label {
+        margin-inline-start: var(--space-1);
+        font-size: var(--text-size-sm);
     }
 
     &::after {
@@ -147,7 +143,7 @@
     }
 
     &:hover {
-        color: var(--color-text);
+        color: var(--color-text-default);
         border-color: var(--checkbox-button-color-border-hover);
         box-shadow: 0 1px 4px 0 hsla(0, 0%, 0%, 0.2);
     }
@@ -155,7 +151,7 @@
     &.checked, &[checked="checked"] {
         background-color: var(--checkbox-button-color-bg-checked);
         border-color: var(--checkbox-button-color-border-checked);
-        border-top-color: var(--sd-colour-interactive--darken-20);
+        border-top-color: var(--color-interactive-default);
         box-shadow: inset 0 2px 0 0 hsla(0, 0%, 0%, 0.2);
         color: var(--checkbox-button-color-text-checked);
 
@@ -259,16 +255,10 @@
     border-radius: var(--checkbox-radius);
 
     &::after {
+        @include icon-mask.icon-mask(check);
         --checkmark-size: 1.2rem;
-        font-family: 'sd_icons';
-        content:'\e61d';
-        font-weight: 400;
-        font-size: var(--checkmark-size);
-        line-height: var(--checkmark-size);
         height: var(--checkmark-size);
         width: var(--checkmark-size);
-        -webkit-font-smoothing: antialiased;
-        -moz-osx-font-smoothing: grayscale;
         color: var(--color-text-ondark);
         position: absolute;
         inset-block-start: 0;
@@ -362,7 +352,7 @@
 }
 
 .sd-check-button {
-    padding-inline: var(--space--1-5);
+    padding-inline: var(--space-1-5);
     line-height: 1;
     border: 1px solid var(--checkbox-button-color-border-default);
     border-radius: var(--checkbox-button-radius);
@@ -376,6 +366,8 @@
 
     .sd-check-button__text-label {
         display: flex;
+        align-items: center;
+        gap: var(--space-1);
         margin:0;
         text-align: center;
         cursor: pointer;
@@ -391,7 +383,7 @@
     }
 
     i + .sd-check-button__text-label {
-        margin-inline-start: var(--space--1);
+        margin-inline-start: var(--space-1);
     }
 
     &:hover {
@@ -406,7 +398,7 @@
     &.checked, &[checked="checked"] {
         background-color: var(--checkbox-button-color-bg-checked);
         border-color: var(--checkbox-button-color-border-checked);
-        border-top-color: var(--sd-colour-interactive--darken-20);
+        border-top-color: var(--color-interactive-default);
         box-shadow: inset 0 2px 0 0 lch(0% 0 0 / 0.2);
         color: var(--checkbox-button-color-text-checked);
 
@@ -509,8 +501,8 @@
 
     .sd-check-new + label,
     .sd-radio-new + label {
-        margin-inline-start: var(--space--1);
-        font-size: var(--text-size-small);
+        margin-inline-start: var(--space-1);
+        font-size: var(--text-size-sm);
     }
 
     .sd-check-new + label:empty,
@@ -545,7 +537,7 @@
     input:hover {
         & ~ .sd-check-new,
         & ~ .sd-radio-new  {
-            border-color: var(--color-checkbox-border-hover);
+            border-color: var(--checkbox-color-border-hover);
         }
     }
 
@@ -573,7 +565,7 @@
     input:focus {
         & ~ .sd-check-new,
         & ~ .sd-radio-new  {
-            box-shadow: 0 0 0 3px var(--checkbox-color-shadow-focus);
+            box-shadow: 0 0 0 3px var(--color-shadow-focus);
         }
     }
 
@@ -592,18 +584,20 @@
         &:hover {
             & ~ .sd-check-new,
             & ~ .sd-radio-new  {
-                border-color: var(--color-checkbox-border);
+                border-color: var(--checkbox-color-border-default);
             }
         }
     }
 
     .sd-check-new__input {
-        inset-block-start: 0;
+        // Centred like the box it covers, so the two stay aligned in a stretched wrapper.
+        inset-block: 0;
         inset-inline-start: 0;
         width: 16px;
         cursor: inherit;
         height: 16px;
-        margin: 0;
+        margin-block: auto;
+        margin-inline: 0;
         opacity: 0;
         padding: 0;
         z-index: 1;
@@ -648,6 +642,7 @@
             display: flex;
             align-items: center;
             justify-content: center;
+            gap: var(--space-1);
             height: var(--checkbox-button-height);
             color: inherit;
             cursor: pointer;
@@ -657,10 +652,6 @@
             .sd-check-button__text-label-inner {
                 user-select: none;
                 display: inline-block;
-            }
-
-            i + .sd-check-button__text-label-inner {
-                margin-inline-start: var(--space-1);
             }
         }
     }
@@ -699,12 +690,12 @@
     }
     &:focus-within {
         .sd-check-button__text-label {
-            box-shadow: 0 0 0 3px var(--checkbox-button-color-shadow-focus);
+            box-shadow: 0 0 0 3px var(--color-shadow-focus);
         }
 
         .sd-check-button__input:checked {
             & ~ label {
-                box-shadow: inset 0 3px 0 0 lch(0% 0 0 / 0.2), 0 0 0 3px var(--checkbox-button-color-shadow-focus);
+                box-shadow: inset 0 3px 0 0 lch(0% 0 0 / 0.2), 0 0 0 3px var(--color-shadow-focus);
             }
         }
 
@@ -720,7 +711,7 @@
 // Superdeks untill they are refactored
 
 .toggle-button {
-    padding-inline: var(--space--1-5);
+    padding-inline: var(--space-1-5);
     @include mixins.text-overflow;
     line-height: 1;
     border: 1px solid var(--checkbox-button-color-border-default);
@@ -730,8 +721,8 @@
     align-items: center;
     justify-content: center;
     gap: 8px;
-    height: dimensions.$sd-base-increment * 4;
-    color: var(--color-text);
+    height: calc(var(--base-increment) * 4);
+    color: var(--color-text-default);
     cursor: pointer;
     text-decoration: none;
     font-size: 1.2rem;
@@ -747,21 +738,21 @@
     &:hover {
         border-color: var(--checkbox-button-color-border-hover);
         box-shadow: 0 1px 4px 0 hsla(0, 0%, 0%, 0.16);
-        color: var(--color-text);
+        color: var(--color-text-default);
         text-decoration: none !important;
     }
 
     &.toggle-button--active {
-        background-color: var(--sd-colour-interactive--active);
-        border-color: var(--sd-colour-interactive--active);
-        border-top-color: var(--sd-colour-interactive--darken-20);
+        background-color: var(--color-interactive-default);
+        border-color: var(--color-interactive-default);
+        border-top-color: var(--color-interactive-default);
         box-shadow: inset 0 2px 0 0 hsla(0, 0%, 0%, 0.2);
         color: colors.$white;
 
         &:hover {
             color: colors.$white;
-            border-color: var(--sd-colour-interactive--active);
-            background-color: var(--sd-colour-interactive--hover);
+            border-color: var(--color-interactive-default);
+            background-color: var(--color-interactive-highlight);
             box-shadow: inset 0 2px 0 0 hsla(0, 0%, 0%, 0.2);
         }
     }

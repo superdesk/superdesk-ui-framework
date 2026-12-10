@@ -1,8 +1,9 @@
 @use '../tag-labels';
 @use '../form-elements/checkbox';
 @use "../variables/colors";
-@use "../variables/dimensions";
 @use "pr-general";
+@use "../icon-mask";
+@use "../form-elements/input-caret";
 
 .p-dropdown {
     @include pr-general.pr-input-item-base;
@@ -34,6 +35,25 @@
     margin-inline-start: 8px;
 }
 
+.p-dropdown-trigger-icon,
+.p-multiselect-trigger-icon {
+    @include input-caret.Input-caret-base;
+    margin-inline-end: 0;
+
+    &::before {
+        content: none;
+    }
+}
+
+.p-multiselect-trigger-icon {
+    margin-inline-end: var(--space-0-5);
+}
+
+.p-dropdown:hover .p-dropdown-trigger-icon,
+.p-multiselect:hover .p-multiselect-trigger-icon {
+    opacity: var(--input-caret-opacity-hover);
+}
+
 .p-dropdown-item {
     @include pr-general.pr-menu-item-base;
 }
@@ -45,26 +65,26 @@
 
 .p-dropdown-filter-container,
 .p-multiselect-filter-container {
-    border-radius: dimensions.$border-radius__base--small dimensions.$border-radius__base--small 0 0;
+    border-radius: var(--radius-sm) var(--radius-sm) 0 0;
     padding: 8px;
-    box-shadow: 0 1px 0 var(--sd-colour-line--light);
+    box-shadow: 0 1px 0 var(--color-line-light);
 }
 
 .p-dropdown-filter,
 .p-multiselect-filter {
-    border: 1px solid var(--sd-colour-line--strong);
+    border: 1px solid var(--color-line-strong);
     box-shadow: inset 0px 1px 1px rgba(0, 0, 0, 0.12);
-    border-radius: dimensions.$border-radius__base--small;
+    border-radius: var(--radius-sm);
     padding-inline-end: 20px;
     padding: 4px;
     height: 28px;
     transition: all ease 0.2s;
-    background-color: var(--sd-colour-bg__searchbar);
+    background-color: var(--color-surface-floating-default);
     color: colors.$sd-text;
 
     &:focus {
-        border: 1px solid colors.$sd-colour-interactive;
-        box-shadow: inset var(--sd-colour-interactive--alpha-20) 0px 0px 0px 0.2rem;
+        border: 1px solid var(--color-interactive-default);
+        box-shadow: inset var(--color-interactive-translucent-subtle) 0px 0px 0px 0.2rem;
     }
 }
 
@@ -115,19 +135,19 @@
         text-decoration: none;
         text-align: center;
         vertical-align: middle;
-        border-radius: var(--b-radius--full);
-        background-color: var(--sd-colour__tag-label-remove-Bg);
-        color: var(--color-text);
+        border-radius: var(--radius-full);
+        background-color: var(--tag-label-remove-color-bg-default);
+        color: var(--color-text-default);
         cursor: pointer;
         transition: background-color .2s ease-out, color .1s ease-out, opacity .1s ease-out;
         margin-inline-start: 0.8rem;
         margin-inline-end: -1rem;
 
         &::before {
-            font-family: "sd_icons";
-            content: "";
+            @include icon-mask.icon-mask(x);
+            width: 1.6rem;
+            height: 1.6rem;
             color: var(--color-text-muted);
-            font-size: 1.6rem;
             flex-grow: 0;
             flex-shrink: 0;
             margin-inline-start: 1px;
@@ -138,7 +158,7 @@
                 cursor: pointer;
                 text-decoration: none;
                 background-color: red;
-                //background-color: var(--sd-colour__tag-label-remove-Bg--hover);
+                //background-color: var(--tag-label-remove-color-bg-hover);
 
                 [class^="icon-"],
                 [class*=" icon-"] {
@@ -168,8 +188,8 @@
     }
 
     .p-highlight {
-        background-color: var(--sd-colour-interactive--hover);
-        border: 2px solid var(--sd-colour-interactive--hover);
+        background-color: var(--color-interactive-highlight);
+        border: 2px solid var(--color-interactive-highlight);
         border-radius: var(--checkbox-radius);
         width: 1.6rem;
         height: 1.6rem;
@@ -189,7 +209,7 @@
 }
 
 .p-multiselect-header {
-    box-shadow: 0 1px 0 var(--sd-colour-line--light);
+    box-shadow: 0 1px 0 var(--color-line-light);
 }
 
 .p-multiselect-filter-icon {
@@ -207,7 +227,7 @@
 .p-multiselect-items {
     li.p-highlight {
         >span {
-            color: var(--sd-colour-interactive--hover);
+            color: var(--color-interactive-highlight);
         }
     }
 }

@@ -1,0 +1,13 @@
+:root,
+[data-theme="light-ui"],
+[data-theme="dark-ui"],
+.dark-ui {
+    --toast-shadow: var(--shadow-z3);
+}
+
+// Distance of the toast stacks from the viewport edges. Override on :root.
+:root {
+    --toast-offset-block-start: var(--nav-height);
+    --toast-offset-block-end: 0;
+    --toast-offset-inline: var(--space-2);
+}

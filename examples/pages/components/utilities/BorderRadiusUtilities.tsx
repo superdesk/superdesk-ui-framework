@@ -1,5 +1,4 @@
 import * as React from 'react';
-import * as Markup from '../../../js/react';
 
 class BorderRadiusUtilitiesDoc extends React.Component {
     render() {
@@ -20,43 +19,43 @@ class BorderRadiusUtilitiesDoc extends React.Component {
                                 <tr>
                                     <td>radius-xs</td>
                                     <td>
-                                        {'border-radius: var(--b-radius--x-small);'}{' '}
+                                        {'border-radius: var(--radius-xs);'}{' '}
                                         <span className="doc-text--highlight">/* 2px */</span>
                                     </td>
                                 </tr>
                                 <tr>
                                     <td>radius-sm</td>
                                     <td>
-                                        {'border-radius: var(--b-radius--small);'}{' '}
+                                        {'border-radius: var(--radius-sm);'}{' '}
                                         <span className="doc-text--highlight">/* 3px */</span>
                                     </td>
                                 </tr>
                                 <tr>
                                     <td>radius-md</td>
                                     <td>
-                                        {'border-radius: var(--b-radius--medium);'}{' '}
+                                        {'border-radius: var(--radius-md);'}{' '}
                                         <span className="doc-text--highlight">/* 4px */</span>
                                     </td>
                                 </tr>
                                 <tr>
                                     <td>radius-lg</td>
                                     <td>
-                                        {'border-radius: var(--b-radius--large);'}{' '}
+                                        {'border-radius: var(--radius-lg);'}{' '}
                                         <span className="doc-text--highlight">/* 6px */</span>
                                     </td>
                                 </tr>
                                 <tr>
                                     <td>radius-xl</td>
                                     <td>
-                                        {'border-radius: var(--b-radius--x-large);'}{' '}
+                                        {'border-radius: var(--radius-xl);'}{' '}
                                         <span className="doc-text--highlight">/* 8px */</span>
                                     </td>
                                 </tr>
                                 <tr>
                                     <td>radius-full</td>
                                     <td>
-                                        {'border-radius: var(--b-radius--full);'}{' '}
-                                        <span className="doc-text--highlight">/* 9999px */</span>
+                                        {'border-radius: var(--radius-full);'}{' '}
+                                        <span className="doc-text--highlight">{'/* 9999px */'}</span>
                                     </td>
                                 </tr>
                             </tbody>

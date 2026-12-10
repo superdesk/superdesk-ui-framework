@@ -16,12 +16,14 @@ export {StateLabel} from './components/StateLabel';
 export {Card} from './components/Card';
 export {Badge} from './components/Badge';
 export {Alert} from './components/Alert';
-export {AvatarWrapper} from './components/avatar/avatar-wrapper';
-export {AvatarContentText} from './components/avatar/avatar-text';
-export {AvatarContentImage} from './components/avatar/avatar-image';
-export {AvatarGroup} from './components/avatar/avatar-group';
-export {Avatar} from './components/avatar/avatar';
-export {AvatarPlaceholder} from './components/avatar/avatar-placeholder';
+export {
+    AvatarWrapper,
+    AvatarContentText,
+    AvatarContentImage,
+    AvatarGroup,
+    Avatar,
+    AvatarPlaceholder,
+} from './components/Avatar';
 export {Rotate} from './components/Rotate';
 export {IconButton} from './components/IconButton';
 export {IconLabel} from './components/IconLabel';
@@ -52,6 +54,16 @@ export {SlidingToolbar} from './components/SlidingToolbar';
 export {StrechBar} from './components/StrechBar';
 export {PropsList, Prop} from './components/PropsList';
 export {Icon} from './components/Icon';
+export {IconV2, injectIconSprite, getSpriteIconPixels} from './components/IconV2';
+export type {IIconV2Props} from './components/IconV2';
+export {
+    getSpriteIcon,
+    isSpriteSymbol,
+    getSpriteIconSize,
+    getLegacyIconSize,
+    getLegacyIconName,
+} from './components/IconV2';
+export type {ILegacyIconSize} from './components/IconV2';
 export {Divider} from './components/Divider';
 export {ContentDivider} from './components/ContentDivider';
 export {HeadingText} from './components/HeadingText';
@@ -60,6 +72,7 @@ export {DropdownItem} from './components/DropdownFirst';
 export {DropdownLabel} from './components/DropdownFirst';
 export {DropdownDivider} from './components/DropdownFirst';
 export {Dropdown} from './components/Dropdown';
+export type {IMenuItem} from './components/Dropdown';
 export {Tag} from './components/Tag';
 export {TagInput} from './components/TagInput';
 export {TabLabel, TabPanel, TabContent, Tabs} from './components/TabCustom';
@@ -91,9 +104,21 @@ export {SelectGrid} from './components/SelectGrid';
 export {IconPicker} from './components/IconPicker';
 export {ThemeSelector} from './components/ThemeSelector';
 export {DropZone} from './components/DropZone';
+export type {IDropZoneProps} from './components/DropZone';
 export {CreateButton} from './components/CreateButton';
 export {SearchBar} from './components/SearchBar';
+export type {ISearchBarHandle} from './components/SearchBar';
 export {OverflowStack} from './components/OverflowStack/OverflowStack';
+
+export {
+    AiAssistant,
+    AiAssistantHeader,
+    AiAssistantThread,
+    AiAssistantMessage,
+    AiAssistantComposer,
+    AiAssistantModelPicker,
+} from './components/AiAssistant';
+export type {IAssistantModel, IAssistantProvider} from './components/AiAssistant';
 export {WithSizeObserver} from './components/WithSizeObserver';
 export {SvgIconIllustration} from './components/SvgIconIllustration';
 export {IllustrationButton} from './components/IllustrationButton';
@@ -110,7 +135,7 @@ export {Text} from './components/Text/Text';
 export {Time} from './components/Text/Time';
 export {Heading} from './components/Text/Heading';
 export {BottomNav} from './components/Navigation/BottomNav';
-export {TreeSelect} from './components/TreeSelect/TreeSelect';
+export {TreeSelect} from './components/TreeSelect';
 export {TreeMenu} from './components/TreeMenu';
 export {TableList, TableListItem} from './components/Lists/TableList';
 export {ContentListItem} from './components/Lists/ContentList';
@@ -123,9 +148,28 @@ export {Spacer, SpacerBlock} from '@sourcefabric/common';
 export {ResizeObserverComponent} from './components/ResizeObserverComponent';
 export {DragHandleDots} from './components/DragHandleDots';
 export {DragHandle} from './components/DragHandle';
+export {SortableList} from './components/SortableList/SortableList';
+export type {
+    ISortableItemProps,
+    ISortableHandleProps,
+    ISortableItemRenderProps,
+    ISortableListProps,
+    ISortableListRenderProps,
+    ISortableListChange,
+    ISortableListMessages,
+} from './components/SortableList/SortableList';
 export {CalendarWeekDayItem, WeeklyCalendarGrid, WeeklyCalendarGridItem} from './components/Lists/CalendarWeekDayItem';
 export {getTextColor} from './helpers';
 export {setupLocalization} from './localization';
+
+export {FormLayoutEditor, FLE_PHANTOM_ROW_ID} from './components/FormLayoutEditor';
+export type {
+    IFormLayoutEditorProps,
+    ILayoutItem,
+    ILayoutRow,
+    ILayoutValue,
+    IItemWidth,
+} from './components/FormLayoutEditor';
 
 // declare non-typescript exports to prevent errors
 export declare const ToggleBoxNext: any;

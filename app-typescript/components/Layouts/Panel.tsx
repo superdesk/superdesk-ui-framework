@@ -23,7 +23,7 @@ interface IPropsPanel {
         | 'full'
         | 'auto'
         | {custom: React.CSSProperties['width']};
-    background?: 'transparent' | 'light' | 'grey'; // defaults to light (white)
+    background?: 'transparent' | 'base' | 'muted' | 'subdued'; // defaults to base
     open?: boolean;
     ['data-test-id']?: string;
 }
@@ -34,8 +34,7 @@ export default class Panel extends React.PureComponent<IPropsPanel> {
             'side-panel',
             {
                 [`side-panel--${this.props.side}`]: this.props.side,
-                [`side-panel--${this.props.background}`]:
-                    this.props.background !== 'light' && this.props.background !== undefined,
+                [`side-panel--${this.props.background}`]: this.props.background !== undefined,
             },
             this.props.className,
         );
@@ -70,8 +69,10 @@ export default class Panel extends React.PureComponent<IPropsPanel> {
 
 // ============= Panel Header ============ //
 
+type IPanelHeaderColor = 'base' | 'muted' | 'emphasis' | 'emphasis-strong';
+
 interface IPropsPanelHeader {
-    color?: 'light' | 'darker' | 'blueGrey' | 'blueGreyDarker'; // defaults to 'light'
+    color?: IPanelHeaderColor; // defaults to 'base'
     title?: string;
     theme?: 'light-ui' | 'dark-ui'; // defaults to 'light
     className?: string;
@@ -85,18 +86,20 @@ class PanelHeader extends React.PureComponent<IPropsPanelHeader> {
     }
 
     render() {
-        const darkColors = ['blueGrey', 'blueGreyDarker'];
+        // These two backgrounds stay dark under either theme, so the subtree has
+        // to be flipped for the children to pick light text and borders.
+        const darkColors: Array<IPanelHeaderColor> = ['emphasis', 'emphasis-strong'];
 
         let classes = classNames(
             'side-panel__header side-panel__header--border-b',
             {
-                [`side-panel__header--${this.props.color}`]: this.props.color || this.props.color !== undefined,
+                [`side-panel__header--${this.props.color}`]: this.props.color !== undefined,
                 'side-panel__header--has-close': this.props.onClose,
             },
             this.props.className,
         );
 
-        let defaultTheme = darkColors.includes(this.props.color || '') ? 'dark-ui' : null;
+        let defaultTheme = this.props.color !== undefined && darkColors.includes(this.props.color) ? 'dark-ui' : null;
 
         return (
             <div data-theme={this.props.theme || defaultTheme} className={classes}>
@@ -182,11 +185,15 @@ interface IPropsSlidingToolbar {
 
 class PanelHeaderSlidingToolbar extends React.PureComponent<IPropsSlidingToolbar> {
     render() {
-        const classes = classNames('subnav__sliding-toolbar', {
-            'subnav__sliding-toolbar--right': this.props.right,
-        });
-
-        return <div className={classes}>{this.props.children}</div>;
+        return (
+            <div className="sliding-toolbar">
+                {this.props.right === true ? (
+                    <div className="sliding-toolbar__right">{this.props.children}</div>
+                ) : (
+                    this.props.children
+                )}
+            </div>
+        );
     }
 }
 

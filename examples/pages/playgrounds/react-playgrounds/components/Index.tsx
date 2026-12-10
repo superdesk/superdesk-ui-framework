@@ -2,7 +2,6 @@ export {Layout} from './Layout';
 export {LayoutContainer} from './LayoutContainer';
 export {HeaderPanel} from './HeaderPanel';
 export {MainPanel} from './MainPanel';
-export {OverlayPanel} from './OverlayPanel';
 export {RightPanel} from './RightPanel';
 export {LeftPanel} from './LeftPanel';
 export {AuthoringContainer} from './AuthoringContainer';

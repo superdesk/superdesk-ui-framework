@@ -1,25 +1,14 @@
 @use "../mixins";
 @use "../variables/colors";
-@use "../variables/dimensions";
-
-// Default sd-card  styling
-
-//border-radius
-$sd-grid-item-border-radius: dimensions.$border-radius__base--medium;
-
-//shadows
-$sd-grid-item-shadow: 0 0 0 1px var(--sd-shadow-outline), 0 1px 4px hsla(0, 0%, 0%, 0.1), 0 1px 5px hsla(0, 0%, 0%, 0.16);
-$sd-grid-item-shadow-hover: 0 0 0 1px var(--sd-shadow-outline), 0 1px 6px hsla(0, 0%, 0%, 0.16), 0 2px 8px hsla(0, 0%, 0%, 0.26);
-$sd-grid-item-shadow-selected: var(--sd-shadow__item--selected);
-$sd-grid-item-shadow-activated: 0 0 0 2px var(--sd-colour-interactive--alpha-50);
+@use "../icon-mask";
 
 .sd-grid-item {
-    @include mixins.transition(all, 100ms, ease-in);
+    transition: all 0.2s ease;
     position: relative;
-    border-radius: $sd-grid-item-border-radius;
-    box-shadow: $sd-grid-item-shadow;
-    background-color: var(--sd-item__main-Bg);
-    color: colors.$sd-text;
+    border-radius: var(--grid-item-radius);
+    box-shadow: var(--grid-item-shadow-default);
+    background-color: var(--grid-item-color-bg-default);
+    color: var(--color-text-default);
     display: flex;
     flex-direction: column;
 
@@ -38,9 +27,9 @@ $sd-grid-item-shadow-activated: 0 0 0 2px var(--sd-colour-interactive--alpha-50)
             background-repeat: no-repeat;
             background-position: center center;
             background-size: 60px;
-            background-color: var(--sd-colour-overlay-actioning);
+            background-color: var(--grid-item-color-overlay-actioning);
             pointer-events: none;
-            border-radius: $sd-grid-item-border-radius;
+            border-radius: var(--grid-item-radius);
         }
     }
 
@@ -60,7 +49,7 @@ $sd-grid-item-shadow-activated: 0 0 0 2px var(--sd-colour-interactive--alpha-50)
         display: flex;
         flex-direction: row;
         align-items: center;
-        margin-inline-start: dimensions.$sd-base-increment;
+        margin-inline-start: var(--space-1);
         justify-content: flex-end;
         visibility: hidden;
         max-width: 0;
@@ -82,9 +71,9 @@ $sd-grid-item-shadow-activated: 0 0 0 2px var(--sd-colour-interactive--alpha-50)
         display: flex;
         flex-direction: row;
         visibility: hidden;
-        color: colors.$white;
-        padding-block-start: 4px;
-        padding-inline-end: 4px;
+        color: var(--color-text-ondark);
+        padding-block-start: var(--space-0-5);
+        padding-inline-end: var(--space-0-5);
 
         * {
             opacity: 0.75;
@@ -105,7 +94,7 @@ $sd-grid-item-shadow-activated: 0 0 0 2px var(--sd-colour-interactive--alpha-50)
         opacity: 0;
         height: 2.8rem;
         width: 2.8rem;
-        border-radius: dimensions.$border-radius__base--full;
+        border-radius: var(--radius-full);
         background-color: rgba(0, 0, 0, 0.5);
         transition: opacity ease-in-out 0.2;
     }
@@ -117,7 +106,7 @@ $sd-grid-item-shadow-activated: 0 0 0 2px var(--sd-colour-interactive--alpha-50)
         inset-inline-start: 12px;
         padding: 0.2rem;
         background: rgba(255, 255, 255, .15);
-        border-radius: dimensions.$border-radius__base--x-small;
+        border-radius: var(--radius-xs);
         z-index: 2;
         height: 1.6rem;
         width: 1.6rem;
@@ -166,7 +155,7 @@ $sd-grid-item-shadow-activated: 0 0 0 2px var(--sd-colour-interactive--alpha-50)
         margin: 4px auto 0 4px;
         padding: 0.2rem;
         background: rgba(255, 255, 255, .15);
-        border-radius: dimensions.$border-radius__base--x-small;
+        border-radius: var(--radius-xs);
         z-index: 3;
         height: 1.6rem;
         width: 1.6rem;
@@ -294,11 +283,12 @@ $sd-grid-item-shadow-activated: 0 0 0 2px var(--sd-colour-interactive--alpha-50)
         display: flex;
         flex-direction: column;
         align-items: center;
-        background-color: var(--sd-item__thumb-Bg);
+        background-color: var(--grid-item-thumb-color-bg);
         padding: 0;
         min-height: 4rem;
         color: colors.$white;
-        border-radius: $sd-grid-item-border-radius $sd-grid-item-border-radius 0 0;
+        border-start-start-radius: var(--grid-item-radius);
+        border-start-end-radius: var(--grid-item-radius);
         width: 100%;
         height: 14rem;
         overflow: hidden;
@@ -311,16 +301,13 @@ $sd-grid-item-shadow-activated: 0 0 0 2px var(--sd-colour-interactive--alpha-50)
             height: auto;
             margin: auto;
             pointer-events: none;
-            border-radius: $sd-grid-item-border-radius $sd-grid-item-border-radius 0 0;
+            border-start-start-radius: var(--grid-item-radius);
+            border-start-end-radius: var(--grid-item-radius);
             transition: filter ease-in-out 0.3s;
         }
 
         .sd-grid-item__type-icon {
             margin: auto;
-            height: 4.8rem;
-            width: 4.8rem;
-            font-size: 4.8rem;
-            line-height: 4.8rem;
             color: currentColor;
             opacity: 0.25;
         }
@@ -330,13 +317,6 @@ $sd-grid-item-shadow-activated: 0 0 0 2px var(--sd-colour-interactive--alpha-50)
                 filter: brightness(40%);
             }
         }
-    }
-
-    .sd-grid-item__thumb--white,
-    .sd-grid-item__media--white {
-        background-color: colors.$white;
-        color: colors.$sd-text;
-        box-shadow: 0 1px 0 rgba(136, 136, 136, 0.25);
     }
 
     .sd-grid-item__thumb--uploading,
@@ -363,7 +343,7 @@ $sd-grid-item-shadow-activated: 0 0 0 2px var(--sd-colour-interactive--alpha-50)
         width: 5.6rem;
         inset-block-start: 50%;
         margin-block-start: -2.8rem;
-        border-radius: dimensions.$border-radius__base--full;
+        border-radius: var(--radius-full);
         background-color: rgba(0, 0, 0, 0.3);
         padding: 0.2rem;
     }
@@ -428,14 +408,16 @@ $sd-grid-item-shadow-activated: 0 0 0 2px var(--sd-colour-interactive--alpha-50)
     }
 
     .sd-grid-item__footer {
-        padding: 0.4rem 0.2rem;
-        border-block-start: 1px solid var(--sd-colour-line--x-light);
+        padding: 0 var(--space-1-5);
+        border-block-start: 1px solid var(--color-line-x-light);
         display: flex;
         flex-direction: row;
         align-items: center;
-        min-height: 3.7rem;
+        min-height: var(--space-5);
         flex-shrink: 0;
-        border-radius: 0 0 $sd-grid-item-border-radius $sd-grid-item-border-radius;
+        overflow: hidden;
+        border-end-start-radius: var(--grid-item-radius);
+        border-end-end-radius: var(--grid-item-radius);
 
         .sd-grid-item__footer-block {
             display: flex;
@@ -443,36 +425,14 @@ $sd-grid-item-shadow-activated: 0 0 0 2px var(--sd-colour-interactive--alpha-50)
             align-items: center;
         }
 
-        .sd-grid-item__footer-block--multi-l,
-        .sd-grid-item__footer-block--multi-r {
-            flex-grow: 1;
-            display: flex;
-            flex-direction: row;
-            align-items: center;
-            gap: dimensions.$sd-base-increment;
-        }
-
-        .sd-grid-item__footer-block--multi-l {
-            justify-content: flex-start;
-        }
-
-        .sd-grid-item__footer-block--multi-r {
-            justify-content: flex-end;
-        }
-
-        .sd-grid-item__footer-block--single-r {
-            flex-grow: 0;
-        }
-
         .sd-grid-item__footer-block--left,
         .sd-grid-item__footer-block--right {
-            gap: dimensions.$sd-base-increment;
+            gap: var(--gap-0-5);
         }
 
         .sd-grid-item__footer-block--left {
             margin-inline-end: auto;
             justify-content: flex-start;
-            padding-inline-start: dimensions.$sd-base-increment;
         }
 
         .sd-grid-item__footer-block--right {
@@ -482,6 +442,8 @@ $sd-grid-item-shadow-activated: 0 0 0 2px var(--sd-colour-interactive--alpha-50)
 
         .sd-grid-item__footer-block-item {
             flex-shrink: 0;
+            display: flex;
+            align-items: center;
         }
 
         time {
@@ -515,11 +477,12 @@ $sd-grid-item-shadow-activated: 0 0 0 2px var(--sd-colour-interactive--alpha-50)
     }
 
     .sd-grid-item__file-type-icn {
-        color: colors.$white;
-        font-size: 5.2rem;
-        height: 5.2rem;
-        width: 5.2rem;
-        padding-block-start: 8.5rem;
+        --icon-size: 4.8rem;
+        color: var(--color-text-ondark);
+        font-size: var(--icon-size);
+        height: var(--icon-size);
+        width: var(--icon-size);
+        padding-block-start: calc(var(--icon-size) + var(--space-1));
         opacity: 0.5;
     }
 
@@ -576,19 +539,19 @@ $sd-grid-item-shadow-activated: 0 0 0 2px var(--sd-colour-interactive--alpha-50)
         flex-grow: 0;
         flex-shrink: 0;
         background: none;
-        border-radius: 0 0 $sd-grid-item-border-radius $sd-grid-item-border-radius;
+        border-end-start-radius: var(--grid-item-radius);
+        border-end-end-radius: var(--grid-item-radius);
     }
 
     .sd-grid-item__media {
         &::before {
-            font-family: 'sd_icons';
-            content: "\e605";
+            @include icon-mask.icon-mask(file);
             position: absolute;
             inset-block-start: 50%;
             margin: auto;
             margin-block-start: -2.4rem;
-            font-size: 4.8rem;
-            line-height: 4.8rem;
+            width: 4.8rem;
+            height: 4.8rem;
             color: currentColor;
             opacity: 0.25;
             z-index: 0;
@@ -603,7 +566,7 @@ $sd-grid-item-shadow-activated: 0 0 0 2px var(--sd-colour-interactive--alpha-50)
     &.sd-grid-item__type--file {
         .sd-grid-item__media {
             &::before {
-                content: "\e605";
+                @include icon-mask.icon-mask-image(file);
             }
         }
     }
@@ -611,7 +574,7 @@ $sd-grid-item-shadow-activated: 0 0 0 2px var(--sd-colour-interactive--alpha-50)
     &.sd-grid-item__type--audio {
         .sd-grid-item__media {
             &::before {
-                content: "\e608";
+                @include icon-mask.icon-mask-image(volume-2);
             }
         }
     }
@@ -619,7 +582,7 @@ $sd-grid-item-shadow-activated: 0 0 0 2px var(--sd-colour-interactive--alpha-50)
     &.sd-grid-item__type--composite {
         .sd-grid-item__media {
             &::before {
-                content: "\e607";
+                @include icon-mask.icon-mask-image(package);
             }
         }
     }
@@ -627,7 +590,7 @@ $sd-grid-item-shadow-activated: 0 0 0 2px var(--sd-colour-interactive--alpha-50)
     &.sd-grid-item__type--graphic {
         .sd-grid-item__media {
             &::before {
-                content: "\e66d";
+                @include icon-mask.icon-mask-image(shapes);
             }
         }
     }
@@ -635,7 +598,7 @@ $sd-grid-item-shadow-activated: 0 0 0 2px var(--sd-colour-interactive--alpha-50)
     &.sd-grid-item__type--photo {
         .sd-grid-item__media {
             &::before {
-                content: "\e600";
+                @include icon-mask.icon-mask-image(camera);
             }
         }
     }
@@ -643,7 +606,7 @@ $sd-grid-item-shadow-activated: 0 0 0 2px var(--sd-colour-interactive--alpha-50)
     &.sd-grid-item__type--slideshow {
         .sd-grid-item__media {
             &::before {
-                content: "\e603";
+                @include icon-mask.icon-mask-image(images);
             }
         }
     }
@@ -651,7 +614,7 @@ $sd-grid-item-shadow-activated: 0 0 0 2px var(--sd-colour-interactive--alpha-50)
     &.sd-grid-item__type--text {
         .sd-grid-item__media {
             &::before {
-                content: "\e604";
+                @include icon-mask.icon-mask-image(file-text);
             }
         }
     }
@@ -659,7 +622,7 @@ $sd-grid-item-shadow-activated: 0 0 0 2px var(--sd-colour-interactive--alpha-50)
     &.sd-grid-item__type--video {
         .sd-grid-item__media {
             &::before {
-                content: "\e601";
+                @include icon-mask.icon-mask-image(video);
             }
         }
     }
@@ -708,11 +671,11 @@ $sd-grid-item-shadow-activated: 0 0 0 2px var(--sd-colour-interactive--alpha-50)
     cursor: pointer;
 
     &:hover {
-        box-shadow: $sd-grid-item-shadow-hover;
+        box-shadow: var(--grid-item-shadow-hover);
     }
 
     &:active {
-        box-shadow: $sd-grid-item-shadow-activated;
+        box-shadow: var(--grid-item-shadow-activated);
     }
 }
 
@@ -720,18 +683,17 @@ $sd-grid-item-shadow-activated: 0 0 0 2px var(--sd-colour-interactive--alpha-50)
 .sd-grid-item--active,
 .sd-grid-item.active,
 .sd-grid-item.activated {
-    box-shadow: $sd-grid-item-shadow-activated;
-
+    box-shadow: var(--grid-item-shadow-activated);
 }
 
 .sd-grid-item--selected,
 .sd-grid-item.selected {
-    box-shadow: $sd-grid-item-shadow-selected;
-    background-color: var(--sd-colour-bg__grid-item--selected);
+    box-shadow: var(--grid-item-shadow-selected);
+    background-color: var(--grid-item-color-bg-selected);
 
     &:hover {
-        box-shadow: $sd-grid-item-shadow-selected;
-        background-color: var(--sd-colour-bg__grid-item--selected);
+        box-shadow: var(--grid-item-shadow-selected);
+        background-color: var(--grid-item-color-bg-selected);
     }
 }
 
@@ -814,12 +776,12 @@ $sd-grid-item-shadow-activated: 0 0 0 2px var(--sd-colour-interactive--alpha-50)
 .sd-grid-item-header {
     padding: 4px 0;
     margin-block-end: 6px;
-    border-block-end: 5px solid var(--sd-colour-neutral);
+    border-block-end: 5px solid var(--color-line-strong);
     display: flex;
 }
 
 .sd-grid-item-header__heading {
-    color: var(--color-text);
+    color: var(--color-text-default);
     font-size: 15px;
     font-weight: 500;
     flex-grow: 1;
@@ -834,12 +796,13 @@ $sd-grid-item-shadow-activated: 0 0 0 2px var(--sd-colour-interactive--alpha-50)
         color: inherit;
 
         span {
-            border-block-end: 1px dotted var(--sd-colour-interactive);
+            border-block-end: 1px dotted var(--color-interactive-default);
         }
 
         [class^="icon-"],
-        [class*=" icon-"] {
-            color: var(--sd-colour-interactive);
+        [class*=" icon-"],
+        .sd-icon-v2 {
+            color: var(--color-interactive-default);
             margin-inline-start: 8px;
         }
 

@@ -1,4 +1,5 @@
 @use "../buttons";
+@use "../icon-mask";
 @use "../variables/colors";
 @use "../variables/dimensions";
 @use "pr-general";
@@ -42,7 +43,7 @@
             justify-content: center;
             align-items: center;
             width: 100%;
-            gap: dimensions.$sd-base-increment * 0.5;
+            gap: var(--gap-0-5);
             font-size: 1.3rem;
 
             &.sd-datepicker__navigator-month {
@@ -52,7 +53,7 @@
 
             &.sd-datepicker__navigator-year {
                 font-weight: 400;
-                color: var(--color-text-light);
+                color: var(--color-text-muted);
             }
         }
     }
@@ -71,9 +72,9 @@
             flex: 0 0 auto;
             align-items: center;
             justify-content: center;
-            border-radius: var(--b-radius--full);
-            height: dimensions.$sd-base-increment * 4;
-            width: dimensions.$sd-base-increment * 4;
+            border-radius: var(--radius-full);
+            height: calc(var(--base-increment) * 4);
+            width: calc(var(--base-increment) * 4);
             transition: all 0.2s ease-out, color 0.1s ease-out;
 
             &:hover {
@@ -82,12 +83,12 @@
 
             &:active {
                 background-color: hsla(214, 13%, 55%, 0.3);
-                color: var(--sd-colour-interactive);
+                color: var(--color-interactive-default);
             }
 
             &:focus-visible {
                 background-color: hsla(214, 13%, 55%, 0.2);
-                box-shadow: buttons.$icn-button-focus-box-shadow;
+                box-shadow: var(--button-shadow-focus);
                 outline: none;
 
                 [class^="icon-"], [class*=" icon-"] {
@@ -103,7 +104,7 @@
             justify-content: center;
             align-items: center;
             margin-block-end: 16px;
-            gap: dimensions.$sd-base-increment;
+            gap: var(--gap-1);
 
             button {
                 flex: 1 1;
@@ -146,19 +147,19 @@
         transition: all ease 0.2s;
 
         &:hover {
-            background-color: var(--sd-colour-interactive--alpha-10);
-            box-shadow: inset 0 0 0 1px var(--sd-colour-interactive);
+            background-color: var(--color-interactive-translucent-subtle);
+            box-shadow: inset 0 0 0 1px var(--color-interactive-default);
         }
 
         &:active {
-            background-color: var(--sd-colour-interactive--alpha-20);
+            background-color: var(--color-interactive-translucent-subtle);
         }
     }
 }
 .p-datepicker table td > span {
     &:not(.p-disabled) {
         &:focus-visible {
-            outline: 2px solid var(--sd-colour-interactive--alpha-40);
+            outline: 2px solid var(--color-interactive-translucent-strong);
         }
     }
 }
@@ -171,7 +172,7 @@
     justify-content: center;
     width: 32px;
     height: 32px;
-    border-radius: dimensions.$border-radius__base--x-small;
+    border-radius: var(--radius-xs);
     font-weight: normal;
     margin-inline-start: 4px;
     margin-inline-end: 4px;
@@ -192,7 +193,7 @@
 
 // selected date style
 .p-datepicker .p-highlight {
-    background-color: colors.$sd-colour-interactive;
+    background-color: var(--color-interactive-default);
     color: colors.$white;
 }
 
@@ -207,7 +208,7 @@
     }
 
     &:not(.p-disabled) .p-button-icon-left:hover {
-        color: colors.$sd-colour-interactive;
+        color: var(--color-interactive-default);
     }
 }
 
@@ -215,7 +216,7 @@
     @include pr-general.pr-input-item-base;
 
     .p-inputtext {
-        color: var(--color-text);
+        color: var(--color-text-default);
         height: dimensions.$height-input--default;
         background-color: transparent;
         border: none;
@@ -224,14 +225,14 @@
         width: 100%;
     }
     &.sd-input--disabled:hover {
-        opacity: 0.5;
+        opacity: var(--input-opacity-disabled);
         cursor: not-allowed;
         .p-calendar {
             .p-calendar-icon {
                 pointer-events: none;
             }
-            border-block-end: 1px dotted var(--color-input-border);
-            background-color: var(--color-input-bg);
+            border-color: var(--input-color-border-disabled);
+            background-color: var(--input-color-bg-disabled);
         }
     }
     &.sd-input__input {
@@ -249,19 +250,33 @@
     .p-datepicker-trigger {
         width: 2.4rem;
         height: 2.4rem;
+        padding: 0;
         color: inherit;
         margin: 0 4px 0 0;
 
         [class^="icon-"],
-        [class*=" icon-"] {
-            color: var(--color-text);
+        [class*=" icon-"],
+        .sd-icon-v2 {
+            color: var(--color-text-default);
             margin-block-start: -2px;
+            opacity: 0.75;
+        }
+
+        // PrimeReact takes the trigger icon as a class name only.
+        .date-picker-trigger-icon {
+            @include icon-mask.icon-mask(calendar);
+            display: inline-block;
+            flex-shrink: 0;
+            width: var(--input-picker-icon-size);
+            height: var(--input-picker-icon-size);
+            color: var(--color-text-default);
             opacity: 0.75;
         }
 
         &:hover {
             [class^="icon-"],
-            [class*=" icon-"] {
+            [class*=" icon-"],
+            .date-picker-trigger-icon {
                 opacity: 0.99;
             }
         }
@@ -274,7 +289,7 @@
 }
 
 .p-datepicker-today > span {
-    background-color: var(--sd-colour-interactive--alpha-20);
+    background-color: var(--color-interactive-translucent-subtle);
 }
 
 .sd-input__input-container {

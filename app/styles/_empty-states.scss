@@ -23,7 +23,7 @@
 }
 
 .content-state__empty-info {
-    padding-inline: var(--space--2);
+    padding-inline: var(--space-2);
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -34,7 +34,7 @@
 }
 
 .content-state__heading {
-    margin-block-end: var(--space--1);
+    margin-block-end: var(--space-1);
     font-family: 'Merriweather', Georgia, 'Times New Roman', Times, serif;
     font-size: 1.8rem;
     line-height: 1.4;
@@ -58,8 +58,8 @@
 }
 
 .content-state__image {
-    padding-inline: var(--space--1);
-    margin-block-end: var(--space--2);
+    padding-inline: var(--space-1);
+    margin-block-end: var(--space-2);
     display: block;
     height: auto;
     padding: 0;

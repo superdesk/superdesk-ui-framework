@@ -2,7 +2,7 @@ import * as React from 'react';
 import * as Markup from '../../js/react';
 
 import {Container, Avatar, AvatarGroup, AvatarPlaceholder, Prop, PropsList} from '../../../app-typescript';
-import {IAvatarInGroup} from '../../../app-typescript/components/avatar/avatar-group';
+import {IAvatarInGroup} from '../../../app-typescript/components/Avatar/AvatarGroup';
 
 const avatars: Array<IAvatarInGroup> = [
     {
@@ -59,7 +59,7 @@ export default class AvatarDoc extends React.PureComponent {
                 <Markup.ReactMarkup>
                     <Markup.ReactMarkupPreview>
                         <p className="docs-page__paragraph">// Combo</p>
-                        <Container gap="medium" className="sd-margin-b--3">
+                        <Container gap="medium" className="mb-3">
                             <Avatar
                                 displayName="Jeffrey Lebowski"
                                 imageUrl="/avatar.jpg"
@@ -75,7 +75,7 @@ export default class AvatarDoc extends React.PureComponent {
                                 imageUrl={null}
                                 initials="Jeffrey Lebowski"
                                 size="large"
-                                icon={{name: 'print', color: 'var(--sd-colour-state--in-workflow)'}}
+                                icon={{name: 'print', color: 'var(--color-interactive-highlight)'}}
                                 statusIndicator="offline"
                                 administratorIndicator
                             />
@@ -85,13 +85,13 @@ export default class AvatarDoc extends React.PureComponent {
                                 imageUrl={null}
                                 initials="Jeffrey Lebowski"
                                 size="large"
-                                icon={{name: 'print', color: 'var(--sd-colour-state--done)'}}
+                                icon={{name: 'print', color: 'var(--color-success-default)'}}
                                 administratorIndicator
                             />
                         </Container>
 
                         <p className="docs-page__paragraph">// Basic with size variations</p>
-                        <Container gap="medium" className="sd-margin-b--3">
+                        <Container gap="medium" className="mb-3">
                             <Avatar
                                 size="x-small"
                                 imageUrl="/avatar.jpg"
@@ -121,7 +121,7 @@ export default class AvatarDoc extends React.PureComponent {
                         </Container>
 
                         <p className="docs-page__paragraph">// With status indicator</p>
-                        <Container gap="medium" className="sd-margin-b--3">
+                        <Container gap="medium" className="mb-3">
                             <Avatar
                                 size="large"
                                 imageUrl="/avatar.jpg"
@@ -132,7 +132,7 @@ export default class AvatarDoc extends React.PureComponent {
                         </Container>
 
                         <p className="docs-page__paragraph">// With administrator indicator</p>
-                        <Container gap="medium" className="sd-margin-b--3">
+                        <Container gap="medium" className="mb-3">
                             <Avatar
                                 size="large"
                                 imageUrl="/avatar.jpg"
@@ -143,7 +143,7 @@ export default class AvatarDoc extends React.PureComponent {
                         </Container>
 
                         <p className="docs-page__paragraph">// With icon</p>
-                        <Container gap="medium" className="sd-margin-b--3">
+                        <Container gap="medium" className="mb-3">
                             <Avatar
                                 size="x-small"
                                 imageUrl={null}
@@ -165,7 +165,7 @@ export default class AvatarDoc extends React.PureComponent {
                                 imageUrl="/avatar.jpg"
                                 initials="JL"
                                 displayName="Jeffrey Lebowski"
-                                icon={{name: 'audio', color: 'var(--sd-colour-state--done)'}}
+                                icon={{name: 'audio', color: 'var(--color-success-default)'}}
                             />
 
                             <Avatar
@@ -173,7 +173,7 @@ export default class AvatarDoc extends React.PureComponent {
                                 imageUrl="/avatar.jpg"
                                 initials="JL"
                                 displayName="Jeffrey Lebowski"
-                                icon={{name: 'text', color: 'var(--sd-colour-state--in-workflow)'}}
+                                icon={{name: 'text', color: 'var(--color-interactive-highlight)'}}
                             />
 
                             <Avatar
@@ -182,7 +182,7 @@ export default class AvatarDoc extends React.PureComponent {
                                 initials={null}
                                 displayName="Unassigned"
                                 noAvatarPlaceholderColor="subtle"
-                                icon={{name: 'text', color: 'var(--sd-colour-state--canceled)'}}
+                                icon={{name: 'text', color: 'var(--color-text-subdued)'}}
                             />
 
                             <AvatarPlaceholder kind="plus-button" size="x-large" />
@@ -192,7 +192,7 @@ export default class AvatarDoc extends React.PureComponent {
                                 imageUrl={null}
                                 initials={null}
                                 displayName="Unassigned"
-                                icon={{name: 'text', color: 'var(--sd-colour-state--canceled)'}}
+                                icon={{name: 'text', color: 'var(--color-text-subdued)'}}
                             />
 
                             <Avatar
@@ -200,26 +200,26 @@ export default class AvatarDoc extends React.PureComponent {
                                 imageUrl={null}
                                 initials="JL"
                                 displayName="Jeffrey Lebowski"
-                                icon={{name: 'video-cancel', color: 'var(--sd-colour-state--canceled)'}}
+                                icon={{name: 'video-cancel', color: 'var(--color-text-subdued)'}}
                             />
                         </Container>
                         <p className="docs-page__paragraph">// With icon and Coverage status indicator</p>
-                        <Container gap="medium" className="sd-margin-b--3">
+                        <Container gap="medium" className="mb-3">
                             <Avatar
                                 displayName="Unassigned"
                                 imageUrl={null}
                                 initials={null}
                                 size="small"
-                                icon={{name: 'text', color: 'var(--sd-colour-state--assigned)'}}
-                                statusDot={{color: 'var(--sd-colour-coverage-state--on-merit)'}}
+                                icon={{name: 'text', color: 'var(--color-text-subdued)'}}
+                                statusDot={{color: 'var(--color-warning-default)'}}
                             />
                             <Avatar
                                 displayName="Unassigned"
                                 imageUrl={null}
                                 initials={null}
                                 size="small"
-                                icon={{name: 'photo', color: 'var(--sd-colour-state--assigned)'}}
-                                statusDot={{color: 'var(--sd-colour-coverage-state--not-covering)'}}
+                                icon={{name: 'photo', color: 'var(--color-text-subdued)'}}
+                                statusDot={{color: 'var(--color-alert-default)'}}
                             />
                         </Container>
                     </Markup.ReactMarkupPreview>
@@ -243,7 +243,7 @@ export default class AvatarDoc extends React.PureComponent {
                             imageUrl={null}
                             initials="Jeffrey Lebowski"
                             size="large"
-                            icon={{name: 'print', color: 'var(--sd-colour-state--in-workflow)}}
+                            icon={{name: 'print', color: 'var(--color-interactive-highlight)}}
                             statusIndicator="offline"
                             administratorIndicator
                         />
@@ -253,7 +253,7 @@ export default class AvatarDoc extends React.PureComponent {
                             imageUrl={null}
                             initials='Jeffrey Lebowski'
                             size="large"
-                            icon={{name: 'print', color: 'var(--sd-colour-state--done)'}}
+                            icon={{name: 'print', color: 'var(--color-success-default)'}}
                             administratorIndicator
                         />
 
@@ -343,7 +343,7 @@ export default class AvatarDoc extends React.PureComponent {
                             imageUrl="/avatar.jpg"
                             initials="JL"
                             displayName="Jeffrey Lebowski"
-                            icon={{name: 'audio', color: 'var(--sd-colour-state--done)'}}
+                            icon={{name: 'audio', color: 'var(--color-success-default)'}}
                         />
 
                         <Avatar
@@ -351,7 +351,7 @@ export default class AvatarDoc extends React.PureComponent {
                             imageUrl="/avatar.jpg"
                             initials="JL"
                             displayName="Jeffrey Lebowski"
-                            icon={{name: 'text', color: 'var(--sd-colour-state--in-workflow)'}}
+                            icon={{name: 'text', color: 'var(--color-interactive-highlight)'}}
                         />
 
                         <Avatar
@@ -360,7 +360,7 @@ export default class AvatarDoc extends React.PureComponent {
                             initials={null}
                             displayName="Unassigned"
                             noAvatarPlaceholderColor="subtle"
-                            icon={{name: 'text', color: 'var(--sd-colour-state--canceled)'}}
+                            icon={{name: 'text', color: 'var(--color-text-subdued)'}}
                         />
 
                         <Avatar
@@ -368,7 +368,7 @@ export default class AvatarDoc extends React.PureComponent {
                             imageUrl={null}
                             initials={null}
                             displayName="Unassigned"
-                            icon={{name: 'text', color: 'var(--sd-colour-state--canceled)'}}
+                            icon={{name: 'text', color: 'var(--color-text-subdued)'}}
                         />
 
                         <Avatar
@@ -376,7 +376,7 @@ export default class AvatarDoc extends React.PureComponent {
                             imageUrl={null}
                             initials="JL"
                             displayName="Jeffrey Lebowski"
-                            icon={{name: 'video-cancel', color: 'var(--sd-colour-state--canceled)'}}
+                            icon={{name: 'video-cancel', color: 'var(--color-text-subdued)'}}
                         />
 
                         // With icon and Coverage status indicator
@@ -385,16 +385,16 @@ export default class AvatarDoc extends React.PureComponent {
                             imageUrl={null}
                             initials={null}
                             size="small"
-                            icon={{name: 'text', color: 'var(--sd-colour-state--assigned)'}}
-                            statusDot={{color: 'var(--sd-colour-coverage-state--on-merit)'}}
+                            icon={{name: 'text', color: 'var(--color-text-subdued)'}}
+                            statusDot={{color: 'var(--color-warning-default)'}}
                         />
                         <Avatar
                             displayName="Unassigned"
                             imageUrl={null}
                             initials={null}
                             size="small"
-                            icon={{name: 'photo', color: 'var(--sd-colour-state--assigned)'}}
-                            statusDot={{color: 'var(--sd-colour-coverage-state--not-covering)'}}
+                            icon={{name: 'photo', color: 'var(--color-text-subdued)'}}
+                            statusDot={{color: 'var(--color-alert-default)'}}
                         />
 
                     `}
@@ -409,7 +409,7 @@ export default class AvatarDoc extends React.PureComponent {
                     <Markup.ReactMarkupPreview>
                         <div className="docs-page__content-row">
                             <p className="docs-page__paragraph">// Tooltip Mode (default)</p>
-                            <Container gap="medium" className="sd-margin-b--3">
+                            <Container gap="medium" className="mb-3">
                                 <Avatar
                                     size="large"
                                     imageUrl="/avatar.jpg"
@@ -434,7 +434,7 @@ export default class AvatarDoc extends React.PureComponent {
                             </Container>
 
                             <p className="docs-page__paragraph">// None Mode (no name displayed)</p>
-                            <Container gap="medium" className="sd-margin-b--3">
+                            <Container gap="medium" className="mb-3">
                                 <Avatar
                                     size="large"
                                     imageUrl="/avatar.jpg"
@@ -452,7 +452,7 @@ export default class AvatarDoc extends React.PureComponent {
                             </Container>
 
                             <p className="docs-page__paragraph">// Inline Mode</p>
-                            <Container gap="medium" className="sd-margin-b--3" direction="column">
+                            <Container gap="medium" className="mb-3" direction="column">
                                 <Avatar
                                     size="x-small"
                                     imageUrl={null}
@@ -548,7 +548,7 @@ export default class AvatarDoc extends React.PureComponent {
                 </p>
                 <Markup.ReactMarkup>
                     <Markup.ReactMarkupPreview>
-                        <Container gap="large" className="sd-margin-b--3">
+                        <Container gap="large" className="mb-3">
                             <Avatar
                                 size="large"
                                 imageUrl="/avatar.jpg"
@@ -624,7 +624,7 @@ export default class AvatarDoc extends React.PureComponent {
                     <Markup.ReactMarkupPreview>
                         <div className="docs-page__content-row">
                             <p className="docs-page__paragraph">// Text Position: End (default)</p>
-                            <Container gap="medium" className="sd-margin-b--3" direction="column">
+                            <Container gap="medium" className="mb-3" direction="column">
                                 <Avatar
                                     size="small"
                                     imageUrl="/avatar.jpg"
@@ -649,7 +649,7 @@ export default class AvatarDoc extends React.PureComponent {
                             </Container>
 
                             <p className="docs-page__paragraph">// Text Position: Start</p>
-                            <Container gap="medium" className="sd-margin-b--3" direction="column">
+                            <Container gap="medium" className="mb-3" direction="column">
                                 <Avatar
                                     size="small"
                                     imageUrl="/avatar.jpg"
@@ -757,25 +757,25 @@ export default class AvatarDoc extends React.PureComponent {
                                     imageUrl: null,
                                     initials: 'DK',
                                     displayName: 'Donny Kerabatsos',
-                                    icon: {name: 'print', color: 'var(--sd-colour-state--in-workflow)'},
+                                    icon: {name: 'print', color: 'var(--color-interactive-highlight)'},
                                 },
                                 {
                                     imageUrl: 'avatar-3.jpg',
                                     initials: 'JJB',
                                     displayName: 'Jean-Jacques Burnel',
-                                    icon: {name: 'print', color: 'var(--sd-colour-state--in-progress)'},
+                                    icon: {name: 'print', color: 'var(--color-warning-default)'},
                                 },
                                 {
                                     imageUrl: 'avatar-4.jpg',
                                     initials: 'DH',
                                     displayName: 'Deborah Ann Harry',
-                                    icon: {name: 'print', color: 'var(--sd-colour-highlight)'},
+                                    icon: {name: 'print', color: 'var(--color-highlight-default)'},
                                 },
                                 {
                                     imageUrl: 'avatar-5.jpg',
                                     initials: 'CW',
                                     displayName: 'Christopher George Latore Wallace',
-                                    icon: {name: 'print', color: 'var(--sd-colour-state--in-progress)'},
+                                    icon: {name: 'print', color: 'var(--color-warning-default)'},
                                 },
                             ];
 
@@ -872,25 +872,25 @@ export default class AvatarDoc extends React.PureComponent {
                                     imageUrl: null,
                                     initials: "U3",
                                     displayName: 'User3',
-                                    icon:{name: 'print', color: 'var(--sd-colour-state--in-workflow)'},
+                                    icon:{name: 'print', color: 'var(--color-interactive-highlight)'},
                                 },
                                 {
                                     imageUrl: 'avatar-3.jpg',
                                     initials: "U4",
                                     displayName: 'User4',
-                                    icon:{name: 'print', color: 'var(--sd-colour-state--in-progress)'},
+                                    icon:{name: 'print', color: 'var(--color-warning-default)'},
                                 },
                                 {
                                     imageUrl: 'avatar-4.jpg',
                                     initials: "U5",
                                     displayName: 'User5',
-                                    icon:{name: 'print', color: 'var(--sd-colour-highlight)'},
+                                    icon:{name: 'print', color: 'var(--color-highlight-default)'},
                                 },
                                 {
                                     imageUrl: null,
                                     initials: "U6",
                                     displayName: 'User6',
-                                    icon:{name: 'print', color: 'var(--sd-colour-state--in-progress)'},
+                                    icon:{name: 'print', color: 'var(--color-warning-default)'},
                                 },
                             ];
 
@@ -1072,11 +1072,25 @@ export default class AvatarDoc extends React.PureComponent {
                         description="Maximum number of avatars to show inline before showing '+N' button."
                     />
                     <Prop
-                        name="onClick"
+                        name="popoverContent"
                         isRequired={false}
-                        type="() => void"
+                        type="(props: {closePopup(): void}) => React.ReactNode"
                         default="/"
-                        description="Custom click handler. If not provided, a popover with all avatars is shown when max is exceeded."
+                        description="Replaces the default popover list. The content is rendered as is, so it brings its own popup surface."
+                    />
+                    <Prop
+                        name="popoverTrigger"
+                        isRequired={false}
+                        type="'plus-button' | 'group'"
+                        default="plus-button"
+                        description="What opens the popover: the '+N' button (shown only when max is exceeded), or the whole group."
+                    />
+                    <Prop
+                        name="popoverPlacement"
+                        isRequired={false}
+                        type="Placement"
+                        default="bottom-end"
+                        description="Popper.js placement of the popover."
                     />
                 </PropsList>
 

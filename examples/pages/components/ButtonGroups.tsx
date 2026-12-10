@@ -42,7 +42,7 @@ export default class ButtonGroupsDoc extends React.Component {
                                 <Button text="two" style="hollow" onClick={() => false} />
                             </ButtonGroup>
                         </div>
-                        <div className="form__row form__row--flex docs-page__test-helper-2 sd-margin-t--2">
+                        <div className="form__row form__row--flex docs-page__test-helper-2 mt-2">
                             <ButtonGroup align="start">
                                 <IconButton icon="home" ariaValue="Home" onClick={() => false} />
                                 <IconButton icon="bell" ariaValue="Notifications" onClick={() => false} />
@@ -57,7 +57,7 @@ export default class ButtonGroupsDoc extends React.Component {
                                 <Button text="Save" type="primary" onClick={() => false} />
                             </ButtonGroup>
                         </div>
-                        <div className="form__row form__row--flex docs-page__test-helper-2 sd-margin-t--2">
+                        <div className="form__row form__row--flex docs-page__test-helper-2 mt-2">
                             <ButtonGroup align="end">
                                 <IconButton icon="trash" ariaValue="Delete" onClick={() => false} />
                                 <IconButton icon="pencil" ariaValue="Edit" onClick={() => false} />
@@ -170,9 +170,9 @@ export default class ButtonGroupsDoc extends React.Component {
                     <Prop
                         name="spaces"
                         isRequired={false}
-                        type="comfort | compact | no-space"
+                        type="comfort | compact | loose | no-space"
                         default="comfort"
-                        description="Space (gap) between buttons: comfort (default), compact and no-space."
+                        description="Space (gap) between buttons: comfort (default), compact, loose and no-space."
                     />
                     <Prop
                         name="align"
@@ -195,9 +195,16 @@ export default class ButtonGroupsDoc extends React.Component {
                         default="false"
                         description="For nested ButtonGroups. Set to true for a ButtonGroup nested inside a parent ButtonGroup."
                     />
+                    <Prop
+                        name="className"
+                        isRequired={false}
+                        type="string"
+                        default="undefined"
+                        description="Additional CSS classes appended to the group. Use the spacing utilities (p-*, m-*, px-*, mb-*, etc.) for extra padding and margin."
+                    />
                 </PropsList>
 
-                <h2 className="docs-page__h2 sd-margin-t--5">Button divider</h2>
+                <h2 className="docs-page__h2 mt-5">Button divider</h2>
                 <Markup.ReactMarkupCodePreview>
                     {`
                     <Divider size="large" border={true} />
@@ -237,7 +244,7 @@ export default class ButtonGroupsDoc extends React.Component {
                             </ButtonGroup>
                         </div>
 
-                        <div className="form__row form__row--flex docs-page__test-helper-2 sd-margin-t--2">
+                        <div className="form__row form__row--flex docs-page__test-helper-2 mt-2">
                             <ButtonGroup align="center">
                                 <IconButton icon="undo" ariaValue="Undo" onClick={() => false} />
                                 <IconButton icon="redo" ariaValue="Redo" onClick={() => false} />
@@ -255,7 +262,7 @@ export default class ButtonGroupsDoc extends React.Component {
                         </div>
 
                         <p className="docs-page__paragraph">// Medium</p>
-                        <div className="form__row form__row--flex docs-page__test-helper-2 sd-margin-t--2">
+                        <div className="form__row form__row--flex docs-page__test-helper-2 mt-2">
                             <ButtonGroup align="start">
                                 <IconButton icon="home" ariaValue="Home" onClick={() => false} />
                                 <IconButton icon="slideshow" ariaValue="Gallery" onClick={() => false} />

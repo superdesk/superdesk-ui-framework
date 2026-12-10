@@ -47,6 +47,7 @@ interface IState {
     inputValue: string;
     activeTab: string | null;
     isExpanded: boolean;
+    openOverlayPanel: boolean;
 }
 
 export class RundownEditor extends React.Component<IProps, IState> {
@@ -176,6 +177,7 @@ export class RundownEditor extends React.Component<IProps, IState> {
             ],
             activeTab: null,
             isExpanded: false,
+            openOverlayPanel: false,
         };
         this.handleTheme = this.handleTheme.bind(this);
     }
@@ -239,7 +241,7 @@ export class RundownEditor extends React.Component<IProps, IState> {
                                         icon="send-to"
                                         iconSize="big"
                                         text="Send to / Publish"
-                                        onClick={() => false}
+                                        onClick={() => this.setState({openOverlayPanel: !this.state.openOverlayPanel})}
                                     />
                                 </Tooltip>
                             </ButtonGroup>
@@ -378,7 +380,7 @@ export class RundownEditor extends React.Component<IProps, IState> {
                             </React.Fragment>
                         }
                     >
-                        <Container direction="column" className="sd-margin-y--2">
+                        <Container direction="column" className="my-2">
                             <Input
                                 label="Rundown title"
                                 value={'Marker // 01.06.2022'}
@@ -408,13 +410,13 @@ export class RundownEditor extends React.Component<IProps, IState> {
                                 size="large"
                                 type="warning"
                             />
-                            <Text color="light" size="medium" className="sd-margin--0">
+                            <Text color="muted" size="medium" className="m-0">
                                 OF
                             </Text>
                             <IconLabel style="translucent" innerLabel="Planned:" text="00:45" size="large" />
                         </ButtonGroup>
                         <TableList
-                            className="sd-margin-y--4"
+                            className="my-4"
                             dragAndDrop
                             addItem
                             array={this.state.array}
@@ -574,6 +576,18 @@ export class RundownEditor extends React.Component<IProps, IState> {
                         </Layout.PanelContent>
                     </Layout.Panel>
                 </Layout.RightPanel>
+
+                <Layout.OverlayPanel open={this.state.openOverlayPanel} theme="dark-ui">
+                    <Layout.PanelHeader
+                        title="Send to / Publish"
+                        onClose={() => this.setState({openOverlayPanel: false})}
+                    />
+                    <Layout.PanelContent>
+                        <Layout.PanelContentBlock>
+                            <Text>Overlay panel content</Text>
+                        </Layout.PanelContentBlock>
+                    </Layout.PanelContent>
+                </Layout.OverlayPanel>
             </Layout.LayoutContainer>
         );
     }

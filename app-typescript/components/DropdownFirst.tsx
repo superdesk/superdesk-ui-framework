@@ -1,5 +1,6 @@
 import * as React from 'react';
 import classNames from 'classnames';
+import {Icon} from './Icon';
 
 interface IProps {
     name: string;
@@ -125,7 +126,7 @@ export const DropdownFirst = ({name, align, side, level, icon, headerFooter, nav
                     onClick={isOpen}
                 >
                     {icon ? (
-                        <i className={'icon-' + icon}></i>
+                        <Icon name={icon} ariaHidden />
                     ) : (
                         <React.Fragment>
                             {name}
@@ -147,7 +148,7 @@ export const DropdownFirst = ({name, align, side, level, icon, headerFooter, nav
                 <li>
                     <div className={classes}>
                         <button className="dropdown__toggle dropdown-toggle">
-                            {icon && level ? <i className={icon ? 'icon-' + icon : ''}></i> : null}
+                            {icon && level ? <Icon name={icon} ariaHidden /> : null}
                             {name}
                         </button>
                         <ul className={classesMenu} ref={ref} role="menu">
@@ -168,7 +169,7 @@ export const DropdownFirst = ({name, align, side, level, icon, headerFooter, nav
                         onClick={isOpen}
                     >
                         {icon ? (
-                            <i className={'icon-' + icon}></i>
+                            <Icon name={icon} ariaHidden />
                         ) : (
                             <React.Fragment>
                                 {name}
@@ -192,7 +193,7 @@ export const DropdownItem = ({text, icon, noLink, onSelect}: IPropsItem) => {
         return (
             <li>
                 <button onSelect={onSelect}>
-                    <i className={icon ? 'icon-' + icon : ''}></i>
+                    {icon ? <Icon name={icon} ariaHidden /> : null}
                     {text}
                 </button>
             </li>

@@ -1,0 +1,197 @@
+// Storybook only: imported in .storybook/preview.ts, not part of the production bundle.
+:root {
+    background-color: var(--color-surface-base);
+    color: var(--color-text-default);
+
+    .docs-story {
+        background-color: var(--color-surface-muted);
+        color: var(--color-text-default);
+    }
+
+    .p-dialog .p-dialog-header,
+    .p-dialog .p-dialog-footer {
+        background-color: var(--color-surface-base);
+    }
+}
+[data-theme="dark-ui"] {
+    .p-dialog .p-dialog-header,
+    .p-dialog .p-dialog-footer {
+        background-color: var(--color-surface-dark);
+    }
+}
+
+.sd-stories-icon-browser {
+    max-width: 1200px;
+
+
+    .sd-stories-icon-browser__grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+        gap: var(--space-1);
+    }
+
+    .sd-stories-icon-browser__card {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding-block: var(--space-3);
+        padding-inline: var(--space-1);
+        min-block-size: 96px;
+        border: 1px solid var(--color-line-x-light);
+        border-radius: var(--radius-lg);
+        overflow: clip;
+        background-color: var(--color-surface-base);
+        &:hover {
+
+
+            .sd-stories-icon-browser__actions {
+                opacity: 1;
+                transform: translateY(0);
+                inset-block-start: 0;
+                justify-content: flex-end;
+                
+            }
+        }
+    }
+
+    .sd-stories-icon-browser__name {
+        margin-block-start: var(--space-1);
+        font-size: var(--text-size-2xs);
+        font-family: var(--font-mono);
+        color: var(--color-text-subdued);
+        text-align: center;
+        word-break: break-all;
+    }
+
+    .sd-stories-icon-browser__actions {
+        position: absolute;
+        inset-block-end: 0;
+        inset-inline: 0;
+        padding: var(--space-1);
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-0-5);
+        transition: all 0.4s ease;
+        transform: translateY(100%);
+        background-color: var(--color-surface-base);
+    }
+
+    .btn {
+        &.is-copied {
+            color: var(--color-success-text) !important;
+            border-color: var(--color-success-highlight);
+        }
+    }
+}
+
+.sd-stories-icon-workflow {
+    max-inline-size: 720px;
+}
+// Stands in for the assistant panel: a fixed-width, full-height column.
+
+.sd-stories-ai-assistant {
+    inline-size: var(--assistant-panel-width);
+    block-size: 70vh;
+    border: 1px solid var(--color-line-light);
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+}
+
+.sd-stories-ai-assistant.sd-stories-ai-assistant--wide {
+    inline-size: 100%;
+    max-inline-size: var(--width-container-lg);
+}
+
+.theme-scopes-story {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(36rem, 1fr));
+    align-items: start;
+    gap: var(--gap-4);
+}
+
+.theme-scopes-story__editor {
+    max-inline-size: var(--width-container-xl);
+}
+
+.sortable-list-story {
+    inline-size: 360px;
+}
+
+.sortable-list-story__scroll-area {
+    block-size: calc(50 * var(--base-increment));
+    padding: var(--space-2);
+}
+
+.sortable-list-story__chips {
+    display: flex;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.sortable-list-story__chip {
+    margin-inline-end: var(--space-1);
+    padding-block: var(--space-0-5);
+    padding-inline: var(--space-1-5);
+    border: 1px solid var(--color-line-medium);
+}
+
+.sortable-list-story__row {
+    display: flex;
+    align-items: center;
+    gap: var(--gap-1);
+    padding: var(--space-1);
+    border-block-end: 1px solid var(--color-line-light);
+}
+
+.sortable-list-story__transformed {
+    transform: translateX(var(--space-2));
+}
+
+.sortable-list-story__log {
+    list-style: none;
+    margin: 0;
+}
+
+// Width for form-control stories, used with `parameters.storyWrapper`.
+
+.sd-stories-form {
+    inline-size: var(--width-container-xs);
+}
+
+// Bounded, positioned area for components that fill or overlay their parent.
+
+.sd-stories-frame {
+    position: relative;
+    inline-size: var(--width-container-xs);
+    block-size: calc(20 * var(--base-increment));
+    border: 1px solid var(--color-line-light);
+}
+
+// Wrapping row of examples, used with `parameters.storyWrapper`.
+
+.sd-stories-flow {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--gap-1);
+    max-inline-size: var(--width-container-md);
+}
+
+.sd-stories-backdrop-dark {
+    background-color: var(--color-surface-dark);
+}
+
+.sd-stories-w-3xs {
+    inline-size: var(--width-container-3xs);
+}
+
+.sd-stories-w-xs {
+    inline-size: var(--width-container-xs);
+}
+
+.sd-stories-w-lg {
+    inline-size: var(--width-container-lg);
+}

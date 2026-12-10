@@ -1,22 +1,27 @@
 .sd-popover {
     background: var(--color-surface-base);
     color: var(--color-text-default);
-    padding: var(--space--1) var(--space--1-5) var(--space--1-5);
-    border-radius: var(--b-radius--medium);
-    box-shadow: var(--sd-shadow--z4);
+    padding: var(--space-1) var(--space-1-5) var(--space-1-5);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-z4);
     max-width: 320px !important;
+
+    // For content that needs room, such as an editor. The `!important` matches the base cap.
+    &.sd-popover--wide {
+        max-width: var(--width-container-md) !important;
+    }
 }
 
 .sd-popover__header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-block-end: var(--space--0-5);
+    margin-block-end: var(--space-0-5);
     min-height: 20px;
 }
 
 .sd-popover__title {
-    font-size: var(--text-size-xx-small);
+    font-size: var(--text-size-2xs);
     line-height: 1;
     text-transform: uppercase;
     color: var(--color-text-muted);

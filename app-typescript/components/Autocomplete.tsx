@@ -2,6 +2,7 @@ import * as React from 'react';
 import {AutoComplete} from '@superdesk/primereact/autocomplete';
 import classNames from 'classnames';
 import nextId from 'react-id-generator';
+import {IconV2} from './IconV2';
 
 interface IProps {
     items: Array<any>;
@@ -131,11 +132,9 @@ export class Autocomplete extends React.Component<IProps, IState> {
                     ) : null}
 
                     {this.props.label && this.props.isSearchField ? (
-                        <label
-                            className="sd-searchbar__icon"
-                            htmlFor={this.htmlId}
-                            aria-label={this.props.label}
-                        ></label>
+                        <label className="sd-searchbar__icon" htmlFor={this.htmlId} aria-label={this.props.label}>
+                            <IconV2 name="search" />
+                        </label>
                     ) : null}
 
                     <AutoComplete
@@ -161,7 +160,7 @@ export class Autocomplete extends React.Component<IProps, IState> {
 
                     {this.props.isSearchField && this.state.selectedItem ? (
                         <button className="sd-searchbar__cancel" onClick={() => this.handleInputClear()}>
-                            <i className="icon-remove-sign" aria-label="remove-sign" />
+                            <IconV2 name="circle-x" ariaLabel="remove-sign" />
                         </button>
                     ) : null}
 

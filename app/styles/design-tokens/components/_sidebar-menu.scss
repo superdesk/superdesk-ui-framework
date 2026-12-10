@@ -1,0 +1,33 @@
+// A three-step background ramp for the app's vertical navigation rails. Each
+// step recedes further from the page surface than the one before it, in both
+// light and dark themes.
+//
+//   -1  the sidebar menu rail itself
+//   -2  a rail nested inside another rail, and the rail button's hover surface
+//   -3  the side-tab rail
+//
+// The steps map onto the bottom three rungs of the semantic surface ladder.
+//
+// Repeated under every theme selector on purpose: a `var()` in a custom property
+// resolves on the element that declares it, and themes are also set on
+// descendants, so a `:root`-only alias would keep the root theme's colour.
+
+:root,
+[data-theme="light-ui"],
+[data-theme="dark-ui"],
+.dark-ui {
+    --sidebar-menu-shadow-left: none;
+}
+:root,
+[data-theme="light-ui"] {
+    --sidebar-menu-color-bg-1: var(--color-surface-faded);
+    --sidebar-menu-color-bg-2: var(--color-surface-dimmed);
+    --sidebar-menu-color-bg-3: var(--color-surface-deep);
+}
+
+[data-theme="dark-ui"],
+.dark-ui {
+    --sidebar-menu-color-bg-1: var(--color-surface-muted);
+    --sidebar-menu-color-bg-2: var(--color-surface-subdued);
+    --sidebar-menu-color-bg-3: var(--color-surface-faded);
+}

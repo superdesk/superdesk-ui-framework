@@ -50,6 +50,11 @@ function sdDropdown($window) {
                     container = ".modal__body";
                 }
 
+                // The container can be outside the document (e.g. a detached modal)
+                if (container && !$(container).offset()) {
+                    container = false;
+                }
+
                 return {
                     top: container
                         ? button.offset().top - $(container).offset().top
@@ -70,11 +75,28 @@ function sdDropdown($window) {
                 elem.bind("mouseover", doTheMath);
             }
 
+            // find() always returns a (truthy) jQuery object, so fall back on length
+            function findToggle() {
+                var selectors = [".dropdown__toggle", ".dropdown-toggle", "[dropdown__toggle]"];
+
+                for (var i = 0; i < selectors.length; i++) {
+                    var found = elem.find(selectors[i]);
+
+                    if (found.length) {
+                        return found;
+                    }
+                }
+
+                return null;
+            }
+
             function doTheMath() {
-                button =
-                    elem.find(".dropdown__toggle") ||
-                    elem.find(".dropdown-toggle") ||
-                    elem.find("[dropdown__toggle]");
+                button = findToggle();
+
+                // Without a toggle there is nothing to position against
+                if (!button || !button.offset()) {
+                    return;
+                }
 
                 // Check if menu is near bottom edge
                 if (closeToBottom()) {

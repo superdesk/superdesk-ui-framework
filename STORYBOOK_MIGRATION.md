@@ -27,7 +27,7 @@ Storybook will run at http://localhost:6006/
 Place story files alongside component files in `app-typescript/components/`:
 
 ```
-app-typescript/components/
+app-typescript/components/Button/
   Button.tsx              # Component implementation
   Button.stories.tsx      # Component stories
 ```

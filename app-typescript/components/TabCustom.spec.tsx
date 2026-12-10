@@ -50,8 +50,50 @@ describe('Tabs', () => {
         assert.deepStrictEqual(getSelected(wrapper), [true, false]);
     });
 
-    it('adds the segmented modifier for the segmented style', () => {
-        assert.ok(renderTabs({style: 'segmented'}).find('.sd-nav-tabs').hasClass('sd-nav-tabs--segmented'));
-        assert.ok(!renderTabs().find('.sd-nav-tabs').hasClass('sd-nav-tabs--segmented'));
+    it('renders the shared segmented control for the segmented style', () => {
+        const segmented = renderTabs({style: 'segmented'});
+
+        assert.strictEqual(segmented.find('.sd-segmented-control').length, 1);
+        assert.strictEqual(segmented.find('.sd-nav-tabs').length, 0);
+        assert.strictEqual(renderTabs().find('.sd-segmented-control').length, 0);
+    });
+
+    it('keeps the segmented style controlled by `selectedIndex`', () => {
+        const clicked: Array<number> = [];
+        const wrapper = renderTabs({style: 'segmented', selectedIndex: 0, onClick: (index) => clicked.push(index)});
+
+        assert.deepStrictEqual(getSelected(wrapper), [true, false]);
+
+        wrapper.find('button[role="tab"]').at(1).simulate('click');
+
+        assert.deepStrictEqual(clicked, [1]);
+        assert.deepStrictEqual(getSelected(wrapper), [true, false]);
+
+        wrapper.setProps({selectedIndex: 1});
+
+        assert.deepStrictEqual(getSelected(wrapper), [false, true]);
+    });
+
+    it('gives falsy children no tab and keeps the position of the others, in both styles', () => {
+        const showMetadata = false;
+
+        for (const style of ['default', 'segmented'] as const) {
+            const clicked: Array<number> = [];
+            const wrapper = mount(
+                <Tabs style={style} onClick={(index) => clicked.push(index)}>
+                    <TabLabel label="Content" indexValue={0} />
+                    {showMetadata && <TabLabel label="Metadata" indexValue={1} />}
+                    <TabLabel label="History" indexValue={2} />
+                    {null}
+                </Tabs>,
+            );
+
+            assert.deepStrictEqual(getSelected(wrapper), [true, false], style);
+
+            wrapper.find('button[role="tab"]').at(1).simulate('click');
+
+            assert.deepStrictEqual(clicked, [2], style);
+            assert.deepStrictEqual(getSelected(wrapper), [false, true], style);
+        }
     });
 });

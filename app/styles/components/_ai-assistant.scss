@@ -1,0 +1,417 @@
+// Layout-agnostic: sizes itself to its container, so it works inside the
+// assistant panel, an authoring side panel or a modal.
+
+.ai-assistant {
+    container-type: inline-size;
+    display: grid;
+    grid-template-rows: [header] auto [thread] 1fr [composer] auto;
+    block-size: 100%;
+    min-block-size: 0;
+    background-color: var(--ai-assistant-color-bg);
+    color: var(--ai-assistant-response-color-text);
+    font-size: var(--ai-assistant-font-size);
+    line-height: var(--ai-assistant-line-height);
+
+    .ai-assistant__header {
+        grid-row: header;
+        display: flex;
+        align-items: center;
+        gap: var(--gap-1);
+        block-size: var(--ai-assistant-header-height);
+        padding-inline: var(--space-1-5) var(--space-1);
+        background-color: var(--ai-assistant-header-color-bg);
+        border-block-end: 1px solid var(--color-line-x-light);
+    }
+
+    .ai-assistant__header-title {
+        flex: 1 1 auto;
+        min-inline-size: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        font-size: var(--ai-assistant-meta-font-size);
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        color: var(--ai-assistant-header-color-text);
+    }
+
+    .ai-assistant__header-actions {
+        flex: 0 0 auto;
+        display: flex;
+        align-items: center;
+        gap: var(--gap-0-5);
+    }
+
+    .ai-assistant__thread {
+        grid-row: thread;
+        min-block-size: 0;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        padding-block: var(--ai-assistant-thread-padding-block);
+        padding-inline: var(--ai-assistant-thread-padding-inline);
+    }
+
+    .ai-assistant__thread-inner {
+        display: flex;
+        flex-direction: column;
+        gap: var(--ai-assistant-message-gap);
+        max-inline-size: var(--ai-assistant-thread-max-width);
+        margin-inline: auto;
+    }
+}
+
+.ai-assistant__message {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap-0-5);
+
+    .ai-assistant__message-body > *:first-child {
+        margin-block-start: 0;
+    }
+
+    .ai-assistant__message-body > *:last-child {
+        margin-block-end: 0;
+    }
+
+    .ai-assistant__message-body p {
+        margin-block: 0 var(--space-1-5);
+    }
+
+    .ai-assistant__message-body ul,
+    .ai-assistant__message-body ol {
+        margin-block: 0 var(--space-1-5);
+        padding-inline-start: var(--space-2);
+    }
+
+    .ai-assistant__message-body li {
+        margin-block-end: var(--space-0-5);
+    }
+
+    .ai-assistant__message-body h1,
+    .ai-assistant__message-body h2,
+    .ai-assistant__message-body h3 {
+        margin-block: var(--space-2) var(--space-1);
+        font-size: var(--text-size-md);
+        font-weight: 600;
+        line-height: var(--l-height-sm);
+    }
+
+    .ai-assistant__message-body code {
+        padding-inline: var(--space-0-5);
+        border-radius: var(--radius-sm);
+        background-color: var(--ai-assistant-code-color-bg);
+        font-size: var(--text-size-xs);
+    }
+
+    .ai-assistant__message-body pre {
+        margin-block: 0 var(--space-1-5);
+        padding: var(--space-1-5);
+        overflow-x: auto;
+        border-radius: var(--radius-lg);
+        background-color: var(--ai-assistant-code-color-bg);
+    }
+
+    .ai-assistant__message-body pre code {
+        padding-inline: 0;
+        background-color: transparent;
+    }
+
+    .ai-assistant__message-meta {
+        display: flex;
+        align-items: center;
+        gap: var(--gap-1);
+        font-size: var(--ai-assistant-meta-font-size);
+        color: var(--ai-assistant-meta-color-text);
+    }
+
+    .ai-assistant__message-actions {
+        display: flex;
+        align-items: center;
+        gap: var(--gap-0-5);
+        opacity: 0;
+        transition: opacity var(--ai-assistant-transition-duration) var(--ai-assistant-transition-easing);
+    }
+
+    &:hover .ai-assistant__message-actions,
+    &:focus-within .ai-assistant__message-actions {
+        opacity: 1;
+    }
+}
+
+// The prompt: a bubble pinned to the inline end, with the trailing corner cut back
+// so it reads as anchored to that edge.
+.ai-assistant__message.ai-assistant__message--prompt {
+    align-items: flex-end;
+
+    .ai-assistant__bubble {
+        max-inline-size: var(--ai-assistant-prompt-max-width);
+        padding: var(--space-1-5) var(--space-2);
+        border-radius: var(--ai-assistant-radius);
+        border-end-end-radius: var(--radius-sm);
+        background-color: var(--ai-assistant-prompt-color-bg);
+        color: var(--ai-assistant-prompt-color-text);
+        overflow-wrap: anywhere;
+    }
+}
+
+// The response: full measure, no bubble and no avatar, since at panel width every
+// pixel of line length counts.
+.ai-assistant__message.ai-assistant__message--response {
+    align-items: stretch;
+
+    .ai-assistant__message-body {
+        color: var(--ai-assistant-response-color-text);
+        overflow-wrap: anywhere;
+    }
+}
+
+.ai-assistant__message.ai-assistant__message--notice {
+    align-items: center;
+    text-align: center;
+    font-size: var(--ai-assistant-meta-font-size);
+    color: var(--ai-assistant-meta-color-text);
+}
+
+.ai-assistant__empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--gap-1-5);
+    padding-block: var(--space-6) var(--space-3);
+    text-align: center;
+}
+
+.ai-assistant__empty-title {
+    font-size: var(--text-size-md);
+    font-weight: 600;
+    color: var(--color-text-default);
+}
+
+.ai-assistant__empty-text {
+    font-size: var(--ai-assistant-meta-font-size);
+    color: var(--ai-assistant-meta-color-text);
+}
+
+.ai-assistant__suggestions {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap-0-5);
+    inline-size: 100%;
+    margin-block-start: var(--space-1);
+}
+
+.ai-assistant__suggestion {
+    padding: var(--space-1) var(--space-1-5);
+    border: 1px solid var(--color-line-light);
+    border-radius: var(--radius-lg);
+    background-color: transparent;
+    color: var(--color-text-muted);
+    font-size: var(--ai-assistant-meta-font-size);
+    text-align: start;
+    cursor: pointer;
+    transition: background-color var(--ai-assistant-transition-duration) var(--ai-assistant-transition-easing);
+
+    &:hover {
+        background-color: var(--ai-assistant-model-picker-color-bg-hover);
+        color: var(--color-text-default);
+    }
+
+    &:focus-visible {
+        outline: none;
+        box-shadow: var(--ai-assistant-composer-shadow-focus);
+    }
+}
+
+.ai-assistant__composer {
+    position: relative;
+    grid-row: composer;
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap-1);
+    margin-inline: var(--ai-assistant-thread-padding-inline);
+    margin-block-end: var(--ai-assistant-thread-padding-block);
+    padding: var(--space-1-5);
+    border: 1px solid var(--ai-assistant-composer-color-border-default);
+    border-radius: var(--ai-assistant-radius);
+    background-color: var(--ai-assistant-composer-color-bg);
+    box-shadow: var(--ai-assistant-composer-shadow);
+    transition:
+        border-color var(--ai-assistant-transition-duration) var(--ai-assistant-transition-easing),
+        box-shadow var(--ai-assistant-transition-duration) var(--ai-assistant-transition-easing);
+
+    // Dissolves the thread into the composer instead of clipping it mid-line.
+    &::before {
+        content: '';
+        position: absolute;
+        inset-block-end: calc(100% + 1px);
+        inset-inline: calc(var(--space-1-5) * -1);
+        block-size: var(--space-3);
+        background: linear-gradient(to top, var(--ai-assistant-color-bg), transparent);
+        pointer-events: none;
+    }
+
+    // The whole card shows focus; the field itself has no border or outline.
+    &:focus-within {
+        border-color: var(--ai-assistant-composer-color-border-focus);
+        box-shadow: var(--ai-assistant-composer-shadow-focus);
+    }
+
+    // The field grows with its content by stacking the textarea on a hidden copy of
+    // the same text, so no measuring in JS and no inline height.
+    .ai-assistant__composer-field-wrapper {
+        display: grid;
+        max-block-size: var(--ai-assistant-composer-max-block-size);
+        overflow-y: auto;
+
+        &::after {
+            content: attr(data-replicated-value) ' ';
+            visibility: hidden;
+            white-space: pre-wrap;
+            word-break: break-word;
+        }
+    }
+
+    .ai-assistant__composer-field-wrapper::after,
+    .ai-assistant__composer-field {
+        grid-area: 1 / 1 / 2 / 2;
+        padding: 0;
+        border: 0;
+        font-family: inherit;
+        font-size: var(--ai-assistant-font-size);
+        line-height: var(--ai-assistant-line-height);
+    }
+
+    .ai-assistant__composer-field {
+        inline-size: 100%;
+        background-color: transparent;
+        color: var(--color-text-default);
+        resize: none;
+        overflow: hidden;
+
+        &::placeholder {
+            color: var(--ai-assistant-composer-color-text-placeholder);
+        }
+
+        &:focus {
+            outline: none;
+        }
+    }
+
+    .ai-assistant__composer-toolbar {
+        display: flex;
+        align-items: center;
+        gap: var(--gap-1);
+    }
+
+    .ai-assistant__composer-tools {
+        flex: 0 0 auto;
+        display: flex;
+        align-items: center;
+        gap: var(--gap-0-5);
+        margin-inline-start: auto;
+    }
+
+    .ai-assistant__composer-submit {
+        flex: 0 0 auto;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        inline-size: var(--form-element-height-md);
+        block-size: var(--form-element-height-md);
+        border: 0;
+        border-radius: var(--radius-full);
+        background-color: var(--ai-assistant-submit-color-bg);
+        color: var(--ai-assistant-submit-color-text);
+        cursor: pointer;
+        transition: background-color var(--ai-assistant-transition-duration) var(--ai-assistant-transition-easing);
+
+        &:hover {
+            background-color: var(--ai-assistant-submit-color-bg-hover);
+        }
+
+        &:focus-visible {
+            outline: none;
+            box-shadow: var(--ai-assistant-composer-shadow-focus);
+        }
+
+        &:disabled {
+            opacity: 0.4;
+            cursor: default;
+        }
+    }
+
+    .ai-assistant__composer-submit.ai-assistant__composer-submit--stop {
+        background-color: var(--ai-assistant-submit-color-bg-stop);
+    }
+
+    .ai-assistant__composer-hint {
+        font-size: var(--text-size-2xs);
+        color: var(--ai-assistant-meta-color-text);
+    }
+}
+
+.ai-assistant__model-picker {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--gap-0-5);
+    max-inline-size: 100%;
+    padding: var(--space-0-5) var(--space-1);
+    border: 0;
+    border-radius: var(--radius-md);
+    background-color: transparent;
+    color: var(--ai-assistant-model-picker-color-text);
+    font-size: var(--ai-assistant-meta-font-size);
+    cursor: pointer;
+    transition: background-color var(--ai-assistant-transition-duration) var(--ai-assistant-transition-easing);
+
+    &:hover {
+        background-color: var(--ai-assistant-model-picker-color-bg-hover);
+        color: var(--color-text-default);
+    }
+
+    &:focus-visible {
+        outline: none;
+        box-shadow: var(--ai-assistant-composer-shadow-focus);
+    }
+
+    .ai-assistant__model-picker-label {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+}
+
+.ai-assistant__model-hint {
+    display: block;
+    font-size: var(--text-size-2xs);
+    color: var(--ai-assistant-meta-color-text);
+}
+
+// The panel width is a token and a splitter target, so the block responds to its
+// own container rather than to the viewport.
+
+@container (max-width: 360px) {
+    .ai-assistant__composer .ai-assistant__composer-hint {
+        display: none;
+    }
+
+    .ai-assistant__model-picker .ai-assistant__model-picker-label {
+        display: none;
+    }
+}
+
+@container (min-width: 640px) {
+    .ai-assistant {
+        --ai-assistant-prompt-max-width: 70%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ai-assistant__composer,
+    .ai-assistant__model-picker,
+    .ai-assistant__suggestion,
+    .ai-assistant__message .ai-assistant__message-actions {
+        transition: none;
+    }
+}

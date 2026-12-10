@@ -1,0 +1,23 @@
+// The body sits one step off the surface it covers; `subdued` does that in both
+// themes, so it needs no per-theme value.
+//
+// The shimmer must always be lighter than the body, and the surface ramp flips
+// between themes, so it is the base surface in light and the deep surface in
+// dark. It carries alpha so it reads as a highlight; the stylesheet derives the
+// transparent gradient ends from this colour.
+//
+// Repeated under every theme selector on purpose: a `var()` in a custom property
+// resolves on the element that declares it, and themes are also set on
+// descendants, so a `:root`-only alias would keep the root theme's colour.
+
+:root,
+[data-theme="light-ui"] {
+    --skeleton-color-bg: var(--color-surface-subdued);
+    --skeleton-color-shimmer: hsl(from var(--color-surface-base) h s l / .70);
+}
+
+[data-theme="dark-ui"],
+.dark-ui {
+    --skeleton-color-bg: var(--color-surface-subdued);
+    --skeleton-color-shimmer: hsl(from var(--color-surface-deep) h s l / .40);
+}

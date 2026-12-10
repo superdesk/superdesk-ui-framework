@@ -6,22 +6,22 @@
     display: flex;
     flex-direction: column;
     align-self: stretch;
-    gap: var(--space--1);
-    margin-block-end: var(--space--2);
+    gap: var(--space-1);
+    margin-block-end: var(--space-2);
 }
 
 .boxed-list--compact {
-    gap: var(--space--1);
+    gap: var(--space-1);
 }
 
 .boxed-list--comfortable {
-    gap: var(--space--1-5);
+    gap: var(--space-1-5);
 }
 
 .boxed-list__item {
-    --item-bg-color: var(--sd-item__main-Bg);
+    --item-bg-color: var(--color-item-bg-default);
     --item-border-color: transparent;
-    --item-radius: var(--b-radius--small);
+    --item-radius: var(--radius-lg);
     display: grid;
     grid-template-rows: [mainRow] 1fr [footerRow] auto;
     grid-template-columns: [mediaCol] auto [contentCol] 1fr [actionsVisible] auto [actionsHidden] auto;
@@ -29,7 +29,7 @@
     flex-direction: row;
     border-radius: var(--item-radius);
     background-color: var(--item-bg-color);
-    box-shadow: var(--sd-shadow--z1);
+    box-shadow: var(--shadow-z1);
     transition: all 0.2s ease-in-out;
     flex-shrink: 0;
     &::before {
@@ -64,8 +64,8 @@
 
     &.boxed-list__item--selected.boxed-list__item--clickable {
         &:hover {
-            box-shadow: var(--sd-shadow__item--selected);
-            background-color: var(--color-selected-bg--hover) !important;
+            box-shadow: var(--shadow-item-selected);
+            background-color: var(--color-item-bg-selected) !important;
         }
     }
 
@@ -90,40 +90,40 @@
     }
     &.boxed-list__item--colored-bg {
         &.boxed-list__item--primary {
-            background-color: var(--color-primary-translucent);
-            outline: 1px solid var(--color-primary-translucent);
+            background-color: var(--color-primary-translucent-subtle);
+            outline: 1px solid var(--color-primary-translucent-subtle);
         }
         &.boxed-list__item--success {
-            background-color: var(--color-success-translucent);
-            outline: 1px solid var(--color-success-translucent);
+            background-color: var(--color-success-translucent-subtle);
+            outline: 1px solid var(--color-success-translucent-subtle);
         }
         &.boxed-list__item--alert {
-            background-color: var(--color-alert-translucent);
-            outline: 1px solid var(--color-alert-translucent);
+            background-color: var(--color-alert-translucent-subtle);
+            outline: 1px solid var(--color-alert-translucent-subtle);
         }
         &.boxed-list__item--warning {
-            background-color: var(--color-warning-translucent);
-            outline: 1px solid var(--color-warning-translucent);
+            background-color: var(--color-warning-translucent-subtle);
+            outline: 1px solid var(--color-warning-translucent-subtle);
         }
         &.boxed-list__item--highlight {
-            background-color: var(--color-highlight-translucent);
-            outline: 1px solid var(--color-highlight-translucent);
+            background-color: var(--color-highlight-translucent-subtle);
+            outline: 1px solid var(--color-highlight-translucent-subtle);
         }
     }
 }
 
 .boxed-list__item--selected {
-    box-shadow: var(--sd-shadow__item--selected);
+    box-shadow: var(--shadow-item-selected);
 }
 
 .boxed-list__item--unread {
-    box-shadow: var(--sd-shadow__item--unread);
+    box-shadow: var(--shadow-item-unread);
 }
 
 .boxed-list__item--clickable {
     &:hover {
         cursor: pointer;
-        box-shadow: dimensions.$shadow__base--z2;
+        box-shadow: var(--shadow-z2);
     }
     &:active {
         box-shadow: 0 0 2px 1px hsla(0, 0%, 0%, 0.12);
@@ -142,17 +142,17 @@
 
 .boxed-list__item--comfortable {
     min-height: 3.2rem;
-    padding: var(--space--1-5);
+    padding: var(--space-1-5);
 }
 
 .boxed-list__item--compact {
     min-height: none;
-    padding: dimensions.$sd-base-increment dimensions.$sd-base-increment dimensions.$sd-base-increment dimensions.$sd-base-increment * 0.5;
+    padding: var(--space-1) var(--space-1) var(--space-1) var(--space-0-5);
 }
 
 .boxed-list__item--loose {
     min-height: 4.8rem;
-    padding: var(--space--2);
+    padding: var(--space-2);
 }
 
 .boxed-list__item-media {
@@ -167,13 +167,14 @@
     [class*="icon-"],
     [class^="big-icon--"],
     [class*=" big-icon--"] {
-        color: var(--color-text);
+        color: var(--color-text-default);
         opacity: 0.5;
     }
 
     [class^="icon-"],
-    [class*="icon-"] {
-        color: var(--color-text);
+    [class*="icon-"],
+    .sd-icon-v2 {
+        color: var(--color-text-default);
         opacity: 0.5;
         width: 3.2rem;
         height: 3.2rem;

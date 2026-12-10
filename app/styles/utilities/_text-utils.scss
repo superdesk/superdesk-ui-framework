@@ -1,0 +1,216 @@
+// TYPOGRAPHY -------------------------------------------------------------------------------------
+
+// FONT FAMILY VARIABLES 
+// Use these utility classes to change the font family of the text. Useful for overriding the font family of the text.
+.font-primary {
+    font-family: var(--font-primary);
+}
+.font-secondary {
+    font-family: var(--font-secondary);
+}
+.font-mono {
+    font-family: var(--font-mono);
+}
+.font-alt {
+    font-family: var(--font-alt);
+}
+
+// FONT SIZE
+.text-2xs {
+    font-size: var(--text-size-2xs); // 10px;
+}
+.text-xs {
+    font-size: var(--text-size-xs); // 12px;
+}
+.text-sm {
+    font-size: var(--text-size-sm); // 14px;
+}
+.text-md {
+    font-size: var(--text-size-md); // 16px;
+}
+.text-lg {
+    font-size: var(--text-size-lg); // 20px;
+}
+.text-xl {
+    font-size: var(--text-size-xl); // 24px;
+}
+.text-2xl {
+    font-size: var(--text-size-2xl); // 32px;
+}
+
+// FONT WEIGHTS
+.font-light {
+    font-weight: 300;
+}
+.font-normal {
+    font-weight: 400;
+}
+.font-medium {
+    font-weight: 500;
+}
+.font-semibold {
+    font-weight: 500;
+}
+.font-bold {
+    font-weight: 700;
+}
+.font-black {
+    font-weight: 900;
+}
+
+// FONT STYLE
+.italic {
+    font-style: italic;
+}
+.non-italic {
+    font-style: normal;
+}
+
+// TEXT ALIGN
+.text-start,
+.text-left {
+    text-align: start;
+}
+.text-center {
+    text-align: center;
+}
+.text-end,
+.text-right {
+    text-align: end;
+}
+.text-justify {
+    text-align: justify;
+}
+
+// TEXT TRANSFORM
+.text-uppercase {
+    text-transform: uppercase;
+}
+.text-lowercase {
+    text-transform: lowercase;
+}
+.text-capitalize {
+    text-transform: capitalize;
+}
+.text-normal-case {
+    text-transform: none;
+}
+
+// TEXT DECORATION
+.text-underline {
+    text-decoration: underline;
+}
+.text-line-through {
+    text-decoration: line-through;
+}
+.text-no-underline  {
+    text-decoration: none;
+}
+
+// TEXT OVERFLOW
+.text-ellipsis {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.text-clip {
+    text-overflow: clip;
+}
+
+// TEXT WRAP
+.text-wrap {
+    text-wrap: wrap;
+}
+.text-nowrap {
+    text-wrap: nowrap;
+}
+.text-balance {
+    text-wrap: balance;
+}
+.text-pretty {
+    text-wrap: pretty;
+}
+
+// WORD BREAK
+.break-normal {
+    overflow-wrap: normal;
+    word-break: normal;
+}
+.break-words {
+    overflow-wrap: break-word;
+}
+.break-all {
+    word-break: break-all;
+}
+
+// LINE HIGHT
+.line-height-1 {
+    line-height: var(--l-height-none);
+}
+.line-height-xs {
+    line-height: var(--l-height-xs);
+}
+.line-height-sm {
+    line-height: var(--l-height-sm);
+}
+.line-height-md {
+    line-height: var(--l-height-md);
+}
+.line-height-lg {
+    line-height: var(--l-height-lg);
+}
+
+// LINE CLAMP
+// limit the number of horizontal lines in an elemnt (e.g. <p>)
+// it doesn't work if the element has set flex-grow: 1;
+.line-clamp-1,
+.line-clamp-2,
+.line-clamp-3,
+.line-clamp-4,
+.line-clamp-5,
+.line-clamp-6 {
+    overflow: hidden;
+    display: -webkit-box !important;
+    -webkit-box-orient: vertical;
+}
+.line-clamp-1 {
+    -webkit-line-clamp: 1;
+}
+.line-clamp-2 {
+    -webkit-line-clamp: 2;
+}
+.line-clamp-3 {
+    -webkit-line-clamp: 3;
+}
+.line-clamp-4 {
+    -webkit-line-clamp: 4;
+}
+.line-clamp-5 {
+    -webkit-line-clamp: 5;
+}
+.line-clamp-6 {
+    -webkit-line-clamp: 6;
+}
+.line-clamp-none {
+    -webkit-line-clamp: none;
+}
+
+// WHITESPACE
+.whitespace-normal {
+    white-space: normal;
+}
+.whitespace-nowrap {
+    white-space: nowrap;
+}
+.whitespace-pre {
+    white-space: pre;
+}
+.whitespace-pre-line {
+    white-space: pre-line;
+}
+.whitespace-pre-wrap {
+    white-space: pre-wrap;
+}
+.whitespace-break-spaces {
+    white-space: break-spaces;
+}

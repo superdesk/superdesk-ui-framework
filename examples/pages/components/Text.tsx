@@ -23,7 +23,7 @@ export default class TextDoc extends React.Component<IProps> {
                 <Markup.ReactMarkup>
                     <Markup.ReactMarkupPreview>
                         <p className="docs-page__paragraph">// Sizes and alignments</p>
-                        <div className="docs-page__content-row sd-margin-b--5">
+                        <div className="docs-page__content-row mb-5">
                             <Text size="x-small" style="italic">
                                 Extra small size (x-small), default alignment (start), italic. Fusce dapibus, tellus ac
                                 cursus commodo, tortor mauris condimentum nibh, ut fermentum massa justo sit amet risus.
@@ -31,7 +31,7 @@ export default class TextDoc extends React.Component<IProps> {
                                 Lorem ipsum dolor sit amet, consectetur adipiscing elit.
                             </Text>
                         </div>
-                        <div className="docs-page__content-row sd-margin-b--5">
+                        <div className="docs-page__content-row mb-5">
                             <Text align="end">
                                 Default size (small), align to end. Praesent commodo cursus magna, vel scelerisque nisl
                                 consectetur et. Sed posuere consectetur est at lobortis. Vivamus sagittis lacus vel
@@ -42,7 +42,7 @@ export default class TextDoc extends React.Component<IProps> {
                                 pharetra augue. Morbi leo risus, porta ac consectetur ac, vestibulum at eros.
                             </Text>
                         </div>
-                        <div className="docs-page__content-row sd-margin-b--5">
+                        <div className="docs-page__content-row mb-5">
                             <Text size="medium" align="center">
                                 Medium size, center aligned. Praesent commodo cursus magna, vel scelerisque nisl
                                 consectetur et. Sed posuere consectetur est at lobortis. Vivamus sagittis lacus vel
@@ -50,7 +50,7 @@ export default class TextDoc extends React.Component<IProps> {
                                 vestibulum at eros.
                             </Text>
                         </div>
-                        <div className="docs-page__content-row sd-margin-b--5">
+                        <div className="docs-page__content-row mb-5">
                             <Text size="large" align="justify">
                                 Large size, justified. Praesent commodo cursus magna, vel scelerisque nisl consectetur
                                 et. Sed posuere consectetur est at lobortis. Vivamus sagittis lacus vel augue laoreet
@@ -61,7 +61,7 @@ export default class TextDoc extends React.Component<IProps> {
                         </div>
 
                         <p className="docs-page__paragraph">// Variations</p>
-                        <div className="docs-page__content-row sd-margin-b--5">
+                        <div className="docs-page__content-row mb-5">
                             <Text weight="light" size="medium">
                                 Large size, justified. Praesent commodo cursus magna, vel scelerisque nisl consectetur
                                 et. Sed posuere consectetur est at lobortis. Vivamus sagittis lacus vel augue laoreet
@@ -70,8 +70,8 @@ export default class TextDoc extends React.Component<IProps> {
                                 sem lacinia quam venenatis vestibulum.
                             </Text>
                         </div>
-                        <div className="docs-page__content-row sd-margin-b--5">
-                            <Text fontStyle="serif" weight="strong" size="medium" color="light" align="center">
+                        <div className="docs-page__content-row mb-5">
+                            <Text fontStyle="serif" weight="strong" size="medium" color="muted" align="center">
                                 Large size, justified. Praesent commodo cursus magna, vel scelerisque nisl consectetur
                                 et. Sed posuere consectetur est at lobortis. Vivamus sagittis lacus vel augue laoreet
                                 rutrum faucibus dolor auctor. Morbi leo risus, porta ac consectetur ac, vestibulum at
@@ -79,7 +79,7 @@ export default class TextDoc extends React.Component<IProps> {
                                 sem lacinia quam venenatis vestibulum.
                             </Text>
                         </div>
-                        <div className="docs-page__content-row sd-margin-b--5">
+                        <div className="docs-page__content-row mb-5">
                             <Text fontStyle="serif" weight="light" size="small" align="start">
                                 Large size, justified. Praesent commodo cursus magna, vel scelerisque nisl consectetur
                                 et. Sed posuere consectetur est at lobortis. Vivamus sagittis lacus vel augue laoreet
@@ -115,11 +115,11 @@ export default class TextDoc extends React.Component<IProps> {
                             Large size, justified. Praesent commodo cursus magna, vel scelerisque nisl consectetur et...
                         </Text>
 
-                        <Text fontStyle='serif' weight='medium' size='medium' color='light' align='center'>
+                        <Text fontStyle='serif' weight='medium' size='medium' color='muted' align='center'>
                             Large size, justified. Praesent commodo cursus magna, vel scelerisque nisl consectetur et... 
                         </Text>
 
-                        <Text className='' fontStyle='serif' weight='medium' size='medium' color='light' align='center'>
+                        <Text className='' fontStyle='serif' weight='medium' size='medium' color='muted' align='center'>
                             Large size, justified. Praesent commodo cursus magna, vel scelerisque nisl consectetur et... 
                         </Text>
                     `}

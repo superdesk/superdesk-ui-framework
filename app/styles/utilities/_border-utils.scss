@@ -1,0 +1,82 @@
+// BORDER -----------------------------------------------------------------------------------------
+// Shorthand classes for solid border, 1px width, and different colors
+.border-x-light {
+    border: 1px solid var(--color-line-x-light);
+}
+.border-light {
+    border: 1px solid var(--color-line-light);
+}
+.border-medium {
+    border: 1px solid var(--color-line-medium);
+}
+.border-strong {
+    border: 1px solid var(--color-line-strong);
+}
+.border-x-strong {
+    border: 1px solid var(--color-line-x-strong);
+}
+
+// BORDER STYLE
+.border-solid {
+    border-style: solid;
+}
+.border-dotted {
+    border-style: dotted;
+}
+.border-dashed {
+    border-style: dashed;
+}
+.border-double {
+    border-style: double;
+}
+
+// BORDER WIDTH
+.border-0 {
+    border-width: 0px;
+}
+.border-1 {
+    border-width: 1px;
+}
+.border-2 {
+    border-width: 2px;
+}
+.border-3 {
+    border-width: 3px;
+}
+.border-4 {
+    border-width: 4px;
+}
+.border-x-0 {
+    border-inline-start-width: 0px;
+    border-inline-end-width: 0px;
+}
+.border-y-0 {
+    border-block-start-width: 0px;
+    border-block-end-width: 0px;
+}
+.border-s-0 {
+    border-inline-start-width: 0px;
+}
+.border-e-0 {
+    border-inline-end-width: 0px;
+}
+.border-t-0 {
+    border-top: 0px;
+}
+.border-b-0 {
+    border-bottom: 0px;
+}
+
+// BORDER COLOR
+.border-color-x-light {
+    border-color: var(--color-line-x-light);
+}
+.border-color-light {
+    border-color: var(--color-line-light);
+}
+.border-color-medium {
+    border-color: var(--color-line-medium);
+}
+.border-color-strong {
+    border-color: var(--color-line-strong);
+}

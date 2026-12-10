@@ -27,7 +27,13 @@ export class WithPortal extends React.Component<IProps> {
     }
 
     componentDidMount(): void {
-        this.dataTheme = findParent(this.ref.current)?.getAttribute('data-theme') ?? undefined;
+        const themed = findParent(this.ref.current);
+
+        // The portal renders into body, so it already follows a theme set on body or html, including
+        // later switches. Only a nested theme scope needs copying.
+        const isPageTheme = themed === document.body || themed === document.documentElement;
+
+        this.dataTheme = isPageTheme ? undefined : (themed?.getAttribute('data-theme') ?? undefined);
     }
 
     render() {

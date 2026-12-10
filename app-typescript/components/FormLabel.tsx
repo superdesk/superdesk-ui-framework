@@ -6,6 +6,7 @@ interface IProps {
     style?: 'normal' | 'light'; // defaults to normal
     noMinHeight?: boolean;
     noMinWidth?: boolean;
+    title?: string; // native tooltip, e.g. for a label that may be cut off
 }
 
 export class FormLabel extends React.PureComponent<IProps> {
@@ -25,7 +26,7 @@ export class FormLabel extends React.PureComponent<IProps> {
         }
 
         return (
-            <label className={classes} style={style}>
+            <label className={classes} style={style} title={this.props.title}>
                 {this.props.text}
             </label>
         );

@@ -172,7 +172,7 @@ class TableList extends React.PureComponent<IProps, IState> {
                                 {this.props.addItem && !this.props.readOnly && (
                                     <div className={`table-list__add-item table-list__item--margin`}>
                                         <Tooltip text="Add item" flow="top">
-                                            <div className="table-list__add-item--container sd-margin-x--auto">
+                                            <div className="table-list__add-item--container mx-auto">
                                                 {this.dropDown()}
                                             </div>
                                         </Tooltip>
@@ -205,9 +205,7 @@ class TableList extends React.PureComponent<IProps, IState> {
                     {this.props.addItem && !this.props.readOnly && (
                         <div className={`table-list__add-item table-list__item--margin`}>
                             <Tooltip text="Add item" flow="top">
-                                <div className="table-list__add-item--container sd-margin-x--auto">
-                                    {this.dropDown()}
-                                </div>
+                                <div className="table-list__add-item--container mx-auto">{this.dropDown()}</div>
                             </Tooltip>
                         </div>
                     )}
@@ -217,7 +215,7 @@ class TableList extends React.PureComponent<IProps, IState> {
             <div role="list" className={classes}>
                 <div className={`table-list__add-item table-list__item--margin`}>
                     <Tooltip text="Add item" flow="top">
-                        <div className="table-list__add-item--container sd-margin-x--auto">{this.dropDown()}</div>
+                        <div className="table-list__add-item--container mx-auto">{this.dropDown()}</div>
                     </Tooltip>
                 </div>
             </div>

@@ -1,7 +1,7 @@
 .p-skeleton {
     position: relative;
     overflow: hidden;
-    background-color: #e9ecef;
+    background-color: var(--skeleton-color-bg);
 }
 
 .p-skeleton::after {
@@ -14,7 +14,12 @@
     inset-block-start: 0;
     transform: translateX(-100%);
     z-index: 1;
-    background: linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.4), rgba(255, 255, 255, 0));
+    background: linear-gradient(
+        90deg,
+        hsl(from var(--skeleton-color-shimmer) h s l / 0),
+        var(--skeleton-color-shimmer),
+        hsl(from var(--skeleton-color-shimmer) h s l / 0)
+    );
 }
 
 .p-skeleton-circle {

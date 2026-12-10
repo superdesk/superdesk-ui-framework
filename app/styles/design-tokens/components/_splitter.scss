@@ -1,0 +1,9 @@
+:root,
+[data-theme="light-ui"] {
+    --splitter-color-border: var(--color-neutral-strong-default);
+}
+
+[data-theme="dark-ui"],
+.dark-ui {
+    --splitter-color-border: var(--color-line-x-strong);
+}

@@ -1,12 +1,12 @@
 @use "variables/colors";
 
 /// Default background color for badges.
-$tag-label-BG-default:      var(--sd-colour__tag-label-Bg--1);
-$tag-label-BG-darker:       var(--sd-colour__tag-label-Bg--2);
-$tag-label-BG-highlight-1:  var(--sd-colour__tag-label-Bg--highlight-1);
-$tag-label-BG-highlight-2:  var(--sd-colour__tag-label-Bg--highlight-2);
-$tag-label-BG-inverse:      var(--sd-colour__tag-label-Bg--inverse);
-$tag-label-Txt-inverse:     var(--sd-colour__tag-label-Txt--inverse);
+$tag-label-BG-default:      var(--tag-label-color-bg-default);
+$tag-label-BG-darker:       var(--tag-label-color-bg-strong);
+$tag-label-BG-highlight-1:  var(--tag-label-color-bg-highlight-subtle);
+$tag-label-BG-highlight-2:  var(--tag-label-color-bg-highlight-strong);
+$tag-label-BG-inverse:      var(--tag-label-color-bg-inverse);
+$tag-label-Txt-inverse:     var(--tag-label-color-text-inverse);
 
 $tag-bg-colors: (
     default: $tag-label-BG-default,
@@ -23,11 +23,11 @@ $tag-label-palette: $tag-bg-colors !default;
     --tag-label-padding: 1em 1em;
     --tag-label-padding-small: 1em;
 
-    --tag-label-font-size: var(--text-size-small);
+    --tag-label-font-size: var(--text-size-sm);
     --tag-label-font-size-small: 1.1rem;    
 
     --tag-label-minwidth: 1.8em;
-    --tag-label-radius: var(--b-radius--full);
+    --tag-label-radius: var(--radius-full);
     --tag-label-lineheight: 1;
 }
 
@@ -46,12 +46,12 @@ $tag-label-palette: $tag-bg-colors !default;
     font-weight: 400;
     transition: background-color .2s ease-out, opacity .1s ease-out;
     height: var(--tag-label-height);
-    color: var(--color-text);
+    color: var(--color-text-default);
 }
 
 .tag-label {
     @include tag-label;
-    background: var(--sd-colour__tag-label-Bg--1);
+    background: var(--tag-label-color-bg-default);
     @each $name, $color in $tag-label-palette {
         &.tag-label--#{$name} {
             background: $color;
@@ -77,15 +77,16 @@ $tag-label-palette: $tag-bg-colors !default;
         text-decoration: none;
         text-align: center;
         vertical-align: middle;
-        border-radius: var(--b-radius--full);
-        background-color: var(--sd-colour__tag-label-remove-Bg);
-        color: var(--color-text);
+        border-radius: var(--radius-full);
+        background-color: var(--tag-label-remove-color-bg-default);
+        color: var(--color-text-default);
         cursor: pointer;
         transition: background-color .2s ease-out, color .1s ease-out, opacity .1s ease-out;
         margin-inline-start: 0.8rem;
         margin-inline-end: -1rem;
 
-        [class^="icon-"], [class*=" icon-"] {
+        [class^="icon-"], [class*=" icon-"],
+        .sd-icon-v2 {
             color: var(--color-text-muted);
             font-size: 1.6rem;
             flex-grow: 0;
@@ -97,7 +98,7 @@ $tag-label-palette: $tag-bg-colors !default;
 
         &:hover {
             text-decoration: none;
-            background-color: var(--sd-colour__tag-label-remove-Bg--hover);
+            background-color: var(--tag-label-remove-color-bg-hover);
 
             [class^="icon-"], [class*=" icon-"] {
                 opacity: 0.85;
@@ -105,18 +106,18 @@ $tag-label-palette: $tag-bg-colors !default;
         }
 
         &:active {
-            background-color: var(--sd-colour__tag-label-remove-Bg--hover);
+            background-color: var(--tag-label-remove-color-bg-hover);
 
             [class^="icon-"], [class*=" icon-"] {
-                color: colors.$sd-colour-interactive;
+                color: var(--color-interactive-default);
                 opacity: 1;
             }
         }
     }
 
     &.tag-label--inverse {
-        color: var(--sd-colour__tag-label-Txt--inverse);
-        background-color: var(--sd-colour__tag-label-Bg--inverse);
+        color: var(--tag-label-color-text-inverse);
+        background-color: var(--tag-label-color-bg-inverse);
     }
     .tag-label--text-wrapper {
         display: flex;
@@ -142,7 +143,8 @@ $tag-label-palette: $tag-bg-colors !default;
             margin-inline-start: 0.6rem;
             margin-inline-end: -0.9rem;
     
-            [class^="icon-"], [class*=" icon-"] {
+            [class^="icon-"], [class*=" icon-"],
+            .sd-icon-v2 {
                 --icon-size: 1.2rem;
                 font-size: var(--icon-size);
                 height: var(--icon-size);
@@ -151,10 +153,10 @@ $tag-label-palette: $tag-bg-colors !default;
             }
         }
         &.tag-label--square {
-            padding-inline-start: var(--space--1);
+            padding-inline-start: var(--space-1);
         }
         &.tag-label--draggable {
-            border-radius: var(--b-radius--small);
+            border-radius: var(--radius-sm);
             padding-inline-start: 4px;
             .drag-handle-wrapper {
                 margin-inline-end: 6px;
@@ -164,12 +166,12 @@ $tag-label-palette: $tag-bg-colors !default;
 }
 
 .tag-label--square {
-    border-radius: var(--b-radius--small);
-    padding-inline-start: var(--space--1);
+    border-radius: var(--radius-sm);
+    padding-inline-start: var(--space-1);
 }
 
 .tag-label--draggable {
-    border-radius: var(--b-radius--small);
+    border-radius: var(--radius-sm);
     padding-inline-start: 6px;
     .drag-handle-wrapper {
         margin-inline-end: 6px;
@@ -184,9 +186,9 @@ $tag-label-palette: $tag-bg-colors !default;
     z-index: 2;
     display: flex;
     align-items: center;
-    padding-inline: var(--space--1);
+    padding-inline: var(--space-1);
     box-shadow: 0 1px 1px 0 hsla(0, 0%, 0%, 0.12);
-    background-color: var(--sd-colour-bg-translucent--10);
+    background-color: var(--color-surface-muted-translucent);
 }
 
 .sd-search-tags__tag-list {

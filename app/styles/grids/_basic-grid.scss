@@ -1,11 +1,8 @@
 @use "sass:math";
-@use "../variables/dimensions";
 
 // Flex grid
 // Grid has equal columns, default setup is 'no wrap'
 
-$flex-grid-gap:          dimensions.$sd-base-increment * 2; // space between items is $flex-grid-gap*2
-$flex-grid-gap-small:    dimensions.$sd-base-increment; // alternative small gap
 $flex-grid-columns:      6; // max number of columns supported
 
 // map for media breakpoints, 'small' is mandatory and reserved as mobile first
@@ -35,8 +32,8 @@ $flex-grid-media: (
             & > .btn,
             & > .icn-btn,
             & > .toggle-button  {
-                flex: 0 0 calc(#{math.div(100%, $i)} - #{math.div($flex-grid-gap, $i) * ($i - 1)});
-                max-width: calc(#{math.div(100%, $i)} - #{math.div($flex-grid-gap, $i) * ($i - 1)});
+                flex: 0 0 calc(#{math.div(100%, $i)} - var(--gap-2) * #{math.div($i - 1, $i)});
+                max-width: calc(#{math.div(100%, $i)} - var(--gap-2) * #{math.div($i - 1, $i)});
             }
 
             & > .btn,
@@ -69,8 +66,8 @@ $flex-grid-media: (
             & > .btn,
             & > .icn-btn,
             & > .toggle-button {
-                flex: 0 0 calc(#{math.div(100%, $i)} - #{math.div($flex-grid-gap-small, $i) * ($i - 1)});
-                max-width: calc(#{math.div(100%, $i)} - #{math.div($flex-grid-gap-small, $i) * ($i - 1)});
+                flex: 0 0 calc(#{math.div(100%, $i)} - var(--gap-1) * #{math.div($i - 1, $i)});
+                max-width: calc(#{math.div(100%, $i)} - var(--gap-1) * #{math.div($i - 1, $i)});
             }
 
             & > .btn,
@@ -128,7 +125,7 @@ $flex-grid-media: (
 }
 
 .flex-grid--boxed {
-    gap: $flex-grid-gap;
+    gap: var(--gap-2);
 
     .flex-grid__item {
         margin: 0;
@@ -136,7 +133,7 @@ $flex-grid-media: (
 }
 
 .flex-grid--boxed-small {
-    gap: $flex-grid-gap-small;
+    gap: var(--gap-1);
 
     .flex-grid__item, .sd-check__wrapper, .btn, .toggle-button {
         margin: 0 !important;
@@ -144,7 +141,7 @@ $flex-grid-media: (
 }
 
 .flex-grid--plain {
-    gap: $flex-grid-gap;
+    gap: var(--gap-2);
 
     .flex-grid__item {
         margin: 0;
@@ -178,10 +175,10 @@ $flex-grid-media: (
 }
 
 .flex-grid.flex-grid--boxed + .flex-grid.flex-grid--boxed {
-    margin-block-start: $flex-grid-gap;
+    margin-block-start: var(--space-2);
 }
 .flex-grid.flex-grid--boxed--small + .flex-grid.flex-grid--boxed--small {
-    margin-block-start: $flex-grid-gap-small;
+    margin-block-start: var(--space-1);
 }
 
 // Media queries

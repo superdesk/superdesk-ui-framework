@@ -1,0 +1,63 @@
+:root,
+[data-theme="light-ui"],
+[data-theme="dark-ui"],
+.dark-ui {
+    --label-radius: var(--radius-full);
+
+    --label-height: var(--space-2);
+    --label-height-large: var(--space-3);
+
+    --label-padding-inline: var(--space-1);
+
+    --label-padding-block-large: var(--space-0-5);
+    --label-padding-inline-large: var(--space-1-5);
+
+    --label-link-padding-inline-end: var(--space-2);
+    --label-link-icon-inset-end: var(--space-0-5);
+
+    --label-font-size: 0.9rem;
+    --label-font-size-large: 1.2rem;
+    --label-letter-spacing: 0.125em;
+    --label-font-weight: 500;
+
+    --label-color-text-solid: var(--color-text-ondark);
+
+    --label-color-bg-default: var(--color-neutral-strong-default);
+    --label-color-bg-success: var(--color-success-default);
+    --label-color-bg-warning: var(--color-warning-default);
+    --label-color-bg-alert: var(--color-alert-default);
+    --label-color-bg-highlight: var(--color-highlight-default);
+    --label-color-bg-primary: var(--color-primary-default);
+    --label-color-bg-info: var(--color-info-default);
+
+    --label-color-border-hollow: var(--color-text-subdued);
+    --label-color-border-hollow-success: var(--color-success-default);
+    --label-color-border-hollow-warning: var(--color-warning-default);
+    --label-color-border-hollow-alert: var(--color-alert-default);
+    --label-color-border-hollow-highlight: var(--color-highlight-default);
+    --label-color-border-hollow-primary: var(--color-primary-default);
+    --label-color-border-hollow-info: var(--color-info-default);
+
+    --label-color-text-hollow: var(--color-text-muted);
+    --label-color-text-hollow-success: var(--color-success-text);
+    --label-color-text-hollow-warning: var(--color-warning-text);
+    --label-color-text-hollow-alert: var(--color-alert-text);
+    --label-color-text-hollow-highlight: var(--color-highlight-text);
+    --label-color-text-hollow-primary: var(--color-primary-text);
+    --label-color-text-hollow-info: var(--color-info-text);
+
+    --label-color-text-translucent: var(--color-text-muted);
+    --label-color-text-translucent-success: var(--color-success-text);
+    --label-color-text-translucent-warning: var(--color-warning-text);
+    --label-color-text-translucent-alert: var(--color-alert-text);
+    --label-color-text-translucent-highlight: var(--color-highlight-text);
+    --label-color-text-translucent-primary: var(--color-primary-text);
+    --label-color-text-translucent-info: var(--color-info-text);
+
+    --label-color-bg-translucent-success: var(--color-success-translucent-subtle);
+    --label-color-bg-translucent-warning: var(--color-warning-translucent-subtle);
+    --label-color-bg-translucent-alert: var(--color-alert-translucent-subtle);
+    --label-color-bg-translucent-highlight: var(--color-highlight-translucent-subtle);
+    --label-color-bg-translucent-primary: var(--color-primary-translucent-subtle);
+    --label-color-bg-translucent-info: var(--color-info-translucent-subtle);
+}

@@ -18,7 +18,7 @@
 @use "variables/colors";
 @use "variables/dimensions";
 
-$icon-color: var(--color-icon-default) !default;
+$icon-color: var(--color-text-muted) !default;
 
 @font-face {
     font-family: 'sd_icons';
@@ -51,7 +51,7 @@ $icon-base-size: 16px;
 [class^="icon-"],
 [class*=" icon-"] {
     @include icon-base;
-    color: var(--color-icon-default);
+    color: inherit;
     /* Better Font Rendering =========== */
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -69,7 +69,7 @@ $icon-base-size: 16px;
 }
 
 .icon--blue {
-    color: colors.$sd-colour-interactive !important;
+    color: var(--color-interactive-default) !important;
 }
 
 .icon--white {
@@ -331,23 +331,23 @@ $sd-icon-font: (
         }
 
         &.color--primary {
-            color: var(--sd-colour-primary) !important;
+            color: var(--color-primary-default) !important;
         }
 
         &.color--success {
-            color: var(--sd-colour-success) !important;
+            color: var(--color-success-default) !important;
         }
 
         &.color--warning {
-            color: var(--sd-colour-warning) !important;
+            color: var(--color-warning-default) !important;
         }
 
         &.color--alert {
-            color: var(--sd-colour-alert) !important;
+            color: var(--color-alert-default) !important;
         }
 
         &.color--highlight {
-            color: var(--sd-colour-highlight) !important;
+            color: var(--color-highlight-default) !important;
         }
 
         &.color--light {
@@ -401,8 +401,8 @@ $sd-icon-font: (
         inset-block-end: -0.6rem;
         height: 1em;
         width: 1em;
-        background-color: var(--sd-item__main-Bg) !important;
-        border-radius: dimensions.$border-radius__base--full;
+        background-color: var(--color-item-bg-default) !important;
+        border-radius: var(--radius-full);
         padding: 1px;
         z-index: 1;
         opacity: 1 !important;
@@ -434,7 +434,8 @@ $sd-icon-font: (
     width: 3.2rem;
 
     [class^="icon-"],
-    [class*=" icon-"] {
+    [class*=" icon-"],
+    .sd-icon-v2 {
         width: 32px;
         height: 32px;
         line-height: 32px;
@@ -451,19 +452,19 @@ $sd-icon-font: (
 
 .subnav {
     .icn-mix__sub-icn {
-        background-color: colors.$subnav-background !important;
+        background-color: var(--subnav-color-bg-default) !important;
     }
 }
 
-.subnav--darker {
+.subnav--subdued, .subnav--darker {
     .icn-mix__sub-icn {
-        background-color: colors.$subnav-background-darker !important;
+        background-color: var(--subnav-color-bg-subdued) !important;
     }
 }
 
-.subnav--dark-blue-grey {
+.subnav--emphasis-strong, .subnav--dark-blue-grey {
     .icn-mix__sub-icn {
-        background-color: colors.$subnav-background-dark-blue-grey !important;
+        background-color: var(--subnav-color-bg-emphasis-strong) !important;
         color: color.scale(colors.$purple, $lightness: 50%);
     }
 
@@ -479,9 +480,9 @@ $sd-icon-font: (
     }
 }
 
-.side-panel__top-tools--dark-blue-grey {
+.side-panel__top-tools--emphasis-strong {
     .icn-mix__sub-icn {
-        background-color: colors.$subnav-background-dark-blue-grey;
+        background-color: var(--panel-color-bg-emphasis-strong);
         color: color.scale(colors.$purple, $lightness: 50%);
     }
 

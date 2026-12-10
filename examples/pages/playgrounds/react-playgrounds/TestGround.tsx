@@ -10,6 +10,7 @@ import {
     Input,
     Label,
     Icon,
+    IconV2,
     IconButton,
     Badge,
     ThemeSelector,
@@ -45,11 +46,12 @@ import {
     Tag,
     HeadlessButton,
 } from '../../../../app-typescript/index';
-import {IAvatarInGroup} from '../../../../app-typescript/components/avatar/avatar-group';
+import {IAvatarInGroup} from '../../../../app-typescript/components/Avatar/AvatarGroup';
 import * as Form from '../../../../app-typescript/components/Form';
 import {FormLabel} from '../../../../app-typescript/components/Form/FormLabel';
 import {CalendarWeekDayItem} from '../../../../app-typescript/components//Lists/CalendarWeekDayItem';
 import {noop} from 'lodash';
+import {EditorThemePreviews} from './EditorThemePreview';
 
 interface IState {
     value2?: string;
@@ -157,33 +159,33 @@ export class TestGround extends React.Component<{}, IState> {
                 imageUrl: null,
                 initials: null,
                 displayName: 'Unassigned',
-                icon: {name: 'video', color: 'var(--sd-colour-state--default)'},
-                statusDot: {color: 'var(--sd-colour-coverage-state--not-covering)'},
+                icon: {name: 'video', color: 'var(--color-text-subdued)'},
+                statusDot: {color: 'var(--color-alert-default)'},
             },
             {
                 imageUrl: null,
                 initials: null,
                 displayName: 'Unassigned',
-                icon: {name: 'file', color: 'var(--sd-colour-state--unassigned)'},
-                statusDot: {color: 'var(--sd-colour-coverage-state--on-merit)'},
+                icon: {name: 'file', color: 'var(--color-text-subdued)'},
+                statusDot: {color: 'var(--color-warning-default)'},
             },
             {
                 imageUrl: null,
                 initials: 'VS',
                 displayName: 'Vladimir Stefanovic',
-                icon: {name: 'text', color: 'var(--sd-colour-state--in-progress)'},
+                icon: {name: 'text', color: 'var(--color-warning-default)'},
             },
             {
                 imageUrl: null,
                 initials: 'JL',
                 displayName: 'Jeffrey Lebowski',
-                icon: {name: 'photo', color: 'var(--sd-colour-state--in-workflow)'},
+                icon: {name: 'photo', color: 'var(--color-interactive-highlight)'},
             },
             {
                 imageUrl: null,
                 initials: 'WS',
                 displayName: 'Walter Sobchak',
-                icon: {name: 'text', color: 'var(--sd-colour-state--done)'},
+                icon: {name: 'text', color: 'var(--color-success-default)'},
             },
         ];
 
@@ -222,7 +224,7 @@ export class TestGround extends React.Component<{}, IState> {
 
                         <hr />
 
-                        <Container gap="large" className="sd-border--medium text-md p-2 radius-lg mb-3">
+                        <Container gap="large" className="border-medium text-md p-2 radius-lg mb-3">
                             <Avatar
                                 size="large"
                                 imageUrl="/avatar.jpg"
@@ -230,8 +232,8 @@ export class TestGround extends React.Component<{}, IState> {
                                 displayName="Jeffrey Lebowski"
                                 nameDisplay={{kind: 'inline', placement: 'start'}}
                                 administratorIndicator={true}
-                                icon={{name: 'print', color: 'var(--sd-colour-state--done)'}}
-                                statusDot={{color: 'var(--sd-colour-coverage-state--on-merit)'}}
+                                icon={{name: 'print', color: 'var(--color-success-default)'}}
+                                statusDot={{color: 'var(--color-warning-default)'}}
                             />
                             <Avatar
                                 size="x-small"
@@ -239,8 +241,8 @@ export class TestGround extends React.Component<{}, IState> {
                                 initials="JL"
                                 displayName="Jeffrey Lebowski"
                                 nameDisplay={{kind: 'inline', placement: 'end'}}
-                                icon={{name: 'print', color: 'var(--sd-colour-state--done)'}}
-                                statusDot={{color: 'var(--sd-colour-coverage-state--on-merit)'}}
+                                icon={{name: 'print', color: 'var(--color-success-default)'}}
+                                statusDot={{color: 'var(--color-warning-default)'}}
                             />
                             <Avatar
                                 size="small"
@@ -248,8 +250,8 @@ export class TestGround extends React.Component<{}, IState> {
                                 initials="JL"
                                 displayName="Jeffrey Lebowski"
                                 nameDisplay={{kind: 'inline', placement: 'end'}}
-                                icon={{name: 'print', color: 'var(--sd-colour-state--done)'}}
-                                statusDot={{color: 'var(--sd-colour-coverage-state--on-merit)'}}
+                                icon={{name: 'print', color: 'var(--color-success-default)'}}
+                                statusDot={{color: 'var(--color-warning-default)'}}
                             />
                             <Avatar
                                 size="small"
@@ -263,12 +265,12 @@ export class TestGround extends React.Component<{}, IState> {
 
                         <hr />
 
-                        <Container gap="large" className="sd-border--medium text-md p-0 radius-lg mb-3">
+                        <Container gap="large" className="border-medium text-md p-0 radius-lg mb-3">
                             <ResizablePanels direction="horizontal" secondarySize={{default: 20}}>
                                 <div className="left-panel p-2">
                                     <div className="sd-list-item-group sd-list-item-group--space-between-items">
                                         {/* List item 1 */}
-                                        <div role="listitem" className="sd-list-item sd-shadow--z1">
+                                        <div role="listitem" className="sd-list-item shadow--z1">
                                             <div className="sd-list-item__border sd-list-item__border--locked"></div>
                                             <div className="sd-list-item__column px-1">
                                                 <Icon type="primary" name="calendar" ariaHidden={true} />
@@ -310,7 +312,7 @@ export class TestGround extends React.Component<{}, IState> {
                                                             </time>
                                                             <span>
                                                                 &nbsp;(
-                                                                <span className="EventDateTime__timezone sd-margin-r--0-5">
+                                                                <span className="EventDateTime__timezone me-0-5">
                                                                     EST
                                                                 </span>
                                                                 <time className="Datetime" title="EST 00:00">
@@ -346,7 +348,7 @@ export class TestGround extends React.Component<{}, IState> {
                                                         </span>
                                                         <span className="text-ellipsis">Some agenda</span>
                                                     </span>
-                                                    <span className="d-flex items-center sd-margin-s--auto">
+                                                    <span className="d-flex items-center ms-auto">
                                                         <a
                                                             href="#"
                                                             className="text-link text-xs d-flex items-center gap-0-5 me-1 text-ellipsis"
@@ -385,7 +387,7 @@ export class TestGround extends React.Component<{}, IState> {
                                         </div>
 
                                         {/* List item 2 */}
-                                        <div role="listitem" className="sd-list-item sd-shadow--z1">
+                                        <div role="listitem" className="sd-list-item shadow--z1">
                                             <div className="sd-list-item__border sd-list-item__border--locked"></div>
                                             <div className="sd-list-item__column px-1">
                                                 <Icon type="primary" name="calendar" ariaHidden={true} />
@@ -427,7 +429,7 @@ export class TestGround extends React.Component<{}, IState> {
                                                             </time>
                                                             <span>
                                                                 &nbsp;(
-                                                                <span className="EventDateTime__timezone sd-margin-r--0-5">
+                                                                <span className="EventDateTime__timezone me-0-5">
                                                                     EST
                                                                 </span>
                                                                 <time className="Datetime" title="EST 00:00">
@@ -498,7 +500,7 @@ export class TestGround extends React.Component<{}, IState> {
                                         </div>
 
                                         {/* List item 3 */}
-                                        <div role="listitem" className="sd-list-item sd-shadow--z1">
+                                        <div role="listitem" className="sd-list-item shadow--z1">
                                             <div className="sd-list-item__border"></div>
                                             <div className="sd-list-item__column px-1">
                                                 <Icon type="primary" name="calendar" ariaHidden={true} />
@@ -533,7 +535,7 @@ export class TestGround extends React.Component<{}, IState> {
                                                             </time>
                                                             <span>
                                                                 &nbsp;(
-                                                                <span className="EventDateTime__timezone sd-margin-r--0-5">
+                                                                <span className="EventDateTime__timezone me-0-5">
                                                                     EST
                                                                 </span>
                                                                 <time className="Datetime" title="EST 00:00">
@@ -563,7 +565,7 @@ export class TestGround extends React.Component<{}, IState> {
                                         </div>
 
                                         {/* List item 4 */}
-                                        <div role="listitem" className="sd-list-item sd-shadow--z1">
+                                        <div role="listitem" className="sd-list-item shadow--z1">
                                             <div className="sd-list-item__border"></div>
                                             <div className="sd-list-item__column px-1">
                                                 <Icon type="primary" name="calendar" ariaHidden={true} />
@@ -599,7 +601,7 @@ export class TestGround extends React.Component<{}, IState> {
                                                             </time>
                                                             <span>
                                                                 &nbsp;(
-                                                                <span className="EventDateTime__timezone sd-margin-r--0-5">
+                                                                <span className="EventDateTime__timezone me-0-5">
                                                                     EST
                                                                 </span>
                                                                 <time className="Datetime" title="EST 00:00">
@@ -637,1230 +639,7 @@ export class TestGround extends React.Component<{}, IState> {
 
                         <hr />
 
-                        <div className="d-flex flex-wrap gap-2">
-                            <Container gap="small" className="p-2 sd-width--medium flex-col items-start theme-test">
-                                {/* EDITOR TEST ===== */}
-                                <label className="theme-preview__label ng-binding">Body Text</label>
-                                <div className="Editor3-root Editor3-editor" data-test-id="editor3">
-                                    <div className="Editor3-controls" data-test-id="toolbar" style={{width: 'auto'}}>
-                                        <span>
-                                            <span className="Editor3-styleButton" data-sd-tooltip="H3" data-flow="down">
-                                                <i
-                                                    data-test-id="formatting-option"
-                                                    data-test-value="h3"
-                                                    className="icon-heading-3"
-                                                ></i>
-                                            </span>
-                                            <span
-                                                className="Editor3-styleButton Editor3-activeButton"
-                                                data-sd-tooltip="Ordered list"
-                                                data-flow="down"
-                                            >
-                                                <i
-                                                    data-test-id="formatting-option"
-                                                    data-test-value="ordered list"
-                                                    className="icon-ordered-list"
-                                                ></i>
-                                            </span>
-                                        </span>
-                                        <span>
-                                            <span
-                                                className="Editor3-styleButton"
-                                                data-sd-tooltip="Bold (Ctrl+B)"
-                                                data-flow="down"
-                                            >
-                                                <i data-test-id="formatting-option" className="icon-bold"></i>
-                                            </span>
-                                            <span
-                                                className="Editor3-styleButton"
-                                                data-sd-tooltip="Italic (Ctrl+I)"
-                                                data-flow="down"
-                                            >
-                                                <i data-test-id="formatting-option" className="icon-italic"></i>
-                                            </span>
-                                            <span
-                                                className="Editor3-styleButton"
-                                                data-sd-tooltip="Underline (Ctrl+U)"
-                                                data-flow="down"
-                                            >
-                                                <i data-test-id="formatting-option" className="icon-underline"></i>
-                                            </span>
-                                            <span
-                                                className="Editor3-styleButton inactive"
-                                                data-sd-tooltip="Link (Ctrl+K)"
-                                                data-flow="down"
-                                            >
-                                                <span className="inactive">
-                                                    <i data-test-id="formatting-option" className="icon-link"></i>
-                                                </span>
-                                            </span>
-                                        </span>
-                                    </div>
-                                    <div className="focus-screen">
-                                        <div className="DraftEditor-root">
-                                            <div className="DraftEditor-editorContainer">
-                                                <div
-                                                    className="public-DraftEditor-content"
-                                                    role="textbox"
-                                                    tabIndex={0}
-                                                    style={{
-                                                        outline: 'none',
-                                                        userSelect: 'text',
-                                                        whiteSpace: 'pre-wrap',
-                                                        overflowWrap: 'break-word',
-                                                    }}
-                                                >
-                                                    <div data-contents="true">
-                                                        <p className="text-md font-normal">
-                                                            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed
-                                                            do eiusmod tempor incididunt ut labore et dolore magna
-                                                            aliqua
-                                                            <span
-                                                                style={{color: 'var(--sd-editor-colour__soft-limit)'}}
-                                                            >
-                                                                cum sociis natoque penatibus et magnis dis parturient
-                                                                montes
-                                                            </span>
-                                                            <span
-                                                                style={{color: 'var(--sd-editor-colour__hard-limit)'}}
-                                                            >
-                                                                , nascetur ridiculus mus.
-                                                            </span>
-                                                        </p>
-                                                        <ol
-                                                            className="public-DraftStyleDefault-ol"
-                                                            data-offset-key="usqd-0-0"
-                                                        >
-                                                            <li>List item 1</li>
-                                                            <li>List item 2</li>
-                                                            <li>List item 3</li>
-                                                        </ol>
-                                                        <p>
-                                                            Lorem ipsum dolor sit amet, consectetur
-                                                            <span
-                                                                style={{
-                                                                    color: 'var(--sd-editor-colour__removing)',
-                                                                    textDecoration: 'line-through',
-                                                                    backgroundColor:
-                                                                        'var(--sd-editor-colour__removing-bg)',
-                                                                }}
-                                                            >
-                                                                adipiscing
-                                                            </span>
-                                                            elit. Sed do eiusmod tempor{' '}
-                                                            <span
-                                                                style={{
-                                                                    color: 'var(--sd-editor-colour__adding)',
-                                                                    backgroundColor:
-                                                                        'var(--sd-editor-colour__adding-bg)',
-                                                                }}
-                                                            >
-                                                                incididunt
-                                                            </span>{' '}
-                                                            ut labore et dolore magna aliqua. Duis aute irure dolor in
-                                                            reprehenderit in{' '}
-                                                            <span
-                                                                style={{
-                                                                    backgroundColor:
-                                                                        'var(--sd-editor-colour__comment-bg)',
-                                                                }}
-                                                            >
-                                                                voluptate
-                                                            </span>{' '}
-                                                            velit esse cillum dolore eu fugiat nulla pariatur.
-                                                            <span
-                                                                style={{
-                                                                    borderBottom:
-                                                                        '4px double var(--sd-editor-colour__mark-people, magenta)',
-                                                                }}
-                                                            >
-                                                                Excepteur
-                                                            </span>{' '}
-                                                            sint occaecat
-                                                            <span
-                                                                style={{
-                                                                    borderBottom:
-                                                                        '4px double var(--sd-editor-colour__mark-company, orange)',
-                                                                }}
-                                                            >
-                                                                {' '}
-                                                                Cupidatat
-                                                            </span>{' '}
-                                                            non proident, sunt in culpa qui officia
-                                                            <span
-                                                                style={{
-                                                                    borderBottom:
-                                                                        '4px solid var(--sd-editor-colour__annotation)',
-                                                                }}
-                                                            >
-                                                                {' '}
-                                                                deserunt
-                                                            </span>{' '}
-                                                            mollit anim id est laborum.
-                                                        </p>
-                                                        <blockquote>
-                                                            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed
-                                                            do eiusmod tempor incididunt ut labore et dolore magna
-                                                            aliqua.
-                                                        </blockquote>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </Container>
-                            <Container
-                                gap="small"
-                                className="p-2 sd-width--medium flex-col items-start theme-test sd-editor--theme-default"
-                            >
-                                {/* EDITOR TEST ===== */}
-                                <label className="theme-preview__label ng-binding">Body Text</label>
-                                <div className="Editor3-root Editor3-editor" data-test-id="editor3">
-                                    <div className="Editor3-controls" data-test-id="toolbar" style={{width: 'auto'}}>
-                                        <span>
-                                            <span className="Editor3-styleButton" data-sd-tooltip="H3" data-flow="down">
-                                                <i
-                                                    data-test-id="formatting-option"
-                                                    data-test-value="h3"
-                                                    className="icon-heading-3"
-                                                ></i>
-                                            </span>
-                                            <span
-                                                className="Editor3-styleButton Editor3-activeButton"
-                                                data-sd-tooltip="Ordered list"
-                                                data-flow="down"
-                                            >
-                                                <i
-                                                    data-test-id="formatting-option"
-                                                    data-test-value="ordered list"
-                                                    className="icon-ordered-list"
-                                                ></i>
-                                            </span>
-                                        </span>
-                                        <span>
-                                            <span
-                                                className="Editor3-styleButton"
-                                                data-sd-tooltip="Bold (Ctrl+B)"
-                                                data-flow="down"
-                                            >
-                                                <i data-test-id="formatting-option" className="icon-bold"></i>
-                                            </span>
-                                            <span
-                                                className="Editor3-styleButton"
-                                                data-sd-tooltip="Italic (Ctrl+I)"
-                                                data-flow="down"
-                                            >
-                                                <i data-test-id="formatting-option" className="icon-italic"></i>
-                                            </span>
-                                            <span
-                                                className="Editor3-styleButton"
-                                                data-sd-tooltip="Underline (Ctrl+U)"
-                                                data-flow="down"
-                                            >
-                                                <i data-test-id="formatting-option" className="icon-underline"></i>
-                                            </span>
-                                            <span
-                                                className="Editor3-styleButton inactive"
-                                                data-sd-tooltip="Link (Ctrl+K)"
-                                                data-flow="down"
-                                            >
-                                                <span className="inactive">
-                                                    <i data-test-id="formatting-option" className="icon-link"></i>
-                                                </span>
-                                            </span>
-                                        </span>
-                                    </div>
-                                    <div className="focus-screen">
-                                        <div className="DraftEditor-root">
-                                            <div className="DraftEditor-editorContainer">
-                                                <div
-                                                    className="public-DraftEditor-content"
-                                                    role="textbox"
-                                                    tabIndex={0}
-                                                    style={{
-                                                        outline: 'none',
-                                                        userSelect: 'text',
-                                                        whiteSpace: 'pre-wrap',
-                                                        overflowWrap: 'break-word',
-                                                    }}
-                                                >
-                                                    <div data-contents="true">
-                                                        <p className="text-md font-normal">
-                                                            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed
-                                                            do eiusmod tempor incididunt ut labore et dolore magna
-                                                            aliqua
-                                                            <span
-                                                                style={{color: 'var(--sd-editor-colour__soft-limit)'}}
-                                                            >
-                                                                cum sociis natoque penatibus et magnis dis parturient
-                                                                montes
-                                                            </span>
-                                                            <span
-                                                                style={{color: 'var(--sd-editor-colour__hard-limit)'}}
-                                                            >
-                                                                , nascetur ridiculus mus.
-                                                            </span>
-                                                        </p>
-                                                        <ol
-                                                            className="public-DraftStyleDefault-ol"
-                                                            data-offset-key="usqd-0-0"
-                                                        >
-                                                            <li>List item 1</li>
-                                                            <li>List item 2</li>
-                                                            <li>List item 3</li>
-                                                        </ol>
-                                                        <p>
-                                                            Lorem ipsum dolor sit amet, consectetur
-                                                            <span
-                                                                style={{
-                                                                    color: 'var(--sd-editor-colour__removing)',
-                                                                    textDecoration: 'line-through',
-                                                                    backgroundColor:
-                                                                        'var(--sd-editor-colour__removing-bg)',
-                                                                }}
-                                                            >
-                                                                adipiscing
-                                                            </span>
-                                                            elit. Sed do eiusmod tempor{' '}
-                                                            <span
-                                                                style={{
-                                                                    color: 'var(--sd-editor-colour__adding)',
-                                                                    backgroundColor:
-                                                                        'var(--sd-editor-colour__adding-bg)',
-                                                                }}
-                                                            >
-                                                                incididunt
-                                                            </span>{' '}
-                                                            ut labore et dolore magna aliqua. Duis aute irure dolor in
-                                                            reprehenderit in{' '}
-                                                            <span
-                                                                style={{
-                                                                    backgroundColor:
-                                                                        'var(--sd-editor-colour__comment-bg)',
-                                                                }}
-                                                            >
-                                                                voluptate
-                                                            </span>{' '}
-                                                            velit esse cillum dolore eu fugiat nulla pariatur.
-                                                            <span
-                                                                style={{
-                                                                    borderBottom:
-                                                                        '4px double var(--sd-editor-colour__mark-people, magenta)',
-                                                                }}
-                                                            >
-                                                                Excepteur
-                                                            </span>{' '}
-                                                            sint occaecat
-                                                            <span
-                                                                style={{
-                                                                    borderBottom:
-                                                                        '4px double var(--sd-editor-colour__mark-company, orange)',
-                                                                }}
-                                                            >
-                                                                {' '}
-                                                                Cupidatat
-                                                            </span>{' '}
-                                                            non proident, sunt in culpa qui officia
-                                                            <span
-                                                                style={{
-                                                                    borderBottom:
-                                                                        '4px solid var(--sd-editor-colour__annotation)',
-                                                                }}
-                                                            >
-                                                                {' '}
-                                                                deserunt
-                                                            </span>{' '}
-                                                            mollit anim id est laborum.
-                                                        </p>
-                                                        <blockquote>
-                                                            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed
-                                                            do eiusmod tempor incididunt ut labore et dolore magna
-                                                            aliqua.
-                                                        </blockquote>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </Container>
-                            <Container
-                                gap="small"
-                                className="p-2 sd-width--medium flex-col items-start theme-test sd-editor--theme-natural"
-                            >
-                                {/* EDITOR TEST ===== */}
-                                <label className="theme-preview__label ng-binding">Body Text</label>
-                                <div className="Editor3-root Editor3-editor" data-test-id="editor3">
-                                    <div className="Editor3-controls" data-test-id="toolbar" style={{width: 'auto'}}>
-                                        <span>
-                                            <span className="Editor3-styleButton" data-sd-tooltip="H3" data-flow="down">
-                                                <i
-                                                    data-test-id="formatting-option"
-                                                    data-test-value="h3"
-                                                    className="icon-heading-3"
-                                                ></i>
-                                            </span>
-                                            <span
-                                                className="Editor3-styleButton Editor3-activeButton"
-                                                data-sd-tooltip="Ordered list"
-                                                data-flow="down"
-                                            >
-                                                <i
-                                                    data-test-id="formatting-option"
-                                                    data-test-value="ordered list"
-                                                    className="icon-ordered-list"
-                                                ></i>
-                                            </span>
-                                        </span>
-                                        <span>
-                                            <span
-                                                className="Editor3-styleButton"
-                                                data-sd-tooltip="Bold (Ctrl+B)"
-                                                data-flow="down"
-                                            >
-                                                <i data-test-id="formatting-option" className="icon-bold"></i>
-                                            </span>
-                                            <span
-                                                className="Editor3-styleButton"
-                                                data-sd-tooltip="Italic (Ctrl+I)"
-                                                data-flow="down"
-                                            >
-                                                <i data-test-id="formatting-option" className="icon-italic"></i>
-                                            </span>
-                                            <span
-                                                className="Editor3-styleButton"
-                                                data-sd-tooltip="Underline (Ctrl+U)"
-                                                data-flow="down"
-                                            >
-                                                <i data-test-id="formatting-option" className="icon-underline"></i>
-                                            </span>
-                                            <span
-                                                className="Editor3-styleButton inactive"
-                                                data-sd-tooltip="Link (Ctrl+K)"
-                                                data-flow="down"
-                                            >
-                                                <span className="inactive">
-                                                    <i data-test-id="formatting-option" className="icon-link"></i>
-                                                </span>
-                                            </span>
-                                        </span>
-                                    </div>
-                                    <div className="focus-screen">
-                                        <div className="DraftEditor-root">
-                                            <div className="DraftEditor-editorContainer">
-                                                <div
-                                                    className="public-DraftEditor-content"
-                                                    role="textbox"
-                                                    tabIndex={0}
-                                                    style={{
-                                                        outline: 'none',
-                                                        userSelect: 'text',
-                                                        whiteSpace: 'pre-wrap',
-                                                        overflowWrap: 'break-word',
-                                                    }}
-                                                >
-                                                    <div data-contents="true">
-                                                        <p className="text-md font-normal">
-                                                            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed
-                                                            do eiusmod tempor incididunt ut labore et dolore magna
-                                                            aliqua
-                                                            <span
-                                                                style={{color: 'var(--sd-editor-colour__soft-limit)'}}
-                                                            >
-                                                                cum sociis natoque penatibus et magnis dis parturient
-                                                                montes
-                                                            </span>
-                                                            <span
-                                                                style={{color: 'var(--sd-editor-colour__hard-limit)'}}
-                                                            >
-                                                                , nascetur ridiculus mus.
-                                                            </span>
-                                                        </p>
-                                                        <ol
-                                                            className="public-DraftStyleDefault-ol"
-                                                            data-offset-key="usqd-0-0"
-                                                        >
-                                                            <li>List item 1</li>
-                                                            <li>List item 2</li>
-                                                            <li>List item 3</li>
-                                                        </ol>
-                                                        <p>
-                                                            Lorem ipsum dolor sit amet, consectetur
-                                                            <span
-                                                                style={{
-                                                                    color: 'var(--sd-editor-colour__removing)',
-                                                                    textDecoration: 'line-through',
-                                                                    backgroundColor:
-                                                                        'var(--sd-editor-colour__removing-bg)',
-                                                                }}
-                                                            >
-                                                                adipiscing
-                                                            </span>
-                                                            elit. Sed do eiusmod tempor{' '}
-                                                            <span
-                                                                style={{
-                                                                    color: 'var(--sd-editor-colour__adding)',
-                                                                    backgroundColor:
-                                                                        'var(--sd-editor-colour__adding-bg)',
-                                                                }}
-                                                            >
-                                                                incididunt
-                                                            </span>{' '}
-                                                            ut labore et dolore magna aliqua. Duis aute irure dolor in
-                                                            reprehenderit in{' '}
-                                                            <span
-                                                                style={{
-                                                                    backgroundColor:
-                                                                        'var(--sd-editor-colour__comment-bg)',
-                                                                }}
-                                                            >
-                                                                voluptate
-                                                            </span>{' '}
-                                                            velit esse cillum dolore eu fugiat nulla pariatur.
-                                                            <span
-                                                                style={{
-                                                                    borderBottom:
-                                                                        '4px double var(--sd-editor-colour__mark-people, magenta)',
-                                                                }}
-                                                            >
-                                                                Excepteur
-                                                            </span>{' '}
-                                                            sint occaecat
-                                                            <span
-                                                                style={{
-                                                                    borderBottom:
-                                                                        '4px double var(--sd-editor-colour__mark-company, orange)',
-                                                                }}
-                                                            >
-                                                                {' '}
-                                                                Cupidatat
-                                                            </span>{' '}
-                                                            non proident, sunt in culpa qui officia
-                                                            <span
-                                                                style={{
-                                                                    borderBottom:
-                                                                        '4px solid var(--sd-editor-colour__annotation)',
-                                                                }}
-                                                            >
-                                                                {' '}
-                                                                deserunt
-                                                            </span>{' '}
-                                                            mollit anim id est laborum.
-                                                        </p>
-                                                        <blockquote>
-                                                            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed
-                                                            do eiusmod tempor incididunt ut labore et dolore magna
-                                                            aliqua.
-                                                        </blockquote>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </Container>
-                            <Container
-                                gap="small"
-                                className="p-2 sd-width--medium flex-col items-start theme-test sd-editor--theme-turquoise"
-                            >
-                                {/* EDITOR TEST ===== */}
-                                <label className="theme-preview__label ng-binding">Body Text</label>
-                                <div className="Editor3-root Editor3-editor" data-test-id="editor3">
-                                    <div className="Editor3-controls" data-test-id="toolbar" style={{width: 'auto'}}>
-                                        <span>
-                                            <span className="Editor3-styleButton" data-sd-tooltip="H3" data-flow="down">
-                                                <i
-                                                    data-test-id="formatting-option"
-                                                    data-test-value="h3"
-                                                    className="icon-heading-3"
-                                                ></i>
-                                            </span>
-                                            <span
-                                                className="Editor3-styleButton Editor3-activeButton"
-                                                data-sd-tooltip="Ordered list"
-                                                data-flow="down"
-                                            >
-                                                <i
-                                                    data-test-id="formatting-option"
-                                                    data-test-value="ordered list"
-                                                    className="icon-ordered-list"
-                                                ></i>
-                                            </span>
-                                        </span>
-                                        <span>
-                                            <span
-                                                className="Editor3-styleButton"
-                                                data-sd-tooltip="Bold (Ctrl+B)"
-                                                data-flow="down"
-                                            >
-                                                <i data-test-id="formatting-option" className="icon-bold"></i>
-                                            </span>
-                                            <span
-                                                className="Editor3-styleButton"
-                                                data-sd-tooltip="Italic (Ctrl+I)"
-                                                data-flow="down"
-                                            >
-                                                <i data-test-id="formatting-option" className="icon-italic"></i>
-                                            </span>
-                                            <span
-                                                className="Editor3-styleButton"
-                                                data-sd-tooltip="Underline (Ctrl+U)"
-                                                data-flow="down"
-                                            >
-                                                <i data-test-id="formatting-option" className="icon-underline"></i>
-                                            </span>
-                                            <span
-                                                className="Editor3-styleButton inactive"
-                                                data-sd-tooltip="Link (Ctrl+K)"
-                                                data-flow="down"
-                                            >
-                                                <span className="inactive">
-                                                    <i data-test-id="formatting-option" className="icon-link"></i>
-                                                </span>
-                                            </span>
-                                        </span>
-                                    </div>
-                                    <div className="focus-screen">
-                                        <div className="DraftEditor-root">
-                                            <div className="DraftEditor-editorContainer">
-                                                <div
-                                                    className="public-DraftEditor-content"
-                                                    role="textbox"
-                                                    tabIndex={0}
-                                                    style={{
-                                                        outline: 'none',
-                                                        userSelect: 'text',
-                                                        whiteSpace: 'pre-wrap',
-                                                        overflowWrap: 'break-word',
-                                                    }}
-                                                >
-                                                    <div data-contents="true">
-                                                        <p className="text-md font-normal">
-                                                            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed
-                                                            do eiusmod tempor incididunt ut labore et dolore magna
-                                                            aliqua
-                                                            <span
-                                                                style={{color: 'var(--sd-editor-colour__soft-limit)'}}
-                                                            >
-                                                                cum sociis natoque penatibus et magnis dis parturient
-                                                                montes
-                                                            </span>
-                                                            <span
-                                                                style={{color: 'var(--sd-editor-colour__hard-limit)'}}
-                                                            >
-                                                                , nascetur ridiculus mus.
-                                                            </span>
-                                                        </p>
-                                                        <ol
-                                                            className="public-DraftStyleDefault-ol"
-                                                            data-offset-key="usqd-0-0"
-                                                        >
-                                                            <li>List item 1</li>
-                                                            <li>List item 2</li>
-                                                            <li>List item 3</li>
-                                                        </ol>
-                                                        <p>
-                                                            Lorem ipsum dolor sit amet, consectetur
-                                                            <span
-                                                                style={{
-                                                                    color: 'var(--sd-editor-colour__removing)',
-                                                                    textDecoration: 'line-through',
-                                                                    backgroundColor:
-                                                                        'var(--sd-editor-colour__removing-bg)',
-                                                                }}
-                                                            >
-                                                                adipiscing
-                                                            </span>
-                                                            elit. Sed do eiusmod tempor{' '}
-                                                            <span
-                                                                style={{
-                                                                    color: 'var(--sd-editor-colour__adding)',
-                                                                    backgroundColor:
-                                                                        'var(--sd-editor-colour__adding-bg)',
-                                                                }}
-                                                            >
-                                                                incididunt
-                                                            </span>{' '}
-                                                            ut labore et dolore magna aliqua. Duis aute irure dolor in
-                                                            reprehenderit in{' '}
-                                                            <span
-                                                                style={{
-                                                                    backgroundColor:
-                                                                        'var(--sd-editor-colour__comment-bg)',
-                                                                }}
-                                                            >
-                                                                voluptate
-                                                            </span>{' '}
-                                                            velit esse cillum dolore eu fugiat nulla pariatur.
-                                                            <span
-                                                                style={{
-                                                                    borderBottom:
-                                                                        '4px double var(--sd-editor-colour__mark-people, magenta)',
-                                                                }}
-                                                            >
-                                                                Excepteur
-                                                            </span>{' '}
-                                                            sint occaecat
-                                                            <span
-                                                                style={{
-                                                                    borderBottom:
-                                                                        '4px double var(--sd-editor-colour__mark-company, orange)',
-                                                                }}
-                                                            >
-                                                                {' '}
-                                                                Cupidatat
-                                                            </span>{' '}
-                                                            non proident, sunt in culpa qui officia
-                                                            <span
-                                                                style={{
-                                                                    borderBottom:
-                                                                        '4px solid var(--sd-editor-colour__annotation)',
-                                                                }}
-                                                            >
-                                                                {' '}
-                                                                deserunt
-                                                            </span>{' '}
-                                                            mollit anim id est laborum.
-                                                        </p>
-                                                        <blockquote>
-                                                            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed
-                                                            do eiusmod tempor incididunt ut labore et dolore magna
-                                                            aliqua.
-                                                        </blockquote>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </Container>
-                            <Container
-                                gap="small"
-                                className="p-2 sd-width--medium flex-col items-start theme-test sd-editor--theme-military"
-                            >
-                                {/* EDITOR TEST ===== */}
-                                <label className="theme-preview__label ng-binding">Body Text</label>
-                                <div className="Editor3-root Editor3-editor" data-test-id="editor3">
-                                    <div className="Editor3-controls" data-test-id="toolbar" style={{width: 'auto'}}>
-                                        <span>
-                                            <span className="Editor3-styleButton" data-sd-tooltip="H3" data-flow="down">
-                                                <i
-                                                    data-test-id="formatting-option"
-                                                    data-test-value="h3"
-                                                    className="icon-heading-3"
-                                                ></i>
-                                            </span>
-                                            <span
-                                                className="Editor3-styleButton Editor3-activeButton"
-                                                data-sd-tooltip="Ordered list"
-                                                data-flow="down"
-                                            >
-                                                <i
-                                                    data-test-id="formatting-option"
-                                                    data-test-value="ordered list"
-                                                    className="icon-ordered-list"
-                                                ></i>
-                                            </span>
-                                        </span>
-                                        <span>
-                                            <span
-                                                className="Editor3-styleButton"
-                                                data-sd-tooltip="Bold (Ctrl+B)"
-                                                data-flow="down"
-                                            >
-                                                <i data-test-id="formatting-option" className="icon-bold"></i>
-                                            </span>
-                                            <span
-                                                className="Editor3-styleButton"
-                                                data-sd-tooltip="Italic (Ctrl+I)"
-                                                data-flow="down"
-                                            >
-                                                <i data-test-id="formatting-option" className="icon-italic"></i>
-                                            </span>
-                                            <span
-                                                className="Editor3-styleButton"
-                                                data-sd-tooltip="Underline (Ctrl+U)"
-                                                data-flow="down"
-                                            >
-                                                <i data-test-id="formatting-option" className="icon-underline"></i>
-                                            </span>
-                                            <span
-                                                className="Editor3-styleButton inactive"
-                                                data-sd-tooltip="Link (Ctrl+K)"
-                                                data-flow="down"
-                                            >
-                                                <span className="inactive">
-                                                    <i data-test-id="formatting-option" className="icon-link"></i>
-                                                </span>
-                                            </span>
-                                        </span>
-                                    </div>
-                                    <div className="focus-screen">
-                                        <div className="DraftEditor-root">
-                                            <div className="DraftEditor-editorContainer">
-                                                <div
-                                                    className="public-DraftEditor-content"
-                                                    role="textbox"
-                                                    tabIndex={0}
-                                                    style={{
-                                                        outline: 'none',
-                                                        userSelect: 'text',
-                                                        whiteSpace: 'pre-wrap',
-                                                        overflowWrap: 'break-word',
-                                                    }}
-                                                >
-                                                    <div data-contents="true">
-                                                        <p className="text-md font-normal">
-                                                            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed
-                                                            do eiusmod tempor incididunt ut labore et dolore magna
-                                                            aliqua
-                                                            <span
-                                                                style={{color: 'var(--sd-editor-colour__soft-limit)'}}
-                                                            >
-                                                                cum sociis natoque penatibus et magnis dis parturient
-                                                                montes
-                                                            </span>
-                                                            <span
-                                                                style={{color: 'var(--sd-editor-colour__hard-limit)'}}
-                                                            >
-                                                                , nascetur ridiculus mus.
-                                                            </span>
-                                                        </p>
-                                                        <ol
-                                                            className="public-DraftStyleDefault-ol"
-                                                            data-offset-key="usqd-0-0"
-                                                        >
-                                                            <li>List item 1</li>
-                                                            <li>List item 2</li>
-                                                            <li>List item 3</li>
-                                                        </ol>
-                                                        <p>
-                                                            Lorem ipsum dolor sit amet, consectetur
-                                                            <span
-                                                                style={{
-                                                                    color: 'var(--sd-editor-colour__removing)',
-                                                                    textDecoration: 'line-through',
-                                                                    backgroundColor:
-                                                                        'var(--sd-editor-colour__removing-bg)',
-                                                                }}
-                                                            >
-                                                                adipiscing
-                                                            </span>
-                                                            elit. Sed do eiusmod tempor{' '}
-                                                            <span
-                                                                style={{
-                                                                    color: 'var(--sd-editor-colour__adding)',
-                                                                    backgroundColor:
-                                                                        'var(--sd-editor-colour__adding-bg)',
-                                                                }}
-                                                            >
-                                                                incididunt
-                                                            </span>{' '}
-                                                            ut labore et dolore magna aliqua. Duis aute irure dolor in
-                                                            reprehenderit in{' '}
-                                                            <span
-                                                                style={{
-                                                                    backgroundColor:
-                                                                        'var(--sd-editor-colour__comment-bg)',
-                                                                }}
-                                                            >
-                                                                voluptate
-                                                            </span>{' '}
-                                                            velit esse cillum dolore eu fugiat nulla pariatur.
-                                                            <span
-                                                                style={{
-                                                                    borderBottom:
-                                                                        '4px double var(--sd-editor-colour__mark-people, magenta)',
-                                                                }}
-                                                            >
-                                                                Excepteur
-                                                            </span>{' '}
-                                                            sint occaecat
-                                                            <span
-                                                                style={{
-                                                                    borderBottom:
-                                                                        '4px double var(--sd-editor-colour__mark-company, orange)',
-                                                                }}
-                                                            >
-                                                                {' '}
-                                                                Cupidatat
-                                                            </span>{' '}
-                                                            non proident, sunt in culpa qui officia
-                                                            <span
-                                                                style={{
-                                                                    borderBottom:
-                                                                        '4px solid var(--sd-editor-colour__annotation)',
-                                                                }}
-                                                            >
-                                                                {' '}
-                                                                deserunt
-                                                            </span>{' '}
-                                                            mollit anim id est laborum.
-                                                        </p>
-                                                        <blockquote>
-                                                            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed
-                                                            do eiusmod tempor incididunt ut labore et dolore magna
-                                                            aliqua.
-                                                        </blockquote>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </Container>
-                            <Container
-                                gap="small"
-                                className="p-2 sd-width--medium flex-col items-start theme-test sd-editor--theme-blue"
-                            >
-                                {/* EDITOR TEST ===== */}
-                                <label className="theme-preview__label ng-binding">Body Text</label>
-                                <div className="Editor3-root Editor3-editor" data-test-id="editor3">
-                                    <div className="Editor3-controls" data-test-id="toolbar" style={{width: 'auto'}}>
-                                        <span>
-                                            <span className="Editor3-styleButton" data-sd-tooltip="H3" data-flow="down">
-                                                <i
-                                                    data-test-id="formatting-option"
-                                                    data-test-value="h3"
-                                                    className="icon-heading-3"
-                                                ></i>
-                                            </span>
-                                            <span
-                                                className="Editor3-styleButton Editor3-activeButton"
-                                                data-sd-tooltip="Ordered list"
-                                                data-flow="down"
-                                            >
-                                                <i
-                                                    data-test-id="formatting-option"
-                                                    data-test-value="ordered list"
-                                                    className="icon-ordered-list"
-                                                ></i>
-                                            </span>
-                                        </span>
-                                        <span>
-                                            <span
-                                                className="Editor3-styleButton"
-                                                data-sd-tooltip="Bold (Ctrl+B)"
-                                                data-flow="down"
-                                            >
-                                                <i data-test-id="formatting-option" className="icon-bold"></i>
-                                            </span>
-                                            <span
-                                                className="Editor3-styleButton"
-                                                data-sd-tooltip="Italic (Ctrl+I)"
-                                                data-flow="down"
-                                            >
-                                                <i data-test-id="formatting-option" className="icon-italic"></i>
-                                            </span>
-                                            <span
-                                                className="Editor3-styleButton"
-                                                data-sd-tooltip="Underline (Ctrl+U)"
-                                                data-flow="down"
-                                            >
-                                                <i data-test-id="formatting-option" className="icon-underline"></i>
-                                            </span>
-                                            <span
-                                                className="Editor3-styleButton inactive"
-                                                data-sd-tooltip="Link (Ctrl+K)"
-                                                data-flow="down"
-                                            >
-                                                <span className="inactive">
-                                                    <i data-test-id="formatting-option" className="icon-link"></i>
-                                                </span>
-                                            </span>
-                                        </span>
-                                    </div>
-                                    <div className="focus-screen">
-                                        <div className="DraftEditor-root">
-                                            <div className="DraftEditor-editorContainer">
-                                                <div
-                                                    className="public-DraftEditor-content"
-                                                    role="textbox"
-                                                    tabIndex={0}
-                                                    style={{
-                                                        outline: 'none',
-                                                        userSelect: 'text',
-                                                        whiteSpace: 'pre-wrap',
-                                                        overflowWrap: 'break-word',
-                                                    }}
-                                                >
-                                                    <div data-contents="true">
-                                                        <p className="text-md font-normal">
-                                                            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed
-                                                            do eiusmod tempor incididunt ut labore et dolore magna
-                                                            aliqua
-                                                            <span
-                                                                style={{color: 'var(--sd-editor-colour__soft-limit)'}}
-                                                            >
-                                                                cum sociis natoque penatibus et magnis dis parturient
-                                                                montes
-                                                            </span>
-                                                            <span
-                                                                style={{color: 'var(--sd-editor-colour__hard-limit)'}}
-                                                            >
-                                                                , nascetur ridiculus mus.
-                                                            </span>
-                                                        </p>
-                                                        <ol
-                                                            className="public-DraftStyleDefault-ol"
-                                                            data-offset-key="usqd-0-0"
-                                                        >
-                                                            <li>List item 1</li>
-                                                            <li>List item 2</li>
-                                                            <li>List item 3</li>
-                                                        </ol>
-                                                        <p>
-                                                            Lorem ipsum dolor sit amet, consectetur
-                                                            <span
-                                                                style={{
-                                                                    color: 'var(--sd-editor-colour__removing)',
-                                                                    textDecoration: 'line-through',
-                                                                    backgroundColor:
-                                                                        'var(--sd-editor-colour__removing-bg)',
-                                                                }}
-                                                            >
-                                                                adipiscing
-                                                            </span>
-                                                            elit. Sed do eiusmod tempor{' '}
-                                                            <span
-                                                                style={{
-                                                                    color: 'var(--sd-editor-colour__adding)',
-                                                                    backgroundColor:
-                                                                        'var(--sd-editor-colour__adding-bg)',
-                                                                }}
-                                                            >
-                                                                incididunt
-                                                            </span>{' '}
-                                                            ut labore et dolore magna aliqua. Duis aute irure dolor in
-                                                            reprehenderit in{' '}
-                                                            <span
-                                                                style={{
-                                                                    backgroundColor:
-                                                                        'var(--sd-editor-colour__comment-bg)',
-                                                                }}
-                                                            >
-                                                                voluptate
-                                                            </span>{' '}
-                                                            velit esse cillum dolore eu fugiat nulla pariatur.
-                                                            <span
-                                                                style={{
-                                                                    borderBottom:
-                                                                        '4px double var(--sd-editor-colour__mark-people, magenta)',
-                                                                }}
-                                                            >
-                                                                Excepteur
-                                                            </span>{' '}
-                                                            sint occaecat
-                                                            <span
-                                                                style={{
-                                                                    borderBottom:
-                                                                        '4px double var(--sd-editor-colour__mark-company, orange)',
-                                                                }}
-                                                            >
-                                                                {' '}
-                                                                Cupidatat
-                                                            </span>{' '}
-                                                            non proident, sunt in culpa qui officia
-                                                            <span
-                                                                style={{
-                                                                    borderBottom:
-                                                                        '4px solid var(--sd-editor-colour__annotation)',
-                                                                }}
-                                                            >
-                                                                {' '}
-                                                                deserunt
-                                                            </span>{' '}
-                                                            mollit anim id est laborum.
-                                                        </p>
-                                                        <blockquote>
-                                                            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed
-                                                            do eiusmod tempor incididunt ut labore et dolore magna
-                                                            aliqua.
-                                                        </blockquote>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </Container>
-                            <Container
-                                gap="small"
-                                className="p-2 sd-width--medium flex-col items-start theme-test sd-editor--theme-dark"
-                            >
-                                {/* EDITOR TEST ===== */}
-                                <label className="theme-preview__label ng-binding">Body Text</label>
-                                <div className="Editor3-root Editor3-editor" data-test-id="editor3">
-                                    <div className="Editor3-controls" data-test-id="toolbar" style={{width: 'auto'}}>
-                                        <span>
-                                            <span className="Editor3-styleButton" data-sd-tooltip="H3" data-flow="down">
-                                                <i
-                                                    data-test-id="formatting-option"
-                                                    data-test-value="h3"
-                                                    className="icon-heading-3"
-                                                ></i>
-                                            </span>
-                                            <span
-                                                className="Editor3-styleButton Editor3-activeButton"
-                                                data-sd-tooltip="Ordered list"
-                                                data-flow="down"
-                                            >
-                                                <i
-                                                    data-test-id="formatting-option"
-                                                    data-test-value="ordered list"
-                                                    className="icon-ordered-list"
-                                                ></i>
-                                            </span>
-                                        </span>
-                                        <span>
-                                            <span
-                                                className="Editor3-styleButton"
-                                                data-sd-tooltip="Bold (Ctrl+B)"
-                                                data-flow="down"
-                                            >
-                                                <i data-test-id="formatting-option" className="icon-bold"></i>
-                                            </span>
-                                            <span
-                                                className="Editor3-styleButton"
-                                                data-sd-tooltip="Italic (Ctrl+I)"
-                                                data-flow="down"
-                                            >
-                                                <i data-test-id="formatting-option" className="icon-italic"></i>
-                                            </span>
-                                            <span
-                                                className="Editor3-styleButton"
-                                                data-sd-tooltip="Underline (Ctrl+U)"
-                                                data-flow="down"
-                                            >
-                                                <i data-test-id="formatting-option" className="icon-underline"></i>
-                                            </span>
-                                            <span
-                                                className="Editor3-styleButton inactive"
-                                                data-sd-tooltip="Link (Ctrl+K)"
-                                                data-flow="down"
-                                            >
-                                                <span className="inactive">
-                                                    <i data-test-id="formatting-option" className="icon-link"></i>
-                                                </span>
-                                            </span>
-                                        </span>
-                                    </div>
-                                    <div className="focus-screen">
-                                        <div className="DraftEditor-root">
-                                            <div className="DraftEditor-editorContainer">
-                                                <div
-                                                    className="public-DraftEditor-content"
-                                                    role="textbox"
-                                                    tabIndex={0}
-                                                    style={{
-                                                        outline: 'none',
-                                                        userSelect: 'text',
-                                                        whiteSpace: 'pre-wrap',
-                                                        overflowWrap: 'break-word',
-                                                    }}
-                                                >
-                                                    <div data-contents="true">
-                                                        <p className="text-md font-normal">
-                                                            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed
-                                                            do eiusmod tempor incididunt ut labore et dolore magna
-                                                            aliqua
-                                                            <span
-                                                                style={{color: 'var(--sd-editor-colour__soft-limit)'}}
-                                                            >
-                                                                cum sociis natoque penatibus et magnis dis parturient
-                                                                montes
-                                                            </span>
-                                                            <span
-                                                                style={{color: 'var(--sd-editor-colour__hard-limit)'}}
-                                                            >
-                                                                , nascetur ridiculus mus.
-                                                            </span>
-                                                        </p>
-                                                        <ol
-                                                            className="public-DraftStyleDefault-ol"
-                                                            data-offset-key="usqd-0-0"
-                                                        >
-                                                            <li>List item 1</li>
-                                                            <li>List item 2</li>
-                                                            <li>List item 3</li>
-                                                        </ol>
-                                                        <p>
-                                                            Lorem ipsum dolor sit amet, consectetur
-                                                            <span
-                                                                style={{
-                                                                    color: 'var(--sd-editor-colour__removing)',
-                                                                    textDecoration: 'line-through',
-                                                                    backgroundColor:
-                                                                        'var(--sd-editor-colour__removing-bg)',
-                                                                }}
-                                                            >
-                                                                adipiscing
-                                                            </span>
-                                                            elit. Sed do eiusmod tempor{' '}
-                                                            <span
-                                                                style={{
-                                                                    color: 'var(--sd-editor-colour__adding)',
-                                                                    backgroundColor:
-                                                                        'var(--sd-editor-colour__adding-bg)',
-                                                                }}
-                                                            >
-                                                                incididunt
-                                                            </span>{' '}
-                                                            ut labore et dolore magna aliqua. Duis aute irure dolor in
-                                                            reprehenderit in{' '}
-                                                            <span
-                                                                style={{
-                                                                    backgroundColor:
-                                                                        'var(--sd-editor-colour__comment-bg)',
-                                                                }}
-                                                            >
-                                                                voluptate
-                                                            </span>{' '}
-                                                            velit esse cillum dolore eu fugiat nulla pariatur.
-                                                            <span
-                                                                style={{
-                                                                    borderBottom:
-                                                                        '4px double var(--sd-editor-colour__mark-people, magenta)',
-                                                                }}
-                                                            >
-                                                                Excepteur
-                                                            </span>{' '}
-                                                            sint occaecat
-                                                            <span
-                                                                style={{
-                                                                    borderBottom:
-                                                                        '4px double var(--sd-editor-colour__mark-company, orange)',
-                                                                }}
-                                                            >
-                                                                {' '}
-                                                                Cupidatat
-                                                            </span>{' '}
-                                                            non proident, sunt in culpa qui officia
-                                                            <span
-                                                                style={{
-                                                                    borderBottom:
-                                                                        '4px solid var(--sd-editor-colour__annotation)',
-                                                                }}
-                                                            >
-                                                                {' '}
-                                                                deserunt
-                                                            </span>{' '}
-                                                            mollit anim id est laborum.
-                                                        </p>
-                                                        <blockquote>
-                                                            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed
-                                                            do eiusmod tempor incididunt ut labore et dolore magna
-                                                            aliqua.
-                                                        </blockquote>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </Container>
-                        </div>
+                        <EditorThemePreviews />
 
                         <hr />
 
@@ -1871,7 +650,7 @@ export class TestGround extends React.Component<{}, IState> {
                                     <Text size="medium" className="mt-1 mb-0-5 line-height-sm">
                                         Ido Borneman
                                     </Text>
-                                    <Text size="small" color="light">
+                                    <Text size="small" color="muted">
                                         @COR110
                                     </Text>
                                 </CalendarWeekDayItem>
@@ -1964,7 +743,7 @@ export class TestGround extends React.Component<{}, IState> {
 
                         <div
                             style={{maxWidth: '600px'}}
-                            className={`sd-shadow--z1 new-collapse-box ${this.state.openCollapsibleFour ? 'new-collapse-box--open' : ''}`}
+                            className={`shadow--z1 new-collapse-box ${this.state.openCollapsibleFour ? 'new-collapse-box--open' : ''}`}
                         >
                             {/* Header */}
                             <div className="new-collapse-box__header">
@@ -1985,7 +764,7 @@ export class TestGround extends React.Component<{}, IState> {
                                             </div>
                                             <div className="sd-list-item__row sd-list-item__row--overflow-visible me-1 mb-1-5">
                                                 <Label text="draft" style="translucent" />
-                                                <span className="sd-margin-s--auto">
+                                                <span className="ms-auto">
                                                     <AvatarGroup size="x-small" items={avatars} />
                                                 </span>
                                             </div>
@@ -2169,7 +948,7 @@ export class TestGround extends React.Component<{}, IState> {
                                             onClick={() => false}
                                         />
                                     </div>
-                                    <div className="sd-border--medium border-dashed p-1-5 radius-md d-flex items-center justify-center">
+                                    <div className="border-medium border-dashed p-1-5 radius-md d-flex items-center justify-center">
                                         <span className="text-sm text-color-subdued">No Coverages yet</span>
                                     </div>
 
@@ -2177,7 +956,7 @@ export class TestGround extends React.Component<{}, IState> {
 
                                     {/* NESTED BOX */}
                                     <div
-                                        className={`sd-shadow--z1 new-collapse-box ${this.state.openCollapsibleFive ? 'new-collapse-box--open' : ''}`}
+                                        className={`shadow--z1 new-collapse-box ${this.state.openCollapsibleFive ? 'new-collapse-box--open' : ''}`}
                                     >
                                         {/* Header */}
                                         <div className="new-collapse-box__header">
@@ -2192,7 +971,10 @@ export class TestGround extends React.Component<{}, IState> {
                                                             imageUrl={null}
                                                             initials="JL"
                                                             size="medium"
-                                                            icon={{name: 'photo', color: 'var(--sd-colour-highlight)'}}
+                                                            icon={{
+                                                                name: 'photo',
+                                                                color: 'var(--color-highlight-default)',
+                                                            }}
                                                         />
                                                     </div>
                                                     <div className="sd-list-item__column sd-list-item__column--grow sd-list-item__column--no-border">
@@ -2206,10 +988,7 @@ export class TestGround extends React.Component<{}, IState> {
                                                                     <span className="sd-list-item__text">Archive</span>
                                                                 </span>
                                                             </span>
-                                                            <time
-                                                                className="sd-margin-s--auto"
-                                                                title="June 01, 2022 11:08 AM"
-                                                            >
+                                                            <time className="ms-auto" title="June 01, 2022 11:08 AM">
                                                                 11:08, 01.06.2022
                                                             </time>
                                                         </div>
@@ -2224,7 +1003,7 @@ export class TestGround extends React.Component<{}, IState> {
                                                                 </span>
                                                                 <span>Jeffrey Lebowski</span>
                                                             </span>
-                                                            <span className="sd-margin-s--auto">
+                                                            <span className="ms-auto">
                                                                 <Label
                                                                     text="draft"
                                                                     style="translucent"
@@ -2264,7 +1043,7 @@ export class TestGround extends React.Component<{}, IState> {
                                         {/* Content */}
                                         <div className="new-collapse-box__content">
                                             <div className="new-collapse-box__content-inner p-2 pt-0-5">
-                                                <Container className="sd-border--mediu sd-panel-bg--000 p-1-5 radius-lg sd-shadow--z1 mb-3">
+                                                <Container className="sd-border--mediu sd-panel-bg--000 p-1-5 radius-lg shadow--z1 mb-3">
                                                     <div
                                                         role="listitem"
                                                         className="sd-list-item sd-list-item--no-hover flex-grow"
@@ -2513,7 +1292,7 @@ export class TestGround extends React.Component<{}, IState> {
                             imageUrl={null}
                             initials="JL"
                             size="small"
-                            statusDot={{color: 'var(--sd-colour-coverage-state--on-merit)'}}
+                            statusDot={{color: 'var(--color-warning-default)'}}
                             icon={{name: 'text'}}
                         />
 
@@ -2521,7 +1300,7 @@ export class TestGround extends React.Component<{}, IState> {
 
                         <div
                             style={{maxWidth: '600px'}}
-                            className={`sd-shadow--z1 new-collapse-box ${this.state.openCollapsibleOne ? 'new-collapse-box--open' : ''}`}
+                            className={`shadow--z1 new-collapse-box ${this.state.openCollapsibleOne ? 'new-collapse-box--open' : ''}`}
                         >
                             {/* Header */}
                             <div className="new-collapse-box__header">
@@ -2542,7 +1321,7 @@ export class TestGround extends React.Component<{}, IState> {
                                             </div>
                                             <div className="sd-list-item__row sd-list-item__row--overflow-visible me-1 mb-1-5">
                                                 <Label text="draft" style="translucent" />
-                                                <span className="sd-margin-s--auto">
+                                                <span className="ms-auto">
                                                     <AvatarGroup size="x-small" items={avatars} />
                                                 </span>
                                             </div>
@@ -2597,7 +1376,7 @@ export class TestGround extends React.Component<{}, IState> {
 
                                     {/* NESTED BOX */}
                                     <div
-                                        className={`sd-shadow--z1 new-collapse-box ${this.state.openCollapsibleTwo ? 'new-collapse-box--open' : ''}`}
+                                        className={`shadow--z1 new-collapse-box ${this.state.openCollapsibleTwo ? 'new-collapse-box--open' : ''}`}
                                     >
                                         {/* Header */}
                                         <div className="new-collapse-box__header">
@@ -2609,7 +1388,10 @@ export class TestGround extends React.Component<{}, IState> {
                                                             imageUrl={null}
                                                             initials="JL"
                                                             size="medium"
-                                                            icon={{name: 'photo', color: 'var(--sd-colour-highlight)'}}
+                                                            icon={{
+                                                                name: 'photo',
+                                                                color: 'var(--color-highlight-default)',
+                                                            }}
                                                         />
                                                     </div>
                                                     <div className="sd-list-item__column sd-list-item__column--grow sd-list-item__column--no-border">
@@ -2623,10 +1405,7 @@ export class TestGround extends React.Component<{}, IState> {
                                                                     <span className="sd-list-item__text">Archive</span>
                                                                 </span>
                                                             </span>
-                                                            <time
-                                                                className="sd-margin-s--auto"
-                                                                title="June 01, 2022 11:08 AM"
-                                                            >
+                                                            <time className="ms-auto" title="June 01, 2022 11:08 AM">
                                                                 11:08, 01.06.2022
                                                             </time>
                                                         </div>
@@ -2641,7 +1420,7 @@ export class TestGround extends React.Component<{}, IState> {
                                                                 </span>
                                                                 <span>Jeffrey Lebowski</span>
                                                             </span>
-                                                            <span className="sd-margin-s--auto">
+                                                            <span className="ms-auto">
                                                                 <Label
                                                                     text="in progress"
                                                                     style="translucent"
@@ -2708,7 +1487,7 @@ export class TestGround extends React.Component<{}, IState> {
 
                         <div
                             style={{maxWidth: '600px'}}
-                            className={`mt-2 sd-shadow--z1 new-collapse-box ${this.state.openCollapsibleThree ? 'new-collapse-box--open' : ''}`}
+                            className={`mt-2 shadow--z1 new-collapse-box ${this.state.openCollapsibleThree ? 'new-collapse-box--open' : ''}`}
                         >
                             {/* Header */}
                             <div className="new-collapse-box__header">
@@ -2729,7 +1508,7 @@ export class TestGround extends React.Component<{}, IState> {
                                             </div>
                                             <div className="sd-list-item__row sd-list-item__row--overflow-visible me-1 mb-1-5">
                                                 <Label text="in progress" type="success" style="translucent" />
-                                                <span className="sd-margin-s--auto">
+                                                <span className="ms-auto">
                                                     <AvatarGroup size="x-small" items={avatars} />
                                                 </span>
                                             </div>
@@ -2787,7 +1566,7 @@ export class TestGround extends React.Component<{}, IState> {
 
                         <hr />
 
-                        <SubNav color="darker">
+                        <SubNav color="subdued">
                             <Tooltip
                                 text={this.state.isExpanded ? 'Revert Authoring' : 'Expand Authoring'}
                                 flow="right"
@@ -3094,7 +1873,7 @@ export class TestGround extends React.Component<{}, IState> {
                                 <Option>All events</Option>
                             </Select>
                             <ContentDivider type="solid" margin="medium" />
-                            <Heading type="h3" className="mb-1 sd-text--bold">
+                            <Heading type="h3" className="mb-1 font-bold">
                                 Related Planning(s)
                             </Heading>
                             <Text size="small" className="mb-1">
@@ -3102,7 +1881,7 @@ export class TestGround extends React.Component<{}, IState> {
                                 . Apply the changes to all recurring planning items or just this one?
                             </Text>
                             <div className="sd-list-item-group--space-between-items">
-                                <div role="listitem" className="sd-list-item sd-shadow--z1 mb-1">
+                                <div role="listitem" className="sd-list-item shadow--z1 mb-1">
                                     <div className="sd-list-item__border sd-list-item__border--locked"></div>
                                     <div className="sd-list-item__column sd-list-item__column--grow sd-list-item__column--no-border">
                                         <div className="sd-list-item__row">
@@ -3116,7 +1895,7 @@ export class TestGround extends React.Component<{}, IState> {
                                         </div>
                                         <div className="sd-list-item__row sd-list-item__row--overflow-visible me-1">
                                             <Label text="draft" style="translucent" />
-                                            <span className="sd-margin-s--auto">
+                                            <span className="ms-auto">
                                                 <AvatarGroup size="x-small" items={avatars} />
                                             </span>
                                         </div>
@@ -3155,7 +1934,7 @@ export class TestGround extends React.Component<{}, IState> {
                                 this.setState({modalSaveEvent3: false});
                             }}
                         >
-                            <Heading type="h3" className="mb-1 sd-text--bold">
+                            <Heading type="h3" className="mb-1 font-bold">
                                 Related Planning(s)
                             </Heading>
                             <Text size="small" className="mb-1">
@@ -3163,7 +1942,7 @@ export class TestGround extends React.Component<{}, IState> {
                                 . Apply the changes to all recurring planning items or just this one?
                             </Text>
                             <div className="sd-list-item-group--space-between-items">
-                                <div role="listitem" className="sd-list-item sd-shadow--z1 mb-1">
+                                <div role="listitem" className="sd-list-item shadow--z1 mb-1">
                                     <div className="sd-list-item__border sd-list-item__border--locked"></div>
                                     <div className="sd-list-item__column sd-list-item__column--grow sd-list-item__column--no-border">
                                         <div className="sd-list-item__row">
@@ -3177,7 +1956,7 @@ export class TestGround extends React.Component<{}, IState> {
                                         </div>
                                         <div className="sd-list-item__row sd-list-item__row--overflow-visible me-1">
                                             <Label text="draft" style="translucent" />
-                                            <span className="sd-margin-s--auto">
+                                            <span className="ms-auto">
                                                 <AvatarGroup size="x-small" items={avatars} />
                                             </span>
                                         </div>
@@ -3211,7 +1990,7 @@ export class TestGround extends React.Component<{}, IState> {
                             </Text>
 
                             <div className="sd-list-item-group--space-between-items">
-                                <div role="listitem" className="sd-list-item sd-shadow--z1 mb-1">
+                                <div role="listitem" className="sd-list-item shadow--z1 mb-1">
                                     <div className="sd-list-item__border sd-list-item__border--locked"></div>
                                     <div className="sd-list-item__column sd-list-item__column--grow sd-list-item__column--no-border">
                                         <div className="sd-list-item__row">
@@ -3225,7 +2004,7 @@ export class TestGround extends React.Component<{}, IState> {
                                         </div>
                                         <div className="sd-list-item__row sd-list-item__row--overflow-visible me-1">
                                             <Label text="draft" style="translucent" />
-                                            <span className="sd-margin-s--auto">
+                                            <span className="ms-auto">
                                                 <AvatarGroup size="small" items={avatars} />
                                             </span>
                                         </div>
@@ -3333,7 +2112,7 @@ export class TestGround extends React.Component<{}, IState> {
                         <hr />
                         <hr />
 
-                        <h3 className="docs-page__h3 sd-margin-y--0">Pagination</h3>
+                        <h3 className="docs-page__h3 my-0">Pagination</h3>
                         <div className="sd-pagination">
                             <button className="sd-pagination__item sd-pagination__item--start" disabled>
                                 <Icon name="backward-thin" />
@@ -3360,10 +2139,10 @@ export class TestGround extends React.Component<{}, IState> {
                         <Container
                             gap="large"
                             direction="column"
-                            className="sd-radius--medium sd-panel-bg--000 sd-shadow--z2 sd-padding--3 sd-state--focus my-5"
+                            className="radius-md sd-panel-bg--000 shadow--z2 p-3 sd-state--focus my-5"
                         >
                             <Heading type="h3">Curabitur blandit tempus porttitor.</Heading>
-                            <Text color="light">
+                            <Text color="muted">
                                 Praesent commodo cursus magna, vel scelerisque nisl consectetur et...
                             </Text>
                             <ButtonGroup align="end">
@@ -3372,7 +2151,7 @@ export class TestGround extends React.Component<{}, IState> {
                             </ButtonGroup>
                         </Container>
 
-                        <h3 className="docs-page__h3 sd-margin-y--0">Form test</h3>
+                        <h3 className="docs-page__h3 my-0">Form test</h3>
 
                         <hr />
 
@@ -3550,11 +2329,11 @@ export class TestGround extends React.Component<{}, IState> {
 
                         <hr />
 
-                        <h3 className="docs-page__h3 sd-margin-y--0">Table list (draggable)</h3>
+                        <h3 className="docs-page__h3 my-0">Table list (draggable)</h3>
 
                         <hr />
 
-                        <h4 className="docs-page__h4 sd-margin-y--1">Handles visible</h4>
+                        <h4 className="docs-page__h4 my-1">Handles visible</h4>
                         <ul className="table-list table-list--gap-s">
                             <li className="table-list__item table-list__item--clickable table-list__item--draggable table-list__item--drag-handles-always">
                                 <div className="table-list__item-border"></div>
@@ -3681,7 +2460,7 @@ export class TestGround extends React.Component<{}, IState> {
 
                         <hr />
 
-                        <h4 className="docs-page__h4 sd-margin-y--1">Handles hidden</h4>
+                        <h4 className="docs-page__h4 my-1">Handles hidden</h4>
                         <ul className="table-list table-list--gap-s">
                             <li className="table-list__item table-list__item--clickable table-list__item--draggable table-list__item--drag-handles-none">
                                 <div className="table-list__item-border"></div>
@@ -3808,7 +2587,7 @@ export class TestGround extends React.Component<{}, IState> {
 
                         <hr />
 
-                        <h4 className="docs-page__h4 sd-margin-y--1">Handles on hover</h4>
+                        <h4 className="docs-page__h4 my-1">Handles on hover</h4>
                         <ul className="table-list table-list--gap-s">
                             <li className="table-list__item table-list__item--clickable table-list__item--draggable">
                                 <div className="table-list__item-border"></div>
@@ -3935,7 +2714,7 @@ export class TestGround extends React.Component<{}, IState> {
 
                         <hr />
 
-                        <h3 className="docs-page__h3 sd-margin-y--0 sd-margin-t--3">Table list with items between</h3>
+                        <h3 className="docs-page__h3 my-0 mt-3">Table list with items between</h3>
 
                         <hr />
 
@@ -4090,7 +2869,7 @@ export class TestGround extends React.Component<{}, IState> {
 
                         <hr />
 
-                        <h3 className="docs-page__h3 sd-margin-y--0">Checkbox</h3>
+                        <h3 className="docs-page__h3 my-0">Checkbox</h3>
 
                         <hr />
 
@@ -4143,7 +2922,7 @@ export class TestGround extends React.Component<{}, IState> {
 
                         <hr />
 
-                        <h3 className="docs-page__h3 sd-margin-y--0 sd-margin-b--3">Duration input</h3>
+                        <h3 className="docs-page__h3 my-0 mb-3">Duration input</h3>
 
                         <div className="sd-input">
                             <label className="sd-input__label" id="duration01">
@@ -4163,11 +2942,11 @@ export class TestGround extends React.Component<{}, IState> {
                             </div>
                         </div>
 
-                        <h3 className="docs-page__h3 sd-margin-y--0 sd-margin-b--3">testiramt</h3>
+                        <h3 className="docs-page__h3 my-0 mb-3">testiramt</h3>
 
                         <hr />
 
-                        <h3 className="docs-page__h3 sd-margin-t--2 sd-margin-b--0">Radio</h3>
+                        <h3 className="docs-page__h3 mt-2 mb-0">Radio</h3>
 
                         <hr />
 
@@ -4267,14 +3046,12 @@ export class TestGround extends React.Component<{}, IState> {
                         <hr />
 
                         <div className="button-group button-group--comfort">
-                            <div className="color-swatch colour-test--1"></div>
-                            <div className="color-swatch colour-test--2"></div>
                             <Spinner />
                         </div>
 
                         <hr />
 
-                        <Container className="sd-padding--4 sd-panel-bg--100 sd-radius--large">
+                        <Container className="p-4 sd-panel-bg--100 radius-lg">
                             <ThemeSelector
                                 size="small"
                                 options={[
@@ -4296,7 +3073,7 @@ export class TestGround extends React.Component<{}, IState> {
 
                         <hr />
 
-                        <Container className="sd-padding--4 sd-panel-bg--100 sd-radius--large">
+                        <Container className="p-4 sd-panel-bg--100 radius-lg">
                             <Button text="Exit" type="primary" onClick={() => false} />
                             <Divider />
                             <Button text="Cancel" onClick={() => false} />
@@ -4306,7 +3083,7 @@ export class TestGround extends React.Component<{}, IState> {
 
                         <hr />
 
-                        <Container className="sd-padding--4 sd-panel-bg--100 sd-radius--large">
+                        <Container className="p-4 sd-panel-bg--100 radius-lg">
                             <InputWrapper label="Label" invalid={false}>
                                 <input type="text" />
                             </InputWrapper>
@@ -4314,11 +3091,11 @@ export class TestGround extends React.Component<{}, IState> {
 
                         <hr />
 
-                        <Container className="sd-padding--4 sd-panel-bg--100 sd-radius--large">
+                        <Container className="p-4 sd-panel-bg--100 radius-lg">
                             <div className="sd-dropzone__drop-target">
                                 <div className="sd-dropzone__target-border"></div>
                                 <figure className="sd-dropzone__icon">
-                                    <Icon name="upload-alt" size="big" />
+                                    <IconV2 name="cloud-upload" size="large" />
                                 </figure>
                                 <h4 className="sd-dropzone__heading">Upload files</h4>
                                 <p className="sd-dropzone__description">
