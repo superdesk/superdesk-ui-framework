@@ -1,0 +1,61 @@
+// A quiet message for a list or search that returned nothing. See `EmptyState` for areas
+// where nothing exists yet.
+
+.no-results {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-0-5);
+    color: var(--color-text-muted);
+    line-height: var(--l-height-md);
+
+    .no-results__text,
+    .no-results__description {
+        margin: 0;
+    }
+
+    &.no-results--small {
+        padding-block: var(--space-1);
+
+        .no-results__text {
+            font-size: var(--text-size-sm);
+        }
+
+        .no-results__description {
+            font-size: var(--text-size-xs);
+        }
+    }
+
+    &.no-results--medium {
+        padding-block: var(--space-2);
+
+        .no-results__text {
+            font-size: var(--text-size-md);
+        }
+
+        .no-results__description {
+            font-size: var(--text-size-sm);
+        }
+    }
+
+    &.no-results--large {
+        padding-block: var(--space-4);
+
+        .no-results__text {
+            font-size: var(--text-size-lg);
+        }
+
+        .no-results__description {
+            font-size: var(--text-size-md);
+        }
+    }
+
+    &.no-results--align-start {
+        align-items: flex-start;
+        text-align: start;
+    }
+
+    &.no-results--align-center {
+        align-items: center;
+        text-align: center;
+    }
+}

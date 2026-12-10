@@ -154,6 +154,9 @@ class PanelContent extends React.PureComponent<IPropsPanelContent> {
 interface IPropsContentBlock {
     children?: React.ReactNode;
     flex?: boolean;
+
+    // fills the content area as a column, e.g. for an empty state that replaces the content
+    fill?: boolean;
     padding?: '0' | '1-5' | '3'; // Defaults to 2 (16 pixels) without specifiying a value.
     className?: string;
 }
@@ -162,6 +165,7 @@ class PanelContentBlock extends React.PureComponent<IPropsContentBlock> {
     render() {
         let classes = classNames('side-panel__content-block', this.props.className, {
             'side-panel__content-block--flex': this.props.flex,
+            'side-panel__content-block--fill': this.props.fill,
             [`side-panel__content-block--padding-${this.props.padding}`]: this.props.padding,
         });
         return <div className={classes}>{this.props.children}</div>;

@@ -77,6 +77,7 @@ export {Tag} from './components/Tag';
 export {TagInput} from './components/TagInput';
 export {TabLabel, TabPanel, TabContent, Tabs} from './components/TabCustom';
 export {EmptyState} from './components/EmptyState';
+export {NoResults} from './components/NoResults';
 export {Autocomplete} from './components/Autocomplete';
 export {DonutChart} from './components/DonutChart';
 export {Carousel} from './components/Carousel';
