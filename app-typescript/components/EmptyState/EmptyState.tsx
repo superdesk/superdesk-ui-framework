@@ -8,7 +8,7 @@ interface IProps {
     description?: string;
     absolutePositioned?: boolean;
 
-    // shown under the description, e.g. a button that creates the first item
+    // shown under the description
     actions?: React.ReactNode;
 }
 

@@ -3,7 +3,7 @@
 // SUBNAV
 
 .subnav {
-    // Nav buttons fill a flush bar edge to edge, so they are square. `.subnav--boxed` rounds them.
+    // square, because nav buttons fill a flush bar edge to edge
     --navbutton-radius: 0;
     transition: var(--subnav-transition);
     position: relative;
@@ -36,7 +36,6 @@
     --subnav-margin-block: var(--space-1);
     --subnav-radius: var(--radius-lg);
     --subnav-shadow: none;
-    // A detached bar keeps rounded nav buttons.
     --navbutton-radius: var(--radius-lg);
 }
 

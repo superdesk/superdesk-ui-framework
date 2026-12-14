@@ -56,7 +56,6 @@
     opacity: var(--input-caret-opacity-hover);
 }
 
-// Read-only: see `_input-readonly.scss`. The caret stays faint and doesn't react to hover.
 .sd-input--readonly .p-dropdown,
 .sd-input--readonly .p-multiselect {
     &, &:hover, &:focus, &:focus-within, &.p-focus {
@@ -87,7 +86,6 @@
     padding-inline: var(--menu-padding-inline);
 }
 
-// The filter: the SearchBar's flush pill, inset like the rows below it.
 .p-dropdown-header {
     padding-block: var(--menu-padding-block) 0;
     padding-inline: var(--menu-padding-inline);

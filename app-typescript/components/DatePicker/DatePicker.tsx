@@ -276,8 +276,7 @@ export class DatePicker extends React.PureComponent<IDatePicker, IState> {
                         )
                     }
                     appendTo={document.body} // making it work inside `overflow:hidden`
-                    // Calendar has no read-only mode: `disabled` stops typing and the popup,
-                    // and `.sd-input--readonly` on the wrapper undoes the dimming it adds.
+                    // Calendar has no read-only mode; `.sd-input--readonly` undoes the dimming
                     disabled={this.props.disabled || this.props.readOnly}
                     minDate={this.props.minDate}
                     maxDate={this.props.maxDate}

@@ -24,8 +24,7 @@
     --color-surface-floating-default: var(--buoyant-grey-000);
     --color-surface-floating-dark: var(--buoyant-grey-950);
 
-    // backdrop behind media (images, video, audio, crops, grid item thumbnails): dark in both
-    // themes, and in the dark theme darker than --color-surface-base and the dark editor theme
+    // backdrop behind media: dark in both themes
     --color-surface-media: var(--buoyant-grey-800);
 
     // background for standout surfaces (emphasis panel headers and subnavs); pair with --color-text-ondark
@@ -144,7 +143,6 @@
     --color-surface-floating-default: var(--buoyant-grey-900);
     --color-surface-floating-dark: var(--buoyant-grey-950);
 
-    // backdrop behind media; see the light theme
     --color-surface-media: var(--buoyant-grey-950);
     
     // TEXT

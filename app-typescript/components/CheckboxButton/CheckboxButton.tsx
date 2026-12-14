@@ -20,10 +20,7 @@ interface IProps {
      */
     toolTipFlow?: 'top' | 'left' | 'right' | 'down';
     disabled?: boolean;
-    /**
-     * Shows the value at full contrast but doesn't let it change. Unlike `disabled`, the control
-     * can still be focused and is announced as read-only.
-     */
+    /** Shows the value but blocks changes. Unlike `disabled`, it can still be focused. */
     readOnly?: boolean;
     required?: boolean;
     tabindex?: number;
@@ -68,7 +65,7 @@ export class CheckboxButton extends React.Component<IProps> {
                     tabIndex={this.props.tabindex}
                     checked={this.props.checked}
                     onChange={this.handleChange}
-                    // a native checkbox ignores `readonly`, so the click that would toggle it is cancelled
+                    // native checkboxes ignore `readonly`
                     onClick={this.props.readOnly ? (event) => event.preventDefault() : undefined}
                     aria-readonly={this.props.readOnly}
                     disabled={this.props.disabled}

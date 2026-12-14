@@ -38,7 +38,6 @@
         cursor: not-allowed;
     }
 
-    // Read-only: the value at full contrast, without the pointer that says it can be flipped.
     &.readonly {
         cursor: default;
     }

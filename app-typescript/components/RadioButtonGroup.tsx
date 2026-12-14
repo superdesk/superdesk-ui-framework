@@ -21,10 +21,7 @@ interface IProps {
     onChange(nextValue: string): void;
     variant?: 'default' | 'segmented'; // defaults to 'default'
     disabled?: boolean;
-    /**
-     * Shows the value at full contrast but doesn't let it change. Unlike `disabled`, the control
-     * can still be focused and is announced as read-only.
-     */
+    /** Shows the value but blocks changes. Unlike `disabled`, it can still be focused. */
     readOnly?: boolean;
     group?: {
         orientation?: 'horizontal' | 'vertical'; // defaults to 'horizontal'
@@ -91,7 +88,7 @@ export class RadioButtonGroup extends React.Component<IProps> {
                     tabIndex={tabindex}
                     name={this.htmlId}
                     onChange={() => this.handleChange(item)}
-                    // a native radio ignores `readonly`; this cancels clicks and arrow keys
+                    // native radios ignore `readonly`; this also blocks the arrow keys
                     onClick={this.props.readOnly ? (event) => event.preventDefault() : undefined}
                     disabled={this.props.disabled || item.disabled}
                     required={this.props.required}

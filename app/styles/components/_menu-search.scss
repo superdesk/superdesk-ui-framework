@@ -1,14 +1,8 @@
 @use "../icon-mask";
 
-// The search field at the top of a menu — TreeSelect, TreeMenu, the PrimeReact
-// select filters and the Angular `.dropdown__filter`. It is the SearchBar's flush
-// pill, so it reads its colours from the --searchbar-* tokens and its size from
-// --menu-search-*.
-//
-// Mixins only: this file emits no CSS of its own.
+// The search field at the top of a menu, styled like the flush SearchBar.
 
-// The bordered pill. Put it on the element that wraps the input, or on a bare
-// input that has no wrapper.
+// For the element that wraps the input, or a bare input.
 @mixin field {
     display: flex;
     align-items: center;
@@ -38,8 +32,7 @@
     }
 }
 
-// The leading magnifier, drawn as a pseudo-element for markup that has no icon
-// of its own. Call it inside the selector of the pill's wrapper.
+// For markup without an icon of its own.
 @mixin icon-before {
     &::before {
         @include icon-mask.icon-mask(search);
@@ -51,7 +44,7 @@
     }
 }
 
-// The input inside the pill: no surface of its own.
+// The input inside the field.
 @mixin input {
     flex: 1 1 auto;
     min-width: 0;

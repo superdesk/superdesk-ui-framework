@@ -155,7 +155,7 @@ interface IPropsContentBlock {
     children?: React.ReactNode;
     flex?: boolean;
 
-    // fills the content area as a column, e.g. for an empty state that replaces the content
+    // fills the content area, e.g. for an empty state
     fill?: boolean;
     padding?: '0' | '1-5' | '3'; // Defaults to 2 (16 pixels) without specifiying a value.
     className?: string;

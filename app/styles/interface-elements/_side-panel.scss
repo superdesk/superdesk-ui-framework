@@ -183,8 +183,7 @@
         align-items: flex-start;
     }
 
-    // Takes the whole content area, for a block that replaces the content rather than adding to
-    // it, such as an empty state. Its children can grow into the height.
+    // For a block that replaces the content, such as an empty state.
     .side-panel__content-block--fill {
         display: flex;
         flex-direction: column;
@@ -538,8 +537,7 @@
         box-sizing: border-box;
     }
 
-    // The inset only separates the panel from the page edge. On the inner edge the
-    // main content's own padding already does that, so the inset would double the gap.
+    // the main content's padding already separates the inner edge
     &.side-panel__container--left {
         padding-inline-end: 0;
     }

@@ -934,7 +934,6 @@ input[type="color" i].sd-input__color-input::-webkit-color-swatch {
     }
 }
 
-// Read-only: see `_input-readonly.scss`
 .sd-input--readonly {
     .sd-input__input,
     .sd-input__input:hover,
@@ -953,8 +952,6 @@ input[type="color" i].sd-input__color-input::-webkit-color-swatch {
         cursor: default;
     }
 
-    // A faint caret that doesn't react to hover, as on the read-only TreeSelect, time and date
-    // pickers, so the field doesn't read as openable
     .sd-input__select-caret-wrapper::after,
     .sd-input__select-caret-wrapper:hover::after,
     &.sd-input--is-select::after,

@@ -58,10 +58,8 @@
     }
 }
 
-// Read-only keeps full contrast: the field shows its value, it isn't unavailable.
-// The dashed outline comes from `.sd-input--readonly` on the wrapper.
 .tags-input--readonly {
-    // Same height as the other read-only fields, even with no tags
+    // same height as the other read-only fields, even when empty
     display: flex;
     align-items: center;
     min-height: var(--input-height-md);
@@ -71,7 +69,7 @@
         cursor: default;
     }
 
-    // The empty input slot would otherwise leave a gap after the last tag
+    // the empty input would leave a gap after the last tag
     .p-chips-input-token {
         display: none;
     }

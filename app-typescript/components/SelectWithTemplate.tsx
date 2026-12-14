@@ -132,8 +132,7 @@ export class SelectWithTemplate<T> extends React.Component<IProps<T>, IState<T>>
                             <ItemTemplate option={option?.original ?? null} />
                         )
                     }
-                    // PrimeReact has no read-only mode: `disabled` blocks the popup and the clear icon,
-                    // and `.sd-input--readonly` on the wrapper undoes the dimming it adds.
+                    // PrimeReact has no read-only mode; `.sd-input--readonly` undoes the dimming
                     disabled={disabled || readOnly}
                     required={required}
                     autoFocus={autoFocus}

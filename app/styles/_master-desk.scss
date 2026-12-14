@@ -41,7 +41,6 @@ $board-header-border-color: var(--board-header-color-border);
     grid-row: 2/3;
 }
 
-// Clip the square rows to the group radius.
 .sd-board .sd-list-item-group {
     overflow: hidden;
 }

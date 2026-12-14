@@ -18,8 +18,7 @@
     --menu-min-width:              20rem;
     --menu-max-height:             32rem;
 
-    // Search field at the top of a menu: the SearchBar's flush pill, sized
-    // down to sit above menu rows. Colours come from the --searchbar-* tokens.
+    // Search field at the top of a menu; its colours come from --searchbar-*
     --menu-search-height:          var(--form-element-height-md);
     --menu-search-gap:             var(--space-1);
 

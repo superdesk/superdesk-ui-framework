@@ -170,7 +170,7 @@ describe('read-only toggles', () => {
         container?.remove();
     });
 
-    // A native click, because cancelling it is how the native checkboxes and radios are locked.
+    // a native click, so that cancelling it is tested too
     function click(toggle: (typeof toggles)[number], readOnly: boolean) {
         let changes = 0;
 
@@ -211,7 +211,7 @@ describe('read-only toggles', () => {
 });
 
 describe('read-only inputs', () => {
-    // jsdom does not implement it, and the TimePicker popup scrolls to the current value when it opens
+    // missing in jsdom; the TimePicker popup calls it
     const originalScrollIntoView = Element.prototype.scrollIntoView;
 
     before(() => {

@@ -187,7 +187,7 @@ export class DurationInput extends React.PureComponent<IProps, IState> {
                 }
             }
         }
-        // `readOnly` on the input only blocks typing, not the steps made here
+        // `readOnly` on the input does not block these steps
         if (!this.props.readOnly && (event.key === 'ArrowUp' || event.key === 'ArrowDown')) {
             this.handleKeyValue(event, event.target.id as 'hours' | 'minutes' | 'seconds');
             setTimeout(this.valueUpdate);

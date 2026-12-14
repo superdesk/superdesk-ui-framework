@@ -39,7 +39,7 @@
 
 	// `default` has no override: it uses the tokens above and follows the global theme.
 
-	// Re-derived inside each theme, so it follows that theme's own text colour.
+	// repeated so it follows each theme's own text colour
 	[class*="sd-editor--theme-"] {
 		--sd-editor-color-text-muted: lch(from var(--sd-editor-color-text-default) l c h / 0.7);
 	}

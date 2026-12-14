@@ -8,11 +8,8 @@ export interface IInputCommon {
     required?: boolean;
     disabled?: boolean;
     /**
-     * Shows the value at full contrast but doesn't let it change.
-     *
-     * `Input`, `TextArea`, `TimePicker` and `DurationInput` can still be focused. The inputs built on
-     * a native select or on PrimeReact have no read-only mode and are disabled underneath, so they
-     * can't be focused and assistive technology announces them as unavailable.
+     * Shows the value but blocks changes. Inputs built on a native select or on PrimeReact are
+     * disabled underneath, so they can't be focused.
      */
     readOnly?: boolean;
     preview?: boolean;

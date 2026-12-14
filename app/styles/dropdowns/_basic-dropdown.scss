@@ -139,7 +139,7 @@ $focus-box-shadow:              0 0 0 3px var(--color-shadow-focus);
             line-height: var(--l-height-sm);
             white-space: nowrap;
             width: 100%;
-            // The menu's floor less its inset, so the inset doesn't widen the menu.
+            // less the inset, so it doesn't widen the menu
             min-width: calc(var(--menu-min-width) - 2 * var(--menu-padding-inline));
             min-height: var(--menu-item-min-height);
             position: relative;
@@ -222,7 +222,6 @@ $focus-box-shadow:              0 0 0 3px var(--color-shadow-focus);
         }
     }
 
-    // The SearchBar's flush pill. The markup is a bare input, so there is no icon.
     .dropdown-filter, .dropdown__filter {
         @include menu-search.field;
         color: var(--color-text-default);
@@ -320,8 +319,7 @@ $focus-box-shadow:              0 0 0 3px var(--color-shadow-focus);
         background-color: color.adjust(colors.$darkViolet, $lightness: 30%);
     }
 
-    // Not a flex container: rows put their toggle on the far side with the `.pull-right` float,
-    // which has no effect on flex items.
+    // Not flex: rows align their toggle with the `.pull-right` float, which flex items ignore.
     .dropdown__menu-item--no-link {
         min-height: var(--menu-item-min-height);
         font-weight: 400;
@@ -351,8 +349,7 @@ $focus-box-shadow:              0 0 0 3px var(--color-shadow-focus);
     line-height: var(--l-height-md);
     color: var(--color-text-subdued);
     font-weight: 500;
-    // Measured from the surface's edge rather than from its padding, and
-    // lined up with the content of the rows below.
+    // lines up with the content of the rows below
     margin-inline-start: calc(-1 * var(--menu-padding-inline));
     padding-inline-start: calc(var(--menu-padding-inline) + var(--menu-item-padding-inline));
     padding-block: var(--space-1);

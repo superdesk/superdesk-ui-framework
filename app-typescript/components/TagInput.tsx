@@ -6,7 +6,6 @@ import {IInputWrapper} from './Form/InputWrapper';
 import {SelectPreview} from './SelectPreview';
 
 interface IProps extends IInputWrapper {
-    // Callers may pass null or undefined for "no tags" (e.g. an article without keywords)
     value: Array<string> | null | undefined;
     onChange(value: Array<string>): void;
     placeholder?: string;
@@ -18,8 +17,7 @@ export class TagInput extends React.Component<IProps> {
     render() {
         const {onChange, placeholder} = this.props;
 
-        // Chips defaults a missing value to null, then reads `prevProps.value.length` on update
-        // and crashes when the first tag is added. Always hand it an array.
+        // Chips crashes when its value goes from null to the first tag
         const value = this.props.value ?? [];
         const locked = this.props.disabled === true || this.props.readOnly === true;
 
@@ -52,8 +50,7 @@ export class TagInput extends React.Component<IProps> {
                     onChange={(event) => onChange(event.value)}
                     value={value}
                     placeholder={locked ? undefined : placeholder}
-                    // Chips has no read-only mode: `disabled` drops the input and the remove icons,
-                    // and `.tags-input--readonly` undoes the dimming it adds.
+                    // Chips has no read-only mode; `.tags-input--readonly` undoes the dimming
                     disabled={locked}
                 />
             </InputWrapper>

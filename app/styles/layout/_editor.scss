@@ -229,7 +229,7 @@
     display: grid;
     display: grid;
     grid-template-rows: [authoringHeader] auto [authoringBody] 1fr;
-    // minmax(0, ...) so wide content (an image, a table) cannot widen the column past the editor
+    // minmax(0, ...) stops wide content from stretching the column
     grid-template-columns: [bookmarkBar] auto [mainContent] minmax(0, 1fr);
     flex-direction: column;
     overflow-y: auto;

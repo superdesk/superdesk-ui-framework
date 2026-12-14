@@ -13,10 +13,7 @@ interface IProps {
     label: ILabel;
     value: boolean;
     disabled?: boolean;
-    /**
-     * Shows the value at full contrast but doesn't let it change. Unlike `disabled`, the control
-     * can still be focused and is announced as read-only.
-     */
+    /** Shows the value but blocks changes. Unlike `disabled`, it can still be focused. */
     readOnly?: boolean;
     toolTipFlow?: 'top' | 'left' | 'right' | 'down';
     toolTipAppend?: boolean;

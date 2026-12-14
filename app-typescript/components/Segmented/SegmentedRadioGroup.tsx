@@ -63,7 +63,7 @@ export function SegmentedRadioGroup(props: IProps) {
                             tabIndex={props.tabindex}
                             name={props.htmlId}
                             onChange={() => handleChange(item)}
-                            // a native radio ignores `readonly`; this cancels clicks and arrow keys
+                            // native radios ignore `readonly`; this also blocks the arrow keys
                             onClick={props.readOnly ? (event) => event.preventDefault() : undefined}
                             disabled={props.disabled || item.disabled}
                             required={props.required}

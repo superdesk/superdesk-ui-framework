@@ -97,8 +97,7 @@ export class MultiSelect<T> extends React.Component<IProps<T>, IState<T>> {
                     ariaLabelledBy={this.htmlId + 'label'}
                     tabIndex={this.props.tabIndex ? this.props.tabIndex : '0'}
                     showClear={this.props.showClear}
-                    // PrimeReact has no read-only mode: `disabled` blocks the popup and the remove icons,
-                    // and `.sd-input--readonly` on the wrapper undoes the dimming it adds.
+                    // PrimeReact has no read-only mode; `.sd-input--readonly` undoes the dimming
                     disabled={this.props.disabled || this.props.readOnly}
                     inputId={this.htmlId}
                 />

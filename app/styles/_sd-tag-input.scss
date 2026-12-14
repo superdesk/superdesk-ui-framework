@@ -426,8 +426,7 @@ tags-input,
         align-items: center;
         cursor: pointer;
         width: 100%;
-        // Tighter than other menu rows: the label inside carries its own block
-        // padding for the coloured pill.
+        // the label inside has its own block padding
         padding-block: var(--space-0-5);
         padding-inline: var(--menu-item-padding-inline);
         border-radius: var(--menu-item-radius);
@@ -554,7 +553,6 @@ tags-input,
     background-color: var(--menu-color-bg);
     box-shadow: var(--menu-shadow);
 
-    // The search field: the SearchBar's flush pill.
     .autocomplete__header {
         @include menu-search.field;
         margin-block-end: var(--menu-search-gap);
@@ -587,7 +585,7 @@ tags-input,
         gap: var(--gap-0-5);
         border-block-end: 1px solid var(--color-line-x-light);
         padding-block: var(--gap-0-5);
-        // Bled to the surface's edges, so the content takes the inset back.
+        // takes back the inset that the bleed removes
         padding-inline: calc(var(--gap-0-5) + var(--menu-padding-inline));
         margin-block-end: var(--space-0-5);
         @include menu-bleed.bleed;
@@ -727,7 +725,6 @@ tags-input,
     }
 }
 
-// Read-only: a faint caret that doesn't react to hover, so the field doesn't read as openable
 .sd-input--readonly .tags-input--single-select {
     &::after,
     &:hover::after {

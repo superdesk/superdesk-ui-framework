@@ -32,10 +32,9 @@
     --input-color-bg-hover: var(--color-surface-subdued-translucent);
     --input-color-bg-focus: var(--color-surface-base);
     --input-color-bg-disabled: var(--input-color-bg-default);
-    // a fainter fill than the default, so read-only fields still read as fields when scanning a
-    // form; surfaces that want no fill (the article body) set this to transparent
+    // fainter than the default; set to transparent where no fill is wanted
     --input-color-bg-readonly: hsl(from var(--color-surface-muted-translucent) h s l / calc(alpha * 0.5));
-    // toolbars and other controls attached to a read-only field, e.g. the editor toolbar
+    // toolbars attached to a read-only field
     --input-color-controls-bg-readonly: transparent;
 
     --input-color-border-default: var(--color-line-light);

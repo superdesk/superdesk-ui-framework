@@ -72,7 +72,7 @@ export class TimePickerV2 extends React.PureComponent<IProps> {
 
         return (
             timeUnitArray
-                // a read-only value may be one of the disabled options, and must still be shown
+                // a read-only value can be a disabled option and must still show
                 .filter((item) => this.props.readOnly || !(this.props.disabledOptions[timeUnit] ?? []).includes(item))
                 .map((value) => padStart(value.toString(), 2, '0'))
         );
