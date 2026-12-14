@@ -62,7 +62,7 @@ describe('TextArea', () => {
     });
 
     it('is read-only without being disabled', () => {
-        const textarea = getTextarea(mount(<TextArea value="text" readonly={true} onChange={noop} />));
+        const textarea = getTextarea(mount(<TextArea value="text" readOnly={true} onChange={noop} />));
 
         assert.strictEqual(textarea.readOnly, true);
         assert.strictEqual(textarea.disabled, false);

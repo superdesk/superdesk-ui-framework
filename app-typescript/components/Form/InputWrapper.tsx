@@ -7,7 +7,14 @@ export interface IInputCommon {
     error?: string;
     required?: boolean;
     disabled?: boolean;
-    readonly?: boolean;
+    /**
+     * Shows the value at full contrast but doesn't let it change.
+     *
+     * `Input`, `TextArea`, `TimePicker` and `DurationInput` can still be focused. The inputs built on
+     * a native select or on PrimeReact have no read-only mode and are disabled underneath, so they
+     * can't be focused and assistive technology announces them as unavailable.
+     */
+    readOnly?: boolean;
     preview?: boolean;
     inlineLabel?: boolean;
     labelHidden?: boolean;
@@ -73,7 +80,7 @@ export class InputWrapper extends React.Component<IProps, IState> {
             'sd-input--inline-label': this.props.inlineLabel,
             'sd-input--required': this.props.required,
             'sd-input--disabled': this.props.disabled,
-            'sd-input--readonly': this.props.readonly,
+            'sd-input--readonly': this.props.readOnly,
             'sd-input--full-width': fullWidth,
             'sd-input--content-width': !fullWidth,
             'sd-input--invalid': this.props.invalid,

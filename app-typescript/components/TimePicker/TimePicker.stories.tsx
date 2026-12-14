@@ -26,7 +26,7 @@ const meta = {
         error: {control: 'text'},
         required: {control: 'boolean'},
         disabled: {control: 'boolean'},
-        readonly: {control: 'boolean', description: "Shows the value but can't be changed: dashed outline, no popup."},
+        readOnly: {control: 'boolean', description: "Shows the value but doesn't let it change. Can still be focused."},
         inlineLabel: {control: 'boolean'},
         onChange: {description: 'Called with the new time, or `null` when cleared.'},
         onBlur: {description: 'Called when focus leaves both the input and the popup.'},
@@ -55,5 +55,5 @@ export const WithSeconds = {
 } satisfies RenderStory;
 
 export const ReadOnly = {
-    render: () => <TimePicker label="Time" value="14:00" readonly onChange={() => undefined} />,
+    render: () => <TimePicker label="Time" value="14:00" readOnly onChange={() => undefined} />,
 } satisfies RenderStory;

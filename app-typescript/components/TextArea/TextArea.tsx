@@ -108,7 +108,7 @@ export const TextArea = (props: IProps) => {
             label={props.label}
             required={props.required}
             disabled={props.disabled}
-            readonly={props.readonly}
+            readOnly={props.readOnly}
             value={props.value ?? ''}
             error={props.error}
             invalid={props.error != null}
@@ -137,7 +137,7 @@ export const TextArea = (props: IProps) => {
                 onChange={(event) => props.onChange(event.target.value)}
                 placeholder={props.placeholder}
                 disabled={props.disabled}
-                readOnly={props.readonly}
+                readOnly={props.readOnly}
                 data-test-id={props['data-test-id']}
             />
         </InputWrapper>

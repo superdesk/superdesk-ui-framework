@@ -37,7 +37,7 @@ class Select extends React.Component<ISelect> {
                 invalid={this.props.error != null}
                 required={this.props.required}
                 disabled={this.props.disabled}
-                readonly={this.props.readonly}
+                readOnly={this.props.readOnly}
                 info={this.props.info}
                 inlineLabel={this.props.inlineLabel}
                 labelHidden={this.props.labelHidden}
@@ -54,7 +54,7 @@ class Select extends React.Component<ISelect> {
                         aria-describedby={this.htmlId + 'label'}
                         tabIndex={this.props.tabindex}
                         onChange={this.handleChange}
-                        disabled={this.props.disabled || this.props.readonly}
+                        disabled={this.props.disabled || this.props.readOnly}
                         data-test-id={this.props['data-test-id']}
                     >
                         {this.props.children}

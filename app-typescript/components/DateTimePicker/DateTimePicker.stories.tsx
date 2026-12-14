@@ -31,7 +31,10 @@ const meta = {
         error: {control: 'text'},
         required: {control: 'boolean'},
         disabled: {control: 'boolean'},
-        readonly: {control: 'boolean', description: "Shows the value but can't be changed: dashed outline, no popup."},
+        readOnly: {
+            control: 'boolean',
+            description: "Shows the value but doesn't let it change. Only the time can be focused.",
+        },
         preview: {control: 'boolean'},
         fullWidth: {control: 'boolean'},
         onChange: {description: 'Called with the new value.'},
@@ -91,7 +94,7 @@ export const ReadOnly = {
             valueType="date"
             dateFormat="YYYY-MM-DD"
             value={new Date(2026, 11, 8, 14, 0)}
-            readonly
+            readOnly
             onChange={() => undefined}
         />
     ),

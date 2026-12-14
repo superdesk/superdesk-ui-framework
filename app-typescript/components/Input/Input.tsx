@@ -61,7 +61,7 @@ export class Input extends React.Component<IProps> {
                 label={this.props.label}
                 required={this.props.required}
                 disabled={this.props.disabled}
-                readonly={this.props.readonly}
+                readOnly={this.props.readOnly}
                 value={this.props.value}
                 error={this.props.error}
                 invalid={this.props.error != null}
@@ -87,7 +87,7 @@ export class Input extends React.Component<IProps> {
                     onChange={this.handleChange}
                     placeholder={this.props.placeholder}
                     disabled={this.props.disabled}
-                    readOnly={this.props.readonly}
+                    readOnly={this.props.readOnly}
                     data-test-id={this.props['data-test-id']}
                 />
             </InputWrapper>

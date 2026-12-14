@@ -188,7 +188,7 @@ export class DatePicker extends React.PureComponent<IDatePicker, IState> {
                 invalid={this.props.error != null}
                 required={this.props.required}
                 disabled={this.props.disabled}
-                readonly={this.props.readonly}
+                readOnly={this.props.readOnly}
                 info={this.props.info}
                 inlineLabel={this.props.inlineLabel}
                 labelHidden={this.props.labelHidden}
@@ -245,7 +245,7 @@ export class DatePicker extends React.PureComponent<IDatePicker, IState> {
                     }}
                     locale={locale}
                     placeholder={
-                        this.props.readonly
+                        this.props.readOnly
                             ? undefined
                             : this.props.dateFormat.replace('YYYY', 'yyyy').replace('MM', 'mm').replace('DD', 'dd')
                     }
@@ -278,7 +278,7 @@ export class DatePicker extends React.PureComponent<IDatePicker, IState> {
                     appendTo={document.body} // making it work inside `overflow:hidden`
                     // Calendar has no read-only mode: `disabled` stops typing and the popup,
                     // and `.sd-input--readonly` on the wrapper undoes the dimming it adds.
-                    disabled={this.props.disabled || this.props.readonly}
+                    disabled={this.props.disabled || this.props.readOnly}
                     minDate={this.props.minDate}
                     maxDate={this.props.maxDate}
                     onBlur={(event) => {
@@ -324,7 +324,7 @@ export class DatePickerISO extends React.PureComponent<IDatePickerISO> {
                     }
                 }}
                 disabled={this.props.disabled}
-                readonly={this.props.readonly}
+                readOnly={this.props.readOnly}
                 preview={this.props.preview}
                 hideClearButton={this.props.hideClearButton}
                 headerButtonBar={this.props.headerButtonBar}

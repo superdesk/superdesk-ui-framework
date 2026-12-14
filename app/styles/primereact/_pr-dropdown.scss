@@ -4,6 +4,7 @@
 @use "pr-general";
 @use "../icon-mask";
 @use "../form-elements/input-caret";
+@use "../form-elements/input-readonly";
 @use "../components/menu-search";
 
 .p-dropdown {
@@ -53,6 +54,22 @@
 .p-dropdown:hover .p-dropdown-trigger-icon,
 .p-multiselect:hover .p-multiselect-trigger-icon {
     opacity: var(--input-caret-opacity-hover);
+}
+
+// Read-only: see `_input-readonly.scss`. The caret stays faint and doesn't react to hover.
+.sd-input--readonly .p-dropdown,
+.sd-input--readonly .p-multiselect {
+    &, &:hover, &:focus, &:focus-within, &.p-focus {
+        @include input-readonly.Input-readonly;
+        cursor: default;
+    }
+
+    .p-dropdown-trigger-icon,
+    .p-multiselect-trigger-icon,
+    &:hover .p-dropdown-trigger-icon,
+    &:hover .p-multiselect-trigger-icon {
+        opacity: var(--input-caret-opacity-readonly);
+    }
 }
 
 .p-dropdown-item {

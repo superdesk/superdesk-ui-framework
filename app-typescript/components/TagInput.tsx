@@ -21,7 +21,7 @@ export class TagInput extends React.Component<IProps> {
         // Chips defaults a missing value to null, then reads `prevProps.value.length` on update
         // and crashes when the first tag is added. Always hand it an array.
         const value = this.props.value ?? [];
-        const locked = this.props.disabled === true || this.props.readonly === true;
+        const locked = this.props.disabled === true || this.props.readOnly === true;
 
         if (this.props.preview) {
             return <SelectPreview kind={{mode: 'multi-select'}} items={value} getLabel={(item) => item} />;
@@ -34,7 +34,7 @@ export class TagInput extends React.Component<IProps> {
                 invalid={this.props.error != null}
                 required={this.props.required}
                 disabled={this.props.disabled}
-                readonly={this.props.readonly}
+                readOnly={this.props.readOnly}
                 info={this.props.info}
                 inlineLabel={this.props.inlineLabel}
                 labelHidden={this.props.labelHidden}
@@ -46,7 +46,7 @@ export class TagInput extends React.Component<IProps> {
                     className={`
                         tags-input--multi-select sd-input__input
                         ${locked ? ' tags-input__padding-disabled' : ''}
-                        ${this.props.readonly ? ' tags-input--readonly' : ''}`}
+                        ${this.props.readOnly ? ' tags-input--readonly' : ''}`}
                     allowDuplicate={false}
                     separator=","
                     onChange={(event) => onChange(event.value)}

@@ -39,7 +39,6 @@ interface IState<T> {
 interface IPropsBase<T> extends IInputWrapper {
     value?: Array<T>;
     selectBranchWithChildren?: boolean;
-    readOnly?: boolean;
     width?: 'medium' | 'match-input';
     inputWidth?: '100%';
     allowMultiple?: boolean;
@@ -745,7 +744,7 @@ export class TreeSelect<T> extends React.Component<IProps<T>, IState<T>> {
                 invalid={this.props.error != null}
                 required={this.props.required}
                 disabled={this.props.disabled}
-                readonly={this.props.readOnly}
+                readOnly={this.props.readOnly}
                 info={this.props.info}
                 inlineLabel={this.props.inlineLabel}
                 labelHidden={this.props.labelHidden}

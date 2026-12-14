@@ -26,7 +26,7 @@ const meta = {
         error: {control: 'text'},
         required: {control: 'boolean'},
         disabled: {control: 'boolean'},
-        readonly: {control: 'boolean', description: "Shows the value but can't be changed: dashed outline, no popup."},
+        readOnly: {control: 'boolean', description: "Shows the value but doesn't let it change. Can still be focused."},
         inlineLabel: {control: 'boolean'},
         onChange: {description: 'Called with the total duration in seconds.'},
     },
@@ -46,5 +46,5 @@ export const Playground = {
 } satisfies RenderStory;
 
 export const ReadOnly = {
-    render: () => <DurationInput label="Duration" seconds={5400} readonly onChange={() => undefined} />,
+    render: () => <DurationInput label="Duration" seconds={5400} readOnly onChange={() => undefined} />,
 } satisfies RenderStory;

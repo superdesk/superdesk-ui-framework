@@ -24,7 +24,7 @@ const meta = {
         error: {control: 'text', description: 'Error message. Setting it marks the select as invalid.'},
         required: {control: 'boolean', description: 'Marks the field as required.'},
         disabled: {control: 'boolean'},
-        readonly: {control: 'boolean', description: 'Shows the value but blocks changes.'},
+        readOnly: {control: 'boolean', description: "Shows the value but doesn't let it change. Can't be focused."},
         preview: {control: 'boolean', description: 'Shows the value as plain text instead of a select.'},
         inlineLabel: {control: 'boolean', description: 'Places the label beside the select.'},
         labelHidden: {control: 'boolean', description: 'Hides the label visually; it stays the accessible name.'},
@@ -70,7 +70,7 @@ export const States = {
             <Select label="Disabled" value="option-1" disabled onChange={() => undefined}>
                 <Option value="option-1">Option 1</Option>
             </Select>
-            <Select label="Read-only" value="option-1" readonly onChange={() => undefined}>
+            <Select label="Read-only" value="option-1" readOnly onChange={() => undefined}>
                 <Option value="option-1">Option 1</Option>
             </Select>
             <Select label="Invalid" value="" error="Choose an option" required onChange={() => undefined}>

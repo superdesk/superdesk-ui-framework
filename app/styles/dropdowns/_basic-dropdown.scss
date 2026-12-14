@@ -320,9 +320,9 @@ $focus-box-shadow:              0 0 0 3px var(--color-shadow-focus);
         background-color: color.adjust(colors.$darkViolet, $lightness: 30%);
     }
 
+    // Not a flex container: rows put their toggle on the far side with the `.pull-right` float,
+    // which has no effect on flex items.
     .dropdown__menu-item--no-link {
-        display: flex;
-        align-items: center;
         min-height: var(--menu-item-min-height);
         font-weight: 400;
         line-height: 1.8rem;

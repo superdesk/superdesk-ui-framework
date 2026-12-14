@@ -26,6 +26,7 @@ const meta = {
         error: {control: 'text'},
         required: {control: 'boolean'},
         disabled: {control: 'boolean'},
+        readOnly: {control: 'boolean', description: "Shows the value but doesn't let it change. Can't be focused."},
         onChange: {description: 'Called with the new time.'},
     },
 } satisfies Meta<typeof TimePickerV2>;
@@ -60,4 +61,8 @@ export const DisabledOptions = {
     parameters: {
         docs: {description: {story: 'Hours outside 8 to 19 cannot be chosen.'}},
     },
+} satisfies RenderStory;
+
+export const ReadOnly = {
+    render: () => <TimePickerV2 label="Time" value="14:00" disabledOptions={{}} readOnly onChange={() => undefined} />,
 } satisfies RenderStory;
