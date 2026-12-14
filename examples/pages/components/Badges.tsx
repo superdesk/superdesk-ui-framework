@@ -27,6 +27,7 @@ export default class BadgeDoc extends React.Component {
                             <Badge text="b" type="warning" />
                             <Badge text="6" type="alert" />
                             <Badge text="2318" type="highlight" />
+                            <Badge text="3" type="info" />
                             <Badge text="76" type="light" />
                         </div>
 
@@ -42,6 +43,7 @@ export default class BadgeDoc extends React.Component {
                             <Badge text="b" type="warning" shape="square" />
                             <Badge text="6" type="alert" shape="square" />
                             <Badge text="d" type="highlight" shape="square" />
+                            <Badge text="3" type="info" shape="square" />
                             <Badge text="9" type="light" shape="square" />
                         </div>
                     </Markup.ReactMarkupPreview>
@@ -54,6 +56,7 @@ export default class BadgeDoc extends React.Component {
                         <Badge text='b' type='warning' />
                         <Badge text='6' type='alert' />
                         <Badge text='2318' type='highlight' />
+                        <Badge text='3' type='info' />
                         <Badge text='76' type='light' />
 
                         // Square
@@ -63,6 +66,7 @@ export default class BadgeDoc extends React.Component {
                         <Badge text='b' type='warning' shape='square' />
                         <Badge text='6' type='alert' shape='square' />
                         <Badge text='d' type='highlight' shape='square' />
+                        <Badge text='3' type='info' shape='square' />
                         <Badge text='9' type='light' shape='square' />
                     `}
                     </Markup.ReactMarkupCode>
@@ -189,7 +193,7 @@ export default class BadgeDoc extends React.Component {
                     <Prop
                         name="type"
                         isRequired={false}
-                        type="default | primary | success | warning | alert | highlight"
+                        type="default | primary | success | warning | alert | highlight | info | light"
                         default="default"
                         description="Default + semantic colour variations (e.g. primary, success etc.)"
                     />

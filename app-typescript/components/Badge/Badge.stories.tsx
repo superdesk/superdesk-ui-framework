@@ -23,7 +23,7 @@ const meta = {
         },
         type: {
             control: 'select',
-            options: ['default', 'primary', 'success', 'warning', 'alert', 'highlight', 'light'],
+            options: ['default', 'primary', 'success', 'warning', 'alert', 'highlight', 'info', 'light'],
             description: 'Semantic colour variant. Cannot be combined with `color`.',
             table: {defaultValue: {summary: 'default'}},
         },
@@ -67,6 +67,7 @@ export const Shapes = {
             <Badge text="b" type="warning" />
             <Badge text="6" type="alert" />
             <Badge text="2318" type="highlight" />
+            <Badge text="3" type="info" />
             <Badge text="76" type="light" />
             <Badge text="1" shape="square" />
             <Badge text="2" type="primary" shape="square" />
@@ -74,6 +75,7 @@ export const Shapes = {
             <Badge text="b" type="warning" shape="square" />
             <Badge text="6" type="alert" shape="square" />
             <Badge text="d" type="highlight" shape="square" />
+            <Badge text="3" type="info" shape="square" />
             <Badge text="9" type="light" shape="square" />
         </>
     ),

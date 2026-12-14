@@ -38,6 +38,10 @@
         cursor: not-allowed;
     }
 
+    &.readonly {
+        cursor: default;
+    }
+
     input[type="checkbox"] {
         display:none;
     }

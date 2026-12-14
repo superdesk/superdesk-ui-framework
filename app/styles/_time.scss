@@ -116,3 +116,10 @@
         color: var(--color-text-ondark);
     }
 }
+
+.sd-input--readonly .time-picker__input {
+    .time-picker__icon,
+    &:hover .time-picker__icon {
+        opacity: var(--input-caret-opacity-readonly);
+    }
+}

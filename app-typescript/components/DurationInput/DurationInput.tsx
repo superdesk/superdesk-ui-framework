@@ -187,7 +187,8 @@ export class DurationInput extends React.PureComponent<IProps, IState> {
                 }
             }
         }
-        if (event.key === 'ArrowUp' || event.key === 'ArrowDown') {
+        // `readOnly` on the input does not block these steps
+        if (!this.props.readOnly && (event.key === 'ArrowUp' || event.key === 'ArrowDown')) {
             this.handleKeyValue(event, event.target.id as 'hours' | 'minutes' | 'seconds');
             setTimeout(this.valueUpdate);
         }
@@ -266,6 +267,7 @@ export class DurationInput extends React.PureComponent<IProps, IState> {
 
     handleFocusOnKeyUp(event: React.KeyboardEvent<HTMLInputElement>, ref: HTMLInputElement | null) {
         if (
+            !this.props.readOnly &&
             event.key !== 'ArrowRight' &&
             event.key !== 'ArrowLeft' &&
             event.key !== 'ArrowUp' &&
@@ -311,6 +313,7 @@ export class DurationInput extends React.PureComponent<IProps, IState> {
                 invalid={this.props.error != null}
                 required={this.props.required}
                 disabled={this.props.disabled}
+                readOnly={this.props.readOnly}
                 info={this.props.info}
                 inlineLabel={this.props.inlineLabel}
                 labelHidden={this.props.labelHidden}
@@ -329,6 +332,7 @@ export class DurationInput extends React.PureComponent<IProps, IState> {
                         ref={this.hourRef}
                         value={this.state.hours}
                         disabled={this.props.disabled}
+                        readOnly={this.props.readOnly}
                         onKeyDown={(event) => this.handleKeyDown(event)}
                         onKeyUp={(event) => this.handleFocusOnKeyUp(event, this.minuteRef.current)}
                         onChange={(event) => {
@@ -351,6 +355,7 @@ export class DurationInput extends React.PureComponent<IProps, IState> {
                         ref={this.minuteRef}
                         value={this.state.minutes}
                         disabled={this.props.disabled}
+                        readOnly={this.props.readOnly}
                         onKeyDown={(event) => this.handleKeyDown(event)}
                         onKeyUp={(event) => this.handleFocusOnKeyUp(event, this.secondRef.current)}
                         onChange={(event) => {
@@ -373,6 +378,7 @@ export class DurationInput extends React.PureComponent<IProps, IState> {
                         ref={this.secondRef}
                         value={this.state.seconds}
                         disabled={this.props.disabled}
+                        readOnly={this.props.readOnly}
                         onKeyDown={(event) => this.handleKeyDown(event)}
                         onKeyUp={(event) => this.handleFocusOnKeyUp(event, this.hourRef.current)}
                         onChange={(event) => {

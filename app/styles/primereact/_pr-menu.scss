@@ -1,7 +1,10 @@
+@use "../components/menu-bleed";
+
 .p-tieredmenu {
     min-width: var(--menu-min-width);
     &, .p-submenu-list {
         padding-block: var(--menu-padding-block);
+        padding-inline: var(--menu-padding-inline);
         background-color: var(--menu-color-bg);
         box-shadow: var(--menu-shadow);
         border-radius: var(--menu-radius);
@@ -83,10 +86,9 @@
 }
 
 .p-menu-separator {
-    width: 100%;
     height: 1px;
     margin-block: var(--menu-separator-margin-block);
-    margin-inline: 0;
+    @include menu-bleed.bleed;
     background: var(--menu-separator-color);
 }
 
@@ -94,6 +96,10 @@
     padding-block: var(--menu-item-padding-block);
     padding-inline: var(--menu-item-padding-inline);
     min-width: 100px;
+    min-height: var(--menu-item-min-height);
+    display: flex;
+    align-items: center;
+    border-radius: var(--menu-item-radius);
     font-size: var(--menu-item-font-size);
     color: var(--menu-item-color-text-default);
     width: 100%;

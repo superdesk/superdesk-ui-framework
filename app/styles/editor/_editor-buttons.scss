@@ -52,11 +52,11 @@
 	.Editor3-styleButton:hover,
 	.Editor3-activeButton,
 	.Editor3-activeButton:hover {
-		color: var(--sd-editor-colour__txt);
+		color: var(--sd-editor-color-text-default);
 		opacity: 0.25;
 
 		[class*="icon-"] {
-			color: var(--sd-editor-colour__txt);
+			color: var(--sd-editor-color-text-default);
 		}
 	}
 

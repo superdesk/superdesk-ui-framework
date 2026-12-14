@@ -702,6 +702,41 @@
     }
 }
 
+// An unticked read-only box is dashed, so it doesn't look like it can be ticked.
+.sd-check-new__wrapper--readonly {
+    .sd-check-new__input,
+    label {
+        cursor: default;
+    }
+
+    input:hover:not(:checked) {
+        & ~ .sd-check-new,
+        & ~ .sd-radio-new {
+            border-color: var(--checkbox-color-border-default);
+        }
+    }
+
+    input:not(:checked) {
+        & ~ .sd-check-new,
+        & ~ .sd-radio-new {
+            border-style: var(--input-border-style-readonly);
+        }
+    }
+}
+
+.sd-check-button--readonly {
+    cursor: default;
+
+    .sd-check-button__text-label {
+        cursor: default;
+    }
+
+    &:hover .sd-check-button__input:not(:checked) ~ .sd-check-button__text-label {
+        border-color: var(--checkbox-button-color-border-default);
+        box-shadow: none;
+    }
+}
+
 // ============================================================================
 // END NEW CHECKBOX & RADIO
 // ============================================================================

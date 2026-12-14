@@ -39,6 +39,7 @@ const meta = {
         error: {control: 'text'},
         required: {control: 'boolean'},
         disabled: {control: 'boolean'},
+        readOnly: {control: 'boolean', description: "Shows the value but doesn't let it change. Can't be focused."},
         inlineLabel: {control: 'boolean'},
         onChange: {description: 'Called with the new date, or `null` when cleared.'},
     },
@@ -108,4 +109,16 @@ export const Locale = {
     parameters: {
         docs: {description: {story: 'A locale code sets the day names and the first day of the week.'}},
     },
+} satisfies RenderStory;
+
+export const ReadOnly = {
+    render: () => (
+        <DatePicker
+            label="Date"
+            dateFormat="DD.MM.YYYY"
+            value={new Date(2026, 11, 8)}
+            readOnly
+            onChange={() => undefined}
+        />
+    ),
 } satisfies RenderStory;

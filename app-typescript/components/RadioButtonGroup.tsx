@@ -21,6 +21,8 @@ interface IProps {
     onChange(nextValue: string): void;
     variant?: 'default' | 'segmented'; // defaults to 'default'
     disabled?: boolean;
+    /** Shows the value but blocks changes. Unlike `disabled`, it can still be focused. */
+    readOnly?: boolean;
     group?: {
         orientation?: 'horizontal' | 'vertical'; // defaults to 'horizontal'
         grid?: boolean;
@@ -46,7 +48,7 @@ export class RadioButtonGroup extends React.Component<IProps> {
     }
 
     handleChange(item: any) {
-        if (this.props.disabled !== true && item.disabled !== true) {
+        if (this.props.disabled !== true && this.props.readOnly !== true && item.disabled !== true) {
             this.props.onChange(item.value);
         }
     }
@@ -73,7 +75,9 @@ export class RadioButtonGroup extends React.Component<IProps> {
 
         const option = (
             <span
-                className="sd-check-button sd-check-button--native"
+                className={classNames('sd-check-button', 'sd-check-button--native', {
+                    'sd-check-button--readonly': this.props.readOnly,
+                })}
                 key={index}
                 tabIndex={tabindex === undefined ? undefined : -1}
             >
@@ -84,6 +88,8 @@ export class RadioButtonGroup extends React.Component<IProps> {
                     tabIndex={tabindex}
                     name={this.htmlId}
                     onChange={() => this.handleChange(item)}
+                    // native radios ignore `readonly`; this also blocks the arrow keys
+                    onClick={this.props.readOnly ? (event) => event.preventDefault() : undefined}
                     disabled={this.props.disabled || item.disabled}
                     required={this.props.required}
                     checked={item.value === this.props.value}
@@ -122,6 +128,7 @@ export class RadioButtonGroup extends React.Component<IProps> {
                     value={this.props.value}
                     options={this.props.options}
                     disabled={this.props.disabled}
+                    readOnly={this.props.readOnly}
                     required={this.props.required}
                     tabindex={this.props.tabindex}
                     groupLabel={this.props.group?.groupLabel}
@@ -150,6 +157,7 @@ export class RadioButtonGroup extends React.Component<IProps> {
                         role="radiogroup"
                         className={classes}
                         aria-labelledby={this.props.group?.groupLabelledBy}
+                        aria-readonly={this.props.readOnly}
                         data-test-id={this.props['data-test-id']}
                         data-test-value={selectedOption == null ? undefined : selectedOption.label}
                     >
@@ -165,7 +173,12 @@ export class RadioButtonGroup extends React.Component<IProps> {
                         data-test-value={selectedOption == null ? undefined : selectedOption.label}
                     >
                         <FormLabel forId={this.htmlId + 'group'} text={this.props.group.groupLabel} />
-                        <div role="radiogroup" id={this.htmlId + 'group'} className={classes}>
+                        <div
+                            role="radiogroup"
+                            id={this.htmlId + 'group'}
+                            className={classes}
+                            aria-readonly={this.props.readOnly}
+                        >
                             {this.props.options.map((item, index) => this.renderOption(item, index, 0, false))}
                         </div>
                     </div>

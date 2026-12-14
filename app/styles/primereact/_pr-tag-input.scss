@@ -58,6 +58,23 @@
     }
 }
 
+.tags-input--readonly {
+    // same height as the other read-only fields, even when empty
+    display: flex;
+    align-items: center;
+    min-height: var(--input-height-md);
+
+    .p-chips-multiple-container.p-disabled {
+        opacity: 1;
+        cursor: default;
+    }
+
+    // the empty input would leave a gap after the last tag
+    .p-chips-input-token {
+        display: none;
+    }
+}
+
 .p-chips-input-token {
     font-size: 14px;
     margin: 5px;

@@ -449,7 +449,7 @@ export class TreeSelectDocs extends React.Component<{}, IState> {
                         description="When specified, select branch with children is enabled."
                     />
                     <Prop
-                        name="readonly"
+                        name="readOnly"
                         isRequired={false}
                         type="boolean"
                         default="false"

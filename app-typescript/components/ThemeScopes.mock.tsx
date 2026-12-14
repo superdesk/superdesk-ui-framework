@@ -23,10 +23,10 @@ export const EDITOR_THEMES: Array<IEditorThemeOption> = [
     {key: 'natural', label: 'Natural', dataTheme: 'light-ui'},
 ];
 
-const MARK_PEOPLE: React.CSSProperties = {borderBottom: '4px double var(--sd-editor-colour__mark-people)'};
-const MARK_COMPANY: React.CSSProperties = {borderBottom: '4px double var(--sd-editor-colour__mark-company)'};
-const MARK_ANNOTATION: React.CSSProperties = {borderBottom: '4px solid var(--sd-editor-colour__annotation)'};
-const MARK_COMMENT: React.CSSProperties = {backgroundColor: 'var(--sd-editor-colour__comment-bg)'};
+const MARK_PEOPLE: React.CSSProperties = {borderBottom: '4px double var(--sd-editor-color-mark-people)'};
+const MARK_COMPANY: React.CSSProperties = {borderBottom: '4px double var(--sd-editor-color-mark-company)'};
+const MARK_ANNOTATION: React.CSSProperties = {borderBottom: '4px solid var(--sd-editor-color-annotation-underline)'};
+const MARK_COMMENT: React.CSSProperties = {backgroundColor: 'var(--sd-editor-color-comment-bg)'};
 
 function EditorToolbarMock() {
     return (
@@ -93,10 +93,10 @@ export function EditorFieldsMock() {
                     <p className="text-md m-0">
                         Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut
                         labore et dolore magna aliqua{' '}
-                        <span style={{color: 'var(--sd-editor-colour__soft-limit)'}}>
+                        <span style={{color: 'var(--sd-editor-color-text-limit-soft)'}}>
                             cum sociis natoque penatibus et magnis dis parturient montes
                         </span>
-                        <span style={{color: 'var(--sd-editor-colour__hard-limit)'}}>, nascetur ridiculus mus.</span>
+                        <span style={{color: 'var(--sd-editor-color-text-limit-hard)'}}>, nascetur ridiculus mus.</span>
                     </p>
                     <ol className="public-DraftStyleDefault-ol m-0">
                         <li>List item 1</li>
@@ -107,9 +107,9 @@ export function EditorFieldsMock() {
                         Lorem ipsum dolor sit amet, consectetur{' '}
                         <span
                             style={{
-                                color: 'var(--sd-editor-colour__removing)',
+                                color: 'var(--sd-editor-color-removing-text)',
                                 textDecoration: 'line-through',
-                                backgroundColor: 'var(--sd-editor-colour__removing-bg)',
+                                backgroundColor: 'var(--sd-editor-color-removing-bg)',
                             }}
                         >
                             adipiscing
@@ -117,8 +117,8 @@ export function EditorFieldsMock() {
                         elit. Sed do eiusmod tempor{' '}
                         <span
                             style={{
-                                color: 'var(--sd-editor-colour__adding)',
-                                backgroundColor: 'var(--sd-editor-colour__adding-bg)',
+                                color: 'var(--sd-editor-color-adding-text)',
+                                backgroundColor: 'var(--sd-editor-color-adding-bg)',
                             }}
                         >
                             incididunt

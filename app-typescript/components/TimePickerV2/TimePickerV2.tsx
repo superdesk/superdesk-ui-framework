@@ -70,9 +70,12 @@ export class TimePickerV2 extends React.PureComponent<IProps> {
             }
         })();
 
-        return timeUnitArray
-            .filter((item) => !(this.props.disabledOptions[timeUnit] ?? []).includes(item))
-            .map((value) => padStart(value.toString(), 2, '0'));
+        return (
+            timeUnitArray
+                // a read-only value can be a disabled option and must still show
+                .filter((item) => this.props.readOnly || !(this.props.disabledOptions[timeUnit] ?? []).includes(item))
+                .map((value) => padStart(value.toString(), 2, '0'))
+        );
     }
 
     private handleTimeChange(index: number, newValue: string) {
@@ -100,6 +103,18 @@ export class TimePickerV2 extends React.PureComponent<IProps> {
     }
 
     componentDidMount(): void {
+        if (!this.props.readOnly) {
+            this.correctTime();
+        }
+    }
+
+    componentDidUpdate(prevProps: IProps): void {
+        if (prevProps.readOnly && !this.props.readOnly) {
+            this.correctTime();
+        }
+    }
+
+    private correctTime() {
         const correctedTime = [
             this.getCorrectedTime('hours', this.getOptionsForTimeUnit('hours')),
             ':',
@@ -135,6 +150,7 @@ export class TimePickerV2 extends React.PureComponent<IProps> {
 
     render() {
         const timeUnitValuesArray = this.updatedTimeUnit();
+        const locked = this.props.disabled || this.props.readOnly;
 
         return (
             <InputWrapper
@@ -143,6 +159,7 @@ export class TimePickerV2 extends React.PureComponent<IProps> {
                 invalid={this.props.error != null}
                 required={this.props.required}
                 disabled={this.props.disabled}
+                readOnly={this.props.readOnly}
                 info={this.props.info}
                 inlineLabel={this.props.inlineLabel}
                 labelHidden={this.props.labelHidden}
@@ -153,6 +170,7 @@ export class TimePickerV2 extends React.PureComponent<IProps> {
                     <div className="input-wrapper__time-picker-v2">
                         <select
                             className="sd-input__select"
+                            disabled={locked}
                             value={timeUnitValuesArray[0]}
                             onChange={({target}) => {
                                 this.handleTimeChange(0, target.value);
@@ -167,6 +185,7 @@ export class TimePickerV2 extends React.PureComponent<IProps> {
                     <div className="input-wrapper__time-picker-v2">
                         <select
                             className="sd-input__select"
+                            disabled={locked}
                             value={timeUnitValuesArray[1]}
                             onChange={({target}) => {
                                 this.handleTimeChange(1, target.value);
@@ -182,6 +201,7 @@ export class TimePickerV2 extends React.PureComponent<IProps> {
                         <div className="input-wrapper__time-picker-v2">
                             <select
                                 className="sd-input__select"
+                                disabled={locked}
                                 value={timeUnitValuesArray[2]}
                                 onChange={({target}) => {
                                     this.handleTimeChange(2, target.value);
@@ -198,6 +218,7 @@ export class TimePickerV2 extends React.PureComponent<IProps> {
                             <span className="time-picker-v2-suffix" />
                             <select
                                 className="sd-input__select"
+                                disabled={locked}
                                 value={parseInt(this.props.value.split(':')[0], 10) >= 12 ? 'PM' : 'AM'}
                                 onChange={({target}) => {
                                     let splitValue = this.props.value.split(':');

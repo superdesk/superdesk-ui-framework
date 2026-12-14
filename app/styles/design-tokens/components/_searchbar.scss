@@ -42,7 +42,7 @@
     --searchbar-color-bg-hover: var(--color-surface-base);
     --searchbar-color-bg-focus: var(--color-surface-base);
 
-    --searchbar-color-border-default: transparent;
+    --searchbar-color-border-default: var(--color-line-x-light);
     --searchbar-color-border-hover: var(--color-line-strong);
     --searchbar-color-border-focus: var(--color-interactive-highlight);
 

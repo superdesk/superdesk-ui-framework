@@ -31,6 +31,10 @@ const meta = {
         error: {control: 'text'},
         required: {control: 'boolean'},
         disabled: {control: 'boolean'},
+        readOnly: {
+            control: 'boolean',
+            description: "Shows the value but doesn't let it change. Only the time can be focused.",
+        },
         preview: {control: 'boolean'},
         fullWidth: {control: 'boolean'},
         onChange: {description: 'Called with the new value.'},
@@ -81,4 +85,17 @@ export const ObjectValue = {
             },
         },
     },
+} satisfies RenderStory;
+
+export const ReadOnly = {
+    render: () => (
+        <DateTimePicker
+            label="Date and time"
+            valueType="date"
+            dateFormat="YYYY-MM-DD"
+            value={new Date(2026, 11, 8, 14, 0)}
+            readOnly
+            onChange={() => undefined}
+        />
+    ),
 } satisfies RenderStory;

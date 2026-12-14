@@ -20,6 +20,8 @@ interface IProps {
      */
     toolTipFlow?: 'top' | 'left' | 'right' | 'down';
     disabled?: boolean;
+    /** Shows the value but blocks changes. Unlike `disabled`, it can still be focused. */
+    readOnly?: boolean;
     required?: boolean;
     tabindex?: number;
     'data-test-id'?: string;
@@ -35,7 +37,7 @@ export class CheckboxButton extends React.Component<IProps> {
     }
 
     handleChange(event: React.ChangeEvent<HTMLInputElement>) {
-        if (!this.props.disabled) {
+        if (!this.props.disabled && !this.props.readOnly) {
             this.props.onChange(event.target.checked);
         }
     }
@@ -48,7 +50,11 @@ export class CheckboxButton extends React.Component<IProps> {
 
         const button = (
             <span
-                className="sd-check-button sd-check-button--native"
+                className={
+                    this.props.readOnly
+                        ? 'sd-check-button sd-check-button--native sd-check-button--readonly'
+                        : 'sd-check-button sd-check-button--native'
+                }
                 data-test-id={this.props['data-test-id']}
                 tabIndex={this.props.tabindex === undefined ? undefined : -1}
             >
@@ -59,6 +65,9 @@ export class CheckboxButton extends React.Component<IProps> {
                     tabIndex={this.props.tabindex}
                     checked={this.props.checked}
                     onChange={this.handleChange}
+                    // native checkboxes ignore `readonly`
+                    onClick={this.props.readOnly ? (event) => event.preventDefault() : undefined}
+                    aria-readonly={this.props.readOnly}
                     disabled={this.props.disabled}
                     required={this.props.required}
                     aria-label={iconOnly ? label.text : undefined}

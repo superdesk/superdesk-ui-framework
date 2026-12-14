@@ -6,7 +6,7 @@ import {IInputWrapper} from './Form/InputWrapper';
 import {SelectPreview} from './SelectPreview';
 
 interface IProps extends IInputWrapper {
-    value: Array<string>;
+    value: Array<string> | null | undefined;
     onChange(value: Array<string>): void;
     placeholder?: string;
 }
@@ -15,10 +15,14 @@ export class TagInput extends React.Component<IProps> {
     private htmlId: string = nextId();
 
     render() {
-        const {onChange, value, placeholder} = this.props;
+        const {onChange, placeholder} = this.props;
+
+        // Chips crashes when its value goes from null to the first tag
+        const value = this.props.value ?? [];
+        const locked = this.props.disabled === true || this.props.readOnly === true;
 
         if (this.props.preview) {
-            return <SelectPreview kind={{mode: 'multi-select'}} items={this.props.value} getLabel={(item) => item} />;
+            return <SelectPreview kind={{mode: 'multi-select'}} items={value} getLabel={(item) => item} />;
         }
 
         return (
@@ -28,6 +32,7 @@ export class TagInput extends React.Component<IProps> {
                 invalid={this.props.error != null}
                 required={this.props.required}
                 disabled={this.props.disabled}
+                readOnly={this.props.readOnly}
                 info={this.props.info}
                 inlineLabel={this.props.inlineLabel}
                 labelHidden={this.props.labelHidden}
@@ -38,13 +43,15 @@ export class TagInput extends React.Component<IProps> {
                 <Chips
                     className={`
                         tags-input--multi-select sd-input__input
-                        ${this.props.disabled ? ' tags-input__padding-disabled' : ''}`}
+                        ${locked ? ' tags-input__padding-disabled' : ''}
+                        ${this.props.readOnly ? ' tags-input--readonly' : ''}`}
                     allowDuplicate={false}
                     separator=","
                     onChange={(event) => onChange(event.value)}
                     value={value}
-                    placeholder={this.props.disabled ? undefined : placeholder}
-                    disabled={this.props.disabled}
+                    placeholder={locked ? undefined : placeholder}
+                    // Chips has no read-only mode; `.tags-input--readonly` undoes the dimming
+                    disabled={locked}
                 />
             </InputWrapper>
         );

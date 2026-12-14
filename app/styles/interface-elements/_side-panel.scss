@@ -183,6 +183,13 @@
         align-items: flex-start;
     }
 
+    // For a block that replaces the content, such as an empty state.
+    .side-panel__content-block--fill {
+        display: flex;
+        flex-direction: column;
+        min-height: 100%;
+    }
+
     .side-panel__content-block--image {
         position: relative;
 
@@ -528,6 +535,15 @@
     // A full-width panel already fills the viewport, so its inset comes out of that width.
     &.side-panel__container--full {
         box-sizing: border-box;
+    }
+
+    // the main content's padding already separates the inner edge
+    &.side-panel__container--left {
+        padding-inline-end: 0;
+    }
+
+    &.side-panel__container--right {
+        padding-inline-start: 0;
     }
 }
 

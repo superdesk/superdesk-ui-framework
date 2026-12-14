@@ -10,12 +10,13 @@
 [data-theme="light-ui"],
 [data-theme="dark-ui"],
 .dark-ui {
-    --menu-item-min-height:              calc(var(--base-increment) * 4);
+    --menu-item-min-height:              3rem;
     --menu-item-padding-block:           0.6rem;
-    --menu-item-padding-inline:          var(--space-2);
+    --menu-item-padding-inline:          var(--space-1-5);
     --menu-item-gap:                     var(--space-1);
     --menu-item-margin-block-end:        0.2rem;
     --menu-item-font-size:               1.3rem;
+    --menu-item-radius:                  var(--radius-md);
     --menu-item-line-height:             1.2;
     --menu-item-adornment-gap:           2rem;
     --menu-item-shortcut-font-size:      var(--text-size-xs);

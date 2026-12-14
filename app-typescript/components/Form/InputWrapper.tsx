@@ -7,7 +7,11 @@ export interface IInputCommon {
     error?: string;
     required?: boolean;
     disabled?: boolean;
-    readonly?: boolean;
+    /**
+     * Shows the value but blocks changes. Inputs built on a native select or on PrimeReact are
+     * disabled underneath, so they can't be focused.
+     */
+    readOnly?: boolean;
     preview?: boolean;
     inlineLabel?: boolean;
     labelHidden?: boolean;
@@ -73,6 +77,7 @@ export class InputWrapper extends React.Component<IProps, IState> {
             'sd-input--inline-label': this.props.inlineLabel,
             'sd-input--required': this.props.required,
             'sd-input--disabled': this.props.disabled,
+            'sd-input--readonly': this.props.readOnly,
             'sd-input--full-width': fullWidth,
             'sd-input--content-width': !fullWidth,
             'sd-input--invalid': this.props.invalid,

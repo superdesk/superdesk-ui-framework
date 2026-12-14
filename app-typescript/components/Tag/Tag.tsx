@@ -13,9 +13,21 @@ interface IProps {
     readOnly?: boolean;
     draggable?: boolean;
     onClick?(): void;
+    'data-test-id'?: string; // the remove button inside always has the test id `remove`
 }
 
-export const Tag = ({text, keyValue, shade, shape, readOnly, onClick, label, draggable, size}: IProps) => {
+export const Tag = ({
+    text,
+    keyValue,
+    shade,
+    shape,
+    readOnly,
+    onClick,
+    label,
+    draggable,
+    size,
+    'data-test-id': dataTestId,
+}: IProps) => {
     let classes = classNames('tag-label', {
         [`tag-label--${shade}`]: shade && shade !== 'light',
         'tag-label--square': shape === 'square',
@@ -25,7 +37,7 @@ export const Tag = ({text, keyValue, shade, shape, readOnly, onClick, label, dra
 
     const removeButton =
         onClick == null || readOnly === true ? null : (
-            <button className="tag-label__remove" onClick={onClick}>
+            <button className="tag-label__remove" onClick={onClick} data-test-id="remove">
                 <IconV2 name="x" />
             </button>
         );
@@ -33,7 +45,7 @@ export const Tag = ({text, keyValue, shade, shape, readOnly, onClick, label, dra
     return (
         <>
             {label ? (
-                <span className={classes} key={keyValue}>
+                <span className={classes} key={keyValue} data-test-id={dataTestId}>
                     {draggable && <DragHandle blank={true} dotsInRow="3" dotRows="4" />}
                     <span className="tag-label--text-wrapper">
                         <span className="tag-label--text-label">{label}:</span>
@@ -42,7 +54,7 @@ export const Tag = ({text, keyValue, shade, shape, readOnly, onClick, label, dra
                     {removeButton}
                 </span>
             ) : (
-                <span className={classes} key={keyValue}>
+                <span className={classes} key={keyValue} data-test-id={dataTestId}>
                     {draggable && <DragHandle blank={true} dotsInRow="3" dotRows="4" />}
                     <span className="tag-label--text">{text}</span>
                     {removeButton}

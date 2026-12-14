@@ -1,0 +1,9 @@
+:root,
+[data-theme="light-ui"] {
+    --board-header-color-border: var(--color-line-x-strong);
+}
+
+[data-theme="dark-ui"],
+.dark-ui {
+    --board-header-color-border: var(--color-line-strong);
+}

@@ -24,6 +24,9 @@
     --color-surface-floating-default: var(--buoyant-grey-000);
     --color-surface-floating-dark: var(--buoyant-grey-950);
 
+    // backdrop behind media: dark in both themes
+    --color-surface-media: var(--buoyant-grey-800);
+
     // background for standout surfaces (emphasis panel headers and subnavs); pair with --color-text-ondark
     --color-surface-emphasis-default: hsla(200, 34%, 30%, 1);
     --color-surface-emphasis-strong: hsla(200, 34%, 24%, 1);
@@ -139,6 +142,8 @@
     // background for floating elements (dropdowns, selects, popovers, etc.)
     --color-surface-floating-default: var(--buoyant-grey-900);
     --color-surface-floating-dark: var(--buoyant-grey-950);
+
+    --color-surface-media: var(--buoyant-grey-950);
     
     // TEXT
     --color-text-default: var(--buoyant-grey-050);
@@ -158,8 +163,8 @@
     --color-line-shadow: hsla(214, 13%, 70%, 0.12);
     --color-line-shadow-strong: hsla(214, 13%, 80%, 0.2);
     // PRIMARY
-    --color-primary-default: var(--sorcerer-blue-700);
-    --color-primary-highlight: var(--sorcerer-blue-600);
+    --color-primary-default: var(--sorcerer-blue-600);
+    --color-primary-highlight: var(--sorcerer-blue-500);
     --color-primary-text: var(--sorcerer-blue-400);
     --color-primary-translucent-subtle: var(--sorcerer-blue-500-a16);
     --color-primary-translucent-strong: var(--sorcerer-blue-500-a32);

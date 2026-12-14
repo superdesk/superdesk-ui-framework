@@ -52,7 +52,7 @@ const meta = {
         maxRows: {control: 'number', description: 'With autoHeight, stop growing at this many lines'},
         required: {control: 'boolean'},
         disabled: {control: 'boolean'},
-        readonly: {control: 'boolean'},
+        readOnly: {control: 'boolean'},
         preview: {control: 'boolean'},
         inlineLabel: {control: 'boolean'},
         labelHidden: {control: 'boolean'},
@@ -106,7 +106,7 @@ export const States: Story = {
             <StatefulTextArea label="Required" required={true} onChange={noop} />
             <StatefulTextArea label="Invalid" error="This field is required" required={true} onChange={noop} />
             <StatefulTextArea label="Disabled" disabled={true} value="Cannot be changed" onChange={noop} />
-            <StatefulTextArea label="Read only" readonly={true} value="Can be selected and copied" onChange={noop} />
+            <StatefulTextArea label="Read only" readOnly={true} value="Can be selected and copied" onChange={noop} />
             <StatefulTextArea label="Inline label" inlineLabel={true} onChange={noop} />
             <StatefulTextArea label="Boxed" boxedStyle={true} boxedLable={true} onChange={noop} />
             <TextArea label="Preview" preview={true} value={'First line\nSecond line'} onChange={noop} />

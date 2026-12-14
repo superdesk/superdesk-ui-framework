@@ -188,6 +188,7 @@ export class DatePicker extends React.PureComponent<IDatePicker, IState> {
                 invalid={this.props.error != null}
                 required={this.props.required}
                 disabled={this.props.disabled}
+                readOnly={this.props.readOnly}
                 info={this.props.info}
                 inlineLabel={this.props.inlineLabel}
                 labelHidden={this.props.labelHidden}
@@ -243,7 +244,11 @@ export class DatePicker extends React.PureComponent<IDatePicker, IState> {
                         }
                     }}
                     locale={locale}
-                    placeholder={this.props.dateFormat.replace('YYYY', 'yyyy').replace('MM', 'mm').replace('DD', 'dd')}
+                    placeholder={
+                        this.props.readOnly
+                            ? undefined
+                            : this.props.dateFormat.replace('YYYY', 'yyyy').replace('MM', 'mm').replace('DD', 'dd')
+                    }
                     dateFormat={this.props.dateFormat.replace('YYYY', 'yy').replace('MM', 'mm').replace('DD', 'dd')}
                     showIcon={true}
                     icon="date-picker-trigger-icon"
@@ -271,7 +276,8 @@ export class DatePicker extends React.PureComponent<IDatePicker, IState> {
                         )
                     }
                     appendTo={document.body} // making it work inside `overflow:hidden`
-                    disabled={this.props.disabled}
+                    // Calendar has no read-only mode; `.sd-input--readonly` undoes the dimming
+                    disabled={this.props.disabled || this.props.readOnly}
                     minDate={this.props.minDate}
                     maxDate={this.props.maxDate}
                     onBlur={(event) => {
@@ -317,6 +323,7 @@ export class DatePickerISO extends React.PureComponent<IDatePickerISO> {
                     }
                 }}
                 disabled={this.props.disabled}
+                readOnly={this.props.readOnly}
                 preview={this.props.preview}
                 hideClearButton={this.props.hideClearButton}
                 headerButtonBar={this.props.headerButtonBar}

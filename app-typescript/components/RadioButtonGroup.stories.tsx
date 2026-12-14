@@ -56,6 +56,25 @@ export const Segmented: Story = {
     },
 };
 
+export const ReadOnly = {
+    render: () => (
+        <>
+            <RadioButtonGroup value="dark" options={themeOptions} readOnly onChange={() => undefined} />
+            <RadioButtonGroup
+                variant="segmented"
+                value="dark"
+                options={themeOptions}
+                readOnly
+                onChange={() => undefined}
+            />
+        </>
+    ),
+    parameters: {
+        storyWrapper: 'd-flex flex-col gap-2',
+        controls: {disable: true},
+    },
+} satisfies RenderStory;
+
 export const SegmentedWithGroupLabel: Story = {
     args: {
         variant: 'segmented',

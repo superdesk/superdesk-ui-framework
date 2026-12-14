@@ -5,7 +5,8 @@
 @use "../variables/dimensions";
 
 @mixin pr-menu-item-base {
-    display: block;
+    display: flex;
+    align-items: center;
     font-weight: normal;
     line-height: var(--menu-item-line-height);
     min-height: var(--menu-item-min-height);
@@ -15,6 +16,7 @@
     padding-block: var(--menu-item-padding-block);
     padding-inline: var(--menu-item-padding-inline);
     margin-block-end: var(--menu-item-margin-block-end);
+    border-radius: var(--menu-item-radius);
     font-size: var(--menu-item-font-size);
     text-decoration: none;
     text-align: start;

@@ -53,7 +53,8 @@
         margin-block-start: -1px;
         min-width: var(--menu-min-width);
         box-shadow: var(--menu-shadow);
-        padding: var(--menu-padding-block) 0;
+        padding-block: var(--menu-padding-block);
+        padding-inline: var(--menu-padding-inline);
 
         &:before {
             display: none;
@@ -63,7 +64,9 @@
             > a, > button, > span {
                 margin: 0;
                 min-width: 225px;
-                padding: 6px 16px;
+                min-height: var(--menu-item-min-height);
+                padding-block: 6px;
+                padding-inline: var(--menu-item-padding-inline);
                 line-height: 19px;
             }
 

@@ -86,7 +86,7 @@ export class SideBarTabs extends React.PureComponent<IProps> {
                                     data-test-id="widget-icon"
                                     data-test-value={item.id}
                                 >
-                                    {item.badgeValue != null && <Badge text={item['badgeValue']} type="primary" />}
+                                    {item.badgeValue != null && <Badge text={item['badgeValue']} type="highlight" />}
 
                                     <span className="sd-sidetab-menu__main-icon">
                                         {spriteName != null ? (

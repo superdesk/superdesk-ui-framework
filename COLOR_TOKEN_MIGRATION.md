@@ -9,7 +9,7 @@ This is a breaking change for code outside this repository that reads the old cu
 Search your source for the old names:
 
 ```sh
-grep -rnE -- '--sd-colour|--sd-item__|--sd-card-header|--sd-shadow(__item|__subnav|__modal|__toast|--z)|--sd-drop-shadow|--space--|--b-radius--|--text-size-(-base|(xx?-)?(small|large)|medium|xxs|xxl)|--width__|--color-(icon-default|label-text|input-bg|input-border|checkbox-border|border-line|navbutton|subnav-bg|modal-Bg|dropdown-menu|bg-[0-9]|selected-bg|kanban|assignment|inset-search|form-bg|text-light|text-lighter)|sd-green' src/
+grep -rnE -- '--sd-colour|--sd-editor-colour|--sd-item__|--sd-card-header|--sd-shadow(__item|__subnav|__modal|__toast|--z)|--sd-drop-shadow|--space--|--b-radius--|--text-size-(-base|(xx?-)?(small|large)|medium|xxs|xxl)|--width__|--color-(icon-default|label-text|input-bg|input-border|checkbox-border|border-line|navbutton|subnav-bg|modal-Bg|dropdown-menu|bg-[0-9]|selected-bg|kanban|assignment|inset-search|form-bg|text-light|text-lighter)|sd-green' src/
 ```
 
 And for the removed classes and moved import paths:
@@ -18,12 +18,13 @@ And for the removed classes and moved import paths:
 grep -rnE -- 'sd-shadow--z|subnav__sliding-toolbar|sliding-toolbar(__inner|--)|navbtn--left|[^-]navbtn--border-r|sd-grid-item__footer-block--(multi|single)|sd-searchbar--border|side-panel--shadow|components/(ToastMessage|TooltipV2|avatar/)' src/
 ```
 
-Then look each hit up in the [replacement table](#replacement-table), [Removed dimension and shadow tokens](#removed-dimension-and-shadow-tokens), [Removed classes](#removed-classes) or [Moved import paths](#moved-import-paths). Hits on `--sd-colour--locked-info` and `--sd-colour--locked-subnav` are superdesk-client-core's own tokens and are not affected. An old token that is no longer defined fails without an error, so the build will not catch it; check the result in the browser.
+Then look each hit up in the [replacement table](#replacement-table), [Renamed editor theme tokens](#renamed-editor-theme-tokens), [Removed dimension and shadow tokens](#removed-dimension-and-shadow-tokens), [Removed classes](#removed-classes) or [Moved import paths](#moved-import-paths). Hits on `--sd-colour--locked-info` and `--sd-colour--locked-subnav` are superdesk-client-core's own tokens and are not affected. An old token that is no longer defined fails without an error, so the build will not catch it; check the result in the browser.
 
 Removed SCSS variables do fail the build. They are listed in [Removed SCSS variables](#removed-scss-variables).
 
 ## Component API changes
 
+- The `readonly` prop of the form inputs (`Input`, `TextArea`, `Select`, `DatePicker`, `DateTimePicker`, `TimePicker`, `DurationInput`, `TagInput` and the others built on `InputWrapper`) is now `readOnly`, as on every other component. TypeScript does not report the old name when the props are spread from an object.
 - `Button`, `Label`, `IconLabel` and `StateLabel` no longer accept `type="sd-green"`. Use `type="primary"`.
 - `StateLabel` shows the `corrected` state as primary (hollow) instead of green.
 - These classes no longer exist; use the `--primary` variant instead:
@@ -45,6 +46,35 @@ Removed SCSS variables do fail the build. They are listed in [Removed SCSS varia
 - New semantic tokens: `--color-line-shadow`, `--color-line-shadow-strong`, and `--shadow-item-selected`, `--shadow-item-selected-thin`, `--shadow-item-unread`.
 - New component token files: `_navbutton.scss`, `_card.scss`, `_splitter.scss`, `_switch.scss`, `_tooltip.scss`, `_tag-label.scss`, `_toggle-box.scss`. Avatar, Button and Badge gained colour tokens in their existing files.
 - `--color-text-muted`, `--color-text-subdued` and `--color-text-inverse` keep their names. They now resolve to the design-tokens values in every theme.
+
+## Renamed editor theme tokens
+
+The editor themes (`.sd-editor--theme-*`) set these tokens. Only the names changed; the values are the same. The old names are not kept as aliases. `--sd-editor-color-text-muted` is new.
+
+| Old token                                | New token                                |
+| ---------------------------------------- | ---------------------------------------- |
+| `--sd-editor-colour__main-bg`            | `--sd-editor-color-surface-main`         |
+| `--sd-editor-colour__main-bg--alt`       | `--sd-editor-color-surface-muted`        |
+| `--sd-editor-colour__main-border`        | `--sd-editor-color-line-default`         |
+| `--sd-editor-colour__txt`                | `--sd-editor-color-text-default`         |
+| `--sd-editor-colour__txt--accent`        | `--sd-editor-color-text-interactive`     |
+| `--sd-editor-colour__quote-border`       | `--sd-editor-color-line-strong`          |
+| `--sd-editor-colour__controls-border`    | `--sd-editor-color-line-light`           |
+| `--sd-editor-colour__controls-bg`        | `--sd-editor-color-surface-subdued`      |
+| `--sd-editor-colour__button-bg--active`  | `--sd-editor-color-button-bg-active`     |
+| `--sd-editor-colour__button-txt--active` | `--sd-editor-color-button-text-active`   |
+| `--sd-editor-colour__field-label-bg`     | `--sd-editor-color-label-bg`             |
+| `--sd-editor-colour__field-label-txt`    | `--sd-editor-color-label-text`           |
+| `--sd-editor-colour__comment-bg`         | `--sd-editor-color-comment-bg`           |
+| `--sd-editor-colour__annotation`         | `--sd-editor-color-annotation-underline` |
+| `--sd-editor-colour__removing`           | `--sd-editor-color-removing-text`        |
+| `--sd-editor-colour__removing-bg`        | `--sd-editor-color-removing-bg`          |
+| `--sd-editor-colour__adding`             | `--sd-editor-color-adding-text`          |
+| `--sd-editor-colour__adding-bg`          | `--sd-editor-color-adding-bg`            |
+| `--sd-editor-colour__mark-people`        | `--sd-editor-color-mark-people`          |
+| `--sd-editor-colour__mark-company`       | `--sd-editor-color-mark-company`         |
+| `--sd-editor-colour__soft-limit`         | `--sd-editor-color-text-limit-soft`      |
+| `--sd-editor-colour__hard-limit`         | `--sd-editor-color-text-limit-hard`      |
 
 ## Removed dimension and shadow tokens
 
@@ -96,6 +126,7 @@ Components moved into their own folders. Imports from the package root are not a
 - `PanelHeader color="emphasis"` (formerly `blueGrey`) now paints its blue-grey background. It used to switch the header to the dark theme without giving it a background of its own.
 - In the dark theme, modals, the left navigation and forms sit on the page surface instead of a lighter one.
 - The theme-invariant dark surfaces (login screen, photo preview) use `--color-surface-floating-dark` and `--color-surface-inverted-medium`.
+- Backdrops behind media (image, video and audio previews, crops, grid item thumbnails) use `--color-surface-media`: dark in both themes, darker in the dark one.
 
 ## Replacement table
 

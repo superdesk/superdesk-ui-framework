@@ -1,0 +1,17 @@
+// Shared by the framework inputs, Editor3 and the authoring fields in superdesk-client-core.
+@mixin Input-readonly(
+    $border-color: var(--input-color-border-readonly),
+    $background: var(--input-color-bg-readonly)
+) {
+    background-color: $background;
+    border-style: var(--input-border-style-readonly);
+    border-color: $border-color;
+    box-shadow: none;
+    // read-only selects are `disabled`, which browsers fade
+    opacity: 1;
+}
+
+// Controls attached to a read-only field. The caller dashes its own separator.
+@mixin Input-readonly-controls {
+    background-color: var(--input-color-controls-bg-readonly);
+}

@@ -1,5 +1,6 @@
 import * as React from 'react';
 import {Icon} from './Icon';
+import {IconV2} from './IconV2';
 import {createPopper, Instance} from '@popperjs/core';
 import {getPrefixedItemId, TreeSelectItem} from './TreeSelect/TreeSelectItem';
 import {keyboardNavigation} from './TreeSelect/KeyboardNavigation';
@@ -389,7 +390,7 @@ export class TreeMenu<T> extends React.Component<IProps<T>, IState<T>> {
                                     this.backButton();
                                 }}
                             >
-                                <Icon name="search" className="search"></Icon>
+                                <IconV2 name="search" />
                             </div>
 
                             <div className="autocomplete__filter">

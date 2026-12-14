@@ -1,0 +1,6 @@
+// Runs a divider or row to the menu's edges. A menu with `padding-inline: 0` must also set
+// `--menu-padding-inline: 0`, or the element overhangs it.
+
+@mixin bleed {
+    margin-inline: calc(-1 * var(--menu-padding-inline));
+}

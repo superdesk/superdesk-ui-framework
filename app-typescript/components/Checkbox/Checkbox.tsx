@@ -8,6 +8,8 @@ interface IProps {
     };
     checked?: boolean;
     disabled?: boolean;
+    /** Shows the value but blocks changes. Unlike `disabled`, it can still be focused. */
+    readOnly?: boolean;
     required?: boolean;
     tabindex?: number;
     onChange(nextValue: boolean): void;
@@ -21,7 +23,7 @@ export class Checkbox extends React.Component<IProps> {
     }
 
     handleChange(event: React.ChangeEvent<HTMLInputElement>) {
-        if (!this.props.disabled) {
+        if (!this.props.disabled && !this.props.readOnly) {
             this.props.onChange(event.target.checked);
         }
     }
@@ -29,7 +31,11 @@ export class Checkbox extends React.Component<IProps> {
     render() {
         return (
             <span
-                className="sd-check-new__wrapper"
+                className={
+                    this.props.readOnly
+                        ? 'sd-check-new__wrapper sd-check-new__wrapper--readonly'
+                        : 'sd-check-new__wrapper'
+                }
                 label-position={this.props.label.side || null}
                 tabIndex={this.props.tabindex === undefined ? undefined : -1}
             >
@@ -40,6 +46,9 @@ export class Checkbox extends React.Component<IProps> {
                     tabIndex={this.props.tabindex}
                     checked={this.props.checked}
                     onChange={this.handleChange}
+                    // native checkboxes ignore `readonly`
+                    onClick={this.props.readOnly ? (event) => event.preventDefault() : undefined}
+                    aria-readonly={this.props.readOnly}
                     disabled={this.props.disabled}
                     required={this.props.required}
                 />

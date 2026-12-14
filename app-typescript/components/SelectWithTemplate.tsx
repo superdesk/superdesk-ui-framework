@@ -51,7 +51,7 @@ export class SelectWithTemplate<T> extends React.Component<IProps<T>, IState<T>>
         this.props.getItems(null).then((_options) => {
             this.setState({options: _options, loading: false});
 
-            if (this.props.autoFocus && this.props.autoOpen) {
+            if (this.props.autoFocus && this.props.autoOpen && !this.props.readOnly) {
                 (this.componentRef as unknown as any)?.showOverlay();
             }
         });
@@ -65,6 +65,7 @@ export class SelectWithTemplate<T> extends React.Component<IProps<T>, IState<T>>
             onChange,
             getLabel,
             disabled,
+            readOnly,
             required,
             zIndex,
             autoFocus,
@@ -99,6 +100,7 @@ export class SelectWithTemplate<T> extends React.Component<IProps<T>, IState<T>>
                 error={this.props.error}
                 required={this.props.required}
                 disabled={this.props.disabled}
+                readOnly={this.props.readOnly}
                 invalid={this.state.invalid}
                 info={this.props.info}
                 inlineLabel={this.props.inlineLabel}
@@ -130,7 +132,8 @@ export class SelectWithTemplate<T> extends React.Component<IProps<T>, IState<T>>
                             <ItemTemplate option={option?.original ?? null} />
                         )
                     }
-                    disabled={disabled}
+                    // PrimeReact has no read-only mode; `.sd-input--readonly` undoes the dimming
+                    disabled={disabled || readOnly}
                     required={required}
                     autoFocus={autoFocus}
                     appendTo={document.body}

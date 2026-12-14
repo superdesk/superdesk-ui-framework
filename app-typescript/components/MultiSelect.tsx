@@ -69,6 +69,7 @@ export class MultiSelect<T> extends React.Component<IProps<T>, IState<T>> {
                 invalid={this.props.error != null}
                 required={this.props.required}
                 disabled={this.props.disabled}
+                readOnly={this.props.readOnly}
                 info={this.props.info}
                 inlineLabel={this.props.inlineLabel}
                 labelHidden={this.props.labelHidden}
@@ -96,7 +97,8 @@ export class MultiSelect<T> extends React.Component<IProps<T>, IState<T>> {
                     ariaLabelledBy={this.htmlId + 'label'}
                     tabIndex={this.props.tabIndex ? this.props.tabIndex : '0'}
                     showClear={this.props.showClear}
-                    disabled={this.props.disabled}
+                    // PrimeReact has no read-only mode; `.sd-input--readonly` undoes the dimming
+                    disabled={this.props.disabled || this.props.readOnly}
                     inputId={this.htmlId}
                 />
             </InputWrapper>

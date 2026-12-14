@@ -1,6 +1,7 @@
 import React from 'react';
 import type {Meta, StoryObj} from '@storybook/react';
 import {EmptyState} from './EmptyState';
+import {Button} from '../Button';
 
 const meta = {
     title: 'Containers/EmptyState',
@@ -32,6 +33,7 @@ const meta = {
             control: 'boolean',
             description: 'Positions the empty state absolutely, to fill a positioned parent.',
         },
+        actions: {control: false, description: 'Buttons shown under the description.'},
     },
 } satisfies Meta<typeof EmptyState>;
 
@@ -46,6 +48,16 @@ export const Playground: Story = {
         description: 'Morbi leo risus, porta ac consectetur ac.',
     },
 };
+
+export const WithActions = {
+    render: () => (
+        <EmptyState
+            title="No actions yet"
+            description="Create an action to see it here."
+            actions={<Button text="Create action" type="primary" onClick={() => undefined} />}
+        />
+    ),
+} satisfies RenderStory;
 
 export const Small = {
     render: () => (

@@ -29,6 +29,7 @@ interface IPropsBase {
     disabled?: boolean;
     className?: string;
     'data-test-id'?: string;
+    'data-test-value'?: string;
     onClick(event: React.MouseEvent): void;
 }
 
@@ -91,6 +92,7 @@ export const IconButton: React.FC<IProps> = (props) => {
                 disabled={props.disabled}
                 aria-label={props.ariaValue}
                 data-test-id={props['data-test-id']}
+                data-test-value={props['data-test-value']}
             >
                 {renderIcon(props, iconV2SizeMap[size])}
             </button>
