@@ -57,6 +57,14 @@
     margin: 0 auto;
 }
 
+.content-state__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--gap-1);
+    margin-block-start: var(--space-2);
+}
+
 .content-state__image {
     padding-inline: var(--space-1);
     margin-block-end: var(--space-2);

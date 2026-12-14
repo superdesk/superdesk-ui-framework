@@ -13,6 +13,7 @@ interface IProps {
     hexColor?: string;
     style?: 'filled' | 'hollow' | 'translucent'; // defaults to 'filled'
     'data-test-id'?: string;
+    'data-test-value'?: string;
 }
 export class Label extends React.PureComponent<IProps> {
     render() {
@@ -34,6 +35,7 @@ export class Label extends React.PureComponent<IProps> {
                         onClick={this.props.onClick}
                         style={{color: this.props.hexColor, borderColor: this.props.hexColor}}
                         data-test-id={this.props['data-test-id']}
+                        data-test-value={this.props['data-test-value']}
                     >
                         {this.props.text}
                     </a>
@@ -46,6 +48,7 @@ export class Label extends React.PureComponent<IProps> {
                         onClick={this.props.onClick}
                         style={{color: this.props.hexColor, backgroundColor: `${this.props.hexColor}33`}}
                         data-test-id={this.props['data-test-id']}
+                        data-test-value={this.props['data-test-value']}
                     >
                         {this.props.text}
                     </a>
@@ -58,6 +61,7 @@ export class Label extends React.PureComponent<IProps> {
                         onClick={this.props.onClick}
                         style={{backgroundColor: this.props.hexColor}}
                         data-test-id={this.props['data-test-id']}
+                        data-test-value={this.props['data-test-value']}
                     >
                         {this.props.text}
                     </a>
@@ -70,6 +74,7 @@ export class Label extends React.PureComponent<IProps> {
                         className={classes}
                         style={{color: this.props.hexColor, borderColor: this.props.hexColor}}
                         data-test-id={this.props['data-test-id']}
+                        data-test-value={this.props['data-test-value']}
                     >
                         {this.props.text}
                     </span>
@@ -80,6 +85,7 @@ export class Label extends React.PureComponent<IProps> {
                         className={classes}
                         style={{color: this.props.hexColor, backgroundColor: `${this.props.hexColor}33`}}
                         data-test-id={this.props['data-test-id']}
+                        data-test-value={this.props['data-test-value']}
                     >
                         {this.props.text}
                     </span>
@@ -94,6 +100,7 @@ export class Label extends React.PureComponent<IProps> {
                                 : undefined
                         }
                         data-test-id={this.props['data-test-id']}
+                        data-test-value={this.props['data-test-value']}
                     >
                         {this.props.text}
                     </span>

@@ -13,9 +13,18 @@ class BoxedListContent extends React.PureComponent {
     }
 }
 
-class BoxedListContentRow extends React.PureComponent {
+interface IPropsContentRow {
+    children?: React.ReactNode;
+    className?: string;
+}
+
+class BoxedListContentRow extends React.PureComponent<IPropsContentRow> {
     render() {
-        return <div className="boxed-list__item-content-row">{this.props.children}</div>;
+        return (
+            <div className={classNames('boxed-list__item-content-row', this.props.className)}>
+                {this.props.children}
+            </div>
+        );
     }
 }
 

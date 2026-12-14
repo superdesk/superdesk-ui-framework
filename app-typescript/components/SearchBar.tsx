@@ -55,6 +55,8 @@ interface IProps {
         minLength?: number;
     };
 
+    'data-test-id'?: string; // set on the outer container, not on the input
+
     onSubmit(value: string): void;
 }
 
@@ -151,7 +153,7 @@ export const SearchBar = forwardRef<ISearchBarHandle, IProps>((props, ref) => {
     });
 
     return (
-        <div className={containerClasses} ref={containerRef}>
+        <div className={containerClasses} ref={containerRef} data-test-id={props['data-test-id']}>
             {props.children}
             <label className="sd-searchbar__icon" htmlFor={inputId}>
                 <IconV2 name="search" />

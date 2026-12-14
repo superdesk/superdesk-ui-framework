@@ -7,6 +7,9 @@ interface IProps {
     title: string;
     description?: string;
     absolutePositioned?: boolean;
+
+    // shown under the description, e.g. a button that creates the first item
+    actions?: React.ReactNode;
 }
 
 export class EmptyState extends React.PureComponent<IProps> {
@@ -33,6 +36,7 @@ export class EmptyState extends React.PureComponent<IProps> {
                     </figure>
                     <h3 className="content-state__heading">{this.props.title}</h3>
                     <p className="content-state__description">{this.props.description}</p>
+                    {this.props.actions && <div className="content-state__actions">{this.props.actions}</div>}
                 </div>
             </div>
         );
