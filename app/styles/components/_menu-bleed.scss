@@ -7,12 +7,6 @@
 //
 // Mixins only: this file emits no CSS of its own.
 
-// $full-width: pass true for an element that sets `width: 100%`, which a negative
-// margin alone would only shift sideways.
-@mixin bleed($full-width: false) {
+@mixin bleed {
     margin-inline: calc(-1 * var(--menu-padding-inline));
-
-    @if $full-width {
-        width: calc(100% + 2 * var(--menu-padding-inline));
-    }
 }
