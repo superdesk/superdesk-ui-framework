@@ -1,0 +1,44 @@
+import {Meta} from '@storybook/addon-docs/blocks';
+import {Example, ExampleRow} from '../../../../.storybook/blocks/Guideline';
+import switchDo01 from '../img/switch--do-01.png';
+import switchDo02 from '../img/switch--caution.png';
+import switchDont01 from '../img/switch--dont-01.png';
+import switchDont02 from '../img/switch--dont-02.png';
+
+<Meta title="Design guidelines/Components/Switch" />
+
+# Switch
+
+Switches follow the same rules as [checkboxes](?path=/docs/design-guidelines-components-checkbox-and-radio--docs). The difference is when to use them: a switch changes a setting straight away, with no button to confirm it. Group several switches with the `SwitchGroup` component.
+
+## Switch or checkbox
+
+- **Switch:** a setting that applies at once, such as the dark theme or notifications.
+- **Checkbox:** a choice that's confirmed or submitted later, such as form fields or bulk actions.
+
+## Layout
+
+<ExampleRow>
+    <Example type="do" images={[switchDo01]} width={360} alt="Switches in a vertical list with labels on the right">
+        List switches vertically, with a plain label to the right of each switch, on the same line. Use `SwitchGroup` to
+        space and align them.
+    </Example>
+    <Example type="caution" images={[switchDo02]} width={360} alt="Switches aligned right with labels on the left">
+        In a module narrower than 400 pixels, you can put labels on the left and the switches on the right. Avoid it
+        where you can, since it's harder to tell which label goes with which switch. Group them clearly if you do.
+    </Example>
+</ExampleRow>
+
+<ExampleRow>
+    <Example type="dont" images={[switchDont01]} width={360} alt="Switches with labels on the left">
+        Put labels on the left in an ordinary layout. Do it only when the block is right-aligned.
+    </Example>
+    <Example type="dont" images={[switchDont02]} width={360} alt="Three switches in one row">
+        Put more than two switches in one row. It's harder to scan and breaks the vertical rhythm.
+    </Example>
+</ExampleRow>
+
+## Components
+
+- [Switch](?path=/docs/form-components-switch--docs): a single switch.
+- [SwitchGroup](?path=/docs/form-components-switchgroup--docs): groups several switches with consistent spacing and alignment.

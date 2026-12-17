@@ -8,7 +8,7 @@ import {IconButton} from '../IconButton';
 import {IconV2} from '../IconV2';
 
 const meta = {
-    title: 'Components/SortableList',
+    title: 'Lists/SortableList',
     component: SortableList,
     parameters: {
         docs: {
@@ -438,18 +438,15 @@ const interactiveCode = (dragFromInteractiveElements: boolean) => `
 
 export const InteractiveContent = {
     render: () => (
-        <div className="d-flex flex-wrap items-start gap-4">
-            <div className="sortable-list-story d-flex flex-col gap-1">
-                <span className="text-xs text-color-muted">dragFromInteractiveElements off (default)</span>
-                <InteractiveList dragFromInteractiveElements={false} />
-            </div>
-            <div className="sortable-list-story d-flex flex-col gap-1">
-                <span className="text-xs text-color-muted">dragFromInteractiveElements on</span>
-                <InteractiveList dragFromInteractiveElements />
-            </div>
-        </div>
+        <>
+            <InteractiveList dragFromInteractiveElements={false} />
+            <InteractiveList dragFromInteractiveElements />
+        </>
     ),
     parameters: {
+        storyWrapper: 'd-flex flex-wrap items-start gap-4',
+        storyItemWrapper: 'sortable-list-story',
+        storyItemLabels: ['dragFromInteractiveElements off (default)', 'dragFromInteractiveElements on'],
         controls: {disable: true},
         docs: {
             source: tsx(`
@@ -597,20 +594,15 @@ const [tags, setTags] = React.useState(['Politics', 'Economy', 'Sport', 'Culture
 // 8. PORTAL
 export const Portal = {
     render: () => (
-        <div className="d-flex flex-wrap items-start gap-4">
-            <div className="sortable-list-story sortable-list-story__transformed d-flex flex-col gap-1">
-                <span className="text-xs text-color-muted">
-                    portal off: the dragged item jumps away from the pointer
-                </span>
-                <ArticleList portal={false} />
-            </div>
-            <div className="sortable-list-story sortable-list-story__transformed d-flex flex-col gap-1">
-                <span className="text-xs text-color-muted">portal on (default)</span>
-                <ArticleList />
-            </div>
-        </div>
+        <>
+            <ArticleList portal={false} />
+            <ArticleList />
+        </>
     ),
     parameters: {
+        storyWrapper: 'd-flex flex-wrap items-start gap-4',
+        storyItemWrapper: 'sortable-list-story sortable-list-story__transformed',
+        storyItemLabels: ['portal off: the dragged item jumps away from the pointer', 'portal on (default)'],
         controls: {disable: true},
         docs: {
             source: tsx(`

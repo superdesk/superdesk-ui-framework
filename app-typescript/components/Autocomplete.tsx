@@ -97,6 +97,7 @@ export class Autocomplete extends React.Component<IProps, IState> {
 
     handleInputClear() {
         this.setState({selectedItem: null});
+        this.props.onChange('');
     }
 
     render() {
@@ -159,7 +160,7 @@ export class Autocomplete extends React.Component<IProps, IState> {
                     />
 
                     {this.props.isSearchField && this.state.selectedItem ? (
-                        <button className="sd-searchbar__cancel" onClick={() => this.handleInputClear()}>
+                        <button type="button" className="sd-searchbar__cancel" onClick={() => this.handleInputClear()}>
                             <IconV2 name="circle-x" ariaLabel="remove-sign" />
                         </button>
                     ) : null}

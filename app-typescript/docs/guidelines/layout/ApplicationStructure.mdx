@@ -1,0 +1,114 @@
+import {Meta} from '@storybook/addon-docs/blocks';
+import frame from '../../../../examples/img/guidelines/application-frame.png';
+import topBar from '../../../../examples/img/guidelines/application-frame__top-bar.png';
+import topBarExample from '../../../../examples/img/guidelines/example__top-bar--01.png';
+import sideBar from '../../../../examples/img/guidelines/application-frame__side-tabs.png';
+import sideBarExample from '../../../../examples/img/guidelines/example__left_side-bar--01.png';
+import subNav from '../../../../examples/img/guidelines/application-frame__sub-nav.png';
+import subNavExample1 from '../../../../examples/img/guidelines/example__sub-nav--01.png';
+import subNavExample2 from '../../../../examples/img/guidelines/example__sub-nav--02.png';
+import subNavExample3 from '../../../../examples/img/guidelines/example__sub-nav--03.png';
+import leftPanel from '../../../../examples/img/guidelines/application-frame__left-panel.gif';
+import leftPanelExample from '../../../../examples/img/guidelines/example__left-side_panel--01.png';
+import mainContent from '../../../../examples/img/guidelines/application-frame__main-content.gif';
+import mainContentExample from '../../../../examples/img/guidelines/example__main-content--01.png';
+import rightPanel from '../../../../examples/img/guidelines/application-frame__right-panel.gif';
+import rightPanelExample from '../../../../examples/img/guidelines/example__right_side-panel--02.png';
+import bottomBar from '../../../../examples/img/guidelines/application-frame__bottom-bar.png';
+import bottomBarExample from '../../../../examples/img/guidelines/example__bottom-bar--01.png';
+
+<Meta title="Design guidelines/Layout/Application structure" />
+
+# Application structure
+
+Superdesk and its modules, such as Planning and Publisher, share the same basic layout. It makes the modules feel familiar and quicker to learn.
+
+<img className="guideline-image" src={frame} alt="The application frame" />
+
+## Top bar
+
+A fixed bar with the top-level navigation: the button that opens the main menu, the title, the desk dropdown, the user's avatar and so on. Most of it stays the same everywhere; only the title and the desk dropdown change with the context.
+
+<img className="guideline-image" src={topBar} alt="Where the top bar sits in the frame" />
+
+<img className="guideline-image guideline-image--screenshot" src={topBarExample} alt="The top bar in Superdesk" />
+
+## Left side bar
+
+A fixed-width bar of icon buttons for moving around the workspace; each button opens a screen. What it holds depends on the user's permissions and preferences, but for any one user it stays the same, and shows only which screen is active.
+
+<img className="guideline-image" src={sideBar} alt="Where the left side bar sits in the frame" />
+
+<img
+    className="guideline-image guideline-image--screenshot"
+    src={sideBarExample}
+    alt="The left side bar in Superdesk"
+/>
+
+## Sub-navigation toolbar
+
+A navigation bar with options for the content below it, usually several groups of buttons. A page can have more than one level of sub-navigation toolbar.
+
+<img className="guideline-image" src={subNav} alt="Where the sub-navigation toolbar sits in the frame" />
+
+<img className="guideline-image guideline-image--screenshot" src={subNavExample1} alt="A sub-navigation toolbar" />
+
+<img
+    className="guideline-image guideline-image--screenshot"
+    src={subNavExample2}
+    alt="A second sub-navigation toolbar"
+/>
+
+<img
+    className="guideline-image guideline-image--screenshot"
+    src={subNavExample3}
+    alt="A third sub-navigation toolbar"
+/>
+
+## Left panel
+
+A panel that can be closed, and that pushes the main content to the right when open. It mostly holds advanced controls for the main content, such as search filters.
+
+<img className="guideline-image" src={leftPanel} alt="The left panel opening and pushing the main content" />
+
+<img
+    className="guideline-image guideline-image--screenshot"
+    src={leftPanelExample}
+    alt="A left panel with search filters"
+/>
+
+## Main content
+
+Where the content is: in most cases a list or a grid.
+
+<img className="guideline-image" src={mainContent} alt="The main content area" />
+
+<img
+    className="guideline-image guideline-image--screenshot"
+    src={mainContentExample}
+    alt="A list in the main content area"
+/>
+
+## Right panel
+
+Works like the left panel, on the right. It usually opens from an item in the main content and closes from the panel itself. It's mostly a detailed preview of an item, and in some places an edit panel, as in user management and parts of Settings.
+
+<img className="guideline-image" src={rightPanel} alt="The right panel opening" />
+
+<img
+    className="guideline-image guideline-image--screenshot"
+    src={rightPanelExample}
+    alt="An item preview in the right panel"
+/>
+
+## Bottom bar
+
+A fixed bar in the workspace that holds the items the user has open and is still working on. Each item can be closed or opened for editing from the bar.
+
+<img className="guideline-image" src={bottomBar} alt="Where the bottom bar sits in the frame" />
+
+<img
+    className="guideline-image guideline-image--screenshot"
+    src={bottomBarExample}
+    alt="The bottom bar with open items"
+/>

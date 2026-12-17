@@ -1,0 +1,143 @@
+import {Meta} from '@storybook/addon-docs/blocks';
+import {Rule, RuleRow} from '../../../../.storybook/blocks/Guideline';
+import {Icon} from '../../../index';
+
+<Meta title="Design guidelines/Components/Icon buttons" />
+
+# Icon buttons
+
+Icon buttons trigger actions in little space. With no text to explain them, the icon and the tooltip carry the whole meaning, so both need care. The `IconButton` component keeps the look and behaviour of icon actions consistent.
+
+## Choosing icons
+
+### Use recognisable icons
+
+Pick icons that clearly show their action. When in doubt, prefer a familiar symbol over a creative one.
+
+<RuleRow>
+    <Rule
+        type="do"
+        items={[
+            'Magnifying glass for search',
+            'Pencil for editing',
+            'Downward arrow for downloads',
+            'Gear for settings',
+        ]}
+    />
+    <Rule
+        type="dont"
+        items={[
+            'Abstract or ambiguous icons that need explaining',
+            'Icons that can be read more than one way',
+            'Custom icons where a standard one exists',
+        ]}
+    />
+</RuleRow>
+
+### Keep meanings consistent
+
+Use the same icon for the same action everywhere. Users learn icons and expect them to stay the same.
+
+<RuleRow>
+    <Rule type="do">Use the same edit icon for every edit action.</Rule>
+    <Rule type="dont">Use different icons (pencil, pen, text cursor) for similar edit actions.</Rule>
+</RuleRow>
+
+## Tooltips
+
+### Always add a tooltip
+
+Every icon button needs a tooltip that says what happens when it's clicked.
+
+<RuleRow>
+    <Rule
+        type="do"
+        items={['"Delete item"', '"Edit profile settings"', '"Download report as PDF"', '"Close dialog"']}
+    />
+    <Rule
+        type="dont"
+        items={[
+            '"Delete" (delete what?)',
+            '"Edit" (edit what?)',
+            '"Download" (in what format?)',
+            '"Close" (close what?)',
+        ]}
+    />
+</RuleRow>
+
+### Describe the outcome
+
+Say what the action does, not what the icon looks like.
+
+<RuleRow>
+    <Rule type="do">"Remove item from list"</Rule>
+    <Rule type="dont">"X button", "Trash can" or "Delete icon"</Rule>
+</RuleRow>
+
+## Close or delete
+
+Users read the close <Icon name="close-small" className="guideline-inline-icon" /> and delete <Icon name="trash" className="guideline-inline-icon" /> icons very differently, so mixing them up leads to confusion and to destructive mistakes.
+
+### Use close for dismissing
+
+- Closing dialogs, modals and panels
+- Dismissing notifications
+- Removing an item from a selection or a list of related items, without deleting the item itself
+- Clearing a field or a filter
+
+Closing is reversible and doesn't harm anything: it changes what's on screen, not the data.
+
+### Use delete for removing data
+
+- Deleting files, records or articles
+- Permanently removing content users created
+- Deleting accounts or user profiles
+
+Deleting usually can't be undone: it removes the data itself.
+
+### Examples
+
+<RuleRow>
+    <Rule
+        type="do"
+        title="Close"
+        items={[
+            'Closing a dialog: "Close dialog"',
+            'Removing an item from related content: "Remove from related"',
+            'Dismissing a notification: "Dismiss notification"',
+            'Closing a side panel: "Close preview"',
+        ]}
+    />
+    <Rule
+        type="do"
+        title="Delete"
+        items={[
+            'Deleting a user account: "Delete account permanently"',
+            'Removing a saved document: "Delete document"',
+            'Deleting a record: "Delete customer record"',
+        ]}
+    />
+    <Rule
+        type="dont"
+        items={[
+            'Using the trash icon to close a dialog or dismiss a notification',
+            'Using the close icon for permanent deletion',
+            'Mixing the two for similar actions',
+        ]}
+    />
+</RuleRow>
+
+## Accessibility
+
+### Colour and contrast
+
+Icons need enough contrast to meet accessibility requirements. Don't rely on colour alone to carry meaning.
+
+### Screen readers
+
+`IconButton` requires an `ariaValue`. It's read by screen readers and also used as the tooltip, so one label covers both.
+
+## Components
+
+- [IconButton](?path=/docs/basic-components-iconbutton--docs): use it for every icon action, with a well-chosen icon and a clear label.
+- [ButtonGroup](?path=/docs/basic-components-buttongroup--docs): use it to group icon buttons. The spacing rules for buttons apply here too.

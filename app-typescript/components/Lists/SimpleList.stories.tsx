@@ -5,7 +5,7 @@ import {IconV2} from '../IconV2';
 import {Label} from '../Label';
 
 const meta = {
-    title: 'Components/SimpleList',
+    title: 'Lists/SimpleList',
     component: SimpleList,
     subcomponents: {SimpleListItem},
     parameters: {
@@ -102,18 +102,21 @@ export const Playground: Story = {
 // 2. Density
 export const Density = {
     render: () => (
-        <div className="d-flex flex-wrap items-start gap-4">
-            {(['compact', 'comfortable', 'loose'] as const).map((density) => (
-                <div key={density} className="d-flex flex-col gap-1">
-                    <span className="text-xs text-color-muted">{density}</span>
-                    <SimpleList density={density} border width="x-small">
-                        <FactItems />
-                    </SimpleList>
-                </div>
-            ))}
-        </div>
+        <>
+            <SimpleList density="compact" border width="x-small">
+                <FactItems />
+            </SimpleList>
+            <SimpleList density="comfortable" border width="x-small">
+                <FactItems />
+            </SimpleList>
+            <SimpleList density="loose" border width="x-small">
+                <FactItems />
+            </SimpleList>
+        </>
     ),
     parameters: {
+        storyWrapper: 'd-flex flex-wrap items-start gap-4',
+        storyItemLabels: ['compact', 'comfortable', 'loose'],
         controls: {disable: true},
         docs: {
             description: {
@@ -126,22 +129,18 @@ export const Density = {
 // 3. Border
 export const Border = {
     render: () => (
-        <div className="d-flex flex-wrap items-start gap-4">
-            <div className="d-flex flex-col gap-1">
-                <span className="text-xs text-color-muted">border</span>
-                <SimpleList border width="x-small">
-                    <FactItems />
-                </SimpleList>
-            </div>
-            <div className="d-flex flex-col gap-1">
-                <span className="text-xs text-color-muted">borderTop and borderBottom off</span>
-                <SimpleList border borderTop={false} borderBottom={false} width="x-small">
-                    <FactItems />
-                </SimpleList>
-            </div>
-        </div>
+        <>
+            <SimpleList border paddingBottom={false} width="x-small">
+                <FactItems />
+            </SimpleList>
+            <SimpleList border borderTop={false} borderBottom={false} paddingBottom={false} width="x-small">
+                <FactItems />
+            </SimpleList>
+        </>
     ),
     parameters: {
+        storyWrapper: 'd-flex flex-wrap items-start gap-4',
+        storyItemLabels: ['border', 'border, borderTop={false}, borderBottom={false}'],
         controls: {disable: true},
         docs: {
             description: {
@@ -154,21 +153,20 @@ export const Border = {
 // 4. Width
 export const Width = {
     render: () => (
-        <div className="d-flex flex-col gap-3">
+        <>
             {(['x-small', 'small', 'medium', 'large'] as const).map((width) => (
-                <div key={width} className="d-flex flex-col gap-1">
-                    <span className="text-xs text-color-muted">{width}</span>
-                    <SimpleList border width={width} paddingBottom={false}>
-                        <SimpleListItem>
-                            <span className="simple-list__item-label">Width</span>
-                            <span className="simple-list__item-data">{width}</span>
-                        </SimpleListItem>
-                    </SimpleList>
-                </div>
+                <SimpleList key={width} border width={width} paddingBottom={false}>
+                    <SimpleListItem>
+                        <span className="simple-list__item-label">Width</span>
+                        <span className="simple-list__item-data">{width}</span>
+                    </SimpleListItem>
+                </SimpleList>
             ))}
-        </div>
+        </>
     ),
     parameters: {
+        storyWrapper: 'd-flex flex-col gap-3',
+        storyItemLabels: ['x-small', 'small', 'medium', 'large'],
         controls: {disable: true},
         docs: {
             description: {

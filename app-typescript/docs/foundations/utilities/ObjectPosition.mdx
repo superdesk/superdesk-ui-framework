@@ -1,0 +1,14 @@
+import {Meta} from '@storybook/addon-docs/blocks';
+import {UtilityTable} from '../../../../.storybook/blocks/UtilityTable';
+import image from '../../../../examples/img/carousel-thumb--01.jpg';
+
+<Meta title="Foundations/Utilities/Object position" />
+
+# Object position
+
+Utility classes for where the content of an image or video sits within its box. The examples also use `object-none`, so the image keeps its size.
+
+<UtilityTable
+    match={/^object-(bottom|center|left|right|top)/}
+    preview={(className) => <img src={image} alt="" className={`utility-image object-none ${className}`} />}
+/>

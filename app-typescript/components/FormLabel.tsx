@@ -11,22 +11,14 @@ interface IProps {
 
 export class FormLabel extends React.PureComponent<IProps> {
     render() {
-        let classes = classNames('form-label form-label--block', {
+        const classes = classNames('form-label form-label--block', {
             'form-label--light': this.props.style === 'light',
+            'form-label--no-min-width': this.props.noMinWidth,
+            'form-label--no-min-height': this.props.noMinHeight,
         });
 
-        const style: React.CSSProperties = {};
-
-        if (this.props.noMinWidth) {
-            style.minWidth = 'auto';
-        }
-
-        if (this.props.noMinHeight) {
-            style.minHeight = 'auto';
-        }
-
         return (
-            <label className={classes} style={style} title={this.props.title}>
+            <label className={classes} title={this.props.title}>
                 {this.props.text}
             </label>
         );

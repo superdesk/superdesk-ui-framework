@@ -1,0 +1,121 @@
+import {Meta} from '@storybook/addon-docs/blocks';
+import {Example, ExampleRow, Rule, RuleRow} from '../../../../.storybook/blocks/Guideline';
+import structure from '../img/simple-dialog__structure.png';
+import dialogDo01 from '../img/dialog--do-01.png';
+import dialogDont01 from '../img/dialog--dont-01.png';
+import dialogDo02 from '../img/dialog--do-02.png';
+import dialogDont02 from '../img/dialog--dont-02.png';
+import dialogDo03 from '../img/dialog--do-03.png';
+import dialogDont03 from '../img/dialog--dont-03.png';
+
+<Meta title="Design guidelines/Components/Modals and dialogs" />
+
+# Modals and dialogs
+
+Superdesk uses dialogs and modals constantly, from quick confirmations to complex workflows, and many of them hold a lot of functionality. A consistent structure and clear wording help users work through them with confidence.
+
+## Structure
+
+Every dialog has three areas: a **header** with the title, the **content**, and a **footer**. The header and content are always required. The footer is recommended in most cases.
+
+<img src={structure} width={545} alt="A dialog with its header, content and footer marked" />
+
+### Header
+
+Holds the title and the close button, and tells users straight away what the dialog is for.
+
+- The title is required.
+- A close (×) button on the right is required in most cases.
+- Leave out the close button only when users must choose one of the actions in the footer.
+
+### Content
+
+The main area, for information, forms and anything else that serves the dialog's purpose.
+
+- Always required.
+- Explains what's happening or what the user needs to do.
+
+### Footer
+
+Holds the buttons that let users go ahead, cancel or finish.
+
+- Recommended in most cases, but can be left out. The usual exception is a large, complex modal whose actions happen inside the content.
+- Action buttons go on the right.
+- The primary action goes furthest right.
+
+## Wording
+
+### Specific titles
+
+Use a title that tells users at once what the dialog is about.
+
+<RuleRow>
+    <Rule
+        type="do"
+        items={['"Save changes before closing?"', '"Export customer data"', '"You have unsaved changes"']}
+    />
+    <Rule type="dont" items={['"Are you sure?"', '"Confirmation"', '"Dialog"']} />
+</RuleRow>
+
+### Explicit button labels
+
+A button label says what will happen, not a generic answer.
+
+<RuleRow>
+    <Rule type="do" items={['"Delete profile"', '"Save and continue"', '"Discard changes"']} />
+    <Rule type="dont" items={['"Ignore"', '"Submit"', '"Yes"']} />
+</RuleRow>
+
+### Clear content
+
+Explain what's happening and what the result will be. Users should never have to guess what an action does.
+
+<RuleRow>
+    <Rule
+        type="do"
+        items={[
+            '"This permanently deletes the profile and all its data. You can\'t undo this."',
+            '"Your changes will be saved and you\'ll return to the article."',
+        ]}
+    />
+    <Rule type="dont" items={['"This action will affect your data."', '"Proceed with the operation?"']} />
+</RuleRow>
+
+## Layout
+
+### Action alignment
+
+<ExampleRow>
+    <Example type="do" images={[dialogDo01]} width={420} alt="Dialog with its actions on the right">
+        Put the actions on the right, with the primary action furthest right.
+    </Example>
+    <Example type="dont" images={[dialogDont01]} width={420} alt="Dialog with its actions on the left">
+        Put the actions on the left or in the centre. It breaks the pattern users expect.
+    </Example>
+</ExampleRow>
+
+<ExampleRow>
+    <Example type="do" images={[dialogDo02]} width={420} alt="Dialog footer with evenly spaced buttons">
+        Space the footer buttons evenly. Use the `ButtonGroup` component where you can, or the `--gap-1` variable for a
+        custom layout. See the [button guidelines](?path=/docs/design-guidelines-components-buttons--docs).
+    </Example>
+    <Example type="dont" images={[dialogDont02]} width={420} alt="Dialog footer with buttons too close together">
+        Put the footer buttons too close together or space them unevenly. It's confusing, invites accidental clicks and
+        looks inconsistent.
+    </Example>
+</ExampleRow>
+
+### Close button
+
+<ExampleRow>
+    <Example type="do" images={[dialogDo03]} width={420} alt="Dialog with a close button">
+        Add the close (×) button to most dialogs, so users always have a way out.
+    </Example>
+    <Example type="dont" images={[dialogDont03]} width={420} alt="Dialog without a close button">
+        Leave out the close button, unless users must make a choice, as with an unsaved changes warning.
+    </Example>
+</ExampleRow>
+
+## Components
+
+- [Modal](?path=/docs/basic-components-modal--docs)

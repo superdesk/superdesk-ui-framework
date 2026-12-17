@@ -1,0 +1,22 @@
+import {Meta} from '@storybook/addon-docs/blocks';
+import {UtilityTable} from '../../../../.storybook/blocks/UtilityTable';
+
+<Meta title="Foundations/Utilities/Text color" />
+
+export const sampleBackground = {
+    'text-color-inverse': 'utility-text-sample--inverse',
+    'text-color-on-dark': 'utility-text-sample--on-dark',
+};
+
+# Text color
+
+Utility classes for the text colour of an element. They follow the theme, except `text-color-on-dark` and `text-color-on-light`, which are for text on a surface that doesn't change with the theme. Use `text-color-inverse` on an inverted surface, which is dark in the light theme and light in the dark theme.
+
+<UtilityTable
+    match={/^text-color-/}
+    preview={(className) => (
+        <span className={`utility-text-sample ${sampleBackground[className] ?? ''} ${className}`}>
+            The quick brown fox jumps over the lazy dog
+        </span>
+    )}
+/>

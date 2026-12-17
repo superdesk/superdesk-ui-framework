@@ -48,6 +48,7 @@ const noop = () => undefined;
 const meta = {
     title: 'Navigation/Tabs',
     component: Tabs,
+    subcomponents: {TabLabel, TabContent, TabPanel},
     parameters: {
         docs: {
             description: {
@@ -82,7 +83,12 @@ const meta = {
             options: ['small', 'normal', 'large'],
             table: {defaultValue: {summary: 'normal'}},
         },
-        theme: {control: 'inline-radio', options: ['light', 'dark'], table: {defaultValue: {summary: 'light'}}},
+        theme: {
+            control: false,
+            description:
+                'Has no effect: no styles target it. Tabs follow the `data-theme` of the page or a parent, ' +
+                'which the Theme toolbar sets here.',
+        },
         ariaLabel: {control: 'text'},
         children: {control: false},
     },
@@ -112,4 +118,28 @@ export const Controlled: Story = {
         onClick: noop,
     },
     render: (args) => <ControlledTabs {...args} />,
+};
+
+export const Sizes: Story = {
+    args: {
+        children: [],
+        onClick: noop,
+    },
+    render: (args) => (
+        <div className="d-flex flex-col gap-3">
+            {(['small', 'normal', 'large'] as const).map((size) => (
+                <Tabs key={size} {...args} size={size} ariaLabel={`${size} tabs`}>
+                    {renderLabels()}
+                </Tabs>
+            ))}
+            {(['small', 'normal', 'large'] as const).map((size) => (
+                <Tabs key={size} {...args} style="segmented" size={size} ariaLabel={`${size} segmented tabs`}>
+                    {renderLabels()}
+                </Tabs>
+            ))}
+        </div>
+    ),
+    parameters: {
+        docs: {description: {story: 'Small, normal and large, in both styles.'}},
+    },
 };

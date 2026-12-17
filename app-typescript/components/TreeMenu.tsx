@@ -226,6 +226,10 @@ export class TreeMenu<T> extends React.Component<IProps<T>, IState<T>> {
                         });
                     },
                 });
+
+                // Position now, not on Popper's next tick: focusing while the dropdown still sits
+                // at the top of the page scrolls the page there.
+                this.popperInstance.forceUpdate();
             }
 
             this.inputRef.current?.addEventListener('keydown', (e: KeyboardEvent) => {

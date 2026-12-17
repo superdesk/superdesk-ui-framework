@@ -1,0 +1,196 @@
+import {Meta} from '@storybook/addon-docs/blocks';
+import {Example, ExampleRow} from '../../../../.storybook/blocks/Guideline';
+import formDo01 from '../img/form--do-01.png';
+import formDont01 from '../img/form--dont-01.png';
+import formDo02 from '../img/form--do-02.png';
+import formDont02 from '../img/form--dont-02.png';
+import formDo03 from '../img/form--do-03.png';
+import formDont03 from '../img/form--dont-03.png';
+import formDo04 from '../img/form--do-04.png';
+import formDont04 from '../img/form--dont-04.png';
+import formDo05 from '../img/form--do-05.png';
+import formDont05 from '../img/form--dont-05.png';
+import formDo06 from '../img/form--do-06.png';
+import formDont06 from '../img/form--dont-06.png';
+import formDo07 from '../img/form--do-07.png';
+import formDo08 from '../img/form--do-08.png';
+import formDo09 from '../img/form--do-09.png';
+import formDont08 from '../img/form--dont-08.png';
+import formDo10 from '../img/form--do-10.png';
+import formDo11 from '../img/form--do-11.png';
+import formDont11 from '../img/form--dont-11.png';
+import formDo12 from '../img/form--do-12.png';
+import formDont12 from '../img/form--dont-12.png';
+
+<Meta title="Design guidelines/Components/Forms" />
+
+# Forms
+
+Forms are everywhere in content work, from quick filters to creating content. Consistent labels, spacing and layout make them accessible and quick to fill in, which matters because users fill in forms all day.
+
+## Layout and spacing
+
+### Horizontal alignment
+
+When several fields share a row, align them and space them evenly.
+
+<ExampleRow>
+    <Example type="do" images={[formDo01]} width={500} alt="Fields in a row on an even grid">
+        Align fields to a grid, with the same space between them.
+    </Example>
+    <Example type="dont" images={[formDont01]} width={500} alt="Fields in a row at uneven intervals">
+        Place fields at random intervals or out of line. It looks chaotic.
+    </Example>
+</ExampleRow>
+
+### Vertical spacing
+
+Keep the same space between rows, so they're clearly separate and have a steady rhythm.
+
+<ExampleRow>
+    <Example type="do" images={[formDo02]} width={500} alt="Form rows with even space between them">
+        Use even vertical spacing that gives each part room while keeping related fields together.
+    </Example>
+    <Example type="dont" images={[formDont02]} width={500} alt="Form rows crammed together">
+        Cram rows together or space them unevenly. The form becomes hard to scan.
+    </Example>
+</ExampleRow>
+
+The [FormLayout](?path=/docs/form-components-formlayout--docs) components handle both kinds of spacing.
+
+## Organising fields
+
+### Group related fields
+
+Keep related fields together, and separate sections with space or a divider.
+
+<ExampleRow>
+    <Example type="do" images={[formDo04]} width={500} alt="Fields grouped into sections">
+        Group personal information together, account settings together, and so on.
+    </Example>
+    <Example type="dont" images={[formDont04]} width={500} alt="Unrelated fields mixed together">
+        Mix unrelated fields throughout the form.
+    </Example>
+</ExampleRow>
+
+### Field width
+
+Use the same field width in most forms. Values often come from custom vocabularies that differ from customer to customer, so a fixed width keeps layouts predictable and easy to scan, especially when several fields share a row.
+
+<ExampleRow>
+    <Example type="do" images={[formDo03]} width={500} alt="Fields of the same width">
+        Keep field widths consistent, wide enough for values of different lengths.
+    </Example>
+    <Example type="dont" images={[formDont03]} width={500} alt="Fields of different widths">
+        Vary field widths. The layout becomes unpredictable and rows with several fields are harder to scan.
+    </Example>
+</ExampleRow>
+
+## Labels and accessibility
+
+### Always add a label
+
+Every field needs a clear label that says what to enter.
+
+### Keep labels short
+
+Long text is hard to read in the label style and clutters the form. If a field needs explaining, put the detail in help text below the field or in a tooltip, not in the label.
+
+<ExampleRow>
+    <Example type="do" images={[formDo06]} width={500} alt="Short labels with help text below the fields">
+        Use a short label, and help text for the detail.
+    </Example>
+    <Example type="dont" images={[formDont06]} width={500} alt="Long labels that explain the field">
+        Put the whole explanation in the label.
+    </Example>
+</ExampleRow>
+
+### Hidden labels
+
+When there's no room for a visible label, as in a search field with an icon and a placeholder, add an `aria-label` for screen readers.
+
+<ExampleRow>
+    <Example type="do" images={[formDo05]} width={500} alt="Search field with an icon">
+        A search field with a magnifying glass icon and `aria-label="Search articles"`.
+    </Example>
+    <Example type="dont" images={[formDont05]} width={500} alt="Field identified only by its placeholder">
+        Rely on placeholder text or an icon alone, with no accessible label.
+    </Example>
+</ExampleRow>
+
+## Label position
+
+### Above the field (default)
+
+Put labels above fields in ordinary forms and in rows with several fields. It gives a clear hierarchy, fits longer labels and works with fields of any width.
+
+### Beside the field (compact spaces only)
+
+Put labels beside fields only where vertical space is very tight, as in toolbars, filters and other compact controls.
+
+<ExampleRow>
+    <Example
+        type="do"
+        images={[formDo08, formDo09]}
+        width={500}
+        alt="A form with labels above the fields, and a toolbar with a label beside its field"
+    >
+        Use labels above fields in content forms, settings and sign-up forms, and labels beside fields in toolbars, as
+        in "Page size: [dropdown]".
+    </Example>
+    <Example type="dont" images={[formDont08]} width={500} alt="A form with labels beside the fields">
+        Put labels beside fields when there's room above them, or leave a field with no label at all.
+    </Example>
+</ExampleRow>
+
+## Required and optional fields
+
+Mark required and optional fields the same way everywhere.
+
+<ExampleRow>
+    <Example type="do" images={[formDo07]} width={500} alt="Required fields marked with an asterisk">
+        Mark required fields with an asterisk (*) or "Required", consistently.
+    </Example>
+</ExampleRow>
+
+## Errors and validation
+
+### Make invalid fields stand out
+
+Invalid fields must look clearly different from valid ones, for example with a red border or background.
+
+<ExampleRow>
+    <Example type="do" images={[formDo10]} width={500} alt="An invalid field with error styling">
+        Style errors the same way everywhere, so invalid fields are recognisable at a glance.
+    </Example>
+</ExampleRow>
+
+### Error messages
+
+Show a specific message right below the invalid field. Say what's wrong and how to fix it.
+
+<ExampleRow>
+    <Example type="do" images={[formDo11]} width={500} alt="Specific error messages below fields">
+        "Email address is required" or "Password must be at least 8 characters long".
+    </Example>
+    <Example type="dont" images={[formDont11]} width={500} alt="A vague error message">
+        Use vague messages like "Invalid input" or "Error" that don't say how to fix it.
+    </Example>
+</ExampleRow>
+
+### Where errors go
+
+Put the message under the field it belongs to, so it's clear which field has the problem.
+
+<ExampleRow>
+    <Example type="do" images={[formDo12]} width={500} alt="Error text directly under its field">
+        Put the error text directly under the field, with the same spacing and style every time.
+    </Example>
+    <Example type="dont" images={[formDont12]} width={500} alt="Error messages collected away from their fields">
+        Show errors somewhere else, so users have to hunt for the field that caused them.
+    </Example>
+</ExampleRow>
+
+## Components
+
+- [FormLayout](?path=/docs/form-components-formlayout--docs)

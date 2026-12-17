@@ -270,6 +270,10 @@ export class TreeSelect<T> extends React.Component<IProps<T>, IState<T>> {
                 this.popperInstance = createPopper(this.treeSelectRef.current, this.dropdownRef.current, {
                     placement: 'bottom-start',
                 });
+
+                // Position now, not on Popper's next tick: focusing while the dropdown still sits
+                // at the top of the page scrolls the page there.
+                this.popperInstance.forceUpdate();
             }
 
             this.inputRef.current?.addEventListener('keydown', (event: KeyboardEvent) => {

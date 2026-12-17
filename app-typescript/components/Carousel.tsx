@@ -20,10 +20,17 @@ interface IProps {
     theme?: string;
     numVisible?: number;
     numScroll?: number;
+    /** Index of the page to show. Changing it moves the carousel there. */
     page?: number;
+    /** Wraps around from the last page to the first and back. */
     circular?: boolean;
+    /** Pages forward on its own every this many milliseconds. Also turns on `circular`. */
     autoplayInterval?: number;
     responsiveOptions?: Array<IPropsResponsive>;
+    /**
+     * Called with the new page. Pass `page` with it to control the page; without `page` the carousel keeps it.
+     * Not called when `circular` or `autoplayInterval` is set.
+     */
     onPageChange?(e: {page: number}): void;
 }
 
@@ -33,8 +40,58 @@ interface IPropsResponsive {
     numScroll: number;
 }
 
-export class Carousel extends React.PureComponent<IProps, {}> {
+interface IState {
+    page: number;
+}
+
+export class Carousel extends React.PureComponent<IProps, IState> {
+    // PrimeReact's instance, for `changePosition`, which its types leave out.
+    private carouselRef = React.createRef<any>();
+    private positionTimeout?: number;
+
+    constructor(props: IProps) {
+        super(props);
+
+        this.state = {page: props.page ?? 0};
+        this.handlePageChange = this.handlePageChange.bind(this);
+    }
+
+    // PrimeReact works out a circular carousel's start position, and starts autoplay, only on an
+    // update, and then does not move the strip there: it would open on a copy of the last page.
+    componentDidMount() {
+        if (this.props.circular || this.props.autoplayInterval) {
+            this.forceUpdate(() => {
+                this.positionTimeout = window.setTimeout(() => {
+                    const carousel = this.carouselRef.current;
+
+                    carousel?.changePosition(carousel.state.totalShiftedItems);
+                });
+            });
+        }
+    }
+
+    componentWillUnmount() {
+        window.clearTimeout(this.positionTimeout);
+    }
+
+    // PrimeReact reads the page from its `page` prop once `onPageChange` is set, so keep it here
+    // unless the parent passes `page`. Its wrap-around reads its own page state, so a circular
+    // carousel is left to keep the page itself. PrimeReact reports a page again when `page` changes
+    // to it, so a page that is already current is skipped.
+    handlePageChange(event: {page: number}) {
+        if (event.page === (this.props.page ?? this.state.page)) {
+            return;
+        }
+
+        if (this.props.page == null) {
+            this.setState({page: event.page});
+        }
+
+        this.props.onPageChange?.(event);
+    }
+
     render() {
+        const reportsPage = this.props.onPageChange != null && !this.props.circular && !this.props.autoplayInterval;
         const header = (
             <div className="sd-thumb-carousel__header">
                 {this.props.title && (
@@ -62,12 +119,9 @@ export class Carousel extends React.PureComponent<IProps, {}> {
         );
 
         return (
-            <div
-                style={{display: 'content'}}
-                data-theme={this.props.theme !== 'dark' ? null : 'dark-ui'}
-                className={this.props.className}
-            >
+            <div data-theme={this.props.theme !== 'dark' ? null : 'dark-ui'} className={this.props.className}>
                 <PrimeCarousel
+                    ref={this.carouselRef}
                     id={this.props.id}
                     value={this.props.images}
                     numVisible={this.props.numVisible}
@@ -77,7 +131,10 @@ export class Carousel extends React.PureComponent<IProps, {}> {
                     header={header}
                     footer={footer}
                     indicatorsContentClassName="sd-thumb-carousel__indicators"
-                    onPageChange={this.props.onPageChange}
+                    page={reportsPage ? (this.props.page ?? this.state.page) : this.props.page}
+                    circular={this.props.circular}
+                    autoplayInterval={this.props.autoplayInterval}
+                    onPageChange={reportsPage ? this.handlePageChange : undefined}
                 />
             </div>
         );

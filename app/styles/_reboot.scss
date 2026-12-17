@@ -37,6 +37,11 @@ body {
   line-height: var(--line-height-base);
 }
 
+// Paragraphs space below only.
+p {
+  margin-block-start: 0;
+}
+
 button,
 input,
 optgroup,

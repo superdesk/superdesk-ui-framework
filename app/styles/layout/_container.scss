@@ -41,3 +41,8 @@
 .sd-container--gap-large {
     gap: var(--gap-2);
 }
+
+// A themed container sets its own text color, or text keeps the page's theme.
+.sd-container[data-theme] {
+    color: var(--color-text-default);
+}

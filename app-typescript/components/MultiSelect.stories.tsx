@@ -1,71 +1,132 @@
 import React from 'react';
 import type {Meta, StoryObj} from '@storybook/react';
+import {fn} from 'storybook/test';
+import {ConsolidationDocsPage} from '../../.storybook/ConsolidationDocsPage';
 import {MultiSelect} from './MultiSelect';
 
-interface ICategory {
+interface IDesk {
     name: string;
+    code: string;
 }
 
-const categories: Array<ICategory> = [{name: 'Politics'}, {name: 'Sport'}, {name: 'Culture'}, {name: 'Weather'}];
+const desks: Array<IDesk> = [
+    {name: 'Politics', code: 'POL'},
+    {name: 'Economy', code: 'ECO'},
+    {name: 'Sport', code: 'SPO'},
+    {name: 'Culture', code: 'CUL'},
+    {name: 'Science', code: 'SCI'},
+    {name: 'World', code: 'WOR'},
+    {name: 'Local', code: 'LOC'},
+    {name: 'Weather', code: 'WEA'},
+];
+
+const DeskMultiSelect = MultiSelect<IDesk>;
 
 const meta = {
-    title: 'Form Components/MultiSelect',
-    component: MultiSelect,
+    title: 'Components/Form Components/MultiSelect',
+    component: DeskMultiSelect,
     parameters: {
-        layout: 'centered',
-        storyWrapper: 'sd-stories-form',
+        storyWrapper: 'sd-stories-max-w-md',
         docs: {
-            description: {component: 'Picks several options from a list. The chosen ones show as chips.'},
+            page: ConsolidationDocsPage,
+            description: {
+                component:
+                    'Picks several options from a list. The list stays open while picking, and the chosen ' +
+                    'options show as chips in the field.',
+            },
         },
     },
     tags: ['autodocs'],
+    args: {onChange: fn()},
     argTypes: {
+        value: {control: false, description: 'The chosen options.'},
+        options: {control: false},
+        optionLabel: {control: false, description: 'Returns the text shown for an option.'},
+        itemTemplate: {control: false, description: 'Renders each option in the list.'},
+        selectedItemTemplate: {control: false, description: 'Renders each chosen option in the field.'},
         label: {control: 'text'},
         placeholder: {control: 'text'},
         info: {control: 'text'},
-        error: {control: 'text'},
-        filter: {control: 'boolean', description: 'Shows a search field above the options.'},
-        showClear: {control: 'boolean', description: 'Shows a button that clears the selection.'},
+        error: {control: 'text', description: 'Shows the error and marks the field invalid.'},
         required: {control: 'boolean'},
         disabled: {control: 'boolean'},
-        readOnly: {control: 'boolean', description: "Shows the value but doesn't let it change. Can't be focused."},
+        readOnly: {
+            control: 'boolean',
+            description: "Shows the chosen options but doesn't let them change. Can't be focused.",
+        },
+        preview: {control: 'boolean', description: 'Shows the chosen options as plain text, without the field.'},
+        inlineLabel: {control: 'boolean', description: 'Puts the label beside the field instead of above it.'},
+        labelHidden: {control: 'boolean'},
+        filter: {control: 'boolean', description: 'Adds a search field to the list.'},
+        filterPlaceholder: {control: 'text'},
+        emptyFilterMessage: {control: 'text', description: 'Shown when the search matches nothing.'},
+        showSelectAll: {control: 'boolean', description: 'Adds a checkbox that picks every option.'},
+        showClear: {control: 'boolean', description: 'Adds a button that clears the field.'},
+        maxSelectedLabels: {
+            control: 'number',
+            description:
+                'With `selectedItemTemplate`: above this many chosen options, the field shows ' +
+                '`selectedItemsLabel` instead. Chips ignore it.',
+            table: {defaultValue: {summary: '4'}},
+        },
+        selectedItemsLabel: {
+            control: 'text',
+            description: 'Shown above `maxSelectedLabels`; `{0}` is replaced by the count. Chips ignore it.',
+        },
         onChange: {description: 'Called with the new list of chosen options.'},
     },
-} satisfies Meta<typeof MultiSelect>;
+} satisfies Meta<typeof DeskMultiSelect>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-type RenderStory = Omit<Story, 'args'> & Partial<Pick<Story, 'args'>>;
+export const Playground: Story = {
+    args: {
+        value: [desks[0], desks[2]],
+        options: desks,
+        optionLabel: (desk) => desk.name,
+        label: 'Desks',
+        placeholder: 'Choose desks',
+        info: 'Stories are sent to every desk chosen.',
+        required: false,
+        disabled: false,
+        readOnly: false,
+        preview: false,
+        inlineLabel: false,
+        labelHidden: false,
+        filter: true,
+        filterPlaceholder: 'Search desks',
+        emptyFilterMessage: 'No desks found',
+        showSelectAll: true,
+        showClear: false,
+        maxSelectedLabels: 4,
+        selectedItemsLabel: '{0} desks chosen',
+    },
+    render: function Render(args) {
+        const [value, setValue] = React.useState(args.value);
 
-export const Playground = {
-    render: function Render() {
-        const [value, setValue] = React.useState<Array<ICategory>>([categories[0]]);
+        React.useEffect(() => setValue(args.value), [args.value]);
 
         return (
-            <MultiSelect
-                label="Categories"
+            <DeskMultiSelect
+                {...args}
                 value={value}
-                options={categories}
-                optionLabel={(option) => option?.name ?? ''}
-                filter
-                showClear
-                onChange={setValue}
+                onChange={(next) => {
+                    setValue(next);
+                    args.onChange(next);
+                }}
             />
         );
     },
-} satisfies RenderStory;
+};
 
-export const ReadOnly = {
-    render: () => (
-        <MultiSelect
-            label="Categories"
-            value={categories.slice(0, 2)}
-            options={categories}
-            optionLabel={(option) => option?.name ?? ''}
-            showClear
-            readOnly
-            onChange={() => undefined}
-        />
-    ),
-} satisfies RenderStory;
+export const ReadOnly: Story = {
+    args: {
+        value: [desks[0], desks[2]],
+        options: desks,
+        optionLabel: (desk) => desk.name,
+        label: 'Desks',
+        showClear: true,
+        readOnly: true,
+    },
+};

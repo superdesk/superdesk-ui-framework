@@ -1,0 +1,26 @@
+import {Meta} from '@storybook/addon-docs/blocks';
+import {UtilityTable} from '../../../../.storybook/blocks/UtilityTable';
+
+<Meta title="Foundations/Utilities/Surface color" />
+
+# Surface color
+
+Utility classes for the background colour of an element. They follow the theme.
+
+## Neutral
+
+Base surface colours for general UI backgrounds.
+
+<UtilityTable
+    match={/^surface-color-(base|muted|subdued|faded|dimmed)$/}
+    preview={(className) => <div className={`utility-box radius-sm ${className}`} />}
+/>
+
+## Status
+
+Each status colour comes solid and translucent.
+
+<UtilityTable
+    match={/^surface-color-(primary|success|warning|alert|highlight|info)/}
+    preview={(className) => <div className={`utility-box radius-sm ${className}`} />}
+/>

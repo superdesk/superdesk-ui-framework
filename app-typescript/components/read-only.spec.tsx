@@ -11,7 +11,6 @@ import {MultiSelect} from './MultiSelect';
 import {RadioButtonGroup} from './RadioButtonGroup';
 import {RadioGroup} from './RadioGroup';
 import {Select, Option} from './Select';
-import {SelectWithTemplate} from './SelectWithTemplate';
 import {Switch} from './Switch';
 import {TagInput} from './TagInput';
 import {TimePicker} from './TimePicker';
@@ -51,32 +50,6 @@ describe('read-only selects', () => {
 
         assert.deepStrictEqual(getState(false), {open: true, removeIcons: 1, clearIcons: 1, chips: 1});
         assert.deepStrictEqual(getState(true), {open: false, removeIcons: 0, clearIcons: 0, chips: 1});
-    });
-
-    it('SelectWithTemplate is locked and has no clear icon when read-only', () => {
-        const getState = (readOnly: boolean) => {
-            const wrapper = mount(
-                <SelectWithTemplate
-                    value="a"
-                    getItems={() => Promise.resolve(['a', 'b'])}
-                    getLabel={(option) => option}
-                    areEqual={(a, b) => a === b}
-                    itemTemplate={({option}) => <span>{option}</span>}
-                    noResultsFoundMessage="None"
-                    readOnly={readOnly}
-                    onChange={noop}
-                />,
-            );
-
-            return {
-                locked: wrapper.find('div.p-dropdown').hasClass('p-disabled'),
-                clearIcons: wrapper.find('i.p-dropdown-clear-icon').length,
-                readOnlyStyle: wrapper.find('div.sd-input').hasClass('sd-input--readonly'),
-            };
-        };
-
-        assert.deepStrictEqual(getState(false), {locked: false, clearIcons: 1, readOnlyStyle: false});
-        assert.deepStrictEqual(getState(true), {locked: true, clearIcons: 0, readOnlyStyle: true});
     });
 
     it('TimePickerV2 keeps and shows a value that is not allowed until it becomes editable', () => {

@@ -27,7 +27,11 @@ export class Container extends React.PureComponent<IProps> {
         );
 
         return (
-            <div className={classes} data-theme={`${this.props.theme}-ui` || ''} id={this.props.id || undefined}>
+            <div
+                className={classes}
+                data-theme={this.props.theme ? `${this.props.theme}-ui` : undefined}
+                id={this.props.id || undefined}
+            >
                 {this.props.children}
             </div>
         );

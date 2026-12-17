@@ -2,6 +2,12 @@
 [data-theme="light-ui"],
 [data-theme="dark-ui"],
 .dark-ui {
+    --toggle-box-chevron-size: calc(3 * var(--base-increment));
+    --toggle-box-label-padding-inline-start: var(--space-1);
+
+    // Content start offset of `.toggle-box--indent-content` (`indentContent` prop), lining it up with the title.
+    --toggle-box-content-indent: calc(var(--toggle-box-chevron-size) + var(--toggle-box-label-padding-inline-start));
+
     // Chevron of `.toggle-box--circle` (`circledChevron` prop).
     --toggle-box-color-bg-chevron: var(--color-surface-faded-translucent);
     --toggle-box-color-text-chevron: var(--color-text-muted);

@@ -1,0 +1,13 @@
+import {Meta} from '@storybook/addon-docs/blocks';
+import {UtilityTable} from '../../../../.storybook/blocks/UtilityTable';
+
+<Meta title="Foundations/Utilities/Border radius" />
+
+# Border radius
+
+Utility classes for controlling the border radius of an element.
+
+<UtilityTable
+    match={/^radius-/}
+    preview={(className) => <div className={`utility-box border-medium surface-color-muted ${className}`} />}
+/>

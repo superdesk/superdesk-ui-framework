@@ -1,0 +1,12 @@
+// `WithSizeObserver`. The inner box is absolute so the content never feeds back into the measured size.
+
+.sd-size-observer {
+    position: relative;
+    inline-size: 100%;
+    block-size: 100%;
+}
+
+.sd-size-observer__inner {
+    position: absolute;
+    inset: 0;
+}

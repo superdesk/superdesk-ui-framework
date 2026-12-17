@@ -1,0 +1,26 @@
+import {Meta} from '@storybook/addon-docs/blocks';
+import {UtilityTable} from '../../../../.storybook/blocks/UtilityTable';
+
+<Meta title="Foundations/Utilities/Spacing" />
+
+# Spacing
+
+Utility classes for padding, margin and gap. The values are steps of the spacing scale, built on `--base-increment` (0.8rem, which is 8px here).
+
+The class names read as property, side, step: `px-2` is inline padding of 16px. Sides are `s` and `e` for inline start and end, `t` and `b` for block start and end, `x` for both inline sides and `y` for both block sides. A step with a half, like `1-5`, is 12px.
+
+## Padding
+
+<UtilityTable match={/^p[sexytb]?-\d/} />
+
+## Margin
+
+`ml-auto`, `mr-auto` and `mlr-auto` are older names for `ms-auto`, `me-auto` and `mx-auto`. Use the newer names.
+
+<UtilityTable match={/^m(s|e|x|y|t|b|l|r|lr)?-(\d|auto)/} />
+
+## Gap
+
+Space between flex and grid items.
+
+<UtilityTable match={/^gap-/} />

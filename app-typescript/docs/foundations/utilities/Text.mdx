@@ -1,0 +1,84 @@
+import {Meta} from '@storybook/addon-docs/blocks';
+import {UtilityTable} from '../../../../.storybook/blocks/UtilityTable';
+
+<Meta title="Foundations/Utilities/Text" />
+
+# Text
+
+Utility classes for typography.
+
+## Font family
+
+<UtilityTable
+    match={/^font-(primary|secondary|mono|alt)$/}
+    preview={(className) => <span className={className}>The quick brown fox jumps over the lazy dog</span>}
+/>
+
+## Font size
+
+The root font size is 10px, so 1rem is 10px. The sizes build on `--text-size-base`, which is 1rem.
+
+<UtilityTable
+    match={/^text-(2xs|xs|sm|md|lg|xl|2xl)$/}
+    preview={(className) => <span className={className}>The quick brown fox jumps over the lazy dog</span>}
+/>
+
+## Font weight
+
+<UtilityTable
+    match={/^font-(light|normal|medium|semibold|bold|black)$/}
+    preview={(className) => <span className={className}>The quick brown fox jumps over the lazy dog</span>}
+/>
+
+## Font style
+
+<UtilityTable
+    match={/^(italic|non-italic)$/}
+    preview={(className) => <span className={className}>The quick brown fox jumps over the lazy dog</span>}
+/>
+
+## Line height
+
+<UtilityTable match={/^line-height-/} />
+
+## Line clamp
+
+Limits text to a number of lines and ends it with an ellipsis.
+
+<UtilityTable match={/^line-clamp-/} />
+
+## Text align
+
+`text-left` and `text-right` are older names for `text-start` and `text-end`, and also follow the writing direction.
+
+<UtilityTable match={/^text-(start|left|center|end|right|justify)$/} />
+
+## Text transform
+
+<UtilityTable
+    match={/^text-(uppercase|lowercase|capitalize|normal-case)$/}
+    preview={(className) => <span className={className}>The quick brown fox jumps over the lazy dog</span>}
+/>
+
+## Text decoration
+
+<UtilityTable
+    match={/^text-(underline|line-through|no-underline)$/}
+    preview={(className) => <span className={className}>The quick brown fox jumps over the lazy dog</span>}
+/>
+
+## Text overflow
+
+<UtilityTable match={/^text-(ellipsis|clip)$/} />
+
+## Text wrap
+
+<UtilityTable match={/^text-(wrap|nowrap|balance|pretty)$/} />
+
+## Word break
+
+<UtilityTable match={/^break-/} />
+
+## Whitespace
+
+<UtilityTable match={/^whitespace-/} />
