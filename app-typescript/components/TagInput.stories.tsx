@@ -8,7 +8,7 @@ const meta = {
     title: 'Form Components/TagInput',
     component: TagInput,
     parameters: {
-        storyWrapper: 'sd-stories-w-md',
+        storyWrapper: 'sd-stories-max-w-md',
         docs: {
             page: ConsolidationDocsPage,
             description: {

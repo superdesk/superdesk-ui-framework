@@ -15,7 +15,7 @@ const meta = {
     component: BoxedListItem,
     subcomponents: {BoxedList, BoxedListContentRow},
     parameters: {
-        storyWrapper: 'sd-stories-w-lg',
+        storyWrapper: 'sd-stories-max-w-lg',
         docs: {
             description: {
                 component:

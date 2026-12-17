@@ -92,7 +92,7 @@ const sections = ['Section 1', 'Section 2', 'Section 3', 'Section 4', 'Section 5
 
 export const ScrollSpy = {
     render: () => (
-        <div className="sd-stories-panel-frame sd-stories-w-lg border-light radius-md">
+        <div className="sd-stories-panel-frame sd-stories-max-w-lg border-light radius-md">
             <LeftMenu
                 ariaLabel="Sections"
                 docked

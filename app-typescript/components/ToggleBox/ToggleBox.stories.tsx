@@ -117,16 +117,16 @@ export const Simple = {
                 <LongText />
             </ToggleBox>
             <ToggleBox variant="simple" title="With badge" badge={<Badge text="2" type="primary" />}>
-                <Facts facts={eventFacts} className="mt-0" />
+                <Facts facts={eventFacts} />
             </ToggleBox>
             <ToggleBox variant="simple" title="Circled chevron" circledChevron>
-                <Facts facts={eventFacts} className="mt-0" />
+                <Facts facts={eventFacts} />
             </ToggleBox>
             <ToggleBox variant="simple" title="Large title" largeTitle circledChevron>
                 <LongText />
             </ToggleBox>
             <ToggleBox variant="simple" title="Indented content" indentContent initiallyOpen>
-                <Facts facts={eventFacts} className="mt-0" />
+                <Facts facts={eventFacts} />
             </ToggleBox>
         </>
     ),

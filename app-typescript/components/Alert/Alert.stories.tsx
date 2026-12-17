@@ -120,7 +120,7 @@ export const Hollow = {
         </>
     ),
     parameters: {
-        storyWrapper: 'sd-stories-w-lg d-flex flex-col',
+        storyWrapper: 'sd-stories-max-w-lg d-flex flex-col',
         controls: {disable: true},
         docs: {
             description: {
@@ -155,7 +155,7 @@ export const Filled = {
         </>
     ),
     parameters: {
-        storyWrapper: 'sd-stories-w-lg d-flex flex-col',
+        storyWrapper: 'sd-stories-max-w-lg d-flex flex-col',
         controls: {disable: true},
         docs: {
             description: {
@@ -178,7 +178,7 @@ export const Small = {
         </>
     ),
     parameters: {
-        storyWrapper: 'sd-stories-w-lg d-flex flex-col',
+        storyWrapper: 'sd-stories-max-w-lg d-flex flex-col',
         controls: {disable: true},
         docs: {
             description: {

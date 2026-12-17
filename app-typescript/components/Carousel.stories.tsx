@@ -19,7 +19,7 @@ const meta = {
     title: 'Components/Carousel',
     component: Carousel,
     parameters: {
-        storyWrapper: 'sd-stories-w-lg',
+        storyWrapper: 'sd-stories-max-w-lg',
         docs: {
             description: {
                 component:

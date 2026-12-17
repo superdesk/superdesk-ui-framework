@@ -11,7 +11,7 @@ const meta = {
     component: ContentList,
     subcomponents: {ContentListItem},
     parameters: {
-        storyWrapper: 'sd-stories-w-lg',
+        storyWrapper: 'sd-stories-max-w-lg',
         docs: {
             description: {
                 component:

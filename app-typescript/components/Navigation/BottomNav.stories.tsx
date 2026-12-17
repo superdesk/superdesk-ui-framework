@@ -10,7 +10,7 @@ const meta = {
     component: BottomNav,
     parameters: {
         // The layout's bottom bar, with the action button that takes its first column.
-        storyWrapper: 'sd-bottom-bar sd-stories-list-reset sd-stories-w-lg',
+        storyWrapper: 'sd-bottom-bar sd-stories-list-reset sd-stories-max-w-lg',
         docs: {
             description: {
                 component:

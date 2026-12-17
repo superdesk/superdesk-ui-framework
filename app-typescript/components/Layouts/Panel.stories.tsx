@@ -18,7 +18,7 @@ const meta = {
         PanelFooter,
     } as Record<string, React.ComponentType<unknown>>,
     parameters: {
-        storyWrapper: 'sd-stories-w-lg',
+        storyWrapper: 'sd-stories-max-w-lg',
         docs: {
             description: {
                 component:
@@ -173,7 +173,7 @@ export const HeaderColors = {
         </>
     ),
     parameters: {
-        storyWrapper: 'sd-stories-w-lg d-flex flex-col gap-2',
+        storyWrapper: 'sd-stories-max-w-lg d-flex flex-col gap-2',
         controls: {disable: true},
         docs: {
             description: {

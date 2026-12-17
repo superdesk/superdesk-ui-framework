@@ -10,7 +10,7 @@ const meta = {
     title: 'Layout/Container',
     component: Container,
     parameters: {
-        storyWrapper: 'sd-stories-w-lg',
+        storyWrapper: 'sd-stories-max-w-lg',
         docs: {
             description: {
                 component:

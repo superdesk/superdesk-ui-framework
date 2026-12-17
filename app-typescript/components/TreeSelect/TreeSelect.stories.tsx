@@ -44,7 +44,7 @@ const meta = {
     component: TreeSelect,
     parameters: {
         layout: 'centered',
-        storyWrapper: 'sd-stories-w-md',
+        storyWrapper: 'sd-stories-max-w-md',
         // The tree is configured through functions, so the snippet shows their bodies.
         jsx: {showFunctions: true},
         docs: {

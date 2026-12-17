@@ -8,7 +8,7 @@ const meta = {
     title: 'Components/Dropdown',
     component: Dropdown,
     parameters: {
-        storyWrapper: 'sd-stories-w-md',
+        storyWrapper: 'sd-stories-max-w-md',
         docs: {
             page: ConsolidationDocsPage,
             description: {

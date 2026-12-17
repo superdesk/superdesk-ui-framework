@@ -33,7 +33,7 @@ const meta = {
     title: 'Helpers/WithPagination',
     component: WithPagination,
     parameters: {
-        storyWrapper: 'sd-stories-w-lg',
+        storyWrapper: 'sd-stories-max-w-lg',
         docs: {
             description: {
                 component:

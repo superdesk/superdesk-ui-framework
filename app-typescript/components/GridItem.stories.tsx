@@ -39,7 +39,7 @@ const meta = {
         GridItemCheckWrapper,
     } as Record<string, React.ComponentType<unknown>>,
     parameters: {
-        storyWrapper: 'sd-stories-w-lg',
+        storyWrapper: 'sd-stories-max-w-lg',
         docs: {
             description: {
                 component:

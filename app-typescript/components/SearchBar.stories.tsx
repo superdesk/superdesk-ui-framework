@@ -12,7 +12,7 @@ const meta = {
     title: 'Navigation/SearchBar',
     component: SearchBar,
     parameters: {
-        storyWrapper: 'sd-stories-w-md d-flex flex-col gap-2',
+        storyWrapper: 'sd-stories-max-w-md d-flex flex-col gap-2',
         docs: {
             description: {
                 component:

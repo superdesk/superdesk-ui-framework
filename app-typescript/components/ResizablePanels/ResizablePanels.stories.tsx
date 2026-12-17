@@ -10,7 +10,7 @@ const meta = {
     title: 'Layout/ResizablePanels',
     component: ResizablePanels,
     parameters: {
-        storyWrapper: 'sd-stories-w-lg border-strong border-dashed',
+        storyWrapper: 'sd-stories-max-w-lg border-strong border-dashed',
         docs: {
             description: {
                 component:
@@ -58,7 +58,7 @@ export const Playground: Story = {
 
 export const Vertical = {
     render: () => (
-        <div className="sd-stories-frame sd-stories-w-lg">
+        <div className="sd-stories-frame sd-stories-max-w-lg">
             <ResizablePanels direction="vertical" primarySize={{default: 50, min: 20}}>
                 <div className="p-2">{text}</div>
                 <div className="p-2">{text}</div>

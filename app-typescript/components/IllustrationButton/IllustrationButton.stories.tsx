@@ -5,7 +5,7 @@ import {SvgIconIllustration} from './SvgIconIllustration';
 
 const noop = () => undefined;
 
-const grid = 'sd-grid-list sd-grid-list--xx-small sd-grid-list--gap-s sd-grid-list--no-margin sd-stories-w-xs';
+const grid = 'sd-grid-list sd-grid-list--xx-small sd-grid-list--gap-s sd-grid-list--no-margin sd-stories-max-w-xs';
 
 const illustrations = ['headlines', 'keywords', 'optimise', 'summary', 'translate'] as const;
 

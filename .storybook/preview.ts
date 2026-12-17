@@ -118,6 +118,37 @@ const preview: Preview = {
         options: {
             storySort: {
                 order: [
+                    'Foundations',
+                    [
+                        'Utilities',
+                        [
+                            'Border',
+                            'Border radius',
+                            'Display',
+                            'Flex and grid',
+                            'Inset',
+                            'Object fit',
+                            'Object position',
+                            'Opacity',
+                            'Overflow',
+                            'Position',
+                            'Shadow',
+                            'Spacing',
+                            'Text',
+                            'Text color',
+                            'Surface color',
+                            'Extended color palette',
+                            'Max height',
+                        ],
+                    ],
+                    'Design guidelines',
+                    [
+                        'Components',
+                        ['Buttons', 'Icon buttons', 'Modals and dialogs', 'Forms', 'Checkbox and radio', 'Switch'],
+                        'Layout',
+                        ['Layout principles', 'Application structure'],
+                        'Image sources',
+                    ],
                     'Basic Components',
                     [
                         'Alert',
@@ -147,6 +178,7 @@ const preview: Preview = {
                     'Text',
                     'Components',
                     'Helpers',
+                    'Patterns',
                     'Demos',
                 ],
             },

@@ -25,7 +25,7 @@ const meta = {
     title: 'Navigation/SideBarTabs',
     component: SideBarTabs,
     parameters: {
-        storyWrapper: 'sd-stories-w-md',
+        storyWrapper: 'sd-stories-max-w-md',
         docs: {
             description: {
                 component:

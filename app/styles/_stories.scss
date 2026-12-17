@@ -222,6 +222,16 @@
 
 // For content whose tooltips reach outside the frame.
 
+// A page-sized frame for layout patterns. Fixed width on its own canvas, so opening a panel
+// doesn't resize it; capped to the docs column.
+.sd-stories-page-frame {
+    display: grid;
+    inline-size: calc(150 * var(--base-increment));
+    max-inline-size: 100%;
+    block-size: calc(75 * var(--base-increment));
+    overflow: hidden;
+}
+
 .sd-stories-panel-frame--overflow {
     overflow: visible;
 }
@@ -250,36 +260,40 @@
     background-color: var(--color-surface-dark);
 }
 
-.sd-stories-w-3xs {
-    inline-size: var(--width-container-3xs);
+// Lets a story in the centred canvas layout shrink with a narrow window instead of overflowing it.
+.sb-main-centered #storybook-root {
+    min-inline-size: 0;
+    max-inline-size: 100%;
 }
 
-.sd-stories-w-xs {
-    inline-size: var(--width-container-xs);
-}
-
-.sd-stories-w-md {
-    inline-size: var(--width-container-md);
-}
-
-.sd-stories-w-lg {
-    inline-size: var(--width-container-lg);
-}
-
-// Responsive widths: the story fills the docs column up to this size.
+// Story widths: this size where there is room, narrower when the docs column or the window is.
 // The docs page centres each story in a flex box, which would shrink it to its content.
-.docs-story > div:has(.sd-stories-max-w-md, .sd-stories-max-w-lg) {
+.docs-story > div:has(.sd-stories-max-w-3xs, .sd-stories-max-w-xs, .sd-stories-max-w-md, .sd-stories-max-w-lg, .sd-stories-page-frame) {
     inline-size: 100%;
+}
+
+.sd-stories-max-w-3xs {
+    inline-size: var(--width-container-3xs);
+    max-inline-size: 100%;
+    margin-inline: auto;
+}
+
+.sd-stories-max-w-xs {
+    inline-size: var(--width-container-xs);
+    max-inline-size: 100%;
+    margin-inline: auto;
 }
 
 .sd-stories-max-w-md {
-    inline-size: 100%;
-    max-inline-size: var(--width-container-md);
+    inline-size: var(--width-container-md);
+    max-inline-size: 100%;
+    margin-inline: auto;
 }
 
 .sd-stories-max-w-lg {
-    inline-size: 100%;
-    max-inline-size: var(--width-container-lg);
+    inline-size: var(--width-container-lg);
+    max-inline-size: 100%;
+    margin-inline: auto;
 }
 
 // Class tables on the Foundations utility pages (.storybook/blocks/UtilityTable.tsx).

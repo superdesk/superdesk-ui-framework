@@ -10,7 +10,7 @@ const meta = {
     component: TableList,
     subcomponents: {TableListItem},
     parameters: {
-        storyWrapper: 'sd-stories-w-lg',
+        storyWrapper: 'sd-stories-max-w-lg',
         docs: {
             description: {
                 component:

@@ -6,7 +6,7 @@ const meta = {
     title: 'Lists/GridList',
     component: GridList,
     parameters: {
-        storyWrapper: 'sd-stories-w-lg',
+        storyWrapper: 'sd-stories-max-w-lg',
         docs: {
             description: {
                 component:

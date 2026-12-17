@@ -8,7 +8,7 @@ const meta = {
     title: 'Containers/Card',
     component: Card,
     parameters: {
-        storyWrapper: 'sd-stories-w-xs',
+        storyWrapper: 'sd-stories-max-w-xs',
         docs: {
             page: () => (
                 <>
@@ -82,7 +82,7 @@ export const Padding = {
         </>
     ),
     parameters: {
-        storyWrapper: 'd-flex flex-col gap-2 sd-stories-w-xs',
+        storyWrapper: 'd-flex flex-col gap-2 sd-stories-max-w-xs',
         controls: {disable: true},
         docs: {
             description: {
@@ -104,7 +104,7 @@ export const PaddingOverrides = {
         </>
     ),
     parameters: {
-        storyWrapper: 'd-flex flex-col gap-2 sd-stories-w-xs',
+        storyWrapper: 'd-flex flex-col gap-2 sd-stories-max-w-xs',
         controls: {disable: true},
         docs: {
             description: {
