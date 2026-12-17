@@ -3,7 +3,7 @@ import type {Meta, StoryObj} from '@storybook/react';
 import {ListItemLoader} from './ListItemLoader';
 
 const meta = {
-    title: 'Lists/ListItemLoader',
+    title: 'Components/Lists/ListItemLoader',
     component: ListItemLoader,
     parameters: {
         storyWrapper: 'sd-stories-max-w-lg',

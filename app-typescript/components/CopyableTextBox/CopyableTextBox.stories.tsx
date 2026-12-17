@@ -3,7 +3,7 @@ import type {Meta, StoryObj} from '@storybook/react';
 import {CopyableTextBox} from './CopyableTextBox';
 
 const meta = {
-    title: 'Form Components/CopyableTextBox',
+    title: 'Components/Form Components/CopyableTextBox',
     component: CopyableTextBox,
     parameters: {
         storyWrapper: 'sd-stories-form',

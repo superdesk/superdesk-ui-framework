@@ -59,7 +59,7 @@ const sizeRows = (rows: number) => ({
 });
 
 const meta = {
-    title: 'Basic Components/Avatar',
+    title: 'Components/Basic Components/Avatar',
     component: Avatar,
     parameters: {
         layout: 'centered',

@@ -6,7 +6,7 @@ import {BottomBarAction} from '../Layouts/BottomBarAction';
 const noop = () => undefined;
 
 const meta = {
-    title: 'Navigation/BottomNav',
+    title: 'Components/Navigation/BottomNav',
     component: BottomNav,
     parameters: {
         // The layout's bottom bar, with the action button that takes its first column.

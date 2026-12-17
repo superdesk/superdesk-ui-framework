@@ -5,7 +5,7 @@ import {IconV2} from '../IconV2';
 import {Label} from '../Label';
 
 const meta = {
-    title: 'Lists/SimpleList',
+    title: 'Components/Lists/SimpleList',
     component: SimpleList,
     subcomponents: {SimpleListItem},
     parameters: {

@@ -7,7 +7,7 @@ const iconNames = Array.from(spriteContent.matchAll(/id="icon-([^"]+)"/g)).map((
 const SIZES = ['x-small', 'small', 'small-medium', 'medium', 'large', 'x-large', '2x-large'] as const;
 
 const meta = {
-    title: 'Basic Components/IconV2',
+    title: 'Components/Basic Components/IconV2',
     component: IconV2,
     tags: ['autodocs'],
     parameters: {

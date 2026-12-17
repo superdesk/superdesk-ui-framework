@@ -6,7 +6,7 @@ import {IconLabel} from '../IconLabel';
 import {Label} from '../Label';
 
 const meta = {
-    title: 'Lists/TableList',
+    title: 'Components/Lists/TableList',
     component: TableList,
     subcomponents: {TableListItem},
     parameters: {

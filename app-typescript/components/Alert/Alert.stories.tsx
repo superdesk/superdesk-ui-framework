@@ -4,7 +4,7 @@ import {Alert} from './Alert';
 import {ICON_NAMES} from '../iconNames';
 
 const meta = {
-    title: 'Basic Components/Alert',
+    title: 'Components/Basic Components/Alert',
     component: Alert,
     parameters: {
         layout: 'padded',

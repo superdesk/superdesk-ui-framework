@@ -2,7 +2,7 @@ import type {Meta, StoryObj} from '@storybook/react';
 import {SideBarMenu} from './SideBarMenu';
 
 const meta = {
-    title: 'Navigation/SideBarMenu',
+    title: 'Components/Navigation/SideBarMenu',
     component: SideBarMenu,
     parameters: {
         storyWrapper: 'sd-stories-panel-frame sd-stories-panel-frame--overflow sd-stories-list-reset',

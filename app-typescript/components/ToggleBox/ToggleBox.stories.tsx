@@ -8,7 +8,7 @@ import {AvatarGroup, IAvatarInGroup} from '../Avatar/AvatarGroup';
 import {SimpleList, SimpleListItem} from '../Lists/SimpleList';
 
 const meta = {
-    title: 'Layout/ToggleBox',
+    title: 'Components/Layout/ToggleBox',
     component: ToggleBox,
     parameters: {
         layout: 'padded',

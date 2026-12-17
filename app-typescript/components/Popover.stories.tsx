@@ -5,7 +5,7 @@ import {Button} from './Button';
 import {Popover} from './Popover';
 
 const meta = {
-    title: 'Components/Popover',
+    title: 'Components/Menus and Overlays/Popover',
     component: Popover,
     parameters: {
         docs: {

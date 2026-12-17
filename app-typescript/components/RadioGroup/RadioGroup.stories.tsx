@@ -4,7 +4,7 @@ import {useArgs} from 'storybook/preview-api';
 import {RadioGroup} from './RadioGroup';
 
 const meta = {
-    title: 'Form Components/RadioGroup',
+    title: 'Components/Form Components/RadioGroup',
     component: RadioGroup,
     parameters: {
         layout: 'centered',

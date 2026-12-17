@@ -3,7 +3,7 @@ import type {Meta, StoryObj} from '@storybook/react';
 import {NavButton} from './NavButton';
 
 const meta = {
-    title: 'Basic Components/NavButton',
+    title: 'Components/Basic Components/NavButton',
     component: NavButton,
     parameters: {
         layout: 'centered',

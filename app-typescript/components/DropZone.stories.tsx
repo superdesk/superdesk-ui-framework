@@ -3,7 +3,7 @@ import type {Meta, StoryObj} from '@storybook/react';
 import {DropZone} from './DropZone';
 
 const meta = {
-    title: 'Basic Components/DropZone',
+    title: 'Components/Basic Components/DropZone',
     component: DropZone,
     parameters: {
         docs: {

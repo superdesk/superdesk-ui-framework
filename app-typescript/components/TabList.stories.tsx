@@ -3,7 +3,7 @@ import type {Meta, StoryObj} from '@storybook/react';
 import {Tab, TabList} from './TabList';
 
 const meta = {
-    title: 'Components/TabList',
+    title: 'Components/Navigation/TabList',
     component: TabList,
     tags: ['autodocs'],
     parameters: {

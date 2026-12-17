@@ -11,7 +11,7 @@ const sections = [
 ];
 
 const meta = {
-    title: 'Navigation/QuickNavBar',
+    title: 'Components/Navigation/QuickNavBar',
     component: QuickNavBar,
     parameters: {
         storyWrapper: 'sd-stories-panel-frame sd-stories-list-reset sd-stories-max-w-md border-light radius-md',

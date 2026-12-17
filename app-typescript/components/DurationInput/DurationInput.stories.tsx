@@ -3,7 +3,7 @@ import type {Meta, StoryObj} from '@storybook/react';
 import {DurationInput} from './DurationInput';
 
 const meta = {
-    title: 'Form Components/DurationInput',
+    title: 'Components/Form Components/DurationInput',
     component: DurationInput,
     parameters: {
         layout: 'centered',

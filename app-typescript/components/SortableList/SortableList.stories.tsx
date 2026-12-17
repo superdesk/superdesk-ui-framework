@@ -8,7 +8,7 @@ import {IconButton} from '../IconButton';
 import {IconV2} from '../IconV2';
 
 const meta = {
-    title: 'Lists/SortableList',
+    title: 'Components/Lists/SortableList',
     component: SortableList,
     parameters: {
         docs: {

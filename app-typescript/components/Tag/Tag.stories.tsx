@@ -3,7 +3,7 @@ import type {Meta, StoryObj} from '@storybook/react';
 import {Tag} from './Tag';
 
 const meta = {
-    title: 'Basic Components/Tag',
+    title: 'Components/Basic Components/Tag',
     component: Tag,
     parameters: {
         layout: 'centered',

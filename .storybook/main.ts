@@ -7,6 +7,9 @@ const config: StorybookConfig = {
 
     framework: '@storybook/react-webpack5',
 
+    // Brand logo for manager.ts.
+    staticDirs: [{from: './assets', to: '/assets'}],
+
     typescript: {
         check: false, // We already check with tsc in lint
         reactDocgen: 'react-docgen-typescript',

@@ -3,7 +3,7 @@ import type {Meta, StoryObj} from '@storybook/react';
 import {DragHandle} from './DragHandle';
 
 const meta = {
-    title: 'Basic Components/DragHandle',
+    title: 'Components/Basic Components/DragHandle',
     component: DragHandle,
     parameters: {
         docs: {

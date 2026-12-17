@@ -4,7 +4,7 @@ import {Rotate} from './Rotate';
 import {IconButton} from './IconButton';
 
 const meta = {
-    title: 'Helpers/Rotate',
+    title: 'Components/Helpers/Rotate',
     component: Rotate,
     parameters: {
         layout: 'centered',

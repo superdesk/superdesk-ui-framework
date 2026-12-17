@@ -3,7 +3,7 @@ import type {Meta, StoryObj} from '@storybook/react';
 import {DatePicker, DatePickerISO} from './DatePicker';
 
 const meta = {
-    title: 'Form Components/DatePicker',
+    title: 'Components/Form Components/DatePicker',
     component: DatePicker,
     subcomponents: {DatePickerISO},
     parameters: {

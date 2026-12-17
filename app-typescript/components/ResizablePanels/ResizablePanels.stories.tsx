@@ -7,7 +7,7 @@ const text =
     'dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.';
 
 const meta = {
-    title: 'Layout/ResizablePanels',
+    title: 'Components/Layout/ResizablePanels',
     component: ResizablePanels,
     parameters: {
         storyWrapper: 'sd-stories-max-w-lg border-strong border-dashed',

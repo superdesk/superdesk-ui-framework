@@ -5,7 +5,7 @@ import {ConsolidationDocsPage} from '../../.storybook/ConsolidationDocsPage';
 import {TagInput} from './TagInput';
 
 const meta = {
-    title: 'Form Components/TagInput',
+    title: 'Components/Form Components/TagInput',
     component: TagInput,
     parameters: {
         storyWrapper: 'sd-stories-max-w-md',

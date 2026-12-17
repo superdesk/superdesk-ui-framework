@@ -5,7 +5,7 @@ import {ConsolidationDocsPage} from '../../.storybook/ConsolidationDocsPage';
 import {Dropdown} from './Dropdown';
 
 const meta = {
-    title: 'Components/Dropdown',
+    title: 'Components/Menus and Overlays/Dropdown',
     component: Dropdown,
     parameters: {
         storyWrapper: 'sd-stories-max-w-md',

@@ -20,7 +20,7 @@ const items: Array<IItem> = [
 ];
 
 const meta = {
-    title: 'Form Components/Autocomplete',
+    title: 'Components/Form Components/Autocomplete',
     component: Autocomplete,
     parameters: {
         layout: 'centered',

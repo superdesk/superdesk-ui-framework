@@ -13,7 +13,7 @@ import {RadioGroup} from '../RadioGroup';
 import {TreeSelect} from '../TreeSelect';
 
 const meta = {
-    title: 'Form Components/FormLayout',
+    title: 'Components/Form Components/FormLayout',
     component: FormLayout,
     subcomponents: {FormGroupV2, FormGroupItem} as Record<string, React.ComponentType<unknown>>,
     parameters: {

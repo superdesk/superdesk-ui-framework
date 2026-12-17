@@ -3,7 +3,7 @@ import type {Meta, StoryObj} from '@storybook/react';
 import {LoadMoreIndicator} from './LoadMoreIndicator';
 
 const meta = {
-    title: 'Lists/LoadMoreIndicator',
+    title: 'Components/Lists/LoadMoreIndicator',
     component: LoadMoreIndicator,
     parameters: {
         storyWrapper: 'sd-stories-max-w-lg',

@@ -9,7 +9,7 @@ import {Divider} from '../Divider';
 const noop = () => undefined;
 
 const meta = {
-    title: 'Basic Components/SubNav',
+    title: 'Components/Basic Components/SubNav',
     component: SubNav,
     parameters: {
         layout: 'fullscreen',

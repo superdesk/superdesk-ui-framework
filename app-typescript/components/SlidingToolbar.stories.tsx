@@ -6,7 +6,7 @@ import {ButtonGroup} from './ButtonGroup';
 import {SubNav} from './SubNav';
 
 const meta = {
-    title: 'Containers/SlidingToolbar',
+    title: 'Components/Containers/SlidingToolbar',
     component: SlidingToolbar,
     parameters: {
         storyWrapper: 'sd-stories-max-w-lg',

@@ -44,7 +44,7 @@ function getOptions(select: (name: string) => void): Array<ITreeMenuNode<IOption
 const Selection = ({name}: {name: string}) => <span className="text-color-muted">Selected: {name || 'nothing'}</span>;
 
 const meta = {
-    title: 'Components/TreeMenu',
+    title: 'Components/Menus and Overlays/TreeMenu',
     component: TreeMenu,
     parameters: {
         storyWrapper: 'd-flex flex-col gap-2 sd-stories-menu-room',

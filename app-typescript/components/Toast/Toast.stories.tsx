@@ -6,7 +6,7 @@ import {HeadingText} from '../HeadingText';
 
 // `toasted` is called, not rendered, so each story spells out its calls as the code snippet.
 const meta = {
-    title: 'Basic Components/Toast',
+    title: 'Components/Basic Components/Toast',
     parameters: {
         layout: 'centered',
         storyWrapper: 'd-flex flex-wrap gap-1',

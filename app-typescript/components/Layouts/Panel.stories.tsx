@@ -8,7 +8,7 @@ import {Rotate} from '../Rotate';
 import {EmptyState} from '../EmptyState';
 
 const meta = {
-    title: 'Containers/Panel',
+    title: 'Components/Containers/Panel',
     component: Panel,
     subcomponents: {
         PanelHeader,

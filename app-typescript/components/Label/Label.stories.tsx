@@ -5,7 +5,7 @@ import {Label} from './Label';
 const noop = () => undefined;
 
 const meta = {
-    title: 'Basic Components/Label',
+    title: 'Components/Basic Components/Label',
     component: Label,
     parameters: {
         layout: 'centered',

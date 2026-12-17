@@ -4,7 +4,7 @@ import {LeftMenu} from './LeftMenu';
 import {Heading} from './Text/Heading';
 
 const meta = {
-    title: 'Components/LeftMenu',
+    title: 'Components/Navigation/LeftMenu',
     component: LeftMenu,
     parameters: {
         docs: {

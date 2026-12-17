@@ -3,7 +3,7 @@ import type {Meta, StoryObj} from '@storybook/react';
 import {GridList} from './GridList';
 
 const meta = {
-    title: 'Lists/GridList',
+    title: 'Components/Lists/GridList',
     component: GridList,
     parameters: {
         storyWrapper: 'sd-stories-max-w-lg',

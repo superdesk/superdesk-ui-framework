@@ -44,7 +44,7 @@ import type {Meta, StoryObj} from '@storybook/react';
 import {YourComponent} from './YourComponent';
 
 const meta = {
-    title: 'Components/YourComponent',
+    title: 'Components/Basic Components/YourComponent', // Components/<category>/<name>
     component: YourComponent,
     parameters: {
         layout: 'centered',

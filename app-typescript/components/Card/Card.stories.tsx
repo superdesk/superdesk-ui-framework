@@ -5,7 +5,7 @@ import {Card} from './Card';
 import {Alert} from '../Alert';
 
 const meta = {
-    title: 'Containers/Card',
+    title: 'Components/Containers/Card',
     component: Card,
     parameters: {
         storyWrapper: 'sd-stories-max-w-xs',

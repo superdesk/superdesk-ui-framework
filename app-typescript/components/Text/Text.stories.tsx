@@ -3,7 +3,7 @@ import type {Meta, StoryObj} from '@storybook/react';
 import {Text} from './Text';
 
 const meta = {
-    title: 'Text/Text',
+    title: 'Components/Text/Text',
     component: Text,
     parameters: {
         layout: 'padded',

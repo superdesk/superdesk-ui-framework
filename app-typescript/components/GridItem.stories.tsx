@@ -23,7 +23,7 @@ import image1 from '../../examples/img/image_01.jpg';
 import image2 from '../../examples/img/image_02.jpg';
 
 const meta = {
-    title: 'Lists/GridItem',
+    title: 'Components/Lists/GridItem',
     component: GridItem,
     subcomponents: {
         GridItemMedia,

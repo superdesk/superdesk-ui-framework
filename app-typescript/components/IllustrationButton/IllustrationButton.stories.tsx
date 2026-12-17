@@ -10,7 +10,7 @@ const grid = 'sd-grid-list sd-grid-list--xx-small sd-grid-list--gap-s sd-grid-li
 const illustrations = ['headlines', 'keywords', 'optimise', 'summary', 'translate'] as const;
 
 const meta = {
-    title: 'Basic Components/IllustrationButton',
+    title: 'Components/Basic Components/IllustrationButton',
     component: IllustrationButton,
     subcomponents: {SvgIconIllustration},
     parameters: {

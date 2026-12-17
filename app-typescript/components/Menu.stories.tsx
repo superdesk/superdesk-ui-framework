@@ -30,7 +30,7 @@ function MenuWithSwitch(props: {items: Array<IMenuItem>}) {
 }
 
 const meta = {
-    title: 'Components/Menu',
+    title: 'Components/Menus and Overlays/Menu',
     component: Menu,
     parameters: {
         docs: {

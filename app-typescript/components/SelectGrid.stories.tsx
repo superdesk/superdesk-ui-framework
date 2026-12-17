@@ -18,7 +18,7 @@ function getLetters(searchString: string | null): Promise<Array<IItem>> {
 const LetterTemplate = ({item}: {item: IItem | null}) => <span className="text-xl">{item?.label}</span>;
 
 const meta = {
-    title: 'Form Components/SelectGrid',
+    title: 'Components/Form Components/SelectGrid',
     component: SelectGrid,
     parameters: {
         docs: {

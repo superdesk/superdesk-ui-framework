@@ -7,7 +7,7 @@ import {Heading} from '../Text/Heading';
 import {Text} from '../Text/Text';
 
 const meta = {
-    title: 'Layout/Container',
+    title: 'Components/Layout/Container',
     component: Container,
     parameters: {
         storyWrapper: 'sd-stories-max-w-lg',

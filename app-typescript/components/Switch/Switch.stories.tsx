@@ -4,7 +4,7 @@ import {useArgs} from 'storybook/preview-api';
 import {Switch} from './Switch';
 
 const meta = {
-    title: 'Form Components/Switch',
+    title: 'Components/Form Components/Switch',
     component: Switch,
     parameters: {
         layout: 'centered',

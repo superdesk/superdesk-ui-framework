@@ -8,7 +8,7 @@ import {Divider} from '../Divider';
 const noop = () => undefined;
 
 const meta = {
-    title: 'Basic Components/ButtonGroup',
+    title: 'Components/Basic Components/ButtonGroup',
     component: ButtonGroup,
     parameters: {
         layout: 'centered',

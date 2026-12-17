@@ -3,7 +3,7 @@ import type {Meta, StoryObj} from '@storybook/react';
 import {WithSizeObserver} from './WithSizeObserver';
 
 const meta = {
-    title: 'Helpers/WithSizeObserver',
+    title: 'Components/Helpers/WithSizeObserver',
     component: WithSizeObserver,
     parameters: {
         docs: {

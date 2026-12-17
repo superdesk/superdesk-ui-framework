@@ -5,7 +5,7 @@ import {ConsolidationDocsPage} from '../../.storybook/ConsolidationDocsPage';
 import {IconPicker} from './IconPicker';
 
 const meta = {
-    title: 'Form Components/IconPicker',
+    title: 'Components/Form Components/IconPicker',
     component: IconPicker,
     parameters: {
         docs: {

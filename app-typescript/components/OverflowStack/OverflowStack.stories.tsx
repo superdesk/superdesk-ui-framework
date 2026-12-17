@@ -10,7 +10,7 @@ import {Icon} from '../Icon';
 import {ResizablePanels} from '../ResizablePanels';
 
 const meta = {
-    title: 'Components/OverflowStack',
+    title: 'Components/Composite Components/OverflowStack',
     component: OverflowStack,
     parameters: {
         docs: {

@@ -40,7 +40,7 @@ function searchOptions(term: string, callback?: (result: Array<ITreeNode<ICatego
 }
 
 const meta = {
-    title: 'Form Components/TreeSelect',
+    title: 'Components/Form Components/TreeSelect',
     component: TreeSelect,
     parameters: {
         layout: 'centered',

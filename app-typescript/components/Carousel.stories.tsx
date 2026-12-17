@@ -16,7 +16,7 @@ const images = [thumb1, thumb2, thumb3, thumb4, image1, image2].map((src, index)
 }));
 
 const meta = {
-    title: 'Components/Carousel',
+    title: 'Components/Composite Components/Carousel',
     component: Carousel,
     parameters: {
         storyWrapper: 'sd-stories-max-w-lg',

@@ -11,7 +11,7 @@ import {Label} from '../Label';
 import {Text} from '../Text/Text';
 
 const meta = {
-    title: 'Lists/BoxedList',
+    title: 'Components/Lists/BoxedList',
     component: BoxedListItem,
     subcomponents: {BoxedList, BoxedListContentRow},
     parameters: {

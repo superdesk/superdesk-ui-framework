@@ -100,7 +100,7 @@ import type {Meta, StoryObj} from '@storybook/react';
 
 ```typescript
 const meta = {
-    title: 'Components/YourComponent',
+    title: 'Components/Basic Components/YourComponent', // Components/<category>/<name>
     component: YourComponent,
     tags: ['autodocs'],
 } satisfies Meta;

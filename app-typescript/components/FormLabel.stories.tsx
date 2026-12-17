@@ -3,7 +3,7 @@ import type {Meta, StoryObj} from '@storybook/react';
 import {FormLabel} from './FormLabel';
 
 const meta = {
-    title: 'Form Components/FormLabel',
+    title: 'Components/Form Components/FormLabel',
     component: FormLabel,
     parameters: {
         layout: 'centered',

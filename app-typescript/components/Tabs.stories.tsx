@@ -46,7 +46,7 @@ function ControlledTabs(props: ITabsProps) {
 const noop = () => undefined;
 
 const meta = {
-    title: 'Navigation/Tabs',
+    title: 'Components/Navigation/Tabs',
     component: Tabs,
     subcomponents: {TabLabel, TabContent, TabPanel},
     parameters: {

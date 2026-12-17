@@ -3,7 +3,7 @@ import type {Meta, StoryObj} from '@storybook/react';
 import {NoResults} from './NoResults';
 
 const meta = {
-    title: 'Containers/NoResults',
+    title: 'Components/Containers/NoResults',
     component: NoResults,
     parameters: {
         docs: {

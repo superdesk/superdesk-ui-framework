@@ -8,7 +8,7 @@ import {NavButton} from '../NavButton';
 const noop = () => undefined;
 
 const meta = {
-    title: 'Basic Components/CreateButton',
+    title: 'Components/Basic Components/CreateButton',
     component: CreateButton,
     parameters: {
         docs: {

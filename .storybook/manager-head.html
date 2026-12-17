@@ -1,0 +1,29 @@
+<style>
+    /* Logo and title in the sidebar header (brandTitle in manager.ts). */
+    .storybook-brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 14px;
+        font-weight: 600;
+        white-space: nowrap;
+    }
+
+    .storybook-brand__logo {
+        inline-size: 24px;
+        block-size: 24px;
+    }
+
+    /* Keep the sidebar search box in view while the tree scrolls. */
+    #storybook-sidebar-region [role='search'] {
+        position: sticky;
+        inset-block-start: 0;
+        z-index: 2;
+        /* Full sidebar width, so tree items don't show at the sides. */
+        margin-block: -8px;
+        margin-inline: -12px;
+        padding-block: 8px;
+        padding-inline: 12px;
+        background-color: var(--sb-app-bg);
+    }
+</style>

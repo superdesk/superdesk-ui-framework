@@ -9,7 +9,7 @@ import {NavButton} from './NavButton';
 const noop = () => undefined;
 
 const meta = {
-    title: 'Navigation/SearchBar',
+    title: 'Components/Navigation/SearchBar',
     component: SearchBar,
     parameters: {
         storyWrapper: 'sd-stories-max-w-md d-flex flex-col gap-2',

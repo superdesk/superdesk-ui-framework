@@ -22,7 +22,7 @@ const Frame = ({children, activeTab}: {children: React.ReactNode; activeTab: str
 );
 
 const meta = {
-    title: 'Navigation/SideBarTabs',
+    title: 'Components/Navigation/SideBarTabs',
     component: SideBarTabs,
     parameters: {
         storyWrapper: 'sd-stories-max-w-md',

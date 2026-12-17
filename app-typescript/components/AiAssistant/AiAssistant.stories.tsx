@@ -119,7 +119,7 @@ function AiAssistantDemo({wide}: {wide?: boolean}) {
 }
 
 const meta = {
-    title: 'Components/AiAssistant',
+    title: 'Components/Composite Components/AiAssistant',
     component: AiAssistant,
     parameters: {
         docs: {

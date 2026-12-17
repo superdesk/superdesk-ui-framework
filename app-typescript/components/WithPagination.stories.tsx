@@ -30,7 +30,7 @@ const renderItems = (items: Array<unknown>) => (
 );
 
 const meta = {
-    title: 'Helpers/WithPagination',
+    title: 'Components/Helpers/WithPagination',
     component: WithPagination,
     parameters: {
         storyWrapper: 'sd-stories-max-w-lg',
