@@ -66,7 +66,7 @@ export const CopyableTextBox: React.FC<ICopyableTextBoxProps> = (props) => {
         <InputWrapper
             label={props.label}
             disabled={props.disabled}
-            readonly={true}
+            readOnly={true}
             value={props.value}
             error={props.error}
             invalid={props.error != null}

@@ -46,7 +46,7 @@ const meta = {
         'data-test-id': {control: 'text', description: 'Set on the `<input>`.'},
         // From the shared input props, but not used by this component.
         required: {table: {disable: true}},
-        readonly: {table: {disable: true}},
+        readOnly: {table: {disable: true}},
         preview: {table: {disable: true}},
         inlineLabel: {table: {disable: true}},
         labelHidden: {table: {disable: true}},
