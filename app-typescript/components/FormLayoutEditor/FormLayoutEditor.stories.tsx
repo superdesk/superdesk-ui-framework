@@ -4,7 +4,7 @@ import {FormLayoutEditor, FLE_PHANTOM_ROW_ID} from './FormLayoutEditor';
 import type {ILayoutValue, ILayoutItem} from './FormLayoutEditor';
 
 const meta = {
-    title: 'Components/FormLayoutEditor',
+    title: 'Components/Composite Components/FormLayoutEditor',
     component: FormLayoutEditor,
     tags: ['autodocs'],
     parameters: {

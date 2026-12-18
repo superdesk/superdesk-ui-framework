@@ -1,0 +1,28 @@
+// React `Card`. `.sd-card` is the legacy card item.
+
+.sd-card-container {
+    inline-size: 100%;
+    background: var(--card-color-bg);
+    border-radius: var(--card-radius);
+    box-shadow: var(--shadow-z2);
+}
+
+.sd-card-container--padding-0 {
+    padding: var(--space-0);
+}
+
+.sd-card-container--padding-1 {
+    padding: var(--space-1);
+}
+
+.sd-card-container--padding-2 {
+    padding: var(--space-2);
+}
+
+.sd-card-container--padding-3 {
+    padding: var(--space-3);
+}
+
+.sd-card-container--padding-4 {
+    padding: var(--space-4);
+}

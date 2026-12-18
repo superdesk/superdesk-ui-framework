@@ -1,0 +1,44 @@
+import {Meta} from '@storybook/addon-docs/blocks';
+import {Example, ExampleRow} from '../../../../.storybook/blocks/Guideline';
+import checkboxDo from '../img/checkbox--do-01.png';
+import radioDont02 from '../img/radio--dont-02.png';
+import radioDont03 from '../img/radio--dont-03.png';
+import checkboxCaution from '../img/checkbox--caution.png';
+
+<Meta title="Design guidelines/Components/Checkbox and radio" />
+
+# Checkbox and radio
+
+Checkboxes and radio buttons follow the same visual and layout rules. Radio buttons always use the `RadioGroup` component. Checkboxes use the `Checkbox` component, and several checkboxes go in a `CheckGroup`, which spaces and aligns them.
+
+<ExampleRow>
+    <Example type="do" images={[checkboxDo]} width={360} alt="Checkboxes in a vertical list with labels on the right">
+        List checkboxes and radio buttons vertically, with the label to the right of each box.
+    </Example>
+    <Example type="dont" images={[radioDont02]} width={360} alt="Radio buttons set apart from their labels">
+        Separate a checkbox or radio button from its label. The components don't allow it, so it would take CSS
+        overrides. Don't: it breaks the link between the two and makes the list harder to scan.
+    </Example>
+</ExampleRow>
+
+<ExampleRow>
+    <Example
+        type="dont"
+        images={[radioDont03]}
+        width={360}
+        alt="Radio buttons in a vertical list with labels on the left"
+    >
+        Put labels on the left in a vertical list. It's harder to see what's selected. Use labels on the left only in
+        right-aligned blocks.
+    </Example>
+    <Example type="caution" images={[checkboxCaution]} width={392} alt="Checkboxes in a horizontal row">
+        A horizontal row is fine for two or three items that fit on one line. If they would wrap, list them vertically
+        or use buttons instead.
+    </Example>
+</ExampleRow>
+
+## Components
+
+- [RadioGroup](?path=/docs/components-form-components-radiogroup--docs): required for every set of radio buttons. Handles spacing, direction and group behaviour.
+- [Checkbox](?path=/docs/components-form-components-checkbox--docs): a single checkbox.
+- [CheckGroup](?path=/docs/components-form-components-checkgroup--docs): groups several checkboxes with consistent spacing and alignment.

@@ -4,7 +4,7 @@ import {Alert} from './Alert';
 import {ICON_NAMES} from '../iconNames';
 
 const meta = {
-    title: 'Basic Components/Alert',
+    title: 'Components/Basic Components/Alert',
     component: Alert,
     parameters: {
         layout: 'padded',
@@ -79,13 +79,19 @@ export const Playground: Story = {
         type: 'primary',
         style: 'hollow',
         size: 'normal',
+        margin: 'normal',
         restoreIcon: 'info',
         icon: 'info-sign',
     },
-    render: ({children: _children, ...args}) => (
-        <Alert {...args}>
-            Integer elementum vestibulum ipsum a rhoncus. Cras et tortor tempus, imperdiet neque sit amet.
-        </Alert>
+    render: (args) => (
+        <>
+            <Alert {...args}>
+                Integer elementum vestibulum ipsum a rhoncus. Cras et tortor tempus, imperdiet neque sit amet.
+            </Alert>
+            <div className="border-light border-dashed radius-sm p-2 text-sm text-color-muted">
+                Content below the alert. The space above it is the alert&apos;s <code>margin</code>.
+            </div>
+        </>
     ),
 } as Story;
 
@@ -105,16 +111,16 @@ export const Hollow = {
             <Alert style="hollow" size="normal" type="alert" restoreIcon="info">
                 Alert — something requires immediate attention.
             </Alert>
-            <Alert style="hollow" size="normal" type="success" restoreIcon="info" margin="none">
+            <Alert style="hollow" size="normal" type="success" restoreIcon="info">
                 Success — operation completed successfully.
             </Alert>
-            <Alert style="hollow" size="normal" type="highlight" restoreIcon="info">
+            <Alert style="hollow" size="normal" type="highlight" restoreIcon="info" margin="none">
                 Highlight — notable information.
             </Alert>
         </>
     ),
     parameters: {
-        storyWrapper: 'sd-stories-w-lg d-flex flex-col',
+        storyWrapper: 'sd-stories-max-w-lg d-flex flex-col',
         controls: {disable: true},
         docs: {
             description: {
@@ -149,7 +155,7 @@ export const Filled = {
         </>
     ),
     parameters: {
-        storyWrapper: 'sd-stories-w-lg d-flex flex-col',
+        storyWrapper: 'sd-stories-max-w-lg d-flex flex-col',
         controls: {disable: true},
         docs: {
             description: {
@@ -172,7 +178,7 @@ export const Small = {
         </>
     ),
     parameters: {
-        storyWrapper: 'sd-stories-w-lg d-flex flex-col',
+        storyWrapper: 'sd-stories-max-w-lg d-flex flex-col',
         controls: {disable: true},
         docs: {
             description: {

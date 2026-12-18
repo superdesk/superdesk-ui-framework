@@ -1,0 +1,44 @@
+import {Meta} from '@storybook/addon-docs/blocks';
+import {UtilityTable} from '../../../../.storybook/blocks/UtilityTable';
+
+<Meta title="Foundations/Utilities/Border" />
+
+# Border
+
+Utility classes for controlling the borders of an element.
+
+## Basic border
+
+Adds a 1px solid border in a neutral line colour.
+
+<UtilityTable
+    match={/^border-(x-light|light|medium|strong|x-strong)$/}
+    preview={(className) => <div className={`utility-box ${className}`} />}
+/>
+
+## Border width
+
+Overrides the border width. The options cover common cases only.
+
+<UtilityTable
+    match={/^border-(\d|[xysetb]-0)$/}
+    preview={(className) => <div className={`utility-box border-medium ${className}`} />}
+/>
+
+## Border style
+
+Overrides the border style.
+
+<UtilityTable
+    match={/^border-(solid|dotted|dashed|double)$/}
+    preview={(className) => <div className={`utility-box border-medium border-2 ${className}`} />}
+/>
+
+## Border colour
+
+Overrides the border colour. Combine with a class that sets the width and style.
+
+<UtilityTable
+    match={/^border-color-/}
+    preview={(className) => <div className={`utility-box border-x-light border-2 ${className}`} />}
+/>

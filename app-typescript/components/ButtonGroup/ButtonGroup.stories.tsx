@@ -8,7 +8,7 @@ import {Divider} from '../Divider';
 const noop = () => undefined;
 
 const meta = {
-    title: 'Basic Components/ButtonGroup',
+    title: 'Components/Basic Components/ButtonGroup',
     component: ButtonGroup,
     parameters: {
         layout: 'centered',
@@ -88,7 +88,7 @@ export const Playground: Story = {
         </ButtonGroup>
     ),
     parameters: {
-        storyWrapper: `${frame} sd-stories-w-lg`,
+        storyWrapper: `${frame} sd-stories-max-w-lg`,
     },
 };
 
@@ -111,7 +111,7 @@ export const HorizontalAlignment = {
         </>
     ),
     parameters: {
-        storyWrapper: 'd-flex flex-col gap-2 sd-stories-w-lg',
+        storyWrapper: 'd-flex flex-col gap-2 sd-stories-max-w-lg',
         storyItemWrapper: frame,
         controls: {disable: true},
         docs: {
@@ -141,7 +141,7 @@ export const CombinedAlignment = {
         </>
     ),
     parameters: {
-        storyWrapper: `${frame} sd-stories-w-lg`,
+        storyWrapper: `${frame} sd-stories-max-w-lg`,
         controls: {disable: true},
         docs: {
             description: {
@@ -168,7 +168,7 @@ export const WithIconButtons = {
         </>
     ),
     parameters: {
-        storyWrapper: 'd-flex flex-col gap-1-5 sd-stories-w-xs',
+        storyWrapper: 'd-flex flex-col gap-1-5 sd-stories-max-w-xs',
         storyItemWrapper: frame,
         controls: {disable: true},
         docs: {
@@ -189,7 +189,7 @@ export const Vertical = {
         </ButtonGroup>
     ),
     parameters: {
-        storyWrapper: 'p-1 border-strong border-dashed radius-md sd-stories-w-3xs',
+        storyWrapper: 'p-1 border-strong border-dashed radius-md sd-stories-max-w-3xs',
         controls: {disable: true},
         docs: {
             description: {
@@ -256,7 +256,7 @@ export const DividerVertical = {
         </ButtonGroup>
     ),
     parameters: {
-        storyWrapper: 'p-1 border-strong border-dashed radius-md sd-stories-w-3xs',
+        storyWrapper: 'p-1 border-strong border-dashed radius-md sd-stories-max-w-3xs',
         controls: {disable: true},
         docs: {
             description: {

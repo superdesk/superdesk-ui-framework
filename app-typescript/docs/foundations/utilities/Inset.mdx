@@ -1,0 +1,20 @@
+import {Meta} from '@storybook/addon-docs/blocks';
+import {UtilityTable} from '../../../../.storybook/blocks/UtilityTable';
+
+<Meta title="Foundations/Utilities/Inset" />
+
+# Inset
+
+Utility classes for placing a positioned element. Use them with `p-relative`, `p-absolute`, `p-fixed` or `p-sticky` from [Position](?path=/docs/foundations-utilities-position--docs).
+
+## Inset
+
+Sets all sides, or both sides of one axis: `x` is inline, `y` is block.
+
+<UtilityTable match={/^inset-/} />
+
+## Single side
+
+`top` and `bottom` set the block sides; `start` and `end` set the inline sides.
+
+<UtilityTable match={/^(top|bottom|start|end)-[\d]/} />

@@ -23,7 +23,7 @@ function StatefulTextArea(props: ITextAreaProps) {
 const noop = () => undefined;
 
 const meta = {
-    title: 'Form Components/TextArea',
+    title: 'Components/Form Components/TextArea',
     component: TextArea,
     parameters: {
         docs: {

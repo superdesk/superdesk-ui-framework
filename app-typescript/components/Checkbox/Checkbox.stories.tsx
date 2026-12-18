@@ -4,7 +4,7 @@ import {useArgs} from 'storybook/preview-api';
 import {Checkbox} from './Checkbox';
 
 const meta = {
-    title: 'Form Components/Checkbox',
+    title: 'Components/Form Components/Checkbox',
     component: Checkbox,
     parameters: {
         layout: 'centered',

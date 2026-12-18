@@ -112,7 +112,8 @@ const meta = {
 export default meta;
 type Story = StoryObj;
 
-export const Playground: Story = {
+export const LightAndDarkScopes: Story = {
+    name: 'Light and dark scopes',
     render: () => (
         <div className="theme-scopes-story">
             <ScopeSample theme="light-ui" />

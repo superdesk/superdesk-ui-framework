@@ -5,7 +5,7 @@ import {StateLabel} from './StateLabel';
 const noop = () => undefined;
 
 const meta = {
-    title: 'Basic Components/StateLabel',
+    title: 'Components/Basic Components/StateLabel',
     component: StateLabel,
     parameters: {
         layout: 'centered',

@@ -4,7 +4,7 @@ import {EmptyState} from './EmptyState';
 import {Button} from '../Button';
 
 const meta = {
-    title: 'Containers/EmptyState',
+    title: 'Components/Containers/EmptyState',
     component: EmptyState,
     parameters: {
         layout: 'centered',

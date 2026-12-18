@@ -8,7 +8,6 @@ export {Input} from './components/Input';
 export {TextArea} from './components/TextArea';
 export {CopyableTextBox} from './components/CopyableTextBox';
 export {Select, Option} from './components/Select';
-export {SelectWithTemplate} from './components/SelectWithTemplate';
 export {WithPagination} from './components/WithPagination';
 export {Popover} from './components/Popover';
 export {Label} from './components/Label';
@@ -121,7 +120,7 @@ export {
 } from './components/AiAssistant';
 export type {IAssistantModel, IAssistantProvider} from './components/AiAssistant';
 export {WithSizeObserver} from './components/WithSizeObserver';
-export {SvgIconIllustration} from './components/SvgIconIllustration';
+export {SvgIconIllustration} from './components/IllustrationButton';
 export {IllustrationButton} from './components/IllustrationButton';
 
 export * from './components/Layouts';
@@ -139,7 +138,7 @@ export {BottomNav} from './components/Navigation/BottomNav';
 export {TreeSelect} from './components/TreeSelect';
 export {TreeMenu} from './components/TreeMenu';
 export {TableList, TableListItem} from './components/Lists/TableList';
-export {ContentListItem} from './components/Lists/ContentList';
+export {ContentList, ContentListItem} from './components/Lists/ContentList';
 export {LoadMoreIndicator} from './components/Lists/LoadMoreIndicator';
 export {MultiSelect} from './components/MultiSelect';
 export {ResizablePanels} from './components/ResizablePanels';
@@ -147,7 +146,7 @@ export {WithPopover} from './components/WithPopover';
 export {PopupPositioner, showPopup} from './components/ShowPopup';
 export {Spacer, SpacerBlock} from '@sourcefabric/common';
 export {ResizeObserverComponent} from './components/ResizeObserverComponent';
-export {DragHandleDots} from './components/DragHandleDots';
+export {DragHandleDots} from './components/DragHandle';
 export {DragHandle} from './components/DragHandle';
 export {SortableList} from './components/SortableList/SortableList';
 export type {

@@ -1,9 +1,10 @@
 import React from 'react';
 import type {Meta, StoryObj} from '@storybook/react';
 import {LeftMenu} from './LeftMenu';
+import {Heading} from './Text/Heading';
 
 const meta = {
-    title: 'Components/LeftMenu',
+    title: 'Components/Navigation/LeftMenu',
     component: LeftMenu,
     parameters: {
         docs: {
@@ -52,6 +53,8 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
+type RenderStory = Omit<Story, 'args'> & Partial<Pick<Story, 'args'>>;
+
 export const Playground: Story = {
     args: {
         ariaLabel: 'Settings',
@@ -80,3 +83,44 @@ export const Playground: Story = {
         onSelect: () => undefined,
     },
 };
+
+const sections = ['Section 1', 'Section 2', 'Section 3', 'Section 4', 'Section 5'].map((label, index) => ({
+    id: String(index + 1),
+    label,
+    ref: `left-menu-story-section-${index + 1}`,
+}));
+
+export const ScrollSpy = {
+    render: () => (
+        <div className="sd-stories-panel-frame sd-stories-max-w-lg border-light radius-md">
+            <LeftMenu
+                ariaLabel="Sections"
+                docked
+                scrollSpy="#left-menu-story-scroll"
+                groups={[
+                    {label: 'Main sections', items: sections.slice(0, 3)},
+                    {label: 'Other sections', items: sections.slice(3)},
+                ]}
+                onSelect={() => undefined}
+            />
+            <div id="left-menu-story-scroll" className="flex-grow overflow-y-auto surface-color-base">
+                {sections.map(({ref, label}) => (
+                    <section key={ref} id={ref} className="sd-stories-scroll-section p-3 border-light">
+                        <Heading type="h3">{label}</Heading>
+                    </section>
+                ))}
+            </div>
+        </div>
+    ),
+    parameters: {
+        controls: {disable: true},
+        docs: {
+            description: {
+                story:
+                    'Each item has the `ref` (element id) of its section, and `scrollSpy` names the scrolling ' +
+                    'container. Clicking an item scrolls to its section; scrolling marks the item for the ' +
+                    'visible section. `offset` shifts the point where a section counts as visible (default -300).',
+            },
+        },
+    },
+} satisfies RenderStory;

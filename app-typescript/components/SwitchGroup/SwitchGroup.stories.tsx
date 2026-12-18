@@ -4,7 +4,7 @@ import {SwitchGroup} from './SwitchGroup';
 import {Switch} from '../Switch';
 
 const meta = {
-    title: 'Form Components/SwitchGroup',
+    title: 'Components/Form Components/SwitchGroup',
     component: SwitchGroup,
     parameters: {
         layout: 'centered',

@@ -16,6 +16,9 @@
     --simple-list-item-gap-medium: var(--gap-1);
     --simple-list-item-gap-large: var(--gap-1-5);
 
+    // Space between the lines of a stacked item.
+    --simple-list-item-row-gap-stacked: var(--gap-0-5);
+
     // List width, per `width`.
     --simple-list-width-x-small: var(--width-container-xs);
     --simple-list-width-small: var(--width-container-sm);

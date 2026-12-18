@@ -4,11 +4,6 @@ import classNames from 'classnames';
 interface IProps {
     children: React.ReactNode;
 
-    /**
-     * Defaults to `false`.
-     */
-    inlineLabels?: boolean;
-
     rowLabel?: string;
     grid?: boolean;
 

@@ -4,7 +4,7 @@ import {CheckGroup} from './CheckGroup';
 import {Checkbox} from '../Checkbox';
 
 const meta = {
-    title: 'Form Components/CheckGroup',
+    title: 'Components/Form Components/CheckGroup',
     component: CheckGroup,
     parameters: {
         layout: 'centered',

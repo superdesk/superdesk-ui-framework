@@ -2,10 +2,11 @@ import React from 'react';
 import type {Meta, StoryObj} from '@storybook/react';
 import {toasted} from './Toast';
 import {Button} from '../Button';
+import {HeadingText} from '../HeadingText';
 
 // `toasted` is called, not rendered, so each story spells out its calls as the code snippet.
 const meta = {
-    title: 'Basic Components/Toast',
+    title: 'Components/Basic Components/Toast',
     parameters: {
         layout: 'centered',
         storyWrapper: 'd-flex flex-wrap gap-1',
@@ -140,4 +141,50 @@ export const FixedWidth: Story = {
             '});',
         ].join('\n'),
     ),
+};
+
+const exportMessage = 'The story was sent to all 12 subscribers.';
+
+export const WithHeading: Story = {
+    render: () => (
+        <>
+            <Button
+                text="Heading"
+                onClick={() =>
+                    toasted.notify(<HeadingText heading="Export finished" text={exportMessage} />, {
+                        type: 'primary',
+                        icon: 'info-sign',
+                    })
+                }
+            />
+            <Button
+                text="Heading and time"
+                onClick={() =>
+                    toasted.notify(
+                        <HeadingText heading="Export finished" text={exportMessage} timestamp={new Date()} />,
+                        {type: 'primary', icon: 'info-sign'},
+                    )
+                }
+            />
+        </>
+    ),
+    parameters: {
+        docs: {
+            ...source(
+                [
+                    'toasted.notify(',
+                    '    <HeadingText',
+                    '        heading="Export finished"',
+                    `        text="${exportMessage}"`,
+                    '        timestamp={new Date()} // optional, shown in the local date and time format',
+                    '    />,',
+                    "    {type: 'primary', icon: 'info-sign'},",
+                    ');',
+                ].join('\n'),
+            ).docs,
+            description: {
+                story: 'Pass a `HeadingText` as the message for a heading above the text, optionally with a time.',
+            },
+        },
+    },
 };

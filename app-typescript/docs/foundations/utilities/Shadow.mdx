@@ -1,0 +1,21 @@
+import {Meta} from '@storybook/addon-docs/blocks';
+import {UtilityTable} from '../../../../.storybook/blocks/UtilityTable';
+
+<Meta title="Foundations/Utilities/Shadow" />
+
+# Shadow
+
+Utility classes for the shadow depth of an element.
+
+## Box shadow
+
+<UtilityTable
+    match={/^shadow--/}
+    preview={(className) => <div className={`utility-box surface-color-base radius-sm ${className}`} />}
+/>
+
+## Drop shadow
+
+These classes use the `drop-shadow` filter, which follows the element's alpha mask instead of its box. Use them only for shapes that don't fill their box, such as a transparent PNG or an SVG. Use the box-shadow classes everywhere else.
+
+<UtilityTable match={/^drop-shadow--/} />

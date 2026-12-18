@@ -4,7 +4,7 @@ import {ContentDivider} from './ContentDivider';
 import {Text} from '../Text/Text';
 
 const meta = {
-    title: 'Layout/ContentDivider',
+    title: 'Components/Layout/ContentDivider',
     component: ContentDivider,
     parameters: {
         layout: 'padded',

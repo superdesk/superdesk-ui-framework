@@ -4,7 +4,7 @@ import {useArgs} from 'storybook/preview-api';
 import {Select, Option} from './Select';
 
 const meta = {
-    title: 'Form Components/Select',
+    title: 'Components/Form Components/Select',
     component: Select,
     subcomponents: {Option},
     parameters: {

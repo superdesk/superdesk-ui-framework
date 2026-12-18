@@ -10,7 +10,7 @@ const noop = () => undefined;
 const iconV2Names = Array.from(spriteContent.matchAll(/id="icon-([^"]+)"/g)).map((m) => m[1]);
 
 const meta = {
-    title: 'Basic Components/IconButton',
+    title: 'Components/Basic Components/IconButton',
     component: IconButton,
     parameters: {
         layout: 'centered',

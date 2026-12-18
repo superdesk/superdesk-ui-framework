@@ -7,7 +7,7 @@ const iconNames = Array.from(spriteContent.matchAll(/id="icon-([^"]+)"/g)).map((
 const SIZES = ['x-small', 'small', 'small-medium', 'medium', 'large', 'x-large', '2x-large'] as const;
 
 const meta = {
-    title: 'Basic Components/IconV2',
+    title: 'Components/Basic Components/IconV2',
     component: IconV2,
     tags: ['autodocs'],
     parameters: {
@@ -48,21 +48,29 @@ export const Playground: Story = {
     },
 };
 
+const SAMPLE_ICON = iconNames[0] ?? 'arrow-right';
+
+const COLOR_CLASSES = [
+    'text-color-default',
+    'text-color-muted',
+    'text-color-primary',
+    'text-color-success',
+    'text-color-warning',
+    'text-color-alert',
+    'text-color-highlight',
+];
+
 export const Sizes = {
-    render: () => {
-        const name = iconNames[0] ?? 'arrow-right';
-        return (
-            <div className="d-flex gap-3 items-center flex-wrap">
-                {SIZES.map((size) => (
-                    <div key={size} className="d-flex flex-col items-center gap-1">
-                        <IconV2 name={name} size={size} ariaLabel={`${name} ${size}`} />
-                        <span className="text-xs">{size}</span>
-                    </div>
-                ))}
-            </div>
-        );
-    },
+    render: () => (
+        <>
+            {SIZES.map((size) => (
+                <IconV2 key={size} name={SAMPLE_ICON} size={size} ariaLabel={`${SAMPLE_ICON} ${size}`} />
+            ))}
+        </>
+    ),
     parameters: {
+        storyWrapper: 'd-flex flex-wrap items-end gap-3 sd-stories-caption-below',
+        storyItemLabels: [...SIZES],
         controls: {disable: true},
         docs: {
             description: {
@@ -75,29 +83,18 @@ export const Sizes = {
 };
 
 export const ColorInheritance = {
-    render: () => {
-        const name = iconNames[0] ?? 'arrow-right';
-        const colorClasses: Array<{label: string; className: string}> = [
-            {label: 'text-color-default', className: 'text-color-default'},
-            {label: 'text-color-muted', className: 'text-color-muted'},
-            {label: 'text-color-primary', className: 'text-color-primary'},
-            {label: 'text-color-success', className: 'text-color-success'},
-            {label: 'text-color-warning', className: 'text-color-warning'},
-            {label: 'text-color-alert', className: 'text-color-alert'},
-            {label: 'text-color-highlight', className: 'text-color-highlight'},
-        ];
-        return (
-            <div className="d-flex gap-3 items-center flex-wrap">
-                {colorClasses.map(({label, className}) => (
-                    <div key={label} className={`d-flex flex-col items-center gap-1 ${className}`}>
-                        <IconV2 name={name} size="large" ariaLabel={`${name} ${label}`} />
-                        <span className="text-xs">{label}</span>
-                    </div>
-                ))}
-            </div>
-        );
-    },
+    render: () => (
+        <>
+            {COLOR_CLASSES.map((className) => (
+                <span key={className} className={className}>
+                    <IconV2 name={SAMPLE_ICON} size="large" ariaLabel={`${SAMPLE_ICON} ${className}`} />
+                </span>
+            ))}
+        </>
+    ),
     parameters: {
+        storyWrapper: 'd-flex flex-wrap items-end gap-3 sd-stories-caption-below',
+        storyItemLabels: COLOR_CLASSES,
         controls: {disable: true},
         docs: {
             description: {

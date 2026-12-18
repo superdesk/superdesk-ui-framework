@@ -1,0 +1,101 @@
+import {Meta} from '@storybook/addon-docs/blocks';
+import {Example, ExampleRow} from '../../../../.storybook/blocks/Guideline';
+import {Button, ButtonGroup} from '../../../index';
+
+<Meta title="Design guidelines/Components/Buttons" />
+
+# Buttons
+
+Three button types give actions a clear order of importance: **primary** for the most important action, **secondary** for other actions, and **tertiary** for actions that are optional or less important. Each type carries a different visual weight, which guides users through the interface.
+
+## Primary
+
+Use a primary button for the most important action on a page or in a section. It should lead users to their main goal and stand out from everything around it.
+
+<Example type="do" example={<Button type="primary" text="Publish" onClick={() => {}} />}>
+    One primary button per view. If you think you need two, one of them is probably secondary.
+</Example>
+
+## Secondary
+
+Use a secondary button for important actions that aren't the main one, often next to a primary button. It offers an alternative without competing for attention.
+
+<Example type="do" example={<Button type="secondary" text="Save draft" onClick={() => {}} />}>
+    Pair it with a primary button. Use several secondary buttons when you have several actions of similar importance.
+</Example>
+
+## Tertiary
+
+Use a tertiary button for optional or less important actions. It adds functionality without visual clutter, which suits buttons that repeat in lists and cards.
+
+<Example type="do" example={<Button type="tertiary" text="Preview" onClick={() => {}} />}>
+    Use it for actions that support the main task but aren't needed to complete it.
+</Example>
+
+## Combining button types
+
+Combine the types to show which action matters most.
+
+<ExampleRow>
+    <Example
+        type="dont"
+        example={
+            <ButtonGroup align="center">
+                <Button type="primary" text="Save" onClick={() => {}} />
+                <Button type="primary" text="Publish" onClick={() => {}} />
+            </ButtonGroup>
+        }
+    >
+        Use more than one primary button in a component. Find the most important action and make only that one primary.
+    </Example>
+    <Example
+        type="do"
+        example={
+            <ButtonGroup align="center">
+                <Button type="tertiary" text="Cancel" onClick={() => {}} />
+                <Button type="secondary" text="Save" onClick={() => {}} />
+                <Button type="primary" text="Publish" onClick={() => {}} />
+            </ButtonGroup>
+        }
+    >
+        Combine primary, secondary and tertiary buttons, so high, medium and low priority actions are easy to tell
+        apart.
+    </Example>
+</ExampleRow>
+
+<ExampleRow>
+    <Example
+        type="dont"
+        example={
+            <div className="d-flex">
+                <Button type="tertiary" text="Cancel" onClick={() => {}} />
+                <Button type="secondary" text="Save" onClick={() => {}} />
+                <span className="ms-3">
+                    <Button type="primary" text="Publish" onClick={() => {}} />
+                </span>
+            </div>
+        }
+    >
+        Put buttons together with no space or uneven space between them. Buttons need even spacing to look organised and
+        to prevent accidental clicks.
+    </Example>
+    <Example
+        type="do"
+        example={
+            <ButtonGroup align="center">
+                <Button type="tertiary" text="Cancel" onClick={() => {}} />
+                <Button type="secondary" text="Save" onClick={() => {}} />
+                <Button type="primary" text="Publish" onClick={() => {}} />
+            </ButtonGroup>
+        }
+    >
+        Space buttons evenly. Use the [ButtonGroup](?path=/docs/components-basic-components-buttongroup--docs)
+        component, which spaces and aligns them for you. For a custom layout, use the `--gap-1` variable instead of a
+        fixed value.
+    </Example>
+</ExampleRow>
+
+## Components
+
+- [Button](?path=/docs/components-basic-components-button--docs)
+- [ButtonGroup](?path=/docs/components-basic-components-buttongroup--docs)

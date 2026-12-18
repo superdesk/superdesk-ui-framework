@@ -3,7 +3,7 @@ import type {Meta, StoryObj} from '@storybook/react';
 import {Spinner, LoadingOverlay} from './Spinner';
 
 const meta = {
-    title: 'Basic Components/Spinner',
+    title: 'Components/Basic Components/Spinner',
     component: Spinner,
     subcomponents: {LoadingOverlay},
     parameters: {

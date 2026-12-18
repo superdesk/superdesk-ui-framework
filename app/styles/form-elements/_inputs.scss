@@ -133,6 +133,14 @@
     display: block;
 }
 
+.form-label--no-min-width {
+    min-inline-size: auto;
+}
+
+.form-label--no-min-height {
+    min-block-size: auto;
+}
+
 .form-label--required {
     position: relative;
 

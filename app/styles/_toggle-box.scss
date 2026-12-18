@@ -68,6 +68,12 @@
         }
     }
 
+    &.toggle-box--indent-content {
+        .toggle-box__content {
+            padding-inline-start: var(--toggle-box-content-indent);
+        }
+    }
+
     &.toggle-box--marg-b10 {
         margin-block-end: 1rem;
     }
@@ -86,8 +92,8 @@
 }
 
 .toggle-box__chevron {
-    height: 2.4rem;
-    width: 2.4rem;
+    block-size: var(--toggle-box-chevron-size);
+    inline-size: var(--toggle-box-chevron-size);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -113,7 +119,8 @@ a.toggle-box__header {
 
     .toggle-box__label {
         font-size: var(--text-size-xs);
-        padding: 0 var(--space-2) 0 var(--space-1);
+        padding-block: 0;
+        padding-inline: var(--toggle-box-label-padding-inline-start) var(--space-2);
         color: var(--color-text-muted);
         text-transform: uppercase;
         transition: color 0.2s ease;

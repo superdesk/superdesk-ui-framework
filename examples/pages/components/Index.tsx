@@ -62,7 +62,6 @@ import SearchBarDoc from './SearchBar';
 import OverflowStackDoc from './OverflowStack';
 
 import * as Playgrounds from '../playgrounds/react-playgrounds/Index';
-import {SelectWithTemplateDocs} from './SelectWithTemplate';
 import {MultiselectDocs} from './MultiSelect';
 import {TreeSelectDocs} from './TreeSelect';
 import {TreeMenuDocs} from './TreeMenu';
@@ -348,10 +347,6 @@ const pages: IPages = {
             'select-grid': {
                 name: 'Select Grid',
                 component: SelectGridDocs,
-            },
-            'select-with-template': {
-                name: 'Select with template',
-                component: SelectWithTemplateDocs,
             },
             'with-size-observer': {
                 name: 'With size observer',

@@ -136,6 +136,7 @@ export class SimpleToggleBox extends React.PureComponent<IPropsSimple, IState> {
                 'toggle-box--margin-normal': this.props.margin === undefined,
                 'toggle-box--large-title': this.props.largeTitle,
                 'toggle-box--circle': this.props.circledChevron,
+                'toggle-box--indent-content': this.props.indentContent,
                 [`toggle-box--margin-${this.props.margin}`]: this.props.margin,
                 hidden: !this.state.isOpen,
                 open: this.state.isOpen,

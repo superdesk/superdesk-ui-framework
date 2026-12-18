@@ -5,7 +5,7 @@ import {Skeleton} from './Skeleton';
 type SkeletonProps = JSX.LibraryManagedAttributes<typeof Skeleton, React.ComponentProps<typeof Skeleton>>;
 
 const meta = {
-    title: 'Basic Components/Skeleton',
+    title: 'Components/Basic Components/Skeleton',
     // Skeleton types its defaulted props as required; type the meta by what JSX accepts.
     component: Skeleton as unknown as React.ComponentType<SkeletonProps>,
     parameters: {

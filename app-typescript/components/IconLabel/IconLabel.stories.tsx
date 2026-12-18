@@ -4,7 +4,7 @@ import {IconLabel} from './IconLabel';
 import {ICON_NAMES} from '../iconNames';
 
 const meta = {
-    title: 'Basic Components/IconLabel',
+    title: 'Components/Basic Components/IconLabel',
     component: IconLabel,
     parameters: {
         layout: 'centered',

@@ -1,0 +1,104 @@
+import {Meta} from '@storybook/addon-docs/blocks';
+import {UtilityTable} from '../../../../.storybook/blocks/UtilityTable';
+
+<Meta title="Foundations/Utilities/Flex and grid" />
+
+# Flex and grid
+
+Utility classes for flex and grid layouts. Combine them with `d-flex` or `d-grid` from [Display](?path=/docs/foundations-utilities-display--docs).
+
+## Flex direction
+
+Sets the direction of flex items.
+
+<UtilityTable match={/^flex-(row|col)(-reverse)?$/} />
+
+## Flex wrap
+
+Sets how flex items wrap.
+
+<UtilityTable match={/^flex-(no)?wrap(-reverse)?$/} />
+
+## Flex
+
+Sets how flex items both grow and shrink.
+
+<UtilityTable match={/^flex-(1|auto|initial|none)$/} />
+
+## Flex grow and shrink
+
+Sets how flex items individually grow or shrink.
+
+<UtilityTable match={/^flex-(grow|shrink)(-0)?$/} />
+
+## Justify content
+
+Positions flex and grid items along the container's main axis.
+
+<UtilityTable
+    match={/^justify-(start|end|center|between|around|evenly|normal|stretch)$/}
+    preview={(className) => (
+        <div className={`d-flex utility-flex-demo ${className}`}>
+            <span />
+            <span />
+            <span />
+        </div>
+    )}
+/>
+
+## Justify items
+
+Aligns grid items along their inline axis.
+
+<UtilityTable match={/^justify-items-/} />
+
+## Justify self
+
+Aligns one grid item along its inline axis.
+
+<UtilityTable match={/^justify-self-/} />
+
+## Align content
+
+Positions rows in multi-row flex and grid containers.
+
+<UtilityTable match={/^content-(normal|center|start|end|between|around|evenly|baseline|stretch)$/} />
+
+## Align items
+
+Positions flex and grid items along the container's cross axis.
+
+<UtilityTable
+    match={/^items-/}
+    preview={(className) => (
+        <div className={`d-flex utility-flex-demo ${className}`}>
+            <span />
+            <span />
+            <span />
+        </div>
+    )}
+/>
+
+## Align self
+
+Positions one flex or grid item along the container's cross axis.
+
+<UtilityTable match={/^self-/} />
+
+## Place content
+
+Justifies and aligns content at the same time.
+
+<UtilityTable match={/^place-content-/} />
+
+## Place items
+
+Justifies and aligns items at the same time.
+
+<UtilityTable match={/^place-items-/} />
+
+## Place self
+
+Justifies and aligns one item at the same time.
+
+<UtilityTable match={/^place-self-/} />

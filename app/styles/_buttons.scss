@@ -817,8 +817,7 @@
         outline: 2px solid var(--color-interactive-translucent-strong);
         outline-offset: 1px;
     }
-    &:disabled,
-    &.illustration-button--disabled {
+    &:disabled {
         box-shadow: none;
         border: 1px solid var(--color-line-light);
         pointer-events: none;

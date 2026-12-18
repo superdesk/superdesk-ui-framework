@@ -4,7 +4,7 @@ import {useArgs} from 'storybook/preview-api';
 import {Input} from './Input';
 
 const meta = {
-    title: 'Form Components/Input',
+    title: 'Components/Form Components/Input',
     component: Input,
     parameters: {
         layout: 'centered',

@@ -1,7 +1,7 @@
 import React from 'react';
 
 export default {
-    title: 'Basic Components/IconV2/Sandbox',
+    title: 'Components/Basic Components/IconV2/Sandbox',
     parameters: {
         docs: {
             description: {

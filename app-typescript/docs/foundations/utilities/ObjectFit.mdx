@@ -1,0 +1,14 @@
+import {Meta} from '@storybook/addon-docs/blocks';
+import {UtilityTable} from '../../../../.storybook/blocks/UtilityTable';
+import image from '../../../../examples/img/carousel-thumb--01.jpg';
+
+<Meta title="Foundations/Utilities/Object fit" />
+
+# Object fit
+
+Utility classes for how the content of an image or video is resized to fit its box.
+
+<UtilityTable
+    match={/^object-(contain|cover|fill|none|scale-down)$/}
+    preview={(className) => <img src={image} alt="" className={`utility-image ${className}`} />}
+/>

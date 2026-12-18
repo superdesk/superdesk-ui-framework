@@ -4,7 +4,7 @@ import {Tooltip} from './Tooltip';
 import {Button} from '../Button';
 
 const meta = {
-    title: 'Basic Components/Tooltip',
+    title: 'Components/Basic Components/Tooltip',
     component: Tooltip,
     parameters: {
         layout: 'centered',

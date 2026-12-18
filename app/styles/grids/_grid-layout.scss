@@ -677,6 +677,7 @@ $planningEditor-width: 53rem;
     grid-template-columns: [slideInLeft] auto [mainContent] 1fr [slideInRight] auto [overlayContainer] 0;
     grid-template-rows: [headerToolbar] auto [contentBlock] 1fr;
     overflow: auto;
+    background-color: var(--page-color-bg);
     &.sd-main-content-grid--full-height {
         height: 100%;
     }
@@ -693,7 +694,6 @@ $planningEditor-width: 53rem;
     grid-column: mainContent;
     grid-row: contentBlock;
     overflow-y: auto;
-    background-color: var(--page-color-bg);
 
     &.sd-main-content-grid__content--with-filters {
         display: grid;

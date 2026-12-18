@@ -68,6 +68,7 @@
 @use 'components/ai-assistant';
 @use 'components/list-item';
 @use 'components/card-item';
+@use 'components/card-container';
 @use 'components/sd-grid-item';
 @use 'components/sd-searchbar';
 @use 'components/overflow-stack';
@@ -88,6 +89,8 @@
 @use 'components/sd-pagination';
 @use 'components/calendar-week-day';
 @use 'components/load-more-indicator';
+@use 'components/resizable-panels';
+@use 'components/size-observer';
 
 // Dropdowns
 @use 'dropdowns/basic-dropdown';

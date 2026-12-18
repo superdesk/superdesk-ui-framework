@@ -47,19 +47,19 @@ const coverages: Array<IAvatarGroupItem> = [
     {kind: 'plus-button', icon: {name: 'audio', color: 'var(--color-text-subdued)'}},
 ];
 
-const SizeRow = ({children}: {children: (size: IPropsAvatar['size']) => React.ReactNode}) => (
-    <div className="d-flex flex-wrap items-end gap-4">
-        {SIZES.map((size) => (
-            <div key={size} className="d-flex flex-col items-center gap-1">
-                {children(size)}
-                <span className="text-xs text-color-muted">{size}</span>
-            </div>
-        ))}
-    </div>
-);
+const PLACEMENTS = ['top', 'right', 'bottom', 'left'] as const;
+
+// One example per size. With `sizeRows`, the docs show each row as a line of sizes, captioned.
+const bySize = (render: (size: IPropsAvatar['size']) => React.ReactElement) =>
+    SIZES.map((size) => React.cloneElement(render(size), {key: size}));
+
+const sizeRows = (rows: number) => ({
+    storyWrapper: 'sd-stories-size-grid sd-stories-caption-below',
+    storyItemLabels: Array.from({length: rows}, () => SIZES).flat(),
+});
 
 const meta = {
-    title: 'Basic Components/Avatar',
+    title: 'Components/Basic Components/Avatar',
     component: Avatar,
     parameters: {
         layout: 'centered',
@@ -150,11 +150,14 @@ export const Playground: Story = {
 // 2. Sizes
 export const Sizes = {
     render: () => (
-        <SizeRow>
-            {(size) => <Avatar size={size} imageUrl={avatarImage} initials="JL" displayName="Jeffrey Lebowski" />}
-        </SizeRow>
+        <>
+            {bySize((size) => (
+                <Avatar size={size} imageUrl={avatarImage} initials="JL" displayName="Jeffrey Lebowski" />
+            ))}
+        </>
     ),
     parameters: {
+        ...sizeRows(1),
         controls: {disable: true},
         docs: {description: {story: 'The six sizes, from x-small (20px) to xx-large (120px).'}},
     },
@@ -163,43 +166,44 @@ export const Sizes = {
 // 3. Content
 export const Content = {
     render: () => (
-        <div className="d-flex flex-col gap-3">
-            <SizeRow>
-                {(size) => <Avatar size={size} imageUrl={avatarImage} initials="JL" displayName="Jeffrey Lebowski" />}
-            </SizeRow>
-            <SizeRow>{(size) => <Avatar size={size} imageUrl={null} initials="W" displayName="Walter" />}</SizeRow>
-            <SizeRow>
-                {(size) => <Avatar size={size} imageUrl={null} initials="DK" displayName="Donny Kerabatsos" />}
-            </SizeRow>
-            <SizeRow>
-                {(size) => <Avatar size={size} imageUrl={null} initials="JJB" displayName="Jean-Jacques Burnel" />}
-            </SizeRow>
-            <SizeRow>{(size) => <Avatar size={size} imageUrl={null} initials={null} displayName="Unknown" />}</SizeRow>
-            <SizeRow>
-                {(size) => (
-                    <Avatar
-                        size={size}
-                        imageUrl={null}
-                        initials={null}
-                        displayName="Unknown"
-                        noAvatarPlaceholderColor="subtle"
-                    />
-                )}
-            </SizeRow>
-            <SizeRow>
-                {(size) => (
-                    <Avatar
-                        size={size}
-                        imageUrl={null}
-                        initials={null}
-                        displayName="3 more"
-                        customContent={<AvatarContentNumber number="3" />}
-                    />
-                )}
-            </SizeRow>
-        </div>
+        <>
+            {bySize((size) => (
+                <Avatar size={size} imageUrl={avatarImage} initials="JL" displayName="Jeffrey Lebowski" />
+            ))}
+            {bySize((size) => (
+                <Avatar size={size} imageUrl={null} initials="W" displayName="Walter" />
+            ))}
+            {bySize((size) => (
+                <Avatar size={size} imageUrl={null} initials="DK" displayName="Donny Kerabatsos" />
+            ))}
+            {bySize((size) => (
+                <Avatar size={size} imageUrl={null} initials="JJB" displayName="Jean-Jacques Burnel" />
+            ))}
+            {bySize((size) => (
+                <Avatar size={size} imageUrl={null} initials={null} displayName="Unknown" />
+            ))}
+            {bySize((size) => (
+                <Avatar
+                    size={size}
+                    imageUrl={null}
+                    initials={null}
+                    displayName="Unknown"
+                    noAvatarPlaceholderColor="subtle"
+                />
+            ))}
+            {bySize((size) => (
+                <Avatar
+                    size={size}
+                    imageUrl={null}
+                    initials={null}
+                    displayName="3 more"
+                    customContent={<AvatarContentNumber number="3" />}
+                />
+            ))}
+        </>
     ),
     parameters: {
+        ...sizeRows(7),
         controls: {disable: true},
         docs: {
             description: {
@@ -214,32 +218,29 @@ export const Content = {
 // 4. Status indicator
 export const StatusIndicator = {
     render: () => (
-        <div className="d-flex flex-col gap-3">
-            <SizeRow>
-                {(size) => (
-                    <Avatar
-                        size={size}
-                        imageUrl={avatarImage}
-                        initials="JL"
-                        displayName="Jeffrey Lebowski"
-                        statusIndicator="online"
-                    />
-                )}
-            </SizeRow>
-            <SizeRow>
-                {(size) => (
-                    <Avatar
-                        size={size}
-                        imageUrl={null}
-                        initials="WS"
-                        displayName="Walter Sobchak"
-                        statusIndicator="offline"
-                    />
-                )}
-            </SizeRow>
-        </div>
+        <>
+            {bySize((size) => (
+                <Avatar
+                    size={size}
+                    imageUrl={avatarImage}
+                    initials="JL"
+                    displayName="Jeffrey Lebowski"
+                    statusIndicator="online"
+                />
+            ))}
+            {bySize((size) => (
+                <Avatar
+                    size={size}
+                    imageUrl={null}
+                    initials="WS"
+                    displayName="Walter Sobchak"
+                    statusIndicator="offline"
+                />
+            ))}
+        </>
     ),
     parameters: {
+        ...sizeRows(2),
         controls: {disable: true},
         docs: {description: {story: '`statusIndicator` draws an `online` or `offline` outline around the avatar.'}},
     },
@@ -248,8 +249,8 @@ export const StatusIndicator = {
 // 5. Administrator indicator
 export const AdministratorIndicator = {
     render: () => (
-        <SizeRow>
-            {(size) => (
+        <>
+            {bySize((size) => (
                 <Avatar
                     size={size}
                     imageUrl={avatarImage}
@@ -257,10 +258,11 @@ export const AdministratorIndicator = {
                     displayName="Jeffrey Lebowski"
                     administratorIndicator
                 />
-            )}
-        </SizeRow>
+            ))}
+        </>
     ),
     parameters: {
+        ...sizeRows(1),
         controls: {disable: true},
         docs: {description: {story: '`administratorIndicator` adds a cog at the top-start corner.'}},
     },
@@ -269,43 +271,32 @@ export const AdministratorIndicator = {
 // 6. Icon
 export const WithIcon = {
     render: () => (
-        <div className="d-flex flex-col gap-3">
-            <SizeRow>
-                {(size) => (
-                    <Avatar
-                        size={size}
-                        imageUrl={null}
-                        initials={null}
-                        displayName="Unassigned"
-                        icon={{name: 'text'}}
-                    />
-                )}
-            </SizeRow>
-            <SizeRow>
-                {(size) => (
-                    <Avatar
-                        size={size}
-                        imageUrl={avatarImage}
-                        initials="JL"
-                        displayName="Jeffrey Lebowski"
-                        icon={{name: 'audio', color: 'var(--color-success-default)'}}
-                    />
-                )}
-            </SizeRow>
-            <SizeRow>
-                {(size) => (
-                    <Avatar
-                        size={size}
-                        imageUrl={null}
-                        initials="JL"
-                        displayName="Jeffrey Lebowski"
-                        icon={{name: 'video-cancel', color: 'var(--color-interactive-highlight)'}}
-                    />
-                )}
-            </SizeRow>
-        </div>
+        <>
+            {bySize((size) => (
+                <Avatar size={size} imageUrl={null} initials={null} displayName="Unassigned" icon={{name: 'text'}} />
+            ))}
+            {bySize((size) => (
+                <Avatar
+                    size={size}
+                    imageUrl={avatarImage}
+                    initials="JL"
+                    displayName="Jeffrey Lebowski"
+                    icon={{name: 'audio', color: 'var(--color-success-default)'}}
+                />
+            ))}
+            {bySize((size) => (
+                <Avatar
+                    size={size}
+                    imageUrl={null}
+                    initials="JL"
+                    displayName="Jeffrey Lebowski"
+                    icon={{name: 'video-cancel', color: 'var(--color-interactive-highlight)'}}
+                />
+            ))}
+        </>
     ),
     parameters: {
+        ...sizeRows(3),
         controls: {disable: true},
         docs: {
             description: {
@@ -320,46 +311,41 @@ export const WithIcon = {
 // 7. Status dot
 export const StatusDot = {
     render: () => (
-        <div className="d-flex flex-col gap-3">
-            <SizeRow>
-                {(size) => (
-                    <Avatar
-                        size={size}
-                        imageUrl={null}
-                        initials={null}
-                        displayName="Unassigned"
-                        icon={{name: 'text', color: 'var(--color-text-subdued)'}}
-                        statusDot={{color: 'var(--color-warning-default)'}}
-                    />
-                )}
-            </SizeRow>
-            <SizeRow>
-                {(size) => (
-                    <Avatar
-                        size={size}
-                        imageUrl={avatarImage}
-                        initials="JL"
-                        displayName="Jeffrey Lebowski"
-                        icon={{name: 'photo', color: 'var(--color-success-default)'}}
-                        statusDot={{color: 'var(--color-success-default)'}}
-                    />
-                )}
-            </SizeRow>
-            <SizeRow>
-                {(size) => (
-                    <Avatar
-                        size={size}
-                        imageUrl={null}
-                        initials="WS"
-                        displayName="Walter Sobchak"
-                        icon={{name: 'video', color: 'var(--color-interactive-highlight)'}}
-                        statusDot={{color: 'var(--color-alert-default)'}}
-                    />
-                )}
-            </SizeRow>
-        </div>
+        <>
+            {bySize((size) => (
+                <Avatar
+                    size={size}
+                    imageUrl={null}
+                    initials={null}
+                    displayName="Unassigned"
+                    icon={{name: 'text', color: 'var(--color-text-subdued)'}}
+                    statusDot={{color: 'var(--color-warning-default)'}}
+                />
+            ))}
+            {bySize((size) => (
+                <Avatar
+                    size={size}
+                    imageUrl={avatarImage}
+                    initials="JL"
+                    displayName="Jeffrey Lebowski"
+                    icon={{name: 'photo', color: 'var(--color-success-default)'}}
+                    statusDot={{color: 'var(--color-success-default)'}}
+                />
+            ))}
+            {bySize((size) => (
+                <Avatar
+                    size={size}
+                    imageUrl={null}
+                    initials="WS"
+                    displayName="Walter Sobchak"
+                    icon={{name: 'video', color: 'var(--color-interactive-highlight)'}}
+                    statusDot={{color: 'var(--color-alert-default)'}}
+                />
+            ))}
+        </>
     ),
     parameters: {
+        ...sizeRows(3),
         controls: {disable: true},
         docs: {
             description: {
@@ -377,8 +363,8 @@ export const StatusDot = {
 // 8. Combined
 export const Combined = {
     render: () => (
-        <SizeRow>
-            {(size) => (
+        <>
+            {bySize((size) => (
                 <Avatar
                     size={size}
                     imageUrl={avatarImage}
@@ -389,10 +375,11 @@ export const Combined = {
                     icon={{name: 'print', color: 'var(--color-interactive-highlight)'}}
                     statusDot={{color: 'var(--color-warning-default)'}}
                 />
-            )}
-        </SizeRow>
+            ))}
+        </>
     ),
     parameters: {
+        ...sizeRows(1),
         controls: {disable: true},
         docs: {description: {story: 'All indicators together.'}},
     },
@@ -401,48 +388,40 @@ export const Combined = {
 // 9. Name display
 export const NameDisplay = {
     render: () => (
-        <div className="d-flex flex-col gap-3">
-            <div className="d-flex items-center gap-2">
-                <span className="text-xs text-color-muted">tooltip</span>
-                <Avatar
-                    size="medium"
-                    imageUrl={avatarImage}
-                    initials="JL"
-                    displayName="Jeffrey Lebowski"
-                    nameDisplay={{kind: 'tooltip'}}
-                />
-                <Avatar
-                    size="medium"
-                    imageUrl={null}
-                    initials="DK"
-                    displayName="Donny Kerabatsos"
-                    nameDisplay={{kind: 'tooltip', content: 'Donny - Professional Bowler'}}
-                />
-            </div>
-            <div className="d-flex items-center gap-2">
-                <span className="text-xs text-color-muted">none</span>
-                <Avatar
-                    size="medium"
-                    imageUrl={avatarImage}
-                    initials="JL"
-                    displayName="Jeffrey Lebowski"
-                    nameDisplay={{kind: 'none'}}
-                />
-            </div>
-            <SizeRow>
-                {(size) => (
-                    <Avatar
-                        size={size}
-                        imageUrl={avatarImage}
-                        initials="JL"
-                        displayName="Jeffrey Lebowski"
-                        nameDisplay={{kind: 'inline'}}
-                    />
-                )}
-            </SizeRow>
-        </div>
+        <>
+            <Avatar
+                size="medium"
+                imageUrl={avatarImage}
+                initials="JL"
+                displayName="Jeffrey Lebowski"
+                nameDisplay={{kind: 'tooltip'}}
+            />
+            <Avatar
+                size="medium"
+                imageUrl={null}
+                initials="DK"
+                displayName="Donny Kerabatsos"
+                nameDisplay={{kind: 'tooltip', content: 'Donny - Professional Bowler'}}
+            />
+            <Avatar
+                size="medium"
+                imageUrl={avatarImage}
+                initials="JL"
+                displayName="Jeffrey Lebowski"
+                nameDisplay={{kind: 'none'}}
+            />
+            <Avatar
+                size="medium"
+                imageUrl={avatarImage}
+                initials="JL"
+                displayName="Jeffrey Lebowski"
+                nameDisplay={{kind: 'inline'}}
+            />
+        </>
     ),
     parameters: {
+        storyWrapper: 'd-flex flex-wrap items-end gap-4',
+        storyItemLabels: ['tooltip', 'tooltip with content', 'none', 'inline'],
         controls: {disable: true},
         docs: {
             description: {
@@ -458,8 +437,8 @@ export const NameDisplay = {
 // 10. Tooltip placement
 export const TooltipPlacement = {
     render: () => (
-        <div className="d-flex items-center gap-4 p-5">
-            {(['top', 'right', 'bottom', 'left'] as const).map((placement) => (
+        <>
+            {PLACEMENTS.map((placement) => (
                 <Avatar
                     key={placement}
                     size="large"
@@ -469,9 +448,11 @@ export const TooltipPlacement = {
                     nameDisplay={{kind: 'tooltip', placement}}
                 />
             ))}
-        </div>
+        </>
     ),
     parameters: {
+        storyWrapper: 'd-flex items-end gap-4 p-5',
+        storyItemLabels: PLACEMENTS,
         controls: {disable: true},
         docs: {description: {story: '`nameDisplay.placement` positions the tooltip. Defaults to `top`.'}},
     },
@@ -480,44 +461,42 @@ export const TooltipPlacement = {
 // 11. Inline text placement
 export const InlineTextPlacement = {
     render: () => (
-        <div className="d-flex flex-col gap-2">
-            <div className="d-flex items-center gap-2">
-                <Avatar
-                    size="medium"
-                    imageUrl={avatarImage}
-                    initials="JL"
-                    displayName="Text at the end"
-                    nameDisplay={{kind: 'inline', placement: 'end'}}
-                />
-                <Avatar
-                    size="medium"
-                    imageUrl={null}
-                    initials="WS"
-                    displayName="With an icon"
-                    icon={{name: 'text', color: 'var(--color-text-subdued)'}}
-                    nameDisplay={{kind: 'inline', placement: 'end'}}
-                />
-            </div>
-            <div className="d-flex items-center gap-2">
-                <Avatar
-                    size="medium"
-                    imageUrl={avatarImage}
-                    initials="JL"
-                    displayName="Text at the start"
-                    nameDisplay={{kind: 'inline', placement: 'start'}}
-                />
-                <Avatar
-                    size="medium"
-                    imageUrl={null}
-                    initials="WS"
-                    displayName="With an icon"
-                    icon={{name: 'text', color: 'var(--color-text-subdued)'}}
-                    nameDisplay={{kind: 'inline', placement: 'start'}}
-                />
-            </div>
-        </div>
+        <>
+            <Avatar
+                size="medium"
+                imageUrl={avatarImage}
+                initials="JL"
+                displayName="Text at the end"
+                nameDisplay={{kind: 'inline', placement: 'end'}}
+            />
+            <Avatar
+                size="medium"
+                imageUrl={null}
+                initials="WS"
+                displayName="With an icon"
+                icon={{name: 'text', color: 'var(--color-text-subdued)'}}
+                nameDisplay={{kind: 'inline', placement: 'end'}}
+            />
+            <Avatar
+                size="medium"
+                imageUrl={avatarImage}
+                initials="JL"
+                displayName="Text at the start"
+                nameDisplay={{kind: 'inline', placement: 'start'}}
+            />
+            <Avatar
+                size="medium"
+                imageUrl={null}
+                initials="WS"
+                displayName="With an icon"
+                icon={{name: 'text', color: 'var(--color-text-subdued)'}}
+                nameDisplay={{kind: 'inline', placement: 'start'}}
+            />
+        </>
     ),
     parameters: {
+        storyWrapper: 'd-flex flex-wrap items-end gap-4',
+        storyItemLabels: ['end', 'end, with icon', 'start', 'start, with icon'],
         controls: {disable: true},
         docs: {
             description: {
@@ -530,24 +509,25 @@ export const InlineTextPlacement = {
 // 12. Placeholder
 export const Placeholder = {
     render: () => (
-        <div className="d-flex flex-col gap-3">
-            <SizeRow>{(size) => <AvatarPlaceholder kind="plus-button" size={size} tooltip="Add" />}</SizeRow>
-            <SizeRow>
-                {(size) => <AvatarPlaceholder kind="plus-button" size={size} tooltip="Assign" onClick={noop} />}
-            </SizeRow>
-            <SizeRow>
-                {(size) => (
-                    <AvatarPlaceholder
-                        kind="user-icon"
-                        size={size}
-                        tooltip="Unassigned"
-                        icon={{name: 'photo', color: 'var(--color-text-subdued)'}}
-                    />
-                )}
-            </SizeRow>
-        </div>
+        <>
+            {bySize((size) => (
+                <AvatarPlaceholder kind="plus-button" size={size} tooltip="Add" />
+            ))}
+            {bySize((size) => (
+                <AvatarPlaceholder kind="plus-button" size={size} tooltip="Assign" onClick={noop} />
+            ))}
+            {bySize((size) => (
+                <AvatarPlaceholder
+                    kind="user-icon"
+                    size={size}
+                    tooltip="Unassigned"
+                    icon={{name: 'photo', color: 'var(--color-text-subdued)'}}
+                />
+            ))}
+        </>
     ),
     parameters: {
+        ...sizeRows(3),
         controls: {disable: true},
         docs: {
             description: {
@@ -562,16 +542,15 @@ export const Placeholder = {
 // 13. Group
 export const Group = {
     render: () => (
-        <div className="d-flex flex-col gap-3">
+        <>
             {SIZES.map((size) => (
-                <div key={size} className="d-flex items-center gap-3">
-                    <span className="text-xs text-color-muted">{size}</span>
-                    <AvatarGroup size={size} items={avatars} />
-                </div>
+                <AvatarGroup key={size} size={size} items={avatars} />
             ))}
-        </div>
+        </>
     ),
     parameters: {
+        storyWrapper: 'd-flex flex-col gap-3',
+        storyItemLabels: SIZES,
         controls: {disable: true},
         docs: {
             description: {
@@ -582,40 +561,29 @@ export const Group = {
 } satisfies RenderStory;
 
 // 14. Group max
-const CustomPopoverGroup = () => (
-    <div className="d-flex items-center gap-3">
-        <span className="text-xs text-color-muted">custom, whole group</span>
-        <AvatarGroup
-            size="large"
-            items={avatars.slice(0, 3)}
-            popoverTrigger="group"
-            popoverContent={({closePopup}) => (
-                <div className="avatar-popup">
-                    <span className="text-sm">Three people are assigned.</span>
-                    <button type="button" className="btn btn--small" onClick={closePopup}>
-                        Close
-                    </button>
-                </div>
-            )}
-        />
-    </div>
-);
-
 export const GroupMax = {
     render: () => (
-        <div className="d-flex flex-col gap-3">
-            <div className="d-flex items-center gap-3">
-                <span className="text-xs text-color-muted">max 2</span>
-                <AvatarGroup size="large" items={avatars} max={2} />
-            </div>
-            <div className="d-flex items-center gap-3">
-                <span className="text-xs text-color-muted">show-all</span>
-                <AvatarGroup size="large" items={avatars} max="show-all" />
-            </div>
-            <CustomPopoverGroup />
-        </div>
+        <>
+            <AvatarGroup size="large" items={avatars} max={2} />
+            <AvatarGroup size="large" items={avatars} max="show-all" />
+            <AvatarGroup
+                size="large"
+                items={avatars.slice(0, 3)}
+                popoverTrigger="group"
+                popoverContent={({closePopup}) => (
+                    <div className="avatar-popup">
+                        <span className="text-sm">Three people are assigned.</span>
+                        <button type="button" className="btn btn--small" onClick={closePopup}>
+                            Close
+                        </button>
+                    </div>
+                )}
+            />
+        </>
     ),
     parameters: {
+        storyWrapper: 'd-flex flex-col gap-3',
+        storyItemLabels: ['max 2', 'show-all', 'custom popover, whole group'],
         controls: {disable: true},
         docs: {
             description: {
@@ -628,16 +596,15 @@ export const GroupMax = {
 // 15. Group with icons and status dots
 export const GroupWithIcons = {
     render: () => (
-        <div className="d-flex flex-col gap-3">
+        <>
             {SIZES.map((size) => (
-                <div key={size} className="d-flex items-center gap-3">
-                    <span className="text-xs text-color-muted">{size}</span>
-                    <AvatarGroup size={size} items={coverages} max="show-all" />
-                </div>
+                <AvatarGroup key={size} size={size} items={coverages} max="show-all" />
             ))}
-        </div>
+        </>
     ),
     parameters: {
+        storyWrapper: 'd-flex flex-col gap-3',
+        storyItemLabels: SIZES,
         controls: {disable: true},
         docs: {
             description: {

@@ -4,7 +4,7 @@ import {Badge} from './Badge';
 import {Button} from '../Button';
 
 const meta = {
-    title: 'Basic Components/Badge',
+    title: 'Components/Basic Components/Badge',
     component: Badge,
     parameters: {
         layout: 'centered',

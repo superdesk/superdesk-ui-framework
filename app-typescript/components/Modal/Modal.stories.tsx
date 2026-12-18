@@ -6,7 +6,7 @@ import {Button} from '../Button';
 import {ButtonGroup} from '../ButtonGroup';
 
 const meta = {
-    title: 'Basic Components/Modal',
+    title: 'Components/Basic Components/Modal',
     component: Modal,
     parameters: {
         layout: 'centered',

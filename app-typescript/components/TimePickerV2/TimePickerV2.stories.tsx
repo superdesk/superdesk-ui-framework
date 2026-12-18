@@ -3,7 +3,7 @@ import type {Meta, StoryObj} from '@storybook/react';
 import {TimePickerV2} from './TimePickerV2';
 
 const meta = {
-    title: 'Form Components/TimePickerV2',
+    title: 'Components/Form Components/TimePickerV2',
     component: TimePickerV2,
     parameters: {
         layout: 'centered',

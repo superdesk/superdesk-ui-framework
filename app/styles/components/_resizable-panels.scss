@@ -1,0 +1,13 @@
+.sd-resizable-panels__separator {
+    background: var(--splitter-color-border);
+}
+
+.sd-resizable-panels__separator--horizontal {
+    inline-size: 3px;
+    block-size: 100%;
+}
+
+.sd-resizable-panels__separator--vertical {
+    inline-size: 100%;
+    block-size: 3px;
+}

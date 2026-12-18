@@ -40,11 +40,11 @@ function searchOptions(term: string, callback?: (result: Array<ITreeNode<ICatego
 }
 
 const meta = {
-    title: 'Form Components/TreeSelect',
+    title: 'Components/Form Components/TreeSelect',
     component: TreeSelect,
     parameters: {
         layout: 'centered',
-        storyWrapper: 'sd-stories-form',
+        storyWrapper: 'sd-stories-max-w-md',
         // The tree is configured through functions, so the snippet shows their bodies.
         jsx: {showFunctions: true},
         docs: {
@@ -219,7 +219,11 @@ export const Sortable = {
         );
     },
     parameters: {
-        docs: {description: {story: 'Selected items can be reordered by dragging.'}},
+        docs: {
+            description: {story: 'Selected items can be reordered by dragging.'},
+            // The docs page wraps inline stories in a transformed container, which offsets the dragged item.
+            story: {inline: false, height: '400px'},
+        },
     },
 } satisfies RenderStory;
 

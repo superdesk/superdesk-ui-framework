@@ -155,6 +155,38 @@
     margin: 0;
 }
 
+// An example with its caption above it, from `parameters.storyItemLabels`.
+.sd-stories-item {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-1);
+}
+
+.sd-stories-item-label {
+    font-size: var(--text-size-xs);
+    color: var(--color-text-muted);
+}
+
+// Examples that fill the width, such as bars and forms.
+.sd-stories-items-stretch .sd-stories-item {
+    align-items: stretch;
+}
+
+// Captions under the examples instead of above, centred: for rows of sizes or colours.
+.sd-stories-caption-below .sd-stories-item {
+    flex-direction: column-reverse;
+    align-items: center;
+}
+
+// Six columns, one per Avatar size, so each row of examples lines up.
+.sd-stories-size-grid {
+    display: grid;
+    grid-template-columns: repeat(6, max-content);
+    gap: var(--space-3) var(--space-4);
+    align-items: end;
+}
+
 // Width for form-control stories, used with `parameters.storyWrapper`.
 
 .sd-stories-form {
@@ -180,18 +212,455 @@
     max-inline-size: var(--width-container-md);
 }
 
+// Fixed-height row a side panel opens into.
+
+.sd-stories-panel-frame {
+    display: flex;
+    block-size: calc(48 * var(--base-increment));
+    overflow: hidden;
+}
+
+// For content whose tooltips reach outside the frame.
+
+// A page-sized frame for layout patterns. Fixed width on its own canvas, so opening a panel
+// doesn't resize it; capped to the docs column.
+.sd-stories-page-frame {
+    display: grid;
+    inline-size: calc(150 * var(--base-increment));
+    max-inline-size: 100%;
+    block-size: calc(75 * var(--base-increment));
+    overflow: hidden;
+}
+
+.sd-stories-panel-frame--overflow {
+    overflow: visible;
+}
+
+// Room under a field for a suggestion list that opens inside the story.
+
+.sd-stories-menu-room {
+    padding-block-end: calc(24 * var(--base-increment));
+}
+
+// Section as tall as .sd-stories-panel-frame, so a scrollspy item scrolls its section to the top.
+
+.sd-stories-scroll-section {
+    min-block-size: calc(48 * var(--base-increment));
+}
+
+// The list reset the host app provides, for components that render bare lists.
+
+.sd-stories-list-reset :is(ul, ol) {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
 .sd-stories-backdrop-dark {
     background-color: var(--color-surface-dark);
 }
 
-.sd-stories-w-3xs {
+// Lets a story in the centred canvas layout shrink with a narrow window instead of overflowing it.
+.sb-main-centered #storybook-root {
+    min-inline-size: 0;
+    max-inline-size: 100%;
+}
+
+// Story widths: this size where there is room, narrower when the docs column or the window is.
+// The docs page centres each story in a flex box, which would shrink it to its content.
+.docs-story > div:has(.sd-stories-max-w-3xs, .sd-stories-max-w-xs, .sd-stories-max-w-md, .sd-stories-max-w-lg, .sd-stories-page-frame) {
+    inline-size: 100%;
+}
+
+.sd-stories-max-w-3xs {
     inline-size: var(--width-container-3xs);
+    max-inline-size: 100%;
+    margin-inline: auto;
 }
 
-.sd-stories-w-xs {
+.sd-stories-max-w-xs {
     inline-size: var(--width-container-xs);
+    max-inline-size: 100%;
+    margin-inline: auto;
 }
 
-.sd-stories-w-lg {
-    inline-size: var(--width-container-lg);
+.sd-stories-max-w-md {
+    inline-size: var(--width-container-md);
+    max-inline-size: 100%;
+    margin-inline: auto;
 }
+
+.sd-stories-max-w-lg {
+    inline-size: var(--width-container-lg);
+    max-inline-size: 100%;
+    margin-inline: auto;
+}
+
+// Class tables on the Foundations utility pages (.storybook/blocks/UtilityTable.tsx).
+.utility-table {
+    margin-block: var(--space-2) var(--space-4);
+    border: 1px solid var(--color-line-light);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    background-color: var(--color-surface-base);
+    color: var(--color-text-default);
+
+    table {
+        inline-size: 100%;
+        border-collapse: collapse;
+        font-size: var(--text-size-sm);
+    }
+
+    th {
+        padding-block: var(--space-1);
+        padding-inline: var(--space-2);
+        text-align: start;
+        font-weight: 500;
+        color: var(--color-text-muted);
+        background-color: var(--color-surface-muted);
+    }
+
+    td {
+        padding-block: var(--space-1);
+        padding-inline: var(--space-2);
+        vertical-align: middle;
+        border-block-start: 1px solid var(--color-line-x-light);
+    }
+
+    .utility-table__class {
+        font-weight: 500;
+        white-space: nowrap;
+    }
+
+    .utility-table__declaration {
+        display: block;
+        color: var(--color-text-muted);
+    }
+
+    .utility-table__value {
+        display: block;
+        color: var(--color-text-subdued);
+    }
+
+    .utility-table__empty {
+        color: var(--color-text-muted);
+    }
+
+    .utility-table__preview {
+        inline-size: 30%;
+    }
+}
+
+// Hidden element the table applies each class to, to read the computed values.
+.utility-table__probe {
+    position: absolute;
+    visibility: hidden;
+    inline-size: 0;
+    block-size: 0;
+    overflow: hidden;
+}
+
+// Coloured block for previewing a utility class in a UtilityTable.
+.utility-swatch {
+    block-size: var(--space-4);
+    inline-size: var(--space-8);
+    border-radius: var(--radius-sm);
+    background-color: var(--color-primary-default);
+}
+
+// Block for previewing a utility class in a UtilityTable. Size only, so it never overrides the class shown.
+.utility-box {
+    block-size: var(--space-4);
+    inline-size: var(--space-8);
+}
+
+// Image in a fixed frame, for the object-fit and object-position examples.
+.utility-image {
+    display: block;
+    block-size: var(--space-8);
+    inline-size: calc(var(--space-8) * 2);
+    border: 1px solid var(--color-line-medium);
+    background-color: var(--color-surface-muted);
+}
+
+// Row of three blocks in a fixed-height box, for the flex alignment examples.
+.utility-flex-demo {
+    block-size: var(--space-6);
+    gap: var(--space-0-5);
+    padding: var(--space-0-5);
+    border: 1px dashed var(--color-line-medium);
+    border-radius: var(--radius-sm);
+
+    > span {
+        min-inline-size: var(--space-2);
+        min-block-size: var(--space-2);
+        border-radius: var(--radius-xs);
+        background-color: var(--color-primary-default);
+    }
+
+    > span:nth-child(2) {
+        min-block-size: var(--space-3);
+    }
+}
+
+// Swatch grid on the Extended color palette page (.storybook/blocks/ColorPalette.tsx).
+.color-palette {
+    padding: var(--space-2);
+    border: 1px solid var(--color-line-light);
+    border-radius: var(--radius-md);
+    background-color: var(--color-surface-base);
+    color: var(--color-text-default);
+
+    .color-palette__hue + .color-palette__hue {
+        margin-block-start: var(--space-3);
+    }
+
+    .color-palette__name {
+        margin-block: 0 var(--space-1);
+        font-size: var(--text-size-md);
+        font-weight: 500;
+        text-transform: capitalize;
+    }
+
+    .color-palette__swatches {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(calc(var(--space-8) + var(--space-3)), 1fr));
+        gap: var(--space-1);
+        font-size: var(--text-size-xs);
+        white-space: nowrap;
+    }
+
+    .color-palette__color {
+        block-size: var(--space-5);
+        margin-block-end: var(--space-0-5);
+        border-radius: var(--radius-sm);
+        border: 1px solid var(--color-line-x-light);
+    }
+}
+
+// Sample text on the Text color page. The modifiers give the text the background it is meant for.
+.utility-text-sample {
+    display: inline-block;
+    padding-block: var(--space-0-5);
+    padding-inline: var(--space-1);
+    border-radius: var(--radius-sm);
+
+    &.utility-text-sample--inverse {
+        background-color: var(--color-surface-inverted-strong);
+    }
+
+    &.utility-text-sample--on-dark {
+        background-color: var(--color-surface-emphasis-default);
+    }
+}
+
+// Design guideline examples and rules (.storybook/blocks/Guideline.tsx).
+.guideline-example-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(calc(var(--space-8) * 4), 1fr));
+    gap: var(--space-3);
+    margin-block: var(--space-2);
+}
+
+.guideline-example {
+    margin: 0;
+
+    .guideline-example__media {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: var(--space-2);
+        padding: var(--space-4) var(--space-2);
+        border-block-end: 3px solid var(--guideline-color);
+        border-start-start-radius: var(--radius-md);
+        border-start-end-radius: var(--radius-md);
+        background-color: var(--color-surface-muted);
+
+        img {
+            max-inline-size: 100%;
+            block-size: auto;
+        }
+    }
+
+    .guideline-example__caption {
+        padding-block-start: var(--space-1);
+        font-size: var(--text-size-sm);
+    }
+
+    .guideline-example__heading {
+        color: var(--guideline-color);
+    }
+}
+
+.guideline-rule {
+    flex: 1 1 0;
+    min-inline-size: calc(var(--space-8) * 3);
+    padding-block: var(--space-1-5) var(--space-0-5);
+    padding-inline: var(--space-2);
+    border-block-start: 3px solid var(--guideline-color);
+    border-radius: var(--radius-sm);
+    background-color: var(--color-surface-muted);
+
+    .guideline-rule__title {
+        display: block;
+        color: var(--guideline-color);
+    }
+}
+
+.guideline-example,
+.guideline-rule {
+    &.guideline-example--do,
+    &.guideline-rule--do {
+        --guideline-color: var(--color-success-default);
+    }
+
+    &.guideline-example--dont,
+    &.guideline-rule--dont {
+        --guideline-color: var(--color-alert-default);
+    }
+
+    &.guideline-example--caution,
+    &.guideline-rule--caution {
+        --guideline-color: var(--color-warning-default);
+    }
+}
+
+// Rules side by side.
+.guideline-rule-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin-block: var(--space-2);
+}
+
+// Icon inside text on a guideline page.
+.guideline-inline-icon {
+    vertical-align: middle;
+}
+
+// Full-width image on a guideline page; --screenshot adds the shadow of a raised surface.
+.guideline-image {
+    display: block;
+    max-inline-size: 100%;
+    block-size: auto;
+    margin-block: var(--space-2);
+
+    &.guideline-image--screenshot {
+        box-shadow: var(--shadow-z2);
+    }
+}
+
+// Frames for the design guideline screenshots (app-typescript/docs/guidelines/images).
+.guideline-shot {
+    --guideline-annotation-line: var(--fuchsia-300);
+    --guideline-annotation-band: var(--fuchsia-100);
+
+    position: relative;
+    padding: var(--space-3);
+    background-color: var(--color-surface-sunken);
+
+    &.guideline-shot--form {
+        inline-size: calc(var(--base-increment) * 62.5);
+    }
+
+    &.guideline-shot--choice {
+        inline-size: calc(var(--base-increment) * 45);
+        padding-inline: var(--space-4);
+    }
+
+    &.guideline-shot--choice-wide {
+        inline-size: calc(var(--base-increment) * 49);
+        padding-inline: var(--space-3);
+    }
+
+    // A dialog renders in a fixed overlay, so its shot is the viewport.
+    &.guideline-shot--dialog {
+        inline-size: 100vw;
+        block-size: 100vh;
+        padding: 0;
+    }
+
+    .guideline-shot__annotations {
+        position: absolute;
+        inset-block-start: 0;
+        inset-inline-start: 0;
+        z-index: calc(var(--z-index-modal) * 2);
+        pointer-events: none;
+    }
+
+    .guideline-shot__band {
+        fill: var(--guideline-annotation-band);
+        opacity: 0.6;
+    }
+
+    .guideline-shot__line {
+        fill: none;
+        stroke: var(--guideline-annotation-line);
+        stroke-width: 1;
+    }
+
+    .guideline-shot__fade {
+        position: fixed;
+        inset: 0;
+        z-index: calc(var(--z-index-modal) * 2);
+        background-image: linear-gradient(to bottom, transparent 45%, var(--color-surface-sunken));
+        pointer-events: none;
+    }
+
+    // Pushes each control away from its label, for the "don't separate them" examples.
+    .guideline-shot__apart {
+        inline-size: 100%;
+
+        .sd-check-new__wrapper,
+        .sd-switch__wrapper {
+            display: flex;
+            inline-size: 100%;
+            justify-content: space-between;
+        }
+    }
+
+    label {
+        white-space: nowrap;
+    }
+
+    .guideline-shot__thirds .form-group-item {
+        flex: 1 1 0;
+        min-inline-size: 0;
+    }
+
+    // Inline labels at their own width, without the 100px minimum.
+    .guideline-shot__natural-labels .sd-input__label {
+        min-inline-size: 0;
+    }
+
+    .guideline-shot__basis-narrow {
+        flex: 0 0 35%;
+    }
+
+    .guideline-shot__basis-wide {
+        flex: 0 0 55%;
+    }
+
+    .guideline-shot__basis-half {
+        flex: 0 0 50%;
+    }
+
+    .guideline-shot__error-list {
+        margin-block-start: 0;
+        padding-inline-start: var(--space-2);
+    }
+}
+
+// The dialog shots show the dialog alone, without the backdrop.
+// A faded dialog shot shows only the top of the dialog, so the dialog keeps its full height.
+body:has(.guideline-shot__fade) .p-dialog {
+    max-height: none;
+}
+
+// The mask's colour is !important in _pr-dialog.scss.
+body:has(.guideline-shot--dialog) .p-dialog-mask.p-component-overlay {
+    background-color: transparent !important;
+    backdrop-filter: none;
+}
+

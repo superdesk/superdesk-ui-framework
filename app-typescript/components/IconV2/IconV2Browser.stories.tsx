@@ -4,7 +4,7 @@ import {spriteContent} from './sprite';
 import {SearchBar} from '../../../app-typescript';
 
 export default {
-    title: 'Basic Components/IconV2/Icon Browser',
+    title: 'Components/Basic Components/IconV2/Icon Browser',
     parameters: {
         controls: {disable: true},
         layout: 'fullscreen',

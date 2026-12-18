@@ -1,24 +1,27 @@
 import React from 'react';
 import type {Meta, StoryObj} from '@storybook/react';
-import {SubNav, SubNavDivider} from './SubNav';
+import {SubNav} from './SubNav';
 import {NavButton} from '../NavButton';
 import {Button} from '../Button';
 import {ButtonGroup} from '../ButtonGroup';
+import {Divider} from '../Divider';
 
 const noop = () => undefined;
 
 const meta = {
-    title: 'Basic Components/SubNav',
+    title: 'Components/Basic Components/SubNav',
     component: SubNav,
     parameters: {
         layout: 'fullscreen',
+        storyWrapper: 'p-3',
         docs: {
             description: {
                 component:
                     'Horizontal toolbar that sits under the main navigation. Every visual property is ' +
                     'driven by `--subnav-*` component tokens, so a variant is a token override rather ' +
                     'than a new rule. `color` selects a background; `boxed` detaches the bar from the ' +
-                    'layout with margins and a corner radius.',
+                    'layout with margins and a corner radius.\n\n' +
+                    '**As of Superdesk 4.0, the boxed bar will be the default.**',
             },
         },
     },
@@ -38,7 +41,7 @@ const meta = {
             control: 'boolean',
             description:
                 'Detaches the bar from the surrounding layout: inline and block margins of `--space-1`, ' +
-                'a `--radius-lg` corner radius and no bottom edge shadow.',
+                'a `--radius-lg` corner radius and no bottom edge shadow. As of Superdesk 4.0, boxed will be the default.',
             table: {
                 defaultValue: {summary: 'false'},
             },
@@ -56,7 +59,7 @@ const meta = {
         },
         children: {
             control: false,
-            description: 'Bar contents — typically `ButtonGroup`, `NavButton` and `SubNavDivider`.',
+            description: 'Bar contents — typically `ButtonGroup`s of `NavButton` or `Button`, separated by `Divider`.',
         },
     },
 } satisfies Meta<typeof SubNav>;
@@ -73,11 +76,11 @@ export const Playground: Story = {
         boxed: false,
         children: (
             <React.Fragment>
-                <ButtonGroup align="start">
-                    <NavButton icon="search" onClick={noop} />
-                    <NavButton icon="filter-large" onClick={noop} />
+                <ButtonGroup align="start" spaces="no-space">
+                    <NavButton icon="filter-large" text="Filters" onClick={noop} />
+                    <NavButton icon="calendar" text="Calendar" onClick={noop} />
                 </ButtonGroup>
-                <ButtonGroup align="end">
+                <ButtonGroup align="end" padded={true}>
                     <Button text="Cancel" onClick={noop} />
                     <Button text="Save" type="primary" onClick={noop} />
                 </ButtonGroup>
@@ -87,39 +90,36 @@ export const Playground: Story = {
 };
 
 // 2. Colours
+const COLORS: Array<[React.ComponentProps<typeof SubNav>['color'], string]> = [
+    ['default', 'The bar with no `color` prop; matches the page — `--color-surface-sunken`.'],
+    ['base', 'The item surface — `--color-surface-base`.'],
+    ['muted', 'One step down the surface ladder — `--color-surface-muted`.'],
+    ['subdued', 'Two steps down the surface ladder.'],
+    ['faded', 'Three steps down the surface ladder.'],
+    ['emphasis', 'Standout surface; stays dark under both themes.'],
+    ['emphasis-strong', 'Darkest standout surface; stays dark under both themes.'],
+    ['transparent', 'Inherits whatever surface it is placed on.'],
+];
+
 export const Colors = {
     render: () => (
-        <div className="d-flex flex-col gap-2">
-            {(
-                [
-                    ['default', 'The bar with no `color` prop; matches the page — `--color-surface-sunken`.'],
-                    ['base', 'The item surface — `--color-surface-base`.'],
-                    ['muted', 'One step down the surface ladder — `--color-surface-muted`.'],
-                    ['subdued', 'Two steps down the surface ladder.'],
-                    ['faded', 'Three steps down the surface ladder.'],
-                    ['emphasis', 'Standout surface; stays dark under both themes.'],
-                    ['emphasis-strong', 'Darkest standout surface; stays dark under both themes.'],
-                    ['transparent', 'Inherits whatever surface it is placed on.'],
-                ] as const
-            ).map(([color, note]) => (
-                <div key={color}>
-                    <div className="mb-1 text-sm font-medium text-color-muted">
-                        {color} — {note}
-                    </div>
-                    <SubNav color={color}>
-                        <ButtonGroup align="start">
-                            <NavButton icon="search" onClick={noop} />
-                        </ButtonGroup>
-                        <ButtonGroup align="end">
-                            <Button text="Cancel" onClick={noop} />
-                            <Button text="Save" type="primary" onClick={noop} />
-                        </ButtonGroup>
-                    </SubNav>
-                </div>
+        <>
+            {COLORS.map(([color]) => (
+                <SubNav key={color} color={color}>
+                    <ButtonGroup align="start" spaces="no-space">
+                        <NavButton icon="filter-large" text="Filters" onClick={noop} />
+                    </ButtonGroup>
+                    <ButtonGroup align="end" padded={true}>
+                        <Button text="Cancel" onClick={noop} />
+                        <Button text="Save" type="primary" onClick={noop} />
+                    </ButtonGroup>
+                </SubNav>
             ))}
-        </div>
+        </>
     ),
     parameters: {
+        storyWrapper: 'd-flex flex-col gap-2 sd-stories-items-stretch',
+        storyItemLabels: COLORS.map(([color, note]) => `${color} — ${note}`),
         controls: {disable: true},
         docs: {
             description: {
@@ -141,40 +141,22 @@ export const Colors = {
 // 3. Boxed
 export const Boxed = {
     render: () => (
-        <div className="d-flex flex-col gap-2">
-            <div>
-                <div className="mb-1 text-sm font-medium text-color-muted">Flush (default)</div>
-                <div className="surface-color-subdued">
-                    <SubNav color="base">
-                        <ButtonGroup align="start">
-                            <NavButton icon="search" onClick={noop} />
-                        </ButtonGroup>
-                        <ButtonGroup align="end">
-                            <Button text="Save" type="primary" onClick={noop} />
-                        </ButtonGroup>
-                    </SubNav>
-                </div>
-            </div>
-            <div>
-                <div className="mb-1 text-sm font-medium text-color-muted">Boxed</div>
-                <div className="surface-color-subdued">
-                    <SubNav boxed={true} color="base">
-                        <ButtonGroup align="start">
-                            <NavButton icon="search" onClick={noop} />
-                        </ButtonGroup>
-                        <ButtonGroup align="end">
-                            <Button text="Save" type="primary" onClick={noop} />
-                        </ButtonGroup>
-                    </SubNav>
-                    <SubNav boxed={true} color="emphasis">
-                        <ButtonGroup align="center">
-                            <Button text="One" onClick={noop} />
-                            <Button text="Two" onClick={noop} />
-                            <Button text="Three" onClick={noop} />
-                        </ButtonGroup>
-                    </SubNav>
-                </div>
-            </div>
+        <div className="surface-color-subdued d-flex flex-col">
+            <SubNav boxed={true} color="base">
+                <ButtonGroup align="start" spaces="no-space">
+                    <NavButton icon="filter-large" text="Filters" onClick={noop} />
+                </ButtonGroup>
+                <ButtonGroup align="end" padded={true}>
+                    <Button text="Save" type="primary" onClick={noop} />
+                </ButtonGroup>
+            </SubNav>
+            <SubNav boxed={true} color="emphasis">
+                <ButtonGroup align="center">
+                    <Button text="One" onClick={noop} />
+                    <Button text="Two" onClick={noop} />
+                    <Button text="Three" onClick={noop} />
+                </ButtonGroup>
+            </SubNav>
         </div>
     ),
     parameters: {
@@ -182,11 +164,11 @@ export const Boxed = {
         docs: {
             description: {
                 story:
-                    '`boxed` overrides four tokens on the element — `--subnav-margin-inline`, ' +
-                    '`--subnav-margin-block`, `--subnav-radius` and `--subnav-shadow`. The shadow has to go: ' +
-                    'it is a hard bottom edge line, which would run straight under the rounded corners. ' +
-                    'Pair `boxed` with a background that contrasts with the surface underneath — a boxed bar ' +
-                    'on a matching surface reads as nothing at all.',
+                    '`boxed` overrides four tokens on the element: `--subnav-margin-inline`, ' +
+                    '`--subnav-margin-block`, `--subnav-radius` and `--subnav-shadow`. The margin detaches the ' +
+                    'bar from the layout around it; the shadow goes because it is a hard bottom edge line that ' +
+                    'would run under the rounded corners. Pair `boxed` with a background that contrasts with ' +
+                    'the surface underneath. As of Superdesk 4.0, boxed will be the default.',
             },
         },
     },
@@ -196,16 +178,19 @@ export const Boxed = {
 export const Dividers = {
     render: () => (
         <SubNav color="subdued">
-            <ButtonGroup align="start">
-                <NavButton icon="search" onClick={noop} />
-                <SubNavDivider width="small" />
-                <NavButton icon="filter-large" onClick={noop} />
-                <SubNavDivider width="medium" />
-                <NavButton icon="calendar" onClick={noop} />
-                <SubNavDivider width="large" />
-                <NavButton icon="bell" onClick={noop} />
-                <SubNavDivider width="x-large" />
-                <NavButton icon="dots-vertical" onClick={noop} />
+            <ButtonGroup align="inline" spaces="no-space">
+                <NavButton icon="filter-large" text="Filters" onClick={noop} />
+                <NavButton icon="calendar" text="Calendar" onClick={noop} />
+                <NavButton icon="bell" text="Notifications" onClick={noop} />
+            </ButtonGroup>
+            <Divider size="medium" border={true} />
+            <ButtonGroup align="inline" spaces="no-space">
+                <NavButton icon="list-view" text="List view" onClick={noop} />
+                <NavButton icon="grid-view" text="Grid view" onClick={noop} />
+            </ButtonGroup>
+            <ButtonGroup align="end" padded={true}>
+                <Button text="Cancel" onClick={noop} />
+                <Button text="Save" type="primary" onClick={noop} />
             </ButtonGroup>
         </SubNav>
     ),
@@ -214,9 +199,8 @@ export const Dividers = {
         docs: {
             description: {
                 story:
-                    '`SubNavDivider` is an invisible spacer, not a rule. Its four widths come from the ' +
-                    '`--subnav-divider-width-*` tokens — `small`, `medium` (the default), `large` and ' +
-                    '`x-large`. Shown here in increasing order between the buttons.',
+                    'Separate button groups with `Divider` and `border={true}`, placed between the groups, never ' +
+                    'between the buttons of one group. Give the groups `align="inline"` so they sit side by side.',
             },
         },
     },
@@ -227,10 +211,10 @@ export const Stacked = {
     render: () => (
         <div>
             <SubNav>
-                <ButtonGroup align="start">
-                    <NavButton icon="search" onClick={noop} />
+                <ButtonGroup align="start" spaces="no-space">
+                    <NavButton icon="filter-large" text="Filters" onClick={noop} />
                 </ButtonGroup>
-                <ButtonGroup align="end">
+                <ButtonGroup align="end" padded={true}>
                     <Button text="Save" type="primary" onClick={noop} />
                 </ButtonGroup>
             </SubNav>
@@ -258,34 +242,30 @@ export const Stacked = {
 // 6. Theme
 export const Theme = {
     render: () => (
-        <div className="d-flex flex-col gap-2">
-            <div>
-                <div className="mb-1 text-sm font-medium text-color-muted">theme=&quot;light&quot;</div>
-                <SubNav theme="light" color="subdued">
-                    <ButtonGroup align="start">
-                        <NavButton icon="search" onClick={noop} />
-                    </ButtonGroup>
-                    <ButtonGroup align="end">
-                        <Button text="Cancel" onClick={noop} />
-                        <Button text="Save" type="primary" onClick={noop} />
-                    </ButtonGroup>
-                </SubNav>
-            </div>
-            <div>
-                <div className="mb-1 text-sm font-medium text-color-muted">theme=&quot;dark&quot;</div>
-                <SubNav theme="dark" color="subdued">
-                    <ButtonGroup align="start">
-                        <NavButton icon="search" onClick={noop} />
-                    </ButtonGroup>
-                    <ButtonGroup align="end">
-                        <Button text="Cancel" onClick={noop} />
-                        <Button text="Save" type="primary" onClick={noop} />
-                    </ButtonGroup>
-                </SubNav>
-            </div>
-        </div>
+        <>
+            <SubNav theme="light" color="subdued">
+                <ButtonGroup align="start" spaces="no-space">
+                    <NavButton icon="filter-large" text="Filters" onClick={noop} />
+                </ButtonGroup>
+                <ButtonGroup align="end" padded={true}>
+                    <Button text="Cancel" onClick={noop} />
+                    <Button text="Save" type="primary" onClick={noop} />
+                </ButtonGroup>
+            </SubNav>
+            <SubNav theme="dark" color="subdued">
+                <ButtonGroup align="start" spaces="no-space">
+                    <NavButton icon="filter-large" text="Filters" onClick={noop} />
+                </ButtonGroup>
+                <ButtonGroup align="end" padded={true}>
+                    <Button text="Cancel" onClick={noop} />
+                    <Button text="Save" type="primary" onClick={noop} />
+                </ButtonGroup>
+            </SubNav>
+        </>
     ),
     parameters: {
+        storyWrapper: 'd-flex flex-col gap-2 sd-stories-items-stretch',
+        storyItemLabels: ['theme="light"', 'theme="dark"'],
         controls: {disable: true},
         docs: {
             description: {

@@ -70,7 +70,9 @@ class PopperWrapper extends React.Component<IPropsPopperWrapper> {
             this.previouslyFocusedElement = document.activeElement;
         }
 
-        this.wrapper.focus();
+        // Popper places the popover on its next tick. Until then it sits at the end of the body,
+        // and focusing it there would scroll the page.
+        this.wrapper.focus({preventScroll: true});
     }
     componentWillUnmount() {
         window.removeEventListener('click', this.closeDropdownOnOutsideClickBound);

@@ -511,6 +511,11 @@
 
 // Inside a container the inset is the container's padding instead, added around the
 // width the size class names, so the panel itself keeps that width.
+// A themed panel sets its own text color, or text keeps the page's theme.
+.side-panel__container[data-theme] {
+    color: var(--color-text-default);
+}
+
 .side-panel__container > .side-panel {
     margin: 0;
     height: 100%;

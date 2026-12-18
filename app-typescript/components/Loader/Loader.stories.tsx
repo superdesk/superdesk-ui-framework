@@ -2,7 +2,7 @@ import type {Meta, StoryObj} from '@storybook/react';
 import {Loader} from './Loader';
 
 const meta = {
-    title: 'Basic Components/Loader',
+    title: 'Components/Basic Components/Loader',
     component: Loader,
     parameters: {
         layout: 'centered',
